@@ -1,13 +1,15 @@
 %============================================================
-\chapter[Pre-registered Tests of the Extended Propositions]{Pre-registered Tests of the Extended Propositions: E1--E5}
+\chapter[Pre-registered Tests of the Extensions and AI Deductions]{Pre-registered Tests of the Extensions and AI Deductions: E1--E6}
 \label{ch:ext-emp}
 %============================================================
 
-This chapter tests five implications (E1--E5) derived from the extended propositions of
-Chapter~\ref{ch:extensions}. Following the procedure of Section~\ref{sec:prereg-procedure},
-decision criteria were fixed in advance and then confronted with the three empirical
-datasets assembled in this work: the Financial Statements Statistics of Corporations by
-Industry, the monthly public-ledger protocol panel, and the staffing-agency office panel.
+This chapter tests six implications: five (E1--E5) derived from the extended propositions of
+Chapter~\ref{ch:extensions} and one (E6) derived from the AI business deductions of
+Chapter~\ref{ch:ai}. Following the procedure of Section~\ref{sec:prereg-procedure},
+decision criteria were fixed in advance and then confronted with four empirical datasets:
+the Financial Statements Statistics of Corporations by Industry, the monthly public-ledger
+protocol panel, the staffing-agency office panel, and a structured panel of public rate
+cards for 30 commercial AI services.
 Table~\ref{tab:ext-emp-quantities} lists the theoretical quantities tested and their
 empirical counterparts.
 
@@ -21,6 +23,7 @@ $\sigma_{\mathrm{rel}},\ g$ & Corollary~\ref{cor:buffer-min} & Standard deviatio
 $r(t),\ M_{\mathrm{locked}}(t)$ & Proposition~\ref{prop:negative-ccc-run} & Monthly protocol fee flow and locked balance TVL on public ledgers (Section~\ref{sec:ext-emp-e3}) \\
 $g^\star(0),\ \eta^\star$ & Proposition~\ref{prop:factoring-threshold} & Exact $g^\star(0)$ for 10 industries (including size strata) and $m/\CCC$ proxy for 55 industries (Section~\ref{sec:ext-emp-e4}) \\
 $\mathcal{G},\ b^\star$ & Proposition~\ref{prop:G-investment}, Corollary~\ref{cor:G-bstar-complement} & Post-placement tracking rate $p_{\mathrm{obs}}$ and refund-schedule strength among staffing agencies (Section~\ref{sec:ext-emp-e5}) \\
+$\dbar_{\mathrm{cap}},\ \mathcal{G}_{\mathrm{auto}}$ & Propositions~\ref{prop:ai-flat-rate-collapse}, \ref{prop:ai-hitl-verification} & Pricing families (credit caps, overage, outcome billing) and verification oracles across 30 commercial AI services (Section~\ref{sec:ext-emp-e6}) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Theoretical quantities handled in this chapter and their empirical counterparts.}
@@ -32,7 +35,7 @@ $\mathcal{G},\ b^\star$ & Proposition~\ref{prop:G-investment}, Corollary~\ref{co
 \label{sec:ext-emp-overview}
 %------------------------------------------------------------
 
-Before running the estimations, five implications (E1--E5) and their support/rejection
+Before running the estimations, six implications (E1--E6) and their support/rejection
 criteria were fixed in writing.
 
 \begin{quote}
@@ -93,8 +96,25 @@ stronger refund schedules (larger six-month refund area; Spearman $\rho>0$, $p<0
 positive association appears.
 \end{quote}
 
-Table~\ref{tab:ext-emp-results} summarizes all five tests. One implication was supported
-(E5), one was partially supported (E3), and three were rejected (E1, E2, E4).
+\begin{quote}
+\textbf{Implication E6 (flat-rate abandonment and automated-oracle billing in AI businesses)}:
+By Propositions~\ref{prop:ai-flat-rate-collapse}, \ref{prop:ai-jevons-dynamics}, and
+\ref{prop:ai-hitl-verification}, across commercial AI services with public pricing:
+(a)~among heavy-inference Layer~B services (agents, reasoning, media generation), strictly
+more than 50\% abandon pure unlimited flat pricing (family~2-1) in favor of prepaid credit
+caps / usage limits (family~2-4) or usage-based billing (family~1) (one-sided exact binomial
+test against $H_0:\pi_{\mathrm{cap}}\leq 0.5$, $p<0.05$); and
+(b)~among Layer~C business-automation services, domains possessing low-cost automated
+verification oracles $\mathcal{G}$ (automated support resolution) adopt outcome-contingent
+billing (family~5) at a higher rate than domains requiring expert human re-verification
+(legal, medical, institutional finance; Fisher exact test, $p<0.05$).
+
+\textbf{Alternative}: Pure flat-rate pricing remains the majority model as in classic SaaS,
+and Layer~C shows no gap in outcome-billing adoption across domains.
+\end{quote}
+
+Table~\ref{tab:ext-emp-results} summarizes all six tests. Two implications were supported
+(E5, E6), one was partially supported (E3), and three were rejected (E1, E2, E4).
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}llXl@{}}
@@ -106,9 +126,10 @@ E2 & Corporate stats, 59 ind.\ ($\CCC>0$) & $\mathrm{Spearman}(\CCC\cdot\hat\sig
 E3 & Public ledger, 392 protocols ($n=8{,}561$ mo.) & Down months $\overline{\Delta\ln\mathrm{TVL}}=-0.1232$ ($p=2.9\times 10^{-54}$); asymmetry $z=-0.88$ ($p=0.378$) & Partial \\
 E4 & 10-ind.\ exact (8 valid); 55-ind.\ proxy & Exact $>24\%$: 75\% (proxy 60\%); size gap $z=+0.68$ ($p=0.499$) & Rejected \\
 E5 & Staffing agencies ($n=708$) & $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{area})=+0.0889$ ($p=0.0180$); binary $z=+2.58$ ($p=0.0098$) & Supported \\
+E6 & Commercial AI tariffs ($n=30$: 18 Layer~B, 12 Layer~C) & E6a: cap/usage $18/18$ ($p=3.8\times 10^{-6}$); E6b: oracle $6/6$ vs.\ expert $0/6$ (two-sided Fisher $p=0.0022$) & Supported \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Results of the five pre-registered tests (E1--E5) of the extended propositions.}
+\captionof{table}{Results of the six pre-registered tests (E1--E6) of the extensions and AI deductions.}
 \label{tab:ext-emp-results}
 \end{center}
 
@@ -324,11 +345,76 @@ consistent with Corollary~\ref{cor:G-bstar-complement} but does not establish ca
 \end{remark}
 
 %------------------------------------------------------------
+\section{E6: Flat-rate collapse and automated-oracle billing in AI businesses}
+\label{sec:ext-emp-e6}
+%------------------------------------------------------------
+
+To confront Chapter~\ref{ch:ai} with data, we compiled public pricing schedules as of
+2025--2026 for 30 commercial AI services: 18 Layer~B services (9 coding agents, 4 general
+chat/research/agent suites, and 5 media-generation services) and 12 Layer~C services
+(6 automated customer-support resolution agents and 6 expert-review tools in law, medicine,
+and institutional finance; \texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv}).
+Table~\ref{tab:e6-results} summarizes the breakdown.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llrrX@{}}
+\toprule
+Part & Domain & $n$ & Count & Predominant tariff structure observed \\
+\midrule
+E6a (Layer~B) & Coding agents & 9 & 9/9 & Credit pool (2-4) + overage (1) in 7/9; 3 documented migrations from flat/request caps \\
+E6a (Layer~B) & General chat / research / agents & 4 & 4/4 & Rolling 5-hour and weekly/monthly caps on heavy reasoning (only lightweight chat unlimited) \\
+E6a (Layer~B) & Video, audio, image, music gen & 5 & 5/5 & Monthly generation credits or Fast GPU hours (only low-priority Relax queue unlimited) \\
+\midrule
+E6b (Layer~C) & Automated oracle (support resolution) & 6 & 6/6 & Outcome billing (\$0.99--\$3.50/resolution, family~5); reopen refunds or secondary LLM check \\
+E6b (Layer~C) & Expert re-verification (legal/med/fin) & 6 & 0/6 & All 6 use per-seat enterprise licenses (\$100--\$1{,}500+/seat/mo); zero outcome billing \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Tariff breakdown across 30 commercial AI services (E6a: heavy-inference cap/usage share; E6b: outcome-billing share).}
+\label{tab:e6-results}
+\end{center}
+
+The exact test statistics are:
+\begin{itemize}
+\item \textbf{E6a (Layer~B convergence to caps and overage)}: All 18 of 18 Layer~B services
+(100.0\%) impose prepaid credit pools, rolling token/time caps (family~2-4), or usage
+billing (family~1) on heavy inference and agentic workflows rather than pure unlimited flat
+rates (one-sided exact binomial test against $H_0:\pi_{\mathrm{cap}}\leq 0.5$:
+$p = 3.81\times 10^{-6}$). Eight of 18 (44.4\%, including 7/9 coding agents) combine caps
+with pay-as-you-go overages (family~1), and three services---Cursor (request limits to
+dollar credit pools), GitHub Copilot (Premium Requests to token-metered AI Credits in June
+2026), and Replit Agent (fixed checkpoints to effort-based billing)---documented explicit
+tariff migrations after launching autonomous agent modes. Several vendors keep only
+low-marginal-cost tiers (inline tab completion, instant chat, slow Relax queues) unlimited,
+matching the cost-ratio threshold of Proposition~\ref{prop:ai-flat-rate-collapse}.
+\item \textbf{E6b (Layer~C automated oracles vs.\ outcome billing)}: All 6 automated
+support-resolution agents with verifiable closure criteria (Intercom Fin, Zendesk AI,
+Salesforce Agentforce, Sierra AI, Ada AI, Decagon AI) offer per-resolution outcome billing
+(family~5: $6/6 = 100.0\%$), whereas all 6 expert-verification tools in law, medicine, and
+finance (Harvey AI, CoCounsel, Spellbook, Abridge, Nabla Copilot, Hebbia) rely exclusively
+on per-seat licenses ($0/6 = 0.0\%$). Fisher's exact test on the $2\times 2$ table yields
+one-sided $p = 0.00108$ (two-sided $p = 0.00216$). Because both E6a and E6b satisfy the
+pre-registered thresholds, Implication~E6 is \textbf{supported}.
+\end{itemize}
+
+\begin{remark}[Sample-selection and legal-liability caveats]
+\label{rem:e6-caveats}
+Two qualifications apply to E6. First, the 30 services form a convenience sample of
+prominent commercial offerings with verifiable public tariff documentation rather than a
+complete population frame. Second, the absence of outcome billing in legal and medical AI
+reflects not only expert verification costs ($c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ in
+Proposition~\ref{prop:ai-hitl-verification}) but also statutory and malpractice-liability
+constraints that prevent vendors from assuming legal responsibility for clinical or legal
+outcomes. Support for E6b is therefore consistent with
+Proposition~\ref{prop:ai-hitl-verification} but does not isolate verification cost from
+institutional liability.
+\end{remark}
+
+%------------------------------------------------------------
 \section{Limitations of this chapter}
 \label{sec:ext-emp-limits}
 %------------------------------------------------------------
 
-The outcome of one support, one partial support, and three rejections maps directly onto
+The outcome of two supports, one partial support, and three rejections maps directly onto
 the taxonomy of verification obstacles in Chapter~\ref{part:obstacles}:
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{Aggregates versus firm-level tails (E1, E2, E4)}:
@@ -340,9 +426,11 @@ medians (E4), and cyclical slowdowns confound annual within-industry changes (E1
 Corporate statistics omit cash balances $M_0$, preventing measurement of $W_0/M_0$ (E2),
 while monthly public-ledger panels cannot separate sub-daily runs from collateral price
 co-movement (E3).
-\item \textbf{Cross-sectional identification (E5)}:
-Even the supported implication E5 rests on cross-sectional association rather than an
-exogenous shock to tracking technology or disclosure rules.
+\item \textbf{Cross-sectional identification (E5, E6)}:
+Even E5 rests on cross-sectional association rather than an exogenous shock to tracking
+technology, and E6 rests on a 30-service convenience sample in which verification cost
+$c_{\mathrm{qa}}$ cannot be separated from legal liability rules in law and medicine
+(Remark~\ref{rem:e6-caveats}).
 \end{enumerate}
-All five outcomes are incorporated into the pre-registration list
+All six outcomes are incorporated into the pre-registration list
 (Appendix~\ref{app:prereg}) and synthesized in Chapter~\ref{ch:conclusion}.

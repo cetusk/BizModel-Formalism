@@ -63,6 +63,7 @@
 第34段階 & \texttt{v0.29.5} & 残余独立性仮定・時間依存容量の拡張と Q--S の棚卸し & 第\ref{ch:extensions}章に第\ref{sec:ext-indep-cap}節を追加し、内生相関 $\rho(n)$ 下の有限最適規模と社会的過剰集約（命題\ref{prop:pooling-endogenous}）、メニュー自己選択下の認知余剰上界と負荷弾力性比 $\delta^\ast/\bar\mu(F)<1$（命題\ref{prop:menu-selection-breakage}）、時間依存容量の実効上限 $\mathrm{Cap}_{\mathrm{eff}}$ とオフピーク余剰解放（命題\ref{prop:cap-time-varying}）を導出した。これにより基礎体系の独立性仮定 6 組をすべて解除し未解決一覧は 15 件となった。あわせて付録\ref{app:prereg}で取り下げ・対象外の G--I・Q--S を表\ref{tab:prereg-withdrawn}へ整理した \\
 第35段階 & \texttt{v0.29.6} & Lean 4 + Mathlib による理論の機械検証 & 第I部（第2--6章）および第II部（第8--10章）の主要命題・系を Lean 4（\texttt{v4.18.0}）＋ Mathlib で形式証明し、6 モジュール・63 定理（\texttt{sorry} 0 件・標準公理のみ）を \texttt{lean/BizModelFormalism/} へ収録、対応表を付録\ref{app:proofs}（第\ref{sec:lean-verification}節）に追加した。検証で顕在化した系\ref{cor:zero-equity}の $r>0$・$A\geq 0$ 条件も本文へ明記した \\
 第36段階 & \texttt{v0.29.7} & AI 事業の演繹章（第\ref{ch:ai}章）と Lean 4 CI 追加 & 第\ref{part:catalog}部に第\ref{ch:ai}章を新設し、AI 事業を三層（基盤モデル・API 従量仕入型 SaaS・成果代行エージェント）へ分解して、非ゼロ推論限界費用下の定額制重尾破綻（命題\ref{prop:ai-flat-rate-collapse}・図\ref{fig:ai-feasibility-map}）、設備投資超過下の最低存続成長率 $g^{\min}$（命題\ref{prop:ai-capex-growth-trap}）、API 仕入型 $\CCC_{\mathrm{AI}}$（命題\ref{prop:ai-wrapper-ccc}）、および検証費用境界と自動オラクル $\mathcal{G}$ の優位（命題\ref{prop:ai-hitl-verification}）を演繹し、7 定理を \texttt{Ch11\_AIBusiness.lean} で機械検証（計 7 モジュール・70 定理）するとともに Lean 4 自動検証 CI を追加した \\
+第37段階 & \texttt{v0.29.8} & AI 動学拡張（ジェボンズ競争則）と事前登録実証 E6 & 第\ref{ch:ai}章に推論単価低下 $c_{\mathrm{inf}}(t)$ とジェボンズの逆説 $\alpha(t)$ の競争動学および動的クレジット枠の粗利保存則（命題\ref{prop:ai-jevons-dynamics}）を追加して Lean 4 で 3 定理を機械検証（計 73 定理）し、さらに商用 AI 30 サービスの公開料金表を収集して事前登録検定 E6（第\ref{sec:ext-emp-e6}節：層B 上限・従量収斂 $18/18$、層C 自動オラクル $6/6$ vs 専門家 $0/6$、支持）を実施した。また HTML 変換（\texttt{make4ht}）の節見出し数式展開エラーを修正した \\
 \end{longtable}
 
 
@@ -1024,6 +1025,15 @@ API 仕入型の無資本起動条件 $\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$�
 （命題\ref{prop:ai-hitl-verification}）を演繹し、図\ref{fig:ai-feasibility-map}を付した。
 あわせて 7 定理を \texttt{Ch11\_AIBusiness.lean} で形式証明（合計 7 モジュール・70 定理）し、
 GitHub Actions に Lean 4 自動検証ワークフローを追加した。
+
+\section{第37段階の AI 動学拡張と事前登録実証 E6}
+
+第\ref{ch:ai}章に第\ref{sec:ai-dynamics}節を追加し、推論単価の指数低下 $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$ と
+自律エージェント化による利用量裾の重化 $\alpha(t)$ の競争動学、および動的クレジット枠の粗利保存則
+（命題\ref{prop:ai-jevons-dynamics}）を演繹・Lean 4 で 3 定理追加証明した（合計 73 定理）。
+さらに商用 AI 30 サービスの公開料金構造データ（\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv}）を用いて
+事前登録含意 E6 を検定し（第\ref{sec:ext-emp-e6}節）、層B の上限・従量収斂（$18/18$、$p=3.8\times 10^{-6}$）および
+層C の自動オラクル領域と専門家領域の成果連動課金差（$6/6$ vs $0/6$、Fisher 両側 $p=0.0022$）を確認した。
 
 \section{構成の変更}
 

@@ -23,6 +23,10 @@ and Outcome/Agentic Services):
   bootstrap condition `τ_C ≤ (1 - m_gross) * τ_S`, and upstream prepaid squeeze
 - `prop:ai-hitl-verification`: Production surplus boundary `c_inf + c_qa < c_hum` for
   human-in-the-loop (HITL) verification and automated-oracle (`𝒢`) advantage
+- `prop:ai-jevons-dynamics`: Dynamic tug-of-war between exponentially declining inference cost
+  `c_inf(t) = c₀ exp(-η t)` and Jevons-style tail thickening `α(t)` (derivative criterion,
+  regime split between cost-decline victory and heavy-tail collapse, and `α(t)`-invariant
+  gross-margin floor under dynamic credit buckets)
 -/
 
 open Real Filter
@@ -220,5 +224,138 @@ theorem prop_ai_hitl_verification (p_star δ c_hum c_inf c_qa γ k v₀ : ℝ)
   · have h := BizModelFormalism.Ch06.prop_G_investment_discrete γ k v₀ 0 hk hden0 (by norm_num)
     simpa using h
   · positivity
+
+/-! ## Proposition 5: Dynamic tug-of-war between falling inference cost and Jevons tail thickening -/
+
+/-- Viability margin `V(t) = 1 - 1 / α(t) - (c₀ * exp(-η t)) / p` for unlimited flat-rate AI
+pricing under time-varying Pareto tail exponent `α(t)` and declining inference unit cost
+`c_inf(t) = c₀ * exp(-η t)`. -/
+noncomputable def aiViabilityMargin (p c₀ η : ℝ) (α : ℝ → ℝ) (t : ℝ) : ℝ :=
+  1 - 1 / α t - (c₀ * Real.exp (-η * t)) / p
+
+/-- **Proposition `prop:ai-jevons-dynamics` (Part 1: Exact derivative & Jevons deterioration
+criterion)**:
+If `α` has derivative `α'` at `t` with `α t ≠ 0`, then `V(t)` has derivative
+`V'(t) = α' / (α t)^2 + η * (c₀ * exp(-η t) / p)`.
+Hence flat-rate viability deteriorates (`V'(t) < 0`) despite falling inference costs if and only if
+`-α' / (α t)^2 > η * (c₀ * exp(-η t) / p)`. -/
+theorem prop_ai_jevons_deriv (p c₀ η t α' : ℝ) (α : ℝ → ℝ)
+    (hα : α t ≠ 0) (hderiv : HasDerivAt α α' t) :
+    HasDerivAt (aiViabilityMargin p c₀ η α)
+      (α' / (α t) ^ 2 + η * ((c₀ * Real.exp (-η * t)) / p)) t ∧
+    (α' / (α t) ^ 2 + η * ((c₀ * Real.exp (-η * t)) / p) < 0 ↔
+      η * ((c₀ * Real.exp (-η * t)) / p) < -α' / (α t) ^ 2) := by
+  have hinv : HasDerivAt (fun s => 1 / α s) (-α' / (α t) ^ 2) t := by
+    simpa [one_div] using hderiv.inv hα
+  have h1 : HasDerivAt (fun s => 1 - 1 / α s) (0 - (-α' / (α t) ^ 2)) t :=
+    (hasDerivAt_const t (1 : ℝ)).sub hinv
+  have hexp_arg : HasDerivAt (fun s => -η * s) (-η) t := by
+    simpa using (hasDerivAt_id t).const_mul (-η)
+  have hexp : HasDerivAt (fun s => Real.exp (-η * s)) (Real.exp (-η * t) * (-η)) t :=
+    hexp_arg.exp
+  have hcost : HasDerivAt (fun s => (c₀ * Real.exp (-η * s)) / p)
+      ((c₀ * (Real.exp (-η * t) * (-η))) / p) t :=
+    (hexp.const_mul c₀).div_const p
+  have hsub : HasDerivAt (aiViabilityMargin p c₀ η α)
+      ((0 - (-α' / (α t) ^ 2)) - (c₀ * (Real.exp (-η * t) * (-η))) / p) t :=
+    h1.sub hcost
+  have heq : (0 - (-α' / (α t) ^ 2)) - (c₀ * (Real.exp (-η * t) * (-η))) / p =
+      α' / (α t) ^ 2 + η * ((c₀ * Real.exp (-η * t)) / p) := by ring
+  refine ⟨heq ▸ hsub, ?_⟩
+  have hneg : -α' / (α t) ^ 2 = -(α' / (α t) ^ 2) := neg_div _ _
+  rw [hneg]
+  constructor <;> intro h <;> linarith
+
+/-- **Proposition `prop:ai-jevons-dynamics` (Part 2: Regime split — cost-decline victory vs
+Jevons limit collapse)**:
+With `p > 0`, `c₀ > 0`, and `η > 0`:
+(a) If the tail exponent stays uniformly bounded away from `1`, i.e., `α(t) ≥ α_min > 1`, then
+for every time strictly beyond the critical horizon
+`T_safe = (1 / η) * log ((c₀ / p) / (1 - 1 / α_min))`, flat-rate viability is strictly positive
+(`V(t) > 0`).
+(b) Conversely, for any target safety margin `ε ∈ (0, 1)`, whenever Jevons agentic looping pushes
+`α(t) ∈ (1, 1 / (1 - ε))`, we have `V(t) < ε` for EVERY `t` regardless of how small `c_inf(t)`
+becomes. -/
+theorem prop_ai_jevons_regime_split (p c₀ η α_min t ε : ℝ) (α : ℝ → ℝ)
+    (hp : 0 < p) (hc₀ : 0 < c₀) (hη : 0 < η) :
+    (1 < α_min → α_min ≤ α t →
+      (1 / η) * Real.log ((c₀ / p) / (1 - 1 / α_min)) < t →
+      0 < aiViabilityMargin p c₀ η α t) ∧
+    (0 < ε → ε < 1 → 1 < α t → α t < 1 / (1 - ε) →
+      aiViabilityMargin p c₀ η α t < ε) := by
+  constructor
+  · intro hαmin hαt ht
+    unfold aiViabilityMargin
+    have hαmin_pos : 0 < α_min := by linarith
+    have hαt_pos : 0 < α t := by linarith
+    have h1m : 0 < 1 - 1 / α_min := by
+      have : 1 / α_min < 1 := (div_lt_one hαmin_pos).mpr hαmin
+      linarith
+    have hinv_le : 1 / α t ≤ 1 / α_min :=
+      one_div_le_one_div_of_le hαmin_pos hαt
+    have hratio_pos : 0 < (c₀ / p) / (1 - 1 / α_min) := div_pos (div_pos hc₀ hp) h1m
+    have hlog_lt : Real.log ((c₀ / p) / (1 - 1 / α_min)) < η * t := by
+      have hmul := mul_lt_mul_of_pos_left ht hη
+      have hcancel : η * ((1 / η) * Real.log ((c₀ / p) / (1 - 1 / α_min))) =
+          Real.log ((c₀ / p) / (1 - 1 / α_min)) := by field_simp
+      linarith
+    have hexp_lt : (c₀ / p) / (1 - 1 / α_min) < Real.exp (η * t) := by
+      calc (c₀ / p) / (1 - 1 / α_min)
+          = Real.exp (Real.log ((c₀ / p) / (1 - 1 / α_min))) := (Real.exp_log hratio_pos).symm
+        _ < Real.exp (η * t) := Real.exp_lt_exp.mpr hlog_lt
+    have hcost_lt : (c₀ * Real.exp (-η * t)) / p < 1 - 1 / α_min := by
+      have h1 : c₀ / p < (1 - 1 / α_min) * Real.exp (η * t) := by
+        rw [mul_comm]
+        exact (div_lt_iff₀ h1m).mp hexp_lt
+      have hexp_pos : 0 < Real.exp (-η * t) := Real.exp_pos _
+      have h2 := mul_lt_mul_of_pos_right h1 hexp_pos
+      have hprod : Real.exp (η * t) * Real.exp (-η * t) = 1 := by
+        rw [← Real.exp_add]
+        simp
+      have hlhs : (c₀ / p) * Real.exp (-η * t) = (c₀ * Real.exp (-η * t)) / p := by ring
+      have hrhs : (1 - 1 / α_min) * Real.exp (η * t) * Real.exp (-η * t) = 1 - 1 / α_min := by
+        rw [mul_assoc, hprod, mul_one]
+      linarith
+    linarith
+  · intro hε0 hε1 hα1 hαlt
+    unfold aiViabilityMargin
+    have hα_pos : 0 < α t := by linarith
+    have h1me : 0 < 1 - ε := by linarith
+    have h1 : 1 - ε < 1 / α t := by
+      rw [lt_div_iff₀ hα_pos]
+      have h2 := (lt_div_iff₀ h1me).mp hαlt
+      linarith
+    have hcost_pos : 0 < (c₀ * Real.exp (-η * t)) / p := by positivity
+    linarith
+
+/-- **Proposition `prop:ai-jevons-dynamics` (Part 3: Tail-invariant margin floor under dynamic
+credit-bucket indexing)**:
+If a Family 2-4 credit bucket indexes its entitlement cap inversely to inference cost,
+`δ_cap(t) = (θ * F / c₀) * exp(η t)` with target cost-ratio ceiling `θ ∈ (0, 1)`, then at every
+time `t` and every realized usage `δ ≤ δ_cap(t)`, contribution margin satisfies
+`F - c_inf(t) * δ ≥ (1 - θ) * F > 0`, completely independent of the tail exponent `α(t)`. -/
+theorem prop_ai_dynamic_cap_invariant (F c₀ η θ t δ : ℝ)
+    (hF : 0 < F) (hc₀ : 0 < c₀) (hθ1 : θ < 1)
+    (hδ : δ ≤ (θ * F / c₀) * Real.exp (η * t)) :
+    let c_inf_t := c₀ * Real.exp (-η * t)
+    (1 - θ) * F ≤ F - c_inf_t * δ ∧ 0 < (1 - θ) * F := by
+  dsimp only
+  have hc_pos : 0 < c₀ * Real.exp (-η * t) := by positivity
+  have hmul : (c₀ * Real.exp (-η * t)) * δ ≤
+      (c₀ * Real.exp (-η * t)) * ((θ * F / c₀) * Real.exp (η * t)) :=
+    mul_le_mul_of_nonneg_left hδ (le_of_lt hc_pos)
+  have hexp_cancel : Real.exp (-η * t) * Real.exp (η * t) = 1 := by
+    rw [← Real.exp_add]
+    simp
+  have hsimp : (c₀ * Real.exp (-η * t)) * ((θ * F / c₀) * Real.exp (η * t)) = θ * F := by
+    have hc₀_ne : c₀ ≠ 0 := ne_of_gt hc₀
+    calc (c₀ * Real.exp (-η * t)) * ((θ * F / c₀) * Real.exp (η * t))
+        = (c₀ * (θ * F / c₀)) * (Real.exp (-η * t) * Real.exp (η * t)) := by ring
+      _ = (θ * F) * 1 := by rw [hexp_cancel]; field_simp
+      _ = θ * F := mul_one _
+  have h1mθ : 0 < 1 - θ := sub_pos.mpr hθ1
+  constructor
+  · linarith
+  · exact mul_pos h1mθ hF
 
 end BizModelFormalism.Ch11

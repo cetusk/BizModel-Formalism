@@ -137,7 +137,7 @@ a direct deductive consequence of this threshold.
 \end{example}
 
 %------------------------------------------------------------
-\section{Core of Layer~A: capex growth trap and survival growth floor \texorpdfstring{$g^{\min}$}{g\_min}}
+\section{Core of Layer~A: capex growth trap and survival growth floor}
 \label{sec:ai-capex-trap}
 %------------------------------------------------------------
 
@@ -187,7 +187,7 @@ $r^{\min}$ of Proposition~\ref{prop:negative-ccc-run} and the growth floor $g^{\
 of~\eqref{eq:ai-gmin} simultaneously.
 
 %------------------------------------------------------------
-\section{Initial conditions and cash flow in Layer~B: API-wrapper \texorpdfstring{$\CCC$}{CCC}}
+\section{Initial conditions and cash flow in Layer~B: API-wrapper cash conversion}
 \label{sec:ai-wrapper}
 %------------------------------------------------------------
 
@@ -241,7 +241,7 @@ self-financeable growth at $g^\star=0.15/0.181=83\%/\text{yr}$.
 \end{example}
 
 %------------------------------------------------------------
-\section{Core of Layer~C: verification cost \texorpdfstring{$c_{\mathrm{qa}}$}{c\_qa} and automated oracles \texorpdfstring{$\mathcal{G}$}{G}}
+\section{Core of Layer~C: verification cost and automated oracles}
 \label{sec:ai-hitl}
 %------------------------------------------------------------
 
@@ -295,7 +295,81 @@ token prices.
 \end{remark}
 
 %------------------------------------------------------------
-\section{Synthesis: surviving AI business models \texorpdfstring{$\Phi$}{Phi}}
+\section{Dynamics: falling inference costs versus Jevons tail thickening}
+\label{sec:ai-dynamics}
+%------------------------------------------------------------
+
+The preceding sections held inference unit cost $c_{\mathrm{inf}}$ and usage tail exponent
+$\alpha$ fixed. In practice, however, AI markets experience two simultaneous forces:
+exponentially declining inference costs (hardware improvements and model distillation) and
+heavier usage tails driven by multi-step agentic workflows (Jevons-style demand expansion).
+Extending Proposition~\ref{prop:ai-flat-rate-collapse} over time pins down which force wins.
+
+\begin{proposition}[Dynamic tug-of-war between cost decline and Jevons tail thickening]
+\label{prop:ai-jevons-dynamics}
+Suppose unit inference cost falls exponentially as $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$
+($c_0>0$, $\eta>0$) while the Pareto usage tail exponent $\alpha(t)>1$ varies differentiably
+over $t\geq 0$. Define the flat-rate (family~2-1) viability margin at time $t$ by
+\begin{equation}
+V(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p} ,
+\label{eq:ai-viability-margin}
+\end{equation}
+which by Proposition~\ref{prop:ai-flat-rate-collapse} is strictly positive if and only if
+unlimited flat-rate pricing earns positive unit margin.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Instantaneous tug-of-war}: The time derivative of $V(t)$ is
+\begin{equation}
+V'(t) \;=\; \frac{\alpha'(t)}{\alpha(t)^2} \;+\; \eta\,\frac{c_{\mathrm{inf}}(t)}{p} .
+\label{eq:ai-jevons-deriv}
+\end{equation}
+Thus flat-rate viability deteriorates ($V'(t)<0$) despite falling inference costs if and
+only if $-\alpha'(t)/\alpha(t)^2 > \eta\,c_{\mathrm{inf}}(t)/p$.
+\item \textbf{Long-run regime split}:
+(a)~If the tail exponent remains uniformly bounded away from one,
+$\alpha(t)\geq\alpha_{\min}>1$, then $V(t)>0$ holds for all
+$t>T_{\mathrm{safe}} := \frac{1}{\eta}\ln\!\left(\frac{c_0/p}{1-1/\alpha_{\min}}\right)$
+(cost decline wins and flat-rate pricing recovers).
+(b)~Conversely, for any target margin $\varepsilon\in(0,1)$, whenever agentic looping pushes
+$\alpha(t)\in(1,\ 1/(1-\varepsilon))$, one has $V(t)<\varepsilon$ regardless of how small
+$c_{\mathrm{inf}}(t)$ becomes (Jevons-driven collapse).
+\item \textbf{Tail-invariant margin under dynamic credit buckets}:
+If a prepaid credit bucket (family~2-4) indexes its usage cap inversely to inference cost,
+\begin{equation}
+\dbar_{\mathrm{cap}}(t) \;=\; \frac{\theta\,F}{c_0}\,e^{\eta t} \qquad (0<\theta<1),
+\label{eq:ai-dynamic-cap}
+\end{equation}
+then for every $t\geq 0$ and every realized usage $\delta\leq\dbar_{\mathrm{cap}}(t)$,
+unit contribution margin satisfies $F-c_{\mathrm{inf}}(t)\delta\geq(1-\theta)F>0$,
+preserving the gross-margin floor $1-\theta$ completely independently of $\alpha(t)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows by differentiating~\eqref{eq:ai-viability-margin} with respect to $t$,
+using $\frac{d}{dt}(-1/\alpha(t))=\alpha'(t)/\alpha(t)^2$ and
+$\frac{d}{dt}(-c_0 e^{-\eta t}/p)=\eta c_0 e^{-\eta t}/p$.
+For~(2)(a), $t>T_{\mathrm{safe}}$ gives $c_0 e^{-\eta t}/p < 1-1/\alpha_{\min}$, while
+$\alpha(t)\geq\alpha_{\min}$ gives $1/\alpha(t)\leq 1/\alpha_{\min}$, hence $V(t)>0$.
+For~(2)(b), $1<\alpha(t)<1/(1-\varepsilon)$ gives $1-1/\alpha(t)<\varepsilon$, and
+subtracting $c_{\mathrm{inf}}(t)/p>0$ yields $V(t)<\varepsilon$.
+For~(3), $c_{\mathrm{inf}}(t)\dbar_{\mathrm{cap}}(t)=c_0 e^{-\eta t}(\theta F/c_0)e^{\eta t}=\theta F$,
+so $F-c_{\mathrm{inf}}(t)\delta\geq(1-\theta)F>0$ for all $\delta\leq\dbar_{\mathrm{cap}}(t)$.
+\end{proof}
+
+\begin{remark}[Why AI vendors expand credit allowances rather than cutting list prices]
+\label{rem:ai-dynamic-cap-practice}
+Equation~\eqref{eq:ai-jevons-deriv} reveals an asymmetry: once $c_{\mathrm{inf}}(t)/p$ becomes
+small, the stabilizing drift $\eta c_{\mathrm{inf}}(t)/p$ from further cost declines shrinks
+exponentially, so even a modest tail thickening ($\alpha'(t)<0$) from new autonomous features
+re-triggers flat-rate collapse. By contrast, dynamic credit-bucket indexing~\eqref{eq:ai-dynamic-cap}
+passes falling token costs directly to users as expanding allowances at a fixed subscription
+fee $F$ while locking in the gross-margin floor $1-\theta$. This explains why commercial AI
+subscriptions routinely hold headline prices (e.g., \$20/month) constant while raising credit
+quotas as model costs fall.
+\end{remark}
+
+%------------------------------------------------------------
+\section{Synthesis: surviving AI business models}
 \label{sec:ai-design-summary}
 %------------------------------------------------------------
 
@@ -320,8 +394,8 @@ Family~2-1 (unlimited flat-rate) & Narrow subset of Layer~B & Light-tailed usage
 In sum, the framework's deductive answer to whether an AI business works is a \textbf{sharp
 conditional yes}. Asset-light, bootstrap-feasible AI businesses survive robustly in
 (a)~\textbf{Layer~B prepaid credit-bucket hybrids (family~2-4 + family~1)} that cap heavy-tail
-inference exposure while maintaining $\CCC_{\mathrm{AI}}\leq 0$ (as in the first case of
-Example~\ref{ex:ai-wrapper-squeeze}), and
+inference exposure while maintaining $\CCC_{\mathrm{AI}}\leq 0$ and a tail-invariant gross-margin
+floor (Example~\ref{ex:ai-wrapper-squeeze}, Remark~\ref{rem:ai-dynamic-cap-practice}), and
 (b)~\textbf{Layer~C domains equipped with low-cost automated verification oracles $\mathcal{G}$}
 (code generation, automated testing, and formal verification as noted in
 Remark~\ref{rem:ai-oracle-coding}). By contrast, Layer~A
@@ -335,13 +409,13 @@ floor~\eqref{eq:ai-gmin}, while Layer~B businesses that retain unlimited flat pr
 \label{sec:ai-limits}
 %------------------------------------------------------------
 
-This chapter is purely deductive and has not been tested against empirical data. Three
-dynamic factors remain outside the present scope: (1)~the race between falling inference
-unit cost $c_{\mathrm{inf}}(t)$ and induced usage expansion (Jevons-style tail thickening),
-(2)~oligopolistic switching costs $C_{\mathrm{sw}}$ among upstream model providers, and
-(3)~direct firm-level distributions of tail exponent $\alpha$ and gross margins among AI
-firms. Once longitudinal filings and public tariff histories for pure-play AI companies
-accumulate, two pre-registered empirical tests naturally follow: (A)~the migration rate from
-unlimited plans to credit-bucket pricing following agent-mode launches, and (B)~the
-prevalence of outcome-contingent contracts in domains with automated verification oracles
-versus domains requiring human expert review.
+Like the other chapters of Part~\ref{part:catalog}, this chapter is purely deductive;
+empirical confrontation is deferred to Part~\ref{part:results}. A pre-registered test
+(Implication~E6) of Propositions~\ref{prop:ai-flat-rate-collapse}
+and~\ref{prop:ai-jevons-dynamics} (abandonment of unlimited flat-rate plans in Layer~B)
+and Proposition~\ref{prop:ai-hitl-verification} (automated verification oracles versus
+outcome billing in Layer~C) using public rate cards of 30 commercial AI services is presented
+in Section~\ref{sec:ext-emp-e6}. Two factors remain outside our observational reach owing
+to private data access constraints (verification obstacle~(iv)): (1)~oligopolistic switching
+costs $C_{\mathrm{sw}}$ among upstream model providers, and (2)~direct firm-level
+distributions of the usage tail exponent $\alpha$ and gross margins among AI companies.

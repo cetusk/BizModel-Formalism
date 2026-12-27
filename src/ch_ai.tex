@@ -124,7 +124,7 @@ $\alpha/(\alpha-1)=2.25$ 倍に達し、会費を月額 20 ドルから 200 ド�
 \end{example}
 
 %------------------------------------------------------------
-\section{層Aの核心：設備投資罠と最低存続成長率 \texorpdfstring{$g^{\min}$}{g\_min}}
+\section{層Aの核心：設備投資罠と最低存続成長率}
 \label{sec:ai-capex-trap}
 %------------------------------------------------------------
 
@@ -173,7 +173,7 @@ $|\CCC|\,g \geq I/r-(m+d) \iff g \geq (I/r-(m+d))/|\CCC| = g^{\min}>0$ と同値
 二重の下方リスクとして同時に作動する。
 
 %------------------------------------------------------------
-\section{層Bの初期条件とキャッシュフロー：API 仕入型事業の \texorpdfstring{$\CCC$}{CCC}}
+\section{層Bの初期条件とキャッシュフロー：API 仕入型事業の回転期間}
 \label{sec:ai-wrapper}
 %------------------------------------------------------------
 
@@ -224,7 +224,7 @@ $g^\star = 0.15/0.181 = 83\%/\text{年}$ に制限される。
 \end{example}
 
 %------------------------------------------------------------
-\section{層Cの核心：検証費用 \texorpdfstring{$c_{\mathrm{qa}}$}{c\_qa} と自動オラクル \texorpdfstring{$\mathcal{G}$}{G}}
+\section{層Cの核心：検証費用と自動オラクル}
 \label{sec:ai-hitl}
 %------------------------------------------------------------
 
@@ -277,7 +277,76 @@ $c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モ�
 \end{remark}
 
 %------------------------------------------------------------
-\section{総合：成立する AI ビジネスモデル \texorpdfstring{$\Phi$}{Phi} の設計指針}
+\section{動学：推論単価低下とジェボンズの逆説の競争}
+\label{sec:ai-dynamics}
+%------------------------------------------------------------
+
+前節までは推論単価 $c_{\mathrm{inf}}$ と利用量分布の裾指数 $\alpha$ を静的に固定していた。
+しかし現実の AI 産業では、ハードウェア刷新・モデル蒸留による推論単価の指数的低下と、
+自律エージェント化・多段思考ループによるヘビーユーザー裾の重化（ジェボンズの逆説）が同時に進行する。
+命題\ref{prop:ai-flat-rate-collapse}を時間軸へ拡張すると、どちらの力が勝つかの厳密な分岐条件が得られる。
+
+\begin{proposition}[推論単価低下とジェボンズの逆説の競争動学]
+\label{prop:ai-jevons-dynamics}
+時刻 $t\geq 0$ において、単位推論費用が率 $\eta>0$ で指数低下する $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$（$c_0>0$）とし、
+利用量のパレート裾指数 $\alpha(t)>1$ が微分可能に変化するとする。
+純定額制（族2-1）の時刻 $t$ における安全余裕を
+\begin{equation}
+V(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p}
+\label{eq:ai-viability-margin}
+\end{equation}
+と定義する（命題\ref{prop:ai-flat-rate-collapse}より $V(t)>0$ が純定額制黒字の必要十分条件である）。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{瞬間競争則}：$V(t)$ の時間微分は
+\begin{equation}
+V'(t) \;=\; \frac{\alpha'(t)}{\alpha(t)^2} \;+\; \eta\,\frac{c_{\mathrm{inf}}(t)}{p}
+\label{eq:ai-jevons-deriv}
+\end{equation}
+であり、推論単価が低下しているにもかかわらず安全余裕が悪化する（$V'(t)<0$）必要十分条件は
+$-\alpha'(t)/\alpha(t)^2 > \eta\,c_{\mathrm{inf}}(t)/p$ である。
+\item \textbf{長期領域の二分}：
+(a) 裾指数が一様に $\alpha(t)\geq\alpha_{\min}>1$ に保たれるなら、臨界時刻
+$T_{\mathrm{safe}}=\frac{1}{\eta}\ln\!\left(\frac{c_0/p}{1-1/\alpha_{\min}}\right)$
+以降の全時刻 $t>T_{\mathrm{safe}}$ で $V(t)>0$（コスト低下が勝利し純定額制へ復帰）。
+(b) 逆に任意の余裕 $\varepsilon\in(0,1)$ に対し、多段エージェント化により
+$\alpha(t)\in(1,\ 1/(1-\varepsilon))$ へ突入した時点では、推論単価がどれほど低下していても
+$V(t)<\varepsilon$ となる（ジェボンズの逆説による定額制再崩壊）。
+\item \textbf{動的クレジット枠の裾非依存性}：
+前払クレジット枠（族2-4）の上限を推論単価低下に反比例して連動させ、
+\begin{equation}
+\dbar_{\mathrm{cap}}(t) \;=\; \frac{\theta\,F}{c_0}\,e^{\eta t} \qquad (0<\theta<1)
+\label{eq:ai-dynamic-cap}
+\end{equation}
+と設計すれば、全時刻 $t\geq 0$ および任意の実利用 $\delta\leq\dbar_{\mathrm{cap}}(t)$ に対して
+粗利下限 $F - c_{\mathrm{inf}}(t)\delta \geq (1-\theta)F > 0$ が、$\alpha(t)$ の推移に一切依存せず恒等的に保存される。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は式\eqref{eq:ai-viability-margin}を $t$ で直接微分すれば
+$\frac{d}{dt}(-1/\alpha(t))=\alpha'(t)/\alpha(t)^2$ と
+$\frac{d}{dt}(-c_0 e^{-\eta t}/p)=\eta c_0 e^{-\eta t}/p$ より式\eqref{eq:ai-jevons-deriv}を得る。
+(2)(a) は $t>T_{\mathrm{safe}}$ より $c_0 e^{-\eta t}/p < 1-1/\alpha_{\min}$、かつ
+$\alpha(t)\geq\alpha_{\min}$ より $1/\alpha(t)\leq 1/\alpha_{\min}$ であるから $V(t)>0$。
+(2)(b) は $1<\alpha(t)<1/(1-\varepsilon)$ より $1-1/\alpha(t)<\varepsilon$ であり、
+$c_{\mathrm{inf}}(t)/p>0$ を引けば $V(t)<\varepsilon$。
+(3) は $c_{\mathrm{inf}}(t)\dbar_{\mathrm{cap}}(t)=c_0 e^{-\eta t}\cdot(\theta F/c_0)e^{\eta t}=\theta F$ ゆえ
+任意の $\delta\leq\dbar_{\mathrm{cap}}(t)$ で $F-c_{\mathrm{inf}}(t)\delta\geq (1-\theta)F>0$。
+\end{proof}
+
+\begin{remark}[なぜ AI サービスは値下げではなく「同額のまま枠拡大」を行うか]
+\label{rem:ai-dynamic-cap-practice}
+式\eqref{eq:ai-jevons-deriv}が示すとおり、推論単価が十分に下がった領域（$c_{\mathrm{inf}}(t)/p$ が小）では、
+さらなるコスト低下による緩和速度 $\eta c_{\mathrm{inf}}(t)/p$ 自体が指数的に減衰するため、
+新機能（長文コンテキスト・自律ループ）に伴うわずかな裾の重化（$\alpha'(t)<0$）が容易に純定額制を再破綻させる。
+一方、式\eqref{eq:ai-dynamic-cap}の動的クレジット枠は、月額 $F$ を据え置いたまま
+モデル単価低下分をそのまま利用枠・クレジット増量へ還元でき、かつ粗利率下限 $1-\theta$ を数学的に保証する。
+実務において主要 AI サービスが「月額 \$20 を維持しつつ、推論コスト低下に合わせて
+クレジット枠・利用上限を段階的に引き上げる」運用へ収斂する構造的理由はここにある。
+\end{remark}
+
+%------------------------------------------------------------
+\section{総合：成立する AI ビジネスモデルの設計指針}
 \label{sec:ai-design-summary}
 %------------------------------------------------------------
 
@@ -301,7 +370,7 @@ AI 事業において持続的に生き残る $\Phi$ は表\ref{tab:ai-phi-survi
 
 結論として、\textbf{「AI 事業は成立するか」に対する本稿の演繹的回答は条件付きの肯定}である。
 無資本〜小資本で堅牢に成立するのは、
-(a) \textbf{層B の「前払クレジット枠（族2-4）＋超過従量（族1）」}により重尾赤字を遮断しつつ $\CCC_{\mathrm{AI}}\leq 0$ を保つ設計（例\ref{ex:ai-wrapper-squeeze}の前者）、および
+(a) \textbf{層B の「前払クレジット枠（族2-4）＋超過従量（族1）」}により重尾赤字を遮断しつつ $\CCC_{\mathrm{AI}}\leq 0$ と動学的粗利下限を保つ設計（例\ref{ex:ai-wrapper-squeeze}・注\ref{rem:ai-dynamic-cap-practice}）、および
 (b) \textbf{層C の「低費用自動検証オラクル $\mathcal{G}$ を持つ領域」}（注意\ref{rem:ai-oracle-coding}のコード生成・定型テスト・自動データ処理等）である。
 一方、層A の基盤モデル競争は巨大な初期資本（式\eqref{eq:ai-init-cap}）と最低存続成長率 $g^{\min}$（式\eqref{eq:ai-gmin}）を同時に要求する高リスク資本集約領域であり、
 純定額制（族2-1）のまま自律エージェントへ移行する層B 事業は式\eqref{eq:ai-pareto-threshold}により構造的に赤字化する。
@@ -311,11 +380,10 @@ AI 事業において持続的に生き残る $\Phi$ は表\ref{tab:ai-phi-survi
 \label{sec:ai-limits}
 %------------------------------------------------------------
 
-本章は第\ref{part:catalog}部の他章と同じく純粋な演繹であり、実証データによる検定は行っていない。
-とくに(1) 推論単価 $c_{\mathrm{inf}}$ の時間低下（ムーア則・モデル蒸留）と需要拡大（ジェボンズの逆説）の動学、
-(2) 大規模モデル間の寡占競争と切替費用 $C_{\mathrm{sw}}$、および
-(3) 実際の AI SaaS 企業における利用量裾指数 $\alpha$ と粗利率の個社分布は本稿の観測範囲外にある。
-今後、AI 専業上場企業の決算パネルおよび公開料金表の経年記録が蓄積された段階で、
-「(A) エージェント機能導入後の無制限プラン廃止・クレジット枠移行率」および
-「(B) 自動検証器を持つ領域（開発・QA）と持たない領域（法務・助言）での成果報酬型契約比率の差」
-を事前登録含意として検定することが課題となる。
+本章は第\ref{part:catalog}部の他章と同じく純粋な演繹であり、実証的な検証は第\ref{part:results}部へ委ねている。
+なお、命題\ref{prop:ai-flat-rate-collapse}・命題\ref{prop:ai-jevons-dynamics}（層B における純定額制放棄とクレジット枠・従量制への収斂）および
+命題\ref{prop:ai-hitl-verification}（層C における自動検証オラクル有無と成果連動課金の対応）については、
+公開料金表 30 サービスの一次データによる事前登録検定（含意 E6）を第\ref{sec:ext-emp-e6}節で実施する。
+一方、(1) 大規模モデル間の寡占競争と切替費用 $C_{\mathrm{sw}}$、および
+(2) 実際の AI SaaS 企業における利用量裾指数 $\alpha$ と粗利率の個社分布の直接測定は
+非公開データに依存するため（検証障害(iv)）、本稿の観測範囲外に残る。

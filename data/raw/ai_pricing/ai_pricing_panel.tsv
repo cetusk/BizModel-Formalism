@@ -1,0 +1,31 @@
+service	layer	domain	plan_tier	price_usd_mo	phi_family	unlimited_heavy_flag	cap_or_usage_flag	migrated_from_flat_or_req	auto_oracle_flag	outcome_billing_flag	pricing_unit_summary	source_domain
+Cursor	B	Coding_Agent	Pro	20	2-4+1	0	1	1	1	0	$20/mo API credit pool + pay-as-you-go overage (Tab unlimited)	cursor.com
+GitHub_Copilot	B	Coding_Agent	Pro	10	2-4+1	0	1	1	1	0	1500 AI Credits/mo ($0.01/credit) from Jun 2026 + overage (inline Tab unlimited)	github.com
+Windsurf	B	Coding_Agent	Pro	15	2-4+1	0	1	0	1	0	500 prompt credits/mo + $10/250 add-on credits (Tab unlimited)	windsurf.com
+Augment_Code	B	Coding_Agent	Standard	20	2-4+1	0	1	0	1	0	$20/mo base + API list price + 40% metered markup	augmentcode.com
+Devin_AI	B	Coding_Agent	Core/Team	500	1/2-4+1	0	1	0	1	0	Pay-as-you-go $2.25/ACU; Team $500/mo=250 ACU + $2/ACU overage	devin.ai
+Replit_Agent	B	Coding_Agent	Core	20	2-4+1	0	1	1	1	0	$25 monthly usage credits + effort-based overage (migrated from fixed checkpoints)	replit.com
+Lovable	B	Coding_Agent	Pro	25	2-4	0	1	0	1	0	100 monthly credits/mo	lovable.dev
+Bolt_new	B	Coding_Agent	Pro	25	2-4	0	1	0	1	0	10M-13M monthly token cap	bolt.new
+v0_Vercel	B	Coding_Agent	Plus	30	2-4+1	0	1	0	1	0	$30 monthly credit pool against model API usage	v0.dev
+Manus_AI	B	General_Agent	Pro	20	2-4	0	1	0	0	0	4000 monthly credits consumed by agent task complexity	manus.im
+Claude	B	General_Chat_Agent	Pro/Max	20	2-4	0	1	0	0	0	5-hour rolling window + weekly cap; Max/Ultra 5x-10x tiers	anthropic.com
+ChatGPT	B	General_Chat_Agent	Plus/Pro	20	2-4	0	1	0	0	0	5-hour + weekly shared pool for reasoning/Codex (Instant chat unlimited)	openai.com
+Perplexity	B	Research_Agent	Pro/Max	20	2-4	0	1	0	0	0	Weekly Pro Search cap + monthly Deep Research cap (Best mode unmetered)	perplexity.ai
+Midjourney	B	Media_Gen	Standard	30	2-4+1	0	1	0	0	0	15 Fast GPU hrs/mo + $4/hr top-up (slow Relax queue unlimited)	midjourney.com
+Runway_ML	B	Media_Gen	Standard	15	2-4	0	1	0	0	0	625 monthly credits (video billed per second)	runwayml.com
+ElevenLabs	B	Media_Gen	Creator	22	2-4	0	1	0	0	0	121000 monthly audio credits	elevenlabs.io
+Suno_AI	B	Media_Gen	Pro	10	2-4	0	1	0	0	0	2500 monthly credits + 20 song downloads	suno.com
+Adobe_Firefly	B	Media_Gen	Standard	10	2-4	0	1	0	0	0	2000 monthly generative credits for video/audio/partner models	adobe.com
+Intercom_Fin	C	Support_Resolution	Fin	49	5	0	1	0	1	1	$0.99/chat outcome ($1.99 voice); refunded on reopen	intercom.com
+Zendesk_AI	C	Support_Resolution	Suite+AI	55	5	0	1	0	1	1	$1.50-$2.00/Verified Resolution checked by secondary LLM oracle	zendesk.com
+Salesforce_Agentforce	C	Support_Resolution	Service	500	5/1	0	1	0	1	1	400 Flex Credits (~$2.40)/Help Agent Resolution or $0.10/action	salesforce.com
+Sierra_AI	C	Support_Resolution	Enterprise	12500	5	0	1	0	1	1	Outcome-based per resolution; human escalations not billed	sierra.ai
+Ada_AI	C	Support_Resolution	Enterprise	2900	5	0	1	0	1	1	Platform fee + $1.00-$3.50 per AI-resolved interaction	ada.cx
+Decagon_AI	C	Support_Resolution	Enterprise	4167	5	0	1	0	1	1	Per-resolution option billed only on fully resolved tickets	decagon.ai
+Harvey_AI	C	Expert_Legal	Enterprise	1200	2-1_seat	0	0	0	0	0	Per-seat annual enterprise license (~$1000-$1500/seat/mo); no outcome fee	harvey.ai
+CoCounsel_TR	C	Expert_Legal	Enterprise	340	2-1_seat	0	0	0	0	0	Per-seat legal suite license ($75-$500+/seat/mo); no outcome fee	thomsonreuters.com
+Spellbook	C	Expert_Legal	Enterprise	100	2-1_seat	0	0	0	0	0	Per-seat custom legal drafting quote; no outcome fee	spellbook.legal
+Abridge	C	Expert_Medical	Enterprise	200	2-1_seat	0	0	0	0	0	Per-provider health-system license (~$200+/provider/mo); no outcome fee	abridge.com
+Nabla_Copilot	C	Expert_Medical	Individual	119	2-1_seat	0	0	0	0	0	$119/seat/mo individual or enterprise seat license; no outcome fee	nabla.com
+Hebbia	C	Expert_Finance	Enterprise	1000	2-1_seat	0	0	0	0	0	Enterprise seat/deployment custom quote for finance DD; no outcome fee	hebbia.com

@@ -65,6 +65,7 @@ Stage 33 & \texttt{v0.29.4} & inventory of open problems and weaknesses; $\Delta
 Stage 34 & \texttt{v0.29.5} & extensions for remaining independence pairs and $\mathrm{Cap}(t)$; audit of Q--S & added Section~\ref{sec:ext-indep-cap} to Chapter~\ref{ch:extensions}, deriving finite optimal pooling scale and socially excessive pooling under $\rho(n)$ (Proposition~\ref{prop:pooling-endogenous}), cognitive-surplus bound and load-elasticity ratio $\delta^\ast/\bar\mu(F)<1$ under menu self-selection (Proposition~\ref{prop:menu-selection-breakage}), and slot-wise effective capacity $\mathrm{Cap}_{\mathrm{eff}}$ with off-peak slack release (Proposition~\ref{prop:cap-time-varying}); all six baseline independence assumptions are now lifted and open problems drop from 17 to 15; documented withdrawn items G--I and Q--S in Table~\ref{tab:prereg-withdrawn} of Appendix~\ref{app:prereg} \\
 Stage 35 & \texttt{v0.29.6} & formal verification of the theory in Lean 4 + Mathlib & formalized and machine-checked the principal propositions and corollaries of Part~I (Chapters~2--6) and Part~II (Chapters~8--10) in Lean~4 (\texttt{v4.18.0}) + Mathlib (6 modules, 63 theorems, 0 \texttt{sorry}, standard axioms only) under \texttt{lean/BizModelFormalism/}, adding Section~\ref{sec:lean-verification} to Appendix~\ref{app:proofs} and stating $r>0, A\geq 0$ explicitly in Corollary~\ref{cor:zero-equity} \\
 Stage 36 & \texttt{v0.29.7} & AI business deduction (Chapter~\ref{ch:ai}) and Lean 4 CI & added Chapter~\ref{ch:ai} to Part~\ref{part:catalog}, decomposing AI businesses into three layers (foundation/compute, API-wrapper SaaS, outcome/agentic services) and deducing heavy-tail flat-rate collapse (Proposition~\ref{prop:ai-flat-rate-collapse}, Figure~\ref{fig:ai-feasibility-map}), capex survival growth floor $g^{\min}$ (Proposition~\ref{prop:ai-capex-growth-trap}), API-wrapper $\CCC_{\mathrm{AI}}$ (Proposition~\ref{prop:ai-wrapper-ccc}), and HITL verification boundary / automated oracle advantage (Proposition~\ref{prop:ai-hitl-verification}); machine-checked all 7 theorems in \texttt{Ch11\_AIBusiness.lean} (7 modules, 70 theorems total) and added a Lean~4 GitHub Actions workflow \\
+Stage 37 & \texttt{v0.29.8} & AI Jevons dynamics and pre-registered test E6 & added Section~\ref{sec:ai-dynamics} to Chapter~\ref{ch:ai}, deriving the dynamic tug-of-war between falling inference cost $c_{\mathrm{inf}}(t)$ and Jevons tail thickening $\alpha(t)$ together with tail-invariant dynamic credit buckets (Proposition~\ref{prop:ai-jevons-dynamics}), verified 3 additional Lean~4 theorems (73 total), and tested pre-registered Implication~E6 on public tariffs of 30 commercial AI services (Section~\ref{sec:ext-emp-e6}: Layer~B cap/usage $18/18$, Layer~C oracle $6/6$ vs.\ expert $0/6$, supported); fixed \texttt{make4ht} section-heading math expansion \\
 \end{longtable}
 
 
@@ -1069,6 +1070,18 @@ $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ together with automated-orac
 advantage (Proposition~\ref{prop:ai-hitl-verification}). Seven additional Lean~4 theorems
 were verified in \texttt{Ch11\_AIBusiness.lean} (bringing the total to 7 modules and 70
 theorems), and a dedicated Lean~4 GitHub Actions verification workflow was added.
+
+\section{AI Jevons dynamics and pre-registered test E6 at stage 37}
+
+Section~\ref{sec:ai-dynamics} was added to Chapter~\ref{ch:ai} to derive the dynamic race
+between exponentially falling inference costs $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$ and
+agentic tail thickening $\alpha(t)$, along with tail-invariant margin preservation under
+dynamic credit buckets (Proposition~\ref{prop:ai-jevons-dynamics}), adding three Lean~4
+theorems (73 total). Pre-registered Implication~E6 was tested against public tariffs for 30
+commercial AI services (\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv},
+Section~\ref{sec:ext-emp-e6}), supporting both Layer~B convergence to caps/usage
+($18/18$, $p=3.8\times 10^{-6}$) and Layer~C outcome-billing divergence by automated
+verification oracles ($6/6$ vs.\ $0/6$, two-sided Fisher $p=0.0022$).
 
 \section{Changes of structure}
 

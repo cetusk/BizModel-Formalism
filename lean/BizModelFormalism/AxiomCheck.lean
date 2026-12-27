@@ -90,3 +90,6 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch11.prop_ai_initial_capital_bound
 #print axioms BizModelFormalism.Ch11.prop_ai_wrapper_ccc
 #print axioms BizModelFormalism.Ch11.prop_ai_hitl_verification
+#print axioms BizModelFormalism.Ch11.prop_ai_jevons_deriv
+#print axioms BizModelFormalism.Ch11.prop_ai_jevons_regime_split
+#print axioms BizModelFormalism.Ch11.prop_ai_dynamic_cap_invariant
