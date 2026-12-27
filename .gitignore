@@ -33,6 +33,9 @@ src/book*.html
 
 # データの生成物（data/scripts/parse.py などで再生成できる）
 data/derived/
+
+# Lean 4 / Lake のビルドキャッシュ（ソース・toolchain・manifest のみ管理）
+lean/.lake/
 data/raw/chusho/extracted/*
 !data/raw/chusho/extracted/README.md
 

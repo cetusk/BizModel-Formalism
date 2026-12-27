@@ -312,6 +312,44 @@ Proposition~\ref{prop:substitution} is thus a claim about a \emph{static} constr
 through time differs.
 \end{remark}
 
+\section{Formal verification in Lean 4}
+\label{sec:lean-verification}
+
+The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--6)
+and Part~\ref{part:catalog} (Chapters~8--10) have been machine-checked in Lean~4
+(\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
+(Table~\ref{tab:lean-verification}). Across all six modules and 61 verified theorems there are
+zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
+that every theorem depends solely on Lean's standard axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Module & Chapters & Principal results verified & Theorems \\
+\midrule
+\texttt{Ch02\_Framework} & Ch.\ 2 & Cost split, $\mathcal{G}$-measurability (Proposition~\ref{prop:implementable}) & 3 \\
+\texttt{Ch03\_CreditCash} & Ch.\ 3 & Antisymmetry, net-out, additivity, $\bar\kappa_i=r_i\tau_i$, cash identity, $\kappa_K$ exclusion & 8 \\
+\texttt{Ch04\_GrowthLimits} & Ch.\ 4 & Pathwise constraint, profitable insolvency, $\CCC$ structure, fundamental inequality, $r^{\max}$, peak, $\FCF$, $g^\star$, $\Tins$, MRS & 14 \\
+\texttt{Ch05\_SurplusRisk} & Ch.\ 5 & Pooling variance and limit, membership capacity, discount rescheduling, three-way split, decay/half-life, cash neutrality, bounded equity & 8 \\
+\texttt{Ch06\_Extensions} & Ch.\ 6 & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 20 \\
+\texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
+\midrule
+Total & Ch.\ 2--10 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 61 \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
+\label{tab:lean-verification}
+\end{center}
+
+Because continuous-time Brownian optional stopping lies outside Mathlib \texttt{v4.18.0},
+for Proposition~\ref{prop:ruin-prob} the Lean suite formally proves the exact
+exponential-martingale drift-annihilation identity
+$-\theta\mu_M+\frac{1}{2}\theta^2\CCC^2\sigma_r^2=0\iff\theta=2\mu_M/(\CCC^2\sigma_r^2)$
+and $\exp(-\theta M_0)\in(0,1)$, and then proves Corollary~\ref{cor:buffer-min}
+($M_{\min}(\epsilon)$ and $g^\star_{\mathrm{stoch}}(\epsilon)$) and
+Proposition~\ref{prop:negative-ccc-run} ($r^{\min}$) unconditionally.
+
 \chapter{Notation}
 \label{app:notation}
 

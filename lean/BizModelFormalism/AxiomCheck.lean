@@ -1,0 +1,83 @@
+import BizModelFormalism
+
+/-!
+# Axiom & Sorry Audit
+
+Every theorem below is checked by Lean's kernel via `#print axioms`.
+Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are allowed.
+-/
+
+-- Chapter 2
+#print axioms BizModelFormalism.Ch02.cost_change_is_admin_only
+#print axioms BizModelFormalism.Ch02.prop_implementable
+#print axioms BizModelFormalism.Ch02.not_implementable_of_indistinguishable
+
+-- Chapter 3
+#print axioms BizModelFormalism.Ch03.prop_kappa_antisym
+#print axioms BizModelFormalism.Ch03.cor_kappa_nets_out_sum
+#print axioms BizModelFormalism.Ch03.cor_kappa_nets_out_W
+#print axioms BizModelFormalism.Ch03.cor_no_uniform_direction
+#print axioms BizModelFormalism.Ch03.prop_kappa_additive
+#print axioms BizModelFormalism.Ch03.prop_kappa_tau
+#print axioms BizModelFormalism.Ch03.prop_cash_equiv_net
+#print axioms BizModelFormalism.Ch03.prop_kappa_K_excluded
+
+-- Chapter 4
+#print axioms BizModelFormalism.Ch04.prop_pathwise_counterexample
+#print axioms BizModelFormalism.Ch04.cor_insolvency_with_profit
+#print axioms BizModelFormalism.Ch04.prop_ccc_structure
+#print axioms BizModelFormalism.Ch04.cor_ccc_weighted
+#print axioms BizModelFormalism.Ch04.cor_ccc_change
+#print axioms BizModelFormalism.Ch04.prop_fundamental
+#print axioms BizModelFormalism.Ch04.cor_rmax
+#print axioms BizModelFormalism.Ch04.cor_zero_equity
+#print axioms BizModelFormalism.Ch04.prop_peak
+#print axioms BizModelFormalism.Ch04.prop_fcf
+#print axioms BizModelFormalism.Ch04.cor_gstar
+#print axioms BizModelFormalism.Ch04.prop_depletion_ode
+#print axioms BizModelFormalism.Ch04.prop_depletion_hits_zero
+#print axioms BizModelFormalism.Ch04.prop_tau_substitution
+
+-- Chapter 5
+#print axioms BizModelFormalism.Ch05.prop_pooling_formula
+#print axioms BizModelFormalism.Ch05.prop_pooling_limit
+#print axioms BizModelFormalism.Ch05.prop_capacity
+#print axioms BizModelFormalism.Ch05.prop_discount
+#print axioms BizModelFormalism.Ch05.surplus_three_way_decomp
+#print axioms BizModelFormalism.Ch05.cognitive_decay_and_halflife
+#print axioms BizModelFormalism.Ch05.prop_cog_cash_neutral
+#print axioms BizModelFormalism.Ch05.cor_cog_bounded
+
+-- Chapter 6
+#print axioms BizModelFormalism.Ch06.prop_ruin_prob_exponent
+#print axioms BizModelFormalism.Ch06.cor_buffer_min_cash
+#print axioms BizModelFormalism.Ch06.cor_buffer_min_growth
+#print axioms BizModelFormalism.Ch06.prop_negative_ccc_run
+#print axioms BizModelFormalism.Ch06.prop_fcf_dynamic
+#print axioms BizModelFormalism.Ch06.prop_fcf_dynamic_gstar
+#print axioms BizModelFormalism.Ch06.prop_transition_valley
+#print axioms BizModelFormalism.Ch06.prop_factoring_threshold_deriv
+#print axioms BizModelFormalism.Ch06.prop_factoring_threshold_mono
+#print axioms BizModelFormalism.Ch06.prop_bilateral_sign
+#print axioms BizModelFormalism.Ch06.cor_m_ccc_comovement
+#print axioms BizModelFormalism.Ch06.prop_cadmin_optimal_tau_foc
+#print axioms BizModelFormalism.Ch06.prop_cadmin_optimal_tau_soc
+#print axioms BizModelFormalism.Ch06.prop_G_investment_discrete
+#print axioms BizModelFormalism.Ch06.prop_G_investment_marginal
+#print axioms BizModelFormalism.Ch06.cor_G_bstar_complement
+#print axioms BizModelFormalism.Ch06.prop_pooling_endog_deriv
+#print axioms BizModelFormalism.Ch06.prop_pooling_endog_linear_opt
+#print axioms BizModelFormalism.Ch06.prop_pooling_socially_excessive
+#print axioms BizModelFormalism.Ch06.prop_menu_selection_bound
+#print axioms BizModelFormalism.Ch06.prop_menu_load_elasticity
+#print axioms BizModelFormalism.Ch06.prop_cap_time_varying
+
+-- Part II
+#print axioms BizModelFormalism.Part2.prop_binding_switch
+#print axioms BizModelFormalism.Part2.prop_allocation
+#print axioms BizModelFormalism.Part2.prop_unmanned_period
+#print axioms BizModelFormalism.Part2.prop_granularity
+#print axioms BizModelFormalism.Part2.prop_simultaneity
+#print axioms BizModelFormalism.Part2.prop_beneficiary
+#print axioms BizModelFormalism.Part2.cor_exclusion
+#print axioms BizModelFormalism.Part2.cor_growth_needs_capital

@@ -1,0 +1,11 @@
+name = "BizModelFormalism"
+version = "0.29.6"
+defaultTargets = ["BizModelFormalism"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.18.0"
+
+[[lean_lib]]
+name = "BizModelFormalism"
