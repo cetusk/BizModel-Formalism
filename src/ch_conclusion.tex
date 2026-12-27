@@ -44,6 +44,9 @@ $\Phi$ 移行の現金の谷 & $-r\dot{\CCC}$ による移行不能領域 & 導�
 債権流動化の臨界率 & $\eta^\star=g^\star(0)$ で $g^\star$ の増減が反転 & 導出済（命題\ref{prop:factoring-threshold}） \\
 二面均衡と $m$--$\CCC$ 共変 & 資金コスト差 $k_0\lessgtr k_1$ が $\kappa$ の符号を決め、$dm/d\tau>0$ & 導出済（命題\ref{prop:bilateral-sign}、系\ref{cor:m-ccc-comovement}） \\
 $C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化 & 最適遅れ $-c'_{\mathrm{admin}}=g^\star_{\mathrm{net}}(r_i/r)$ と $\mathcal{G}$--$b^\star$ 補完性 & 導出済（命題\ref{prop:cadmin-optimal-tau}・\ref{prop:G-investment}） \\
+内生相関と過剰集約 & $\rho(n)$ 下の有限最適 $n_{\mathrm{priv}}^\star$ と $n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$ & 導出済（命題\ref{prop:pooling-endogenous}） \\
+自己選択と容量負荷 & 選択認知余剰上界 $p(\hat\mu-\mu)$ と負荷弾力性比 $\delta^\ast/\bar\mu(F)<1$ & 導出済（命題\ref{prop:menu-selection-breakage}） \\
+時間依存実効容量 & $\mathrm{Cap}_{\mathrm{eff}}=\min_k(\mathrm{Cap}_k/q_k)$ とオフピーク余剰 $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ & 導出済（命題\ref{prop:cap-time-varying}） \\
 \end{longtable}
 
 \subsection{実証で判定したもの}
@@ -102,7 +105,7 @@ $\mathcal{G}$ と $b^\star$ の補完性（E5） & 離職把握率と返戻金�
 支持・棄却の別を後から選べないようにするためである。
 登録は27件で、支持8件（うち部分的支持4件）、棄却14件、検証不能5件であった
 （うち D と $\Phi$1 は同一含意の重複登録であり、相異なる含意は26件・棄却13件。
-また未着手の3件 Q・R・S は別枠で付録\ref{app:prereg}に記した）。
+また設計段階または対象外により取り下げた G--I・Q--S の 6 件は付録\ref{app:prereg}の第\ref{sec:prereg-withdrawn}節に整理した）。
 登録の文言と判定の一覧は付録\ref{app:prereg}にある。
 
 \textbf{棄却の多さは方法の失敗ではない。}
@@ -226,18 +229,6 @@ $\rho$ の推定に要するデータが仲介者の内部にあり、
 障害の分類に収まらない、本稿の対象設定そのものに関わる項目。
 
 \begin{enumerate}[label=(\arabic*),start=8]
-\item \textbf{容量制約の簡略化。}
-注\ref{rem:cap-simplification}のとおり、本稿は $\mathrm{Cap}$ を定数として扱った。
-第\ref{sec:cap-observation}節にこれが合わない観測を記録したが、
-$n=1$ であるため理論は修正していない（注\ref{rem:no-generalization}）。
-他の族でも同じ限界が現れるかは未確認である。
-
-\item \textbf{集約の社会的最適性。}
-本稿は個別事業者の視点で書かれており、
-$\Phi$ の選択が系に与える影響を扱わない（注\ref{rem:pooling-social}）。
-族5-4（保険引受）と族6-2（エスクロー）は集約を業とする類型であり、
-個別に最適な集約が系には過剰でありうる。
-
 \item \textbf{個人事業主の信用ポジション。}
 個人事業主の $\kappa$ を測る公表統計が存在しない。
 個人企業経済調査は2019年度に資産・負債の調査を廃止し、
@@ -273,7 +264,7 @@ $\tau$ の上限を規定したことの効果を検証できない。
 また検証できたのは演繹の正しさであって、
 その演繹が現実の一人事業に当てはまるかではない（注\ref{rem:protocol-population}）。
 
-前項(11)と同じ箇所、すなわち添字の設定に由来する制約である。
+前項(9)と同じ箇所、すなわち添字の設定に由来する制約である。
 
 \item \textbf{無人化の程度を表す量。}
 「どの程度無人か」を比として表すことができない。
@@ -300,7 +291,7 @@ $\tau$ の上限を規定したことの効果を検証できない。
 
 以下は主要部分の測定を終えており、残る課題（内訳分解や規模交差）の障害と作業量が特定されている。
 
-\begin{enumerate}[label=(\arabic*),start=16]
+\begin{enumerate}[label=(\arabic*),start=14]
 \item \textbf{$\lambda_{\rm novel}$ の成分分解。}
 第\ref{sec:protocol-byproducts}節で応答の率を測った。
 改修が毎年 0.048、停止が 0.030 であり、
@@ -339,11 +330,11 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 \toprule
  & 項目 & 分類 & 実行可能性 & 波及 \\
 \midrule
-1 & (16) $\lambda_{\rm novel}$ の成分分解（残りは内訳のみ） & 開示選択 & 低 & 中 \\
+1 & (14) $\lambda_{\rm novel}$ の成分分解（残りは内訳のみ） & 開示選択 & 低 & 中 \\
 2 & (3) R2 の $H$ と $\beta$ & (ii)+(iv) & 中 & 中 \\
-3 & (10) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
-4 & (12) 主体単位の $\kappa_i$ & 集計の不能 & 低 & 大 \\
-5 & (17) 棚卸資産の範囲（規模との全面交差） & 集計の選択 & 低 & 小 \\
+3 & (8) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
+4 & (10) 主体単位の $\kappa_i$ & 集計の不能 & 低 & 大 \\
+5 & (15) 棚卸資産の範囲（規模との全面交差） & 集計の選択 & 低 & 小 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{着手できる項目の優先順位。}
@@ -361,12 +352,10 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 9 & (6) 余剰の取りやすさ & (iv) & 仲介者は業種の属性でない \\
 10 & (4) 売掛金伸長の解釈 & (iii) & 電子記録債権の残高が調査項目にない \\
 11 & (7) 年齢効果の曲率 & (iv) & 企業年齢を持つ標本がない \\
-12 & (13) 無人化の程度 & --- & 測度が定義されない \\
-13 & (14) $\phi$ の成分分離 & --- & $p^{\ast}$ が反実仮想 \\
-14 & (9) 集約の社会的最適性 & --- & 対象設定の外 \\
-15 & (8) 容量制約 & --- & 同上 \\
-16 & (11) 買い手側請求権の流通 & --- & 定義域の拡張を要する \\
-17 & (15) 第三者の除去の程度 & --- & 同上 \\
+12 & (11) 無人化の程度 & --- & 測度が定義されない \\
+13 & (12) $\phi$ の成分分離 & --- & $p^{\ast}$ が反実仮想 \\
+14 & (9) 買い手側請求権の流通 & --- & 定義域の拡張を要する \\
+15 & (13) 第三者の除去の程度 & --- & 同上 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{労力の投入では前進しない項目。}
@@ -377,19 +366,19 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 （ただし(3)は仮説の精密化に加え消費者側の契約選択データの取得を伴うため、
 調査設計次第で着手可能として表\ref{tab:unresolved-priority}に含めている）。
 
-このうち(10)個人事業主の $\kappa$ は性質が異なる。
+このうち(8)個人事業主の $\kappa$ は性質が異なる。
 障害は測定の不在でも識別不能でもなく\textbf{集計の選択}であり、
 既に収集されている可能性のある回答が公表されないことによる。
 第\ref{sec:not-tabulated}節のとおり中小企業実態基本調査には
 個人事業者用の調査票が存在する。
 統計作成者に対する集計要望、または匿名データの利用申請という経路がありうる。
 
-(12)手続き上の記録は、第\ref{ch:protocol}章の区分「内」において
+(10)手続き上の記録は、第\ref{ch:protocol}章の区分「内」において
 本稿が個社データを要するとして断念した量が公開されている項目である。
 ただし注\ref{rem:additivity}により主体単位への集計ができないため、
 測れるのは識別子単位の分布にとどまる。
 
-(16)と(17)はいずれも主要部分を公表データで既に実施しており、
+(14)と(15)はいずれも主要部分を公表データで既に実施しており、
 残余の内訳分解（開示選択）や規模交差（分割取得による集計の選択）のみが残る点で、
 表\ref{tab:unresolved-blocked}の項目とは要する作業の種類が異なる。
 
@@ -408,9 +397,9 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 \toprule
 命題・注 & 独立と扱った組 & 実際の関係 & 拡張での扱い \\
 \midrule
-命題\ref{prop:pooling} 集約 & $n$ と $\rho$ & 集約行為そのものが集約者間の相関を生む（注\ref{rem:rho-endogenous}） & 未解除 \\
-注\ref{prop:breakage} 乖離 & $\bar\delta$ と $\delta$ & メニュー選択を通じた同時決定 & 未解除 \\
-命題\ref{prop:capacity} 会員制 & $n$ と $\E[\delta]$ & 会費が両方を動かす & 未解除 \\
+命題\ref{prop:pooling} 集約 & $n$ と $\rho$ & 集約行為そのものが集約者間の相関を生む（注\ref{rem:rho-endogenous}） & 第\ref{sec:ext-indep-cap}節で解除（命題\ref{prop:pooling-endogenous}） \\
+注\ref{prop:breakage} 乖離 & $\bar\delta$ と $\delta$ & メニュー選択を通じた同時決定 & 第\ref{sec:ext-indep-cap}節で解除（命題\ref{prop:menu-selection-breakage}） \\
+命題\ref{prop:capacity} 会員制 & $n$ と $\E[\delta]$ & 会費が両方を動かす & 第\ref{sec:ext-indep-cap}節で解除（命題\ref{prop:menu-selection-breakage}） \\
 命題\ref{prop:implementable} 実装可能性 & $\mathcal{G}$ と $\pi$ & $\mathcal{G}$ は投資対象（注\ref{rem:G-endogenous}） & 第\ref{sec:ext-endogenous}節で解除（E5支持） \\
 命題\ref{prop:fcf} FCF & $m$ と $\CCC$ & 実測で同方向に上昇（注\ref{rem:m-ccc-independence}） & 第\ref{sec:ext-bilateral}節で解除（E1棄却） \\
 命題\ref{prop:substitution} 代替性 & $E$ と $\kappa$ & 資本があれば与信を出せる（命題\ref{prop:credit-needs-equity}） & 第\ref{sec:ext-bilateral}節で一部解除 \\
@@ -420,10 +409,10 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 \label{tab:independence-assumptions}
 \end{center}
 
-基礎体系（第\ref{sec:phi}章〜第\ref{sec:surplus}章）の各命題には独立性の仮定を明示した。
-このうち $\mathcal{G}$--$\pi$、$m$--$\CCC$、および $E$--$\kappa$ の三組は
-第\ref{ch:extensions}章で仮定を解除したが、残る三組（$n$--$\rho$、$\bar\delta$--$\delta$、$n$--$\E[\delta]$）は未解除である。
-証明は形式的には正しく、未解除の組については適用範囲が狭いという性質の弱点が残る。
+基礎体系（第\ref{sec:phi}章〜第\ref{sec:surplus}章）の各命題に置いた六組の独立性仮定は、
+第\ref{ch:extensions}章（第\ref{sec:ext-bilateral}節〜第\ref{sec:ext-indep-cap}節）ですべて演繹上の拡張を得た。
+ただしこのうち第\ref{sec:ext-indep-cap}節の三命題は理論導出の段階にとどまり、
+実証による検証は今後の課題として残る。
 
 事前に固定した含意のうち四件が、この弱点に由来して外れた。
 
@@ -447,9 +436,10 @@ BとFは同型である。\textbf{両側に効く変数を片側だけで扱っ�
 \subsection{（B）外生性の過剰仮定}
 
 基礎体系では制度、$\Phi$、$v$、$\mathrm{Cap}$、$\mathcal{G}$ を外生として扱った。
-このうち $\mathcal{G}$ の内生性（注\ref{rem:G-endogenous}）は第\ref{sec:ext-endogenous}節で検証投資モデルとして定式化し（命題\ref{prop:G-investment}・系\ref{cor:G-bstar-complement}、E5 で支持）、
-$\Phi$ の二面交渉と切り替え費用 $C_{\mathrm{sw}}$ も第\ref{sec:ext-transition}節・第\ref{sec:ext-bilateral}節で組み込んだ。
-なお残る外生性の仮定は次の四点である。
+このうち $\mathcal{G}$ の内生性（注\ref{rem:G-endogenous}）は第\ref{sec:ext-endogenous}節で定式化し（命題\ref{prop:G-investment}・系\ref{cor:G-bstar-complement}、E5 で支持）、
+$\Phi$ の二面交渉と切り替え費用 $C_{\mathrm{sw}}$ は第\ref{sec:ext-transition}節・第\ref{sec:ext-bilateral}節で、
+時間依存容量 $\mathrm{Cap}(t)$ と時間帯分割は第\ref{sec:ext-indep-cap}節（命題\ref{prop:cap-time-varying}）でそれぞれ組み込んだ。
+なお残る外生性の仮定は次の三点である。
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{評価写像 $v$ の主観性。}
@@ -466,10 +456,6 @@ $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 制度を外生的制約としてのみ扱った。
 実際には制度は企業行動に反応して内生的に変化する。
 第\ref{sec:platform-fee}章の反トラスト訴訟と料率引き下げの対応がその例である。
-
-\item \textbf{$\mathrm{Cap}$ の簡略化。}
-定数として扱ったが、本来は時刻の関数であり、
-かつ利用時間帯の制限を通じて設計変数でもある（注\ref{rem:cap-simplification}）。
 \end{enumerate}
 
 \subsection{（C）水準と変化の未分離}
@@ -526,7 +512,7 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 \toprule
 弱点 & 該当箇所 & 接続しうる理論 \\
 \midrule
-(A) $\bar\delta$ と $\delta$ & 注\ref{prop:breakage}、族2、フィットネス & メカニズムデザイン、自己選択と数量割引 \\
+(A) $\bar\delta$ と $\delta$ & 注\ref{prop:breakage}、族2、フィットネス & メカニズムデザイン、自己選択と数量割引（第\ref{sec:ext-indep-cap}節で二択自己選択と負荷弾力性を接続済） \\
 (A) $b$ と $\sigma^2$ & 命題\ref{prop:implementable}、族5 & 契約の選別効果 \\
 (A) DSO と DPO & 命題\ref{prop:substitution}、第\ref{part:industry}章 & 取引信用（trade credit）の理論（第\ref{sec:ext-bilateral}節で \cite{petersen1997} と二面均衡接続済） \\
 (C) 水準と変化 & 全実証章 & --- \\

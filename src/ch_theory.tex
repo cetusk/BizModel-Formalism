@@ -34,7 +34,7 @@
 第\ref{sec:kappa}章 & 信用と現金恒等式 & 信用ポジション $\kappa_i=D_i-P_i$（反対称性・加法性・$\bar\kappa_i=r_i\tau_i$）、運転資本 $W$、現金恒等式 $M=E+K_{\mathrm{debt}}-W-A$（命題\ref{prop:cash}・\ref{prop:cash-net}）、拘束現金と $\kappa_K$ の境界 \\
 第\ref{sec:growth}章 & 経路制約と成長限界 & 経路制約 $M(t,\omega)\geq 0$（黒字倒産）、$\CCC=\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$、水準制約（基本不等式・$r^{\max}$・尖頭）、変化制約（$\FCF$・$g^\star$・枯渇時刻）、比較静学（限界代替率） \\
 第\ref{sec:surplus}章 & 余剰・リスク・構造階層 & リスク操作三分類と集約（命題\ref{prop:pooling}）、権利と行使の乖離と容量制約（命題\ref{prop:capacity}）、割引因子異質性、余剰三分解 $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$、認知余剰の現金中立性、五層構造 \\
-第\ref{ch:extensions}章 & 基礎仮定の拡張 & 確率動学（破産確率・$r^{\min}$）、$\Phi$ 移行の現金の谷、債権流動化（臨界率 $\eta^\star=g^\star$）、二面均衡（$m$--$\CCC$ 共変）、$C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化 \\
+第\ref{ch:extensions}章 & 基礎仮定の拡張 & 確率動学（破産確率・$r^{\min}$）、$\Phi$ 移行の現金の谷、債権流動化（臨界率 $\eta^\star=g^\star$）、二面均衡（$m$--$\CCC$ 共変）、$C_{\mathrm{admin}}$・$\mathcal{G}$ の内生化、内生相関 $\rho(n)$・メニュー自己選択・時間依存容量 $\mathrm{Cap}(t)$ \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{第\ref{part:theory}部の導出鎖。各章は前章の結果のみを前提とする。}
@@ -44,7 +44,7 @@
 第\ref{sec:phi}章と第\ref{sec:kappa}章が\textbf{定義と会計恒等式の土台}を与え、
 第\ref{sec:growth}章がそこに現金非負の経路制約を課して\textbf{存続と成長の限界}を導き、
 第\ref{sec:surplus}章が\textbf{余剰の源泉・耐久性・可変性}を統合し、
-第\ref{ch:extensions}章が五つの基礎仮定を解除して\textbf{確率・移行・流動化・均衡・内生費用}へ拡張する。
+第\ref{ch:extensions}章が六つの基礎仮定を解除して\textbf{確率・移行・流動化・均衡・内生費用・内生相関と容量}へ拡張する。
 第\ref{part:catalog}部以降の演繹と実証は、すべてこの基礎体系の上で展開される。
 
 \section{本稿の構成と読み方}
@@ -1780,7 +1780,8 @@ $\rho$ が内生的になる機構は、集約の対象が枯渇することで�
 式\eqref{eq:pooling}の極限 $\rho\sigma^2$ は集約が進むほど大きくなりうる。
 証明は形式的には正しいが、
 \textbf{適用範囲は集約者が少数で保有の重なりが小さい範囲に限られる}。
-本稿はこの依存を扱わない（第\ref{sec:independence-assumption}節）。
+本章ではこの依存を扱わず、$\rho(n)$ が増大するときの有限最適規模と社会的過剰集約は
+第\ref{sec:ext-indep-cap}節（命題\ref{prop:pooling-endogenous}）で導出する。
 \end{remark}
 
 \begin{remark}[集約の社会的最適性]
@@ -1789,8 +1790,9 @@ $\rho$ が内生的になる機構は、集約の対象が枯渇することで�
 \cite{ibragimov2011} は、仲介者にとって最適な分散が社会的には最適でなく、
 リスク分担を制限したほうが望ましい条件を導いている。
 
-本稿は個別事業者の視点で書かれており、
-$\Phi$ の選択が系に与える影響を扱わない。
+本章は個別事業者の視点で書かれているため系全体への外部性を省いているが、
+仲介者間のシステミック相関を通じた $n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$ の導出は
+第\ref{sec:ext-indep-cap}節（命題\ref{prop:pooling-endogenous}）に置く。
 第\ref{part:catalog}部の族5-4（保険引受）と族6-2（エスクロー）は
 集約を業とする類型であり、この論点が直接効く領域である。
 \end{remark}
@@ -1845,7 +1847,7 @@ $\pi$ が $\delta$ に依存しない定額契約では、
 \textbf{これは定義\ref{def:breakage-def}の帰結であり、独立した主張ではない。}
 $\dbar$ が外生に与えられることを前提とする。
 顧客がメニューから $\dbar$ を選ぶ場合は同時決定となり、
-差を取ることの意味が変わる（第\ref{sec:independence-assumption}節）。
+差を取ることの意味が変わる（第\ref{sec:ext-indep-cap}節・命題\ref{prop:menu-selection-breakage}）。
 \end{remark}
 
 \begin{remark}[容量制約の一般形と本稿の簡略化]
@@ -1872,7 +1874,8 @@ $\dbar$ が外生に与えられることを前提とする。
 この簡略化は、需要の時間分布が会員間で概ね等しく、
 かつ容量が時間帯によらず一定である場合に正当化される。
 両者が成立しない場合、拘束するのはピーク時刻のみであり、
-式\eqref{eq:cap-simplified}は必要以上に強い条件となる。
+式\eqref{eq:cap-simplified}は真の制約より緩く働く（時間帯分割による実効容量上限 $\mathrm{Cap}_{\mathrm{eff}}$ の導出は
+第\ref{sec:ext-indep-cap}節・命題\ref{prop:cap-time-varying}）。
 第\ref{sec:cap-observation}節では、この簡略化が現実と合わない観測を扱う。
 \end{remark}
 

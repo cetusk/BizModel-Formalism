@@ -60,6 +60,7 @@
 第31段階 & \texttt{v0.29.2} & 五つの基礎仮定を解除する理論拡張 & 第I部に第\ref{ch:extensions}章を新設し、(1) 確率動学（破産確率・必要バッファ・確率的成長限界・負の $\CCC$ の下限 $r^{\min}$）、(2) $\CCC(t)$ の時間変化と移行期の現金の谷、(3) 債権流動化と臨界割引率 $\eta^\star=g^\star(0)$、(4) 売り手・買い手双方の二面均衡と $m$--$\CCC$ 正共変、(5) $C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化を統一的に導出した \\
 第32段階 & \texttt{v0.29.3} & 拡張命題の事前登録検定（E1--E5）と図表拡充 & 第\ref{ch:extensions}章の拡張命題から五つの含意（E1--E5）を事前登録し、第\ref{part:results}部に第\ref{ch:ext-emp}章として検定結果を収録した（支持 1［E5］、部分的支持 1［E3］、棄却 3［E1・E2・E4］）。あわせて第\ref{ch:extensions}章に非対称破綻領域と流動化臨界率の図（図\ref{fig:ruin-asymmetry}・\ref{fig:factoring-threshold}）を追加し、登録総数は 27 件（相異なる 26 件）となった \\
 第33段階 & \texttt{v0.29.4} & 未解決問題・既知の弱点の棚卸しと $\Delta\ln W$ 要因分解 & 旧未解決問題(5)「$\Delta\ln W$ の低 $R^2$（0.076）」を第\ref{sec:w-variance-decomp}節で構造分解し、$\mathrm{AR}$--$\mathrm{AP}$ 相殺（$\rho=+0.907$、$-2\mathrm{Cov}=-212.8\%$）・小分母増幅（第1四分位 $R^2=0.035$ vs 第4四分位 $0.346$）・狭い棚卸範囲（全棚卸で $0.170$）で解明して未解決一覧から落とした（18件 $\to$ 17件）。あわせて第\ref{ch:conclusion}章の請求権流通および既知の弱点（A）--（C）を第\ref{ch:extensions}章・第\ref{ch:ext-emp}章の到達点と整合させた \\
+第34段階 & \texttt{v0.29.5} & 残余独立性仮定・時間依存容量の拡張と Q--S の棚卸し & 第\ref{ch:extensions}章に第\ref{sec:ext-indep-cap}節を追加し、内生相関 $\rho(n)$ 下の有限最適規模と社会的過剰集約（命題\ref{prop:pooling-endogenous}）、メニュー自己選択下の認知余剰上界と負荷弾力性比 $\delta^\ast/\bar\mu(F)<1$（命題\ref{prop:menu-selection-breakage}）、時間依存容量の実効上限 $\mathrm{Cap}_{\mathrm{eff}}$ とオフピーク余剰解放（命題\ref{prop:cap-time-varying}）を導出した。これにより基礎体系の独立性仮定 6 組をすべて解除し未解決一覧は 15 件となった。あわせて付録\ref{app:prereg}で取り下げ・対象外の G--I・Q--S を表\ref{tab:prereg-withdrawn}へ整理した \\
 \end{longtable}
 
 
@@ -982,6 +983,23 @@ $0<\theta<\gamma$ の下では狭義単調減少であるから、
 買い手側請求権の転売に範囲を絞った。
 「既知の弱点（A）独立性の過剰仮定」では $\mathcal{G}$--$\pi$、$m$--$\CCC$、$E$--$\kappa$ の三組が解除済みであることを表\ref{tab:independence-assumptions}に明記し、
 「（B）外生性の過剰仮定」から内生化済みの $\mathcal{G}$ を落として四項目に整理した。
+\end{enumerate}
+
+\section{第34段階の残余独立性仮定・時間依存容量の拡張と Q--S の棚卸し}
+
+第33段階の棚卸しで残っていた理論側の三組の独立性仮定（$n$--$\rho$、$\dbar$--$\delta$、$n$--$\E[\delta]$）と
+定数容量仮定、および付録\ref{app:prereg}の未着手項目 Q--S を解消・整理した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{第\ref{sec:ext-indep-cap}節の新設。}
+内生相関 $\rho(n)$ 下の有限最適集約規模と $n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$（命題\ref{prop:pooling-endogenous}）、
+二択メニュー自己選択下の認知余剰上界と容量負荷弾力性比 $\delta^\ast/\bar\mu(F)<1$（命題\ref{prop:menu-selection-breakage}）、
+および時間帯別実効容量 $\mathrm{Cap}_{\mathrm{eff}}=\min_k(\mathrm{Cap}_k/q_k)$ とオフピーク余剰 $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$
+（命題\ref{prop:cap-time-varying}）を導出した。
+あわせて注\ref{rem:cap-simplification}の「必要以上に強い」という不等号向きの誤記を「真の制約より緩く働く」へ訂正し、
+未解決問題から旧(8)容量制約・旧(9)集約の社会的最適性を落として 15 件（着手可能 5 件・前進しない 10 件）とした。
+\item \textbf{付録\ref{app:prereg}における G--I・Q--S の棚卸し。}
+「検証に着手していない」にとどめていた Q--S を表\ref{tab:prereg-withdrawn}（第\ref{sec:prereg-withdrawn}節）として明文化し、
+労働者視点の撤回（注\ref{rem:worker-constraints}）と対応する検証障害（(i)(iv) および (iii)）を特定した。
 \end{enumerate}
 
 \section{構成の変更}

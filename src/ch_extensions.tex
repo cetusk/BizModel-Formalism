@@ -4,15 +4,17 @@
 %============================================================
 
 第\ref{sec:phi}章から第\ref{sec:surplus}章までの基礎体系は、
-骨格を明瞭に保つために五つの簡略化仮定を置いていた。
+骨格を明瞭に保つために六つの簡略化仮定を置いていた。
 すなわち、(1) 売上速度の決定論的推移（注\ref{rem:ccc-amplifier}）、
 (2) $\CCC$ 一定かつ切り替え費用ゼロ（注\ref{rem:level-vs-change}・\ref{rem:switching-cost}）、
 (3) 主体集合 $N$ 固定による請求権の譲渡不可（第\ref{sec:token-limit}節）、
 (4) 企業 $0$ の片側視点と $m$・$\CCC$ の独立性（注\ref{rem:m-ccc-independence}）、
 (5) 契約運営費用 $C_{\mathrm{admin}}$ の省略と情報構造 $\mathcal{G}$ の外生性
-（注\ref{rem:cadmin-negligible}・\ref{rem:G-endogenous}）である。
+（注\ref{rem:cadmin-negligible}・\ref{rem:G-endogenous}）、および
+(6) リスク集約における相関 $\rho$ の外生性、メニュー選択時の $\dbar$・$\delta$ および $n$・$\E[\delta]$ の独立性、
+ならびに容量 $\mathrm{Cap}$ の時間一定性（注\ref{rem:rho-endogenous}・\ref{rem:pooling-social}・\ref{prop:breakage}・\ref{rem:cap-simplification}）である。
 
-本章ではこれら五つの仮定を一つずつ解除し、
+本章ではこれら六つの仮定を一つずつ解除し、
 基礎体系の記号と基本不等式\eqref{eq:fundamental}の上で統一的に拡張する。
 各節の入出力と解除する仮定を表\ref{tab:extensions-overview}に示す。
 
@@ -26,9 +28,10 @@
 第\ref{sec:ext-transfer}節 & 請求権の譲渡不可 & 譲渡作用素（定義\ref{def:transfer-op}）、流動化の臨界割引率 $\eta^\star=g^\star(0)$（命題\ref{prop:factoring-threshold}） \\
 第\ref{sec:ext-bilateral}節 & 片側最適化・$m\perp\CCC$ & 二面均衡における $\kappa$ の符号決定（命題\ref{prop:bilateral-sign}）、会計上の $m$--$\CCC$ 正共変（系\ref{cor:m-ccc-comovement}） \\
 第\ref{sec:ext-endogenous}節 & $C_{\mathrm{admin}}=0$・$\mathcal{G}$ 外生 & 運営費用込みの最適遅れ $\tau_i^\star$（命題\ref{prop:cadmin-optimal-tau}）、情報構造 $\mathcal{G}$ への投資条件（命題\ref{prop:G-investment}） \\
+第\ref{sec:ext-indep-cap}節 & $\rho$ 外生・自己選択独立・$\mathrm{Cap}$ 一定 & 内生相関と過剰集約（命題\ref{prop:pooling-endogenous}）、メニュー自己選択と負荷弾力性（命題\ref{prop:menu-selection-breakage}）、時間帯別実効容量（命題\ref{prop:cap-time-varying}） \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{本章が解除する五つの仮定と中心命題。}
+\captionof{table}{本章が解除する六つの仮定と中心命題。}
 \label{tab:extensions-overview}
 \end{center}
 
@@ -599,14 +602,195 @@ $b^\star$ が低いため $\mathcal{G}$ に投資する誘因も弱まり、
 人材紹介事業所の「離職が判明せず」欄の多寡や、
 返戻金制度の強度と離職追跡の選択が同時に決まる構造に理論的な基盤を与える。
 
+%------------------------------------------------------------
+\section{内生相関・メニュー自己選択・時間依存容量}
+\label{sec:ext-indep-cap}
+%------------------------------------------------------------
+
+最後に、第\ref{sec:surplus}章が残していた三組の独立性仮定
+（$n$ と $\rho$、$\dbar$ と $\delta$、$n$ と $\E[\delta]$）および
+容量 $\mathrm{Cap}$ の時間一定性（注\ref{rem:cap-simplification}）を解除する。
+
+\subsection{内生相関 \texorpdfstring{$\rho(n)$}{rho(n)} 下の最適集約規模と過剰集約}
+
+命題\ref{prop:pooling}は相互相関 $\rho$ を集約規模 $n$ から独立な定数としたが、
+注\ref{rem:rho-endogenous}が指摘するとおり、集約の拡大に伴う保有の重なりは相関 $\rho(n)$ を引き上げる
+（\cite{wagner2010}）。さらに複数の仲介者が同様に集約すると、仲介者間のシステミック相関
+$\rho_{\mathrm{sys}}(n)$ が高まり、個別最適と社会最適が乖離する（注\ref{rem:pooling-social}、\cite{ibragimov2011}）。
+
+\begin{proposition}[内生相関下の有限最適規模と社会的過剰集約]
+\label{prop:pooling-endogenous}
+分散 $\sigma^2>0$ の同分布リスク $n\geq 1$ 件を集約するときの平均相互相関 $\rho(n)\in[0,1)$ が
+連続変数 $n\in[1,\infty)$ について微分可能かつ非減少（$\rho'(n)\geq 0$）であるとする。
+単位あたりの集約分散 $V(n)=\frac{\sigma^2}{n}\bigl(1+(n-1)\rho(n)\bigr)$ は次を満たす。
+\begin{enumerate}[label=(\arabic*)]
+\item 微分は
+\begin{equation}
+\frac{dV(n)}{dn}
+= \sigma^2\!\left(\frac{n-1}{n}\,\rho'(n) - \frac{1-\rho(n)}{n^2}\right)
+\label{eq:pooling-endog-deriv}
+\end{equation}
+であり、$\rho'(n) > (1-\rho(n))/\bigl(n(n-1)\bigr)$ となる領域では集約を広げるほど分散が悪化する。
+とくに線形重複 $\rho(n)=\rho_0+\lambda(n-1)$（$0\leq\rho_0<1,\ \lambda>0$）に対して、
+$V(n)$ は有限の内点規模
+\begin{equation}
+n_{\mathrm{priv}}^\star = \sqrt{1 + \frac{1-\rho_0}{\lambda}}
+\label{eq:pooling-nstar}
+\end{equation}
+で一意の最小値をとる（かつ $\rho(n_{\mathrm{priv}}^\star)<1$ が常に成り立つ）。
+\item $V(n)$ が有限の一意な最小点 $n_{\mathrm{priv}}^\star>1$ を持ち
+（$n<n_{\mathrm{priv}}^\star$ で $V'(n)<0$、$n>n_{\mathrm{priv}}^\star$ で $V'(n)>0$）、
+社会的損失が $L_{\mathrm{soc}}(n)=V(n)+\theta\,\rho_{\mathrm{sys}}(n)\sigma^2$
+（$\theta>0$、仲介者間システミック相関 $\rho'_{\mathrm{sys}}(n)>0$）で表されるとき、
+$L'_{\mathrm{soc}}(n)>0$ がすべての $n\geq n_{\mathrm{priv}}^\star$ で成立し、
+社会的最適集約規模は $n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$ を満たす（個別最適は社会的に過剰である）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$V(n)=\sigma^2\bigl(\rho(n)+(1-\rho(n))/n\bigr)$ を $n$ で微分すると
+\[
+\frac{dV}{dn}
+= \sigma^2\!\left(\rho'(n) - \frac{\rho'(n)}{n} - \frac{1-\rho(n)}{n^2}\right)
+= \sigma^2\!\left(\frac{n-1}{n}\,\rho'(n) - \frac{1-\rho(n)}{n^2}\right)
+\]
+となり式\eqref{eq:pooling-endog-deriv}を得る。
+$\rho(n)=\rho_0+\lambda(n-1)$ を代入すると分子は
+$\lambda n(n-1)-(1-\rho_0)+\lambda(n-1)=\lambda n^2-(1-\rho_0+\lambda)$ であるから、
+$n<n_{\mathrm{priv}}^\star$ で負、$n>n_{\mathrm{priv}}^\star$ で正となり式\eqref{eq:pooling-nstar}が一意最小である。
+また $\rho_0<1$ より $\lambda^2\bigl(1+(1-\rho_0)/\lambda\bigr)<(1-\rho_0+\lambda)^2$ すなわち
+$\lambda n_{\mathrm{priv}}^\star < 1-\rho_0+\lambda$ であるから $\rho(n_{\mathrm{priv}}^\star)<1$ が常に成り立つ。
+(2) は $n\geq n_{\mathrm{priv}}^\star$ で $V'(n)\geq 0$ かつ $\theta\rho'_{\mathrm{sys}}(n)\sigma^2>0$ より
+$L'_{\mathrm{soc}}(n)>0$ となるため、最小点は必ず $n_{\mathrm{priv}}^\star$ より真に左に位置する。
+\end{proof}
+
+命題\ref{prop:pooling-endogenous}により、外生定数 $\rho$ の下では無限に有利に見えた集約が
+内生相関 $\rho(n)$ の下では有限規模 $n_{\mathrm{priv}}^\star$ で止まり、さらにシステミック相関を考慮すれば
+個別最適は社会最適を必ず上回ることが基礎体系の記号のまま導かれる。
+
+\subsection{メニュー自己選択と会費内生下の容量負荷弾力性}
+
+注\ref{prop:breakage}は契約上限 $\dbar$ が外生であることを前提とし、
+命題\ref{prop:capacity}は会員数 $n$ と平均利用 $\E[\delta]$ が独立に決まると仮定していた。
+顧客が自身の期待利用量に応じて従量と定額を自己選択する環境を置くと、
+両者の同時決定から二つの厳密な関係が導かれる。
+
+\begin{proposition}[メニュー自己選択下の認知余剰上界と容量負荷弾力性]
+\label{prop:menu-selection-breakage}
+従量単価 $p>0$ の都度利用と定額会費 $F>0$（契約上限 $\dbar$、損益分岐利用量 $\delta^\ast=F/p\in(0,\dbar)$）
+の二択メニューを考える。
+\begin{enumerate}[label=(\arabic*)]
+\item 期待利用量 $\mu=\E[\delta]\leq\dbar$・主観予測 $\hat\mu$ を持つ顧客が
+$\hat\mu\geq\delta^\ast$ のとき定額を選ぶとする。
+従量選択との比較で定額契約が企業にもたらす選択純余剰 $\phi_{\mathrm{cog}}^{\mathrm{sel}}\equiv F-p\mu=p(\delta^\ast-\mu)$ は、
+定額選択者について
+\begin{equation}
+\phi_{\mathrm{cog}}^{\mathrm{sel}} \ \leq\ p\,(\hat\mu - \mu)
+\label{eq:sel-cog-bound}
+\end{equation}
+で上から抑えられる。とくに過大予測がない顧客（$\hat\mu\leq\mu$）からは正の認知余剰は生じず、
+$\mu>\delta^\ast$ の高利用者の自己選択は逆に企業から余剰を奪う。
+\item 顧客の期待利用量 $\mu$ が $[0,\dbar]$ 上の連続密度 $g(\mu)>0$ に従い、
+合理的自己選択（$\mu\geq\delta^\ast$ で定額加入、潜在顧客数 $N_0$）を行うとする。
+このとき会員数 $n(F)=N_0\int_{\delta^\ast}^{\dbar}g(\mu)\,d\mu$ は $F$ について狭義減少、
+条件付き平均利用 $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ は $F$ について狭義増加であり、
+総容量負荷 $L(F)=n(F)\,\bar\mu(F)$ の会費弾力性は
+\begin{equation}
+\frac{d\ln L(F)}{d\ln F}
+= \frac{\delta^\ast}{\bar\mu(F)}\,\frac{d\ln n(F)}{d\ln F},
+\qquad 0 \ <\ \frac{\delta^\ast}{\bar\mu(F)} \ <\ 1
+\label{eq:load-elasticity}
+\end{equation}
+を満たす。すなわち値上げによる総負荷の減少率は、会員数の減少率を常に下回る。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は定額選択条件 $\delta^\ast\leq\hat\mu$ より $F-p\mu=p(\delta^\ast-\mu)\leq p(\hat\mu-\mu)$ が直ちに従う。
+(2) は $\delta^\ast=F/p$ で微分すると $dn/d\delta^\ast = -N_0 g(\delta^\ast)<0$、
+$L(F)=N_0\int_{\delta^\ast}^{\dbar}\mu\,g(\mu)\,d\mu$ より $dL/d\delta^\ast = -N_0\delta^\ast g(\delta^\ast)<0$ である。
+また
+\[
+\frac{d\bar\mu}{d\delta^\ast}
+= \frac{N_0 g(\delta^\ast)}{n(F)}\bigl(\bar\mu(F) - \delta^\ast\bigr) \ >\ 0
+\]
+である（$g>0$ より $\bar\mu(F)>\delta^\ast$）。弾力性は
+\[
+\frac{d\ln L}{d\ln F}
+= \frac{\delta^\ast}{L}\frac{dL}{d\delta^\ast}
+= -\frac{N_0(\delta^\ast)^2 g(\delta^\ast)}{n(F)\,\bar\mu(F)}
+= \frac{\delta^\ast}{\bar\mu(F)}\left(-\frac{N_0\delta^\ast g(\delta^\ast)}{n(F)}\right)
+= \frac{\delta^\ast}{\bar\mu(F)}\,\frac{d\ln n}{d\ln F}
+\]
+となり、$0<\delta^\ast<\bar\mu(F)$ より式\eqref{eq:load-elasticity}が成立する。
+\end{proof}
+
+命題\ref{prop:menu-selection-breakage}は、注\ref{rem:detour-limit}が指摘する階段状メニューでの
+$\delta^\ast$ 代理の限界と、会員制施設が単純な値上げでは混雑を効率的に抑えられない理由
+（限界的に離脱するのは低利用会員 $\mu=\delta^\ast$ であり、残存会員の平均利用 $\bar\mu(F)$ が上昇する逆選択効果）を
+単一の枠組みで説明する。
+
+\subsection{時間依存容量制約 \texorpdfstring{$\mathrm{Cap}(t)$}{Cap(t)} と時間帯分割の実行可能性}
+
+最後に、注\ref{rem:cap-simplification}の定数容量仮定を解除し、
+時間帯ごとのピーク集中とオフピーク会員制（第\ref{sec:cap-observation}節）を定式化する。
+
+\begin{proposition}[時間依存容量の実効上限と時間帯分割による余剰容量の解放]
+\label{prop:cap-time-varying}
+営業期間 $T$ を $K$ 個の互いに素な時間帯 $T_1,\dots,T_K$ に分割し、
+各時間帯の容量を $\mathrm{Cap}_k=\int_{T_k}\mathrm{Cap}(t)\,dt>0$（総容量 $\mathrm{Cap}=\sum_{k=1}^K \mathrm{Cap}_k$）、
+平均会員の利用時間配分を $q_k>0$（$\sum_{k=1}^K q_k=1$）とする。
+\begin{enumerate}[label=(\arabic*)]
+\item 全時間帯利用可能な単一プランの下で、時間帯別の容量制約 $n\,\bar\mu\,q_k\leq\mathrm{Cap}_k$（$\forall k$）が
+成立するための必要十分条件は
+\begin{equation}
+n\,\bar\mu \ \leq\ \mathrm{Cap}_{\mathrm{eff}}
+\equiv \min_{1\leq k\leq K}\frac{\mathrm{Cap}_k}{q_k} \ \leq\ \mathrm{Cap}
+\label{eq:cap-eff}
+\end{equation}
+である。等号 $\mathrm{Cap}_{\mathrm{eff}}=\mathrm{Cap}$ が成り立つのは全時間帯で $\mathrm{Cap}_k/q_k$ が一致するときに限られ、
+ピーク集中がある限り総量制約\eqref{eq:cap-simplified}より真に厳しい実効上限が働く。
+\item ボトルネック時間帯 $k^\star\in\arg\min_k(\mathrm{Cap}_k/q_k)$ で制約が拘束しているとき
+（$n_{\mathrm{all}}\bar\mu=\mathrm{Cap}_{\mathrm{eff}}$）、
+時間帯 $T_{k^\star}$ を除外したオフピーク限定プランを追加することで、
+ピーク制約 $\mathrm{Cap}_{k^\star}$ を破らずに解放できる余剰容量の総量は正確に
+\begin{equation}
+\sum_{k\neq k^\star}\bigl(\mathrm{Cap}_k - n_{\mathrm{all}}\bar\mu\,q_k\bigr)
+= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} \ >\ 0
+\label{eq:cap-offpeak-slack}
+\end{equation}
+である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 各 $k$ について $n\bar\mu q_k\leq\mathrm{Cap}_k \iff n\bar\mu\leq\mathrm{Cap}_k/q_k$ であるから、
+全 $k$ での成立は式\eqref{eq:cap-eff}と同値である。
+また $\sum_{k=1}^K q_k(\mathrm{Cap}_k/q_k)=\sum_{k=1}^K \mathrm{Cap}_k=\mathrm{Cap}$ より
+$\mathrm{Cap}$ は比 $\mathrm{Cap}_k/q_k$ の $q_k$ 加重平均であり、その最小値 $\mathrm{Cap}_{\mathrm{eff}}$ は
+$\mathrm{Cap}$ 以下で、等号は全比が一致するときのみ成り立つ。
+(2) $\mathrm{Cap}_{k^\star} - \mathrm{Cap}_{\mathrm{eff}}q_{k^\star}=0$ を用いれば
+\[
+\sum_{k\neq k^\star}\bigl(\mathrm{Cap}_k - \mathrm{Cap}_{\mathrm{eff}}\,q_k\bigr)
+= \sum_{k=1}^K \mathrm{Cap}_k - \mathrm{Cap}_{\mathrm{eff}}\sum_{k=1}^K q_k
+= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}}
+\]
+を得る。
+\end{proof}
+
+命題\ref{prop:cap-time-varying}は、第\ref{sec:cap-observation}節で観測された
+「定額会員制における平日昼間限定プランや時間帯別価格差」が単なる価格差別ではなく、
+$\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ の遊休容量を基本制約内で現金化するための必然的な $\Phi$ 設計であることを示す。
+
 \section{基礎体系と拡張の接続}
 \label{sec:ext-summary}
 
-本章の五つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
-五つの境界（確率化、移行、流通、二面均衡、費用・情報の内生化）が
-いずれも基本不等式\eqref{eq:fundamental}および自己金融可能成長率\eqref{eq:gstar}の
+本章の六つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
+主要な簡略化境界（確率化、移行、流通、二面均衡、費用・情報の内生化、
+および内生相関・自己選択・時間依存容量）が
+いずれも基本不等式\eqref{eq:fundamental}・自己金融可能成長率\eqref{eq:gstar}・余剰分解の
 延長上で閉じた形に定式化された。
 ただし本章の命題はいずれも演繹であり、その妥当性は観測によって別途検証される必要がある。
-本章から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
+このうち第\ref{sec:ext-stochastic}節〜第\ref{sec:ext-endogenous}節から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
 流動化の臨界割引率 $\eta^\star=g^\star(0)$、および $\mathcal{G}$ 拡張と成果連動強度の補完性）に対する事前登録検定は、
 第\ref{part:results}部の第\ref{ch:ext-emp}章に置く。

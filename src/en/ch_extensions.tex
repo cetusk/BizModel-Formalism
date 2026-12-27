@@ -4,19 +4,23 @@
 %============================================================
 
 To keep its deductive skeleton transparent, the baseline system of
-Chapters~\ref{sec:phi}--\ref{sec:surplus} imposed five simplifying assumptions:
+Chapters~\ref{sec:phi}--\ref{sec:surplus} imposed six simplifying assumptions:
 (1)~deterministic sales evolution (Remark~\ref{rem:ccc-amplifier}),
 (2)~constant $\CCC$ and zero switching cost
 (Remarks~\ref{rem:level-vs-change} and~\ref{rem:switching-cost}),
 (3)~non-transferability of claims under a fixed party set $N$
 (Section~\ref{sec:token-limit}),
 (4)~a one-sided viewpoint of firm $0$ and independence of $m$ and $\CCC$
-(Remark~\ref{rem:m-ccc-independence}), and
+(Remark~\ref{rem:m-ccc-independence}),
 (5)~omission of contract administration cost $C_{\mathrm{admin}}$ together with an
 exogenous information structure $\mathcal{G}$
-(Remarks~\ref{rem:cadmin-negligible} and~\ref{rem:G-endogenous}).
+(Remarks~\ref{rem:cadmin-negligible} and~\ref{rem:G-endogenous}), and
+(6)~exogenous pooling correlation $\rho$, independence of $\dbar$--$\delta$ and
+$n$--$\E[\delta]$ under menu choice, and time-invariant capacity $\mathrm{Cap}$
+(Remarks~\ref{rem:rho-endogenous}, \ref{rem:pooling-social}, \ref{prop:breakage},
+and~\ref{rem:cap-simplification}).
 
-This chapter lifts those five assumptions one by one and extends the framework uniformly
+This chapter lifts those six assumptions one by one and extends the framework uniformly
 on top of the baseline notation and the fundamental inequality~\eqref{eq:fundamental}.
 Table~\ref{tab:extensions-overview} summarizes the assumption lifted and the main results
 derived in each section.
@@ -31,9 +35,10 @@ Section~\ref{sec:ext-transition} & Constant $\CCC$, $C_{\mathrm{sw}}=0$ & Genera
 Section~\ref{sec:ext-transfer} & Non-transferable claims & Transfer operator (Definition~\ref{def:transfer-op}), critical discount rate $\eta^\star=g^\star(0)$ (Proposition~\ref{prop:factoring-threshold}) \\
 Section~\ref{sec:ext-bilateral} & One-sided choice, $m\perp\CCC$ & Endogenous sign of $\kappa$ in bilateral equilibrium (Proposition~\ref{prop:bilateral-sign}), positive accounting $m$--$\CCC$ co-movement (Corollary~\ref{cor:m-ccc-comovement}) \\
 Section~\ref{sec:ext-endogenous} & $C_{\mathrm{admin}}=0$, exogenous $\mathcal{G}$ & Optimal lag under administration cost $\tau_i^\star$ (Proposition~\ref{prop:cadmin-optimal-tau}), investment condition for $\mathcal{G}$ (Proposition~\ref{prop:G-investment}) \\
+Section~\ref{sec:ext-indep-cap} & Exogenous $\rho$, menu independence, constant $\mathrm{Cap}$ & Endogenous correlation and excessive pooling (Proposition~\ref{prop:pooling-endogenous}), menu selection and load elasticity (Proposition~\ref{prop:menu-selection-breakage}), slot-wise effective capacity (Proposition~\ref{prop:cap-time-varying}) \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{The five simplifying assumptions lifted in this chapter and the central results derived.}
+\captionof{table}{The six simplifying assumptions lifted in this chapter and the central results derived.}
 \label{tab:extensions-overview}
 \end{center}
 
@@ -646,15 +651,205 @@ Corollary~\ref{cor:G-bstar-complement} supplies a theoretical basis for the prev
 Section~\ref{sec:jinzai-structure} and for the joint determination of refund-clause
 strength and follow-up tracking.
 
+%------------------------------------------------------------
+\section{Endogenous correlation, menu self-selection, and time-varying capacity}
+\label{sec:ext-indep-cap}
+%------------------------------------------------------------
+
+Finally, we lift the three remaining independence assumptions of Chapter~\ref{sec:surplus}
+($n$ and $\rho$, $\dbar$ and $\delta$, and $n$ and $\E[\delta]$) together with the
+time-invariant capacity simplification of Remark~\ref{rem:cap-simplification}.
+
+\subsection{Optimal pooling scale and excessive pooling under endogenous \texorpdfstring{$\rho(n)$}{rho(n)}}
+
+Proposition~\ref{prop:pooling} treated pairwise correlation $\rho$ as a constant independent
+of pool size $n$. As Remark~\ref{rem:rho-endogenous} noted, expanding pooling increases
+portfolio overlap and raises correlation $\rho(n)$ (\cite{wagner2010}). When multiple
+intermediaries pool symmetrically, inter-intermediary systemic correlation
+$\rho_{\mathrm{sys}}(n)$ also rises, driving a wedge between private and social optima
+(Remark~\ref{rem:pooling-social}, \cite{ibragimov2011}).
+
+\begin{proposition}[Finite optimal pooling scale and socially excessive pooling]
+\label{prop:pooling-endogenous}
+Suppose $n\geq 1$ identically distributed risks of variance $\sigma^2>0$ are pooled with
+average pairwise correlation $\rho(n)\in[0,1)$, where $\rho$ is differentiable and
+non-decreasing ($\rho'(n)\geq 0$) on $[1,\infty)$. The per-unit pooled variance
+$V(n)=\frac{\sigma^2}{n}\bigl(1+(n-1)\rho(n)\bigr)$ satisfies:
+\begin{enumerate}[label=(\arabic*)]
+\item Its derivative is
+\begin{equation}
+\frac{dV(n)}{dn}
+= \sigma^2\!\left(\frac{n-1}{n}\,\rho'(n) - \frac{1-\rho(n)}{n^2}\right) ,
+\label{eq:pooling-endog-deriv}
+\end{equation}
+so further pooling worsens variance whenever $\rho'(n)>(1-\rho(n))/\bigl(n(n-1)\bigr)$.
+In particular, for linear overlap $\rho(n)=\rho_0+\lambda(n-1)$ ($0\leq\rho_0<1$,
+$\lambda>0$), $V(n)$ attains a unique global minimum at the finite interior scale
+\begin{equation}
+n_{\mathrm{priv}}^\star = \sqrt{1 + \frac{1-\rho_0}{\lambda}}
+\label{eq:pooling-nstar}
+\end{equation}
+(with $\rho(n_{\mathrm{priv}}^\star)<1$ automatically satisfied).
+\item Whenever $V(n)$ has a unique finite minimizer $n_{\mathrm{priv}}^\star>1$
+($V'(n)<0$ for $n<n_{\mathrm{priv}}^\star$ and $V'(n)>0$ for $n>n_{\mathrm{priv}}^\star$)
+and social loss is $L_{\mathrm{soc}}(n)=V(n)+\theta\,\rho_{\mathrm{sys}}(n)\sigma^2$ with
+$\theta>0$ and $\rho'_{\mathrm{sys}}(n)>0$, we have $L'_{\mathrm{soc}}(n)>0$ for all
+$n\geq n_{\mathrm{priv}}^\star$, hence the socially optimal pooling scale satisfies
+$n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$ (individually optimal pooling is socially
+excessive).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Differentiating $V(n)=\sigma^2\bigl(\rho(n)+(1-\rho(n))/n\bigr)$ yields
+\[
+\frac{dV}{dn}
+= \sigma^2\!\left(\rho'(n) - \frac{\rho'(n)}{n} - \frac{1-\rho(n)}{n^2}\right)
+= \sigma^2\!\left(\frac{n-1}{n}\,\rho'(n) - \frac{1-\rho(n)}{n^2}\right) ,
+\]
+giving~\eqref{eq:pooling-endog-deriv}. Substituting $\rho(n)=\rho_0+\lambda(n-1)$ gives the
+numerator $\lambda n(n-1)-(1-\rho_0)+\lambda(n-1)=\lambda n^2-(1-\rho_0+\lambda)$, which is
+negative for $n<n_{\mathrm{priv}}^\star$ and positive for $n>n_{\mathrm{priv}}^\star$,
+confirming~\eqref{eq:pooling-nstar} as the unique minimum. Because $\rho_0<1$,
+$\lambda^2\bigl(1+(1-\rho_0)/\lambda\bigr)<(1-\rho_0+\lambda)^2$, i.e.,
+$\lambda n_{\mathrm{priv}}^\star<1-\rho_0+\lambda$, so $\rho(n_{\mathrm{priv}}^\star)<1$.
+For~(2), $V'(n)\geq 0$ and $\theta\rho'_{\mathrm{sys}}(n)\sigma^2>0$ on
+$[n_{\mathrm{priv}}^\star,\infty)$ imply $L'_{\mathrm{soc}}(n)>0$ there, forcing any social
+minimizer strictly below $n_{\mathrm{priv}}^\star$.
+\end{proof}
+
+Proposition~\ref{prop:pooling-endogenous} derives directly in the baseline notation that
+pooling stops at a finite scale $n_{\mathrm{priv}}^\star$ once correlation is endogenous, and
+that accounting for systemic overlap strictly reduces the socially optimal scale below the
+private optimum.
+
+\subsection{Menu self-selection and load elasticity under endogenous membership}
+
+Remark~\ref{prop:breakage} presumed $\dbar$ exogenous, and Proposition~\ref{prop:capacity}
+treated membership count $n$ and mean usage $\E[\delta]$ as independent. Allowing customers
+to self-select between usage pricing and a flat fee yields two exact results.
+
+\begin{proposition}[Cognitive surplus bound and capacity load elasticity under self-selection]
+\label{prop:menu-selection-breakage}
+Consider a binary menu offering pay-per-use at unit price $p>0$ versus a flat-rate plan at
+fee $F>0$ with ceiling $\dbar$ and break-even usage $\delta^\ast=F/p\in(0,\dbar)$.
+\begin{enumerate}[label=(\arabic*)]
+\item Let a customer with expected usage $\mu=\E[\delta]\leq\dbar$ and subjective forecast
+$\hat\mu$ choose the flat fee whenever $\hat\mu\geq\delta^\ast$. Relative to pay-per-use,
+the firm's net selection surplus $\phi_{\mathrm{cog}}^{\mathrm{sel}}\equiv F-p\mu=p(\delta^\ast-\mu)$
+from a flat-fee subscriber is bounded above by the forecast error:
+\begin{equation}
+\phi_{\mathrm{cog}}^{\mathrm{sel}} \ \leq\ p\,(\hat\mu - \mu) .
+\label{eq:sel-cog-bound}
+\end{equation}
+In particular, no positive cognitive surplus is extracted from customers without
+overestimation bias ($\hat\mu\leq\mu$), while heavy users ($\mu>\delta^\ast$) self-select
+into the flat fee and reduce firm surplus.
+\item Suppose customer expected usage $\mu$ has continuous density $g(\mu)>0$ on $[0,\dbar]$
+across $N_0$ potential customers who self-select rationally ($\mu\geq\delta^\ast$). Then
+membership $n(F)=N_0\int_{\delta^\ast}^{\dbar}g(\mu)\,d\mu$ is strictly decreasing in $F$,
+conditional mean usage $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ is strictly increasing in
+$F$, and total physical load $L(F)=n(F)\,\bar\mu(F)$ obeys
+\begin{equation}
+\frac{d\ln L(F)}{d\ln F}
+= \frac{\delta^\ast}{\bar\mu(F)}\,\frac{d\ln n(F)}{d\ln F},
+\qquad 0 \ <\ \frac{\delta^\ast}{\bar\mu(F)} \ <\ 1 .
+\label{eq:load-elasticity}
+\end{equation}
+Raising the membership fee always reduces total load by a strictly smaller percentage than
+it reduces headcount.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows immediately from $\delta^\ast\leq\hat\mu$, which implies
+$F-p\mu=p(\delta^\ast-\mu)\leq p(\hat\mu-\mu)$. For~(2), differentiating with respect to
+$\delta^\ast=F/p$ gives $dn/d\delta^\ast=-N_0 g(\delta^\ast)<0$ and, since
+$L(F)=N_0\int_{\delta^\ast}^{\dbar}\mu\,g(\mu)\,d\mu$,
+$dL/d\delta^\ast=-N_0\delta^\ast g(\delta^\ast)<0$. Moreover,
+\[
+\frac{d\bar\mu}{d\delta^\ast}
+= \frac{N_0 g(\delta^\ast)}{n(F)}\bigl(\bar\mu(F) - \delta^\ast\bigr) \ >\ 0
+\]
+because $g>0$ implies $\bar\mu(F)>\delta^\ast$. Hence
+\[
+\frac{d\ln L}{d\ln F}
+= \frac{\delta^\ast}{L}\frac{dL}{d\delta^\ast}
+= -\frac{N_0(\delta^\ast)^2 g(\delta^\ast)}{n(F)\,\bar\mu(F)}
+= \frac{\delta^\ast}{\bar\mu(F)}\left(-\frac{N_0\delta^\ast g(\delta^\ast)}{n(F)}\right)
+= \frac{\delta^\ast}{\bar\mu(F)}\,\frac{d\ln n}{d\ln F} ,
+\]
+and $0<\delta^\ast<\bar\mu(F)$ gives~\eqref{eq:load-elasticity}.
+\end{proof}
+
+Proposition~\ref{prop:menu-selection-breakage} explains both the limit of the binary
+$\delta^\ast$ proxy on stepped menus noted in Remark~\ref{rem:detour-limit} and why raising
+membership fees is an inefficient tool against facility congestion: the departing marginal members are the
+lightest users ($\mu=\delta^\ast$), driving up average utilization $\bar\mu(F)$ among those
+who remain.
+
+\subsection{Time-varying capacity \texorpdfstring{$\mathrm{Cap}(t)$}{Cap(t)} and time-slot partitioning}
+
+Finally, we lift the constant-capacity assumption of Remark~\ref{rem:cap-simplification} to
+formalize peak congestion and off-peak membership tiers (Section~\ref{sec:cap-observation}).
+
+\begin{proposition}[Effective capacity under time-varying load and off-peak slack release]
+\label{prop:cap-time-varying}
+Partition the operating horizon $T$ into $K$ disjoint time slots $T_1,\dots,T_K$ with slot
+capacities $\mathrm{Cap}_k=\int_{T_k}\mathrm{Cap}(t)\,dt>0$ ($\sum_{k=1}^K \mathrm{Cap}_k=\mathrm{Cap}$)
+and average member usage shares $q_k>0$ ($\sum_{k=1}^K q_k=1$).
+\begin{enumerate}[label=(\arabic*)]
+\item Under a single all-hours plan, slot-wise feasibility $n\,\bar\mu\,q_k\leq\mathrm{Cap}_k$
+for all $k$ holds if and only if
+\begin{equation}
+n\,\bar\mu \ \leq\ \mathrm{Cap}_{\mathrm{eff}}
+\equiv \min_{1\leq k\leq K}\frac{\mathrm{Cap}_k}{q_k} \ \leq\ \mathrm{Cap} ,
+\label{eq:cap-eff}
+\end{equation}
+with equality $\mathrm{Cap}_{\mathrm{eff}}=\mathrm{Cap}$ if and only if $\mathrm{Cap}_k/q_k$
+is identical across all slots. Whenever demand concentrates in peak slots, the true
+effective ceiling is strictly tighter than the aggregate bound~\eqref{eq:cap-simplified}.
+\item When the bottleneck slot $k^\star\in\arg\min_k(\mathrm{Cap}_k/q_k)$ binds
+($n_{\mathrm{all}}\bar\mu=\mathrm{Cap}_{\mathrm{eff}}$), adding an off-peak tier restricted
+to $T\setminus T_{k^\star}$ unlocks total slack capacity equal to exactly
+\begin{equation}
+\sum_{k\neq k^\star}\bigl(\mathrm{Cap}_k - n_{\mathrm{all}}\bar\mu\,q_k\bigr)
+= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} \ >\ 0
+\label{eq:cap-offpeak-slack}
+\end{equation}
+without violating the peak capacity $\mathrm{Cap}_{k^\star}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $n\bar\mu q_k\leq\mathrm{Cap}_k \iff n\bar\mu\leq\mathrm{Cap}_k/q_k$ for each $k$,
+yielding~\eqref{eq:cap-eff}. Because
+$\sum_{k=1}^K q_k(\mathrm{Cap}_k/q_k)=\sum_{k=1}^K\mathrm{Cap}_k=\mathrm{Cap}$,
+$\mathrm{Cap}$ is the $q_k$-weighted mean of the ratios $\mathrm{Cap}_k/q_k$, so its minimum
+$\mathrm{Cap}_{\mathrm{eff}}$ is at most $\mathrm{Cap}$, with equality only when all ratios
+coincide. For~(2), using $\mathrm{Cap}_{k^\star}-\mathrm{Cap}_{\mathrm{eff}}q_{k^\star}=0$,
+\[
+\sum_{k\neq k^\star}\bigl(\mathrm{Cap}_k - \mathrm{Cap}_{\mathrm{eff}}\,q_k\bigr)
+= \sum_{k=1}^K \mathrm{Cap}_k - \mathrm{Cap}_{\mathrm{eff}}\sum_{k=1}^K q_k
+= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} .
+\]
+\end{proof}
+
+Proposition~\ref{prop:cap-time-varying} shows that the weekday-daytime and time-windowed
+membership tiers observed in Section~\ref{sec:cap-observation} are not mere price
+discrimination, but the natural $\Phi$ design that monetizes the idle slack capacity
+$\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ inside the physical constraint.
+
 \section{Connecting the baseline system and its extensions}
 \label{sec:ext-summary}
 
-Through the five extensions in this chapter, the five boundaries left open by the baseline
-system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics, transitions,
-transferability, bilateral equilibrium, and endogenous cost and information) are all
-closed directly atop the fundamental inequality~\eqref{eq:fundamental} and the
-self-financeable growth rate~\eqref{eq:gstar}. Every result in this chapter is purely deductive and must be tested separately against
-observation. Pre-registered empirical tests of five implications derived from this chapter
+Through the six extensions in this chapter, the principal simplifying boundaries left open by
+the baseline system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics,
+transitions, transferability, bilateral equilibrium, endogenous cost and information, and
+endogenous correlation, menu selection, and time-varying capacity) are all closed directly
+atop the fundamental inequality~\eqref{eq:fundamental}, the self-financeable growth
+rate~\eqref{eq:gstar}, and the surplus decomposition. Every result in this chapter is purely deductive and must be tested separately against
+observation. Pre-registered empirical tests of five implications derived from Sections~\ref{sec:ext-stochastic}--\ref{sec:ext-endogenous}
 --- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows
 under negative $\CCC$ / locked balances, the critical factoring discount rate
 $\eta^\star=g^\star(0)$, and strategic complementarity between $\mathcal{G}$ and outcome

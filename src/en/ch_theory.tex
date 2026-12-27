@@ -38,7 +38,7 @@ Chapter~\ref{sec:phi} & Framework and implementability & Primitive sets, the map
 Chapter~\ref{sec:kappa} & Credit and the cash identity & Credit position $\kappa_i=D_i-P_i$ (antisymmetry, additivity, $\bar\kappa_i=r_i\tau_i$), working capital $W$, cash identity $M=E+K_{\mathrm{debt}}-W-A$ (Propositions~\ref{prop:cash} and~\ref{prop:cash-net}), boundaries of locked cash and $\kappa_K$ \\
 Chapter~\ref{sec:growth} & Path constraint and growth limits & Pathwise constraint $M(t,\omega)\geq 0$ (insolvency while profitable), $\CCC=\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$, level constraints (fundamental inequality, $r^{\max}$, peak), change constraints ($\FCF$, $g^\star$, depletion time), comparative statics (marginal rate of substitution) \\
 Chapter~\ref{sec:surplus} & Surplus, risk, and layers & Three risk operations and pooling (Proposition~\ref{prop:pooling}), right--exercise divergence and capacity constraint (Proposition~\ref{prop:capacity}), discount-factor heterogeneity, three-way surplus decomposition $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$, cash neutrality of cognitive surplus, five layers \\
-Chapter~\ref{ch:extensions} & Extensions lifting baseline assumptions & Stochastic dynamics (ruin probability, $r^{\min}$), $\Phi$-transition cash valley, claim transfer (critical rate $\eta^\star=g^\star$), bilateral equilibrium ($m$--$\CCC$ co-movement), endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$ \\
+Chapter~\ref{ch:extensions} & Extensions lifting baseline assumptions & Stochastic dynamics (ruin probability, $r^{\min}$), $\Phi$-transition cash valley, claim transfer (critical rate $\eta^\star=g^\star$), bilateral equilibrium ($m$--$\CCC$ co-movement), endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$, endogenous $\rho(n)$, menu selection, and time-varying $\mathrm{Cap}(t)$ \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{The chain of deduction in Part~\ref{part:theory}. Each chapter presupposes only the results of earlier chapters.}
@@ -49,8 +49,8 @@ Chapters~\ref{sec:phi} and~\ref{sec:kappa} lay down the \textbf{definitions and 
 identities}; Chapter~\ref{sec:growth} imposes the pathwise non-negativity of cash to derive
 \textbf{limits on survival and growth}; Chapter~\ref{sec:surplus} unifies the
 \textbf{sources, durability, and mutability of surplus}; and Chapter~\ref{ch:extensions}
-lifts five baseline assumptions to extend the framework to \textbf{stochastics,
-transitions, transferability, equilibrium, and endogenous cost}. Every deduction and
+lifts six baseline assumptions to extend the framework to \textbf{stochastics,
+transitions, transferability, equilibrium, endogenous cost, and endogenous correlation and capacity}. Every deduction and
 empirical test from Part~\ref{part:catalog} onwards rests on this baseline system.
 
 \section{Structure of the text, and how to read it}
@@ -1837,8 +1837,9 @@ yet correlation between the parties appears.
 Hence $\rho$ is a function of the number of poolers and the overlap of their holdings, and
 the limit $\rho\sigma^2$ in~\eqref{eq:pooling} can rise as pooling proceeds. The proof is
 formally correct, but \textbf{its range of application is confined to cases with few poolers
-and little overlap}. This dependence is not treated here
-(Section~\ref{sec:independence-assumption}).
+and little overlap}. This chapter does not model that dependence; the finite optimal scale
+and socially excessive pooling under increasing $\rho(n)$ are derived in
+Section~\ref{sec:ext-indep-cap} (Proposition~\ref{prop:pooling-endogenous}).
 \end{remark}
 
 \begin{remark}[Social optimality of pooling]
@@ -1848,8 +1849,10 @@ collective optimum can diverge. \cite{ibragimov2011} derives conditions under wh
 diversification optimal for an intermediary is not socially optimal and restricting risk
 sharing is preferable.
 
-This text is written from the standpoint of an individual operator and does not treat the
-effect of the choice of $\Phi$ on the system. Family 5-4 (underwriting) and family 6-2
+Because this chapter adopts an individual-operator standpoint, system-wide externalities are
+omitted here; the derivation of $n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$ under
+inter-intermediary systemic correlation is given in Section~\ref{sec:ext-indep-cap}
+(Proposition~\ref{prop:pooling-endogenous}). Family 5-4 (underwriting) and family 6-2
 (escrow) in Part~\ref{part:catalog} make pooling their business and are the types where
 this point bears directly.
 \end{remark}
@@ -1905,7 +1908,7 @@ arises only over the range corresponding to the fixed part $F$.
 \textbf{This is a consequence of Definition~\ref{def:breakage-def}, not an independent
 claim.} It presumes that $\dbar$ is given exogenously. When the customer chooses $\dbar$
 from a menu, the two are determined jointly and the meaning of the difference changes
-(Section~\ref{sec:independence-assumption}).
+(Section~\ref{sec:ext-indep-cap}, Proposition~\ref{prop:menu-selection-breakage}).
 \end{remark}
 
 \begin{remark}[The general form of the capacity constraint, and the simplification used here]
@@ -1932,7 +1935,9 @@ where $\delta_j$ denotes a total.
 
 The simplification is justified when demand is distributed over time in roughly the same way
 across members and capacity does not vary by time of day. When neither holds, only the peak
-instant binds and~\eqref{eq:cap-simplified} is stronger than necessary.
+instant binds and~\eqref{eq:cap-simplified} is strictly looser than the true constraint
+(the effective capacity ceiling $\mathrm{Cap}_{\mathrm{eff}}$ under time-slot partitioning is
+derived in Section~\ref{sec:ext-indep-cap}, Proposition~\ref{prop:cap-time-varying}).
 Section~\ref{sec:cap-observation} treats an observation with which this simplification does not
 agree.
 \end{remark}
