@@ -659,7 +659,7 @@ $R^2$ & 0.081 \\
 $\CCC$ is $-0.101$ — the sign is also reversed. In industries with $\CCC<30$ days,
 $\beta_1=+0.217$; in those with $\CCC\geq 60$ days, $-0.267$. The total elasticity falls slightly
 from $0.830$ to $0.821$, leaving the contribution of the denominator effect essentially unchanged
-at 17\% to 18\%.
+at 17\% to 18\% (Remark~\ref{rem:lag-undetectable}).
 
 \begin{remark}[Proposition~\ref{prop:kappa-tau} is not rejected]
 \label{rem:lag-undetectable}
@@ -677,9 +677,85 @@ $R^2=0.076$ is extremely low: 92\% of the variance of $\Delta\ln W$ is unexplain
 $\Delta\ln r$. The dispersion across industries is also large — $\beta<0.5$ in 14 industries,
 $\beta>1.0$ in 13, and negative in some (retail $-0.43$, leasing $-0.01$).
 
-Annual $\Delta\ln W$ mixes in year-end inventory adjustment, timing shifts of large transactions,
-and changes in accounting policy. \textbf{One may say that the denominator effect is not dominant,
+Annual $\Delta\ln W$ can mix in year-end inventory adjustment, timing shifts of large
+transactions, and changes in accounting policy, yet as the next subsection shows, the primary
+source of the low $R^2$ is structural net-difference cancellation and small-denominator
+amplification (Section~\ref{sec:w-variance-decomp}).
+\textbf{One may say that the denominator effect is not dominant,
 but this is insufficient to assert positively that the movement is information about demand.}
+\end{remark}
+
+\subsection{Decomposing the low \texorpdfstring{$R^2$ ($0.076$)}{R2 (0.076)}}
+\label{sec:w-variance-decomp}
+
+Taken at face value, $R^2=0.076$ in Table~\ref{tab:wc-elasticity-result} makes working capital
+look nearly unrelated to sales. Using the exact same 44-industry, 946-observation sample, we
+regressed each gross component of $W = \mathrm{AR} + \mathrm{Inv} - \mathrm{AP}$ (receivables
+$\mathrm{AR}$, inventories $\mathrm{Inv}$, and payables $\mathrm{AP}$) separately on
+$\Delta\ln r$, performed an exact variance--covariance decomposition of $\Delta W / r_{t-1}$,
+and compared quartiles of baseline $\CCC_0$
+(Tables~\ref{tab:w-component-r2} and~\ref{tab:w-quartile-r2}).
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Dependent variable (44 industries, 946 obs.) & $\hat\beta$ & $\mathrm{SE}_{\mathrm{CL}}$ & $R^2$ & $\mathrm{sd}$ \\
+\midrule
+$\Delta\ln W$ (finished goods) & $+0.830$ & $0.125$ & $0.076$ & $0.465$ \\
+$\Delta\ln W$ (total inventories) & $+0.823$ & $0.083$ & $0.170$ & $0.308$ \\
+\midrule
+$\Delta\ln\mathrm{AR}$ (notes + accounts receivable) & $+0.781$ & $0.056$ & $0.403$ & $0.190$ \\
+$\Delta\ln\mathrm{AP}$ (notes + accounts payable) & $+0.822$ & $0.075$ & $0.327$ & $0.222$ \\
+$\Delta\ln\mathrm{Inv}$ (total inventories) & $+0.914$ & $0.064$ & $0.208$ & $0.310$ \\
+$\Delta\ln\mathrm{Inv}$ (finished goods only) & $+0.903$ & $0.098$ & $0.087$ & $0.473$ \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Sales elasticity and $R^2$ of net working capital $W$ versus its gross components on the common sample ($n=946$).}
+\label{tab:w-component-r2}
+\end{center}
+
+As Table~\ref{tab:w-component-r2} shows, at the gross component level both receivables
+($R^2=0.403$, $\hat\beta=0.781$) and payables ($R^2=0.327$, $\hat\beta=0.822$) track sales
+closely and roughly proportionately. Yet in the exact decomposition of sales-scaled net changes
+$\Delta W/r_{t-1}$ (in days, $\mathrm{Var}=285.29\ \text{days}^2$),
+$\mathrm{Var}(\Delta\mathrm{AR}/r)=590.75$ ($+207.1\%$),
+$\mathrm{Var}(\Delta\mathrm{Inv}/r)=75.23$ ($+26.4\%$), and
+$\mathrm{Var}(\Delta\mathrm{AP}/r)=189.71$ ($+66.5\%$) are offset by a massive covariance term
+$-2\mathrm{Cov}(\Delta\mathrm{AR}/r,\ \Delta\mathrm{AP}/r) = -607.11$ ($-212.8\%$), with
+$\mathrm{Corr}(\Delta\mathrm{AR}/r,\ \Delta\mathrm{AP}/r) = +0.907$. Because receivables and
+payables move together with sales, taking the net difference $\mathrm{AR}-\mathrm{AP}$ cancels
+most of the common sales signal and leaves residual timing and inventory noise.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\toprule
+Baseline $\CCC_0$ quartile & Median $\CCC_0$ & $(\mathrm{AR}+\mathrm{Inv}+\mathrm{AP})/W$ & $\hat\beta$ & $R^2$ & $\mathrm{sd}(\Delta\ln W)$ \\
+\midrule
+Quartile 1 ($n=236$) & $11.0$ d & $6.49$ & $+0.994$ & $0.035$ & $0.800$ \\
+Quartile 2 ($n=236$) & $24.2$ d & $4.28$ & $+0.723$ & $0.121$ & $0.307$ \\
+Quartile 3 ($n=236$) & $35.7$ d & $3.33$ & $+0.697$ & $0.164$ & $0.214$ \\
+Quartile 4 ($n=238$) & $53.6$ d & $2.80$ & $+0.834$ & $0.346$ & $0.267$ \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Sales elasticity and $R^2$ of $\Delta\ln W$ across quartiles of baseline $\CCC_0$ (net denominator size).}
+\label{tab:w-quartile-r2}
+\end{center}
+
+As Table~\ref{tab:w-quartile-r2} shows, in Quartile~1 where net $W$ is small relative to gross
+stocks (gross-to-net ratio $6.49$), $\mathrm{sd}(\Delta\ln W)$ balloons to $0.800$ and $R^2$
+sinks to $0.035$; moving up to Quartile~4 (gross-to-net ratio $2.80$), $R^2$ rises monotonically
+nearly tenfold to $0.346$. Expanding inventories from finished goods alone to total inventories
+likewise more than doubles pooled $R^2$ from $0.076$ to $0.170$ (Table~\ref{tab:w-component-r2}).
+By contrast, year fixed effects ($R^2=0.027$), industry fixed effects ($R^2=0.011$), changes in
+the COGS-to-sales ratio ($R^2=0.005$), and annual shifts in bill shares ($R^2<0.002$) add
+negligible explanatory power (Remark~\ref{rem:net-difference-amplification}).
+
+\begin{remark}[Net-difference cancellation and small-denominator amplification]
+\label{rem:net-difference-amplification}
+The low $R^2=0.076$ of $\Delta\ln W$ does not indicate insensitivity of working capital to sales;
+it is quantitatively accounted for by (1)~cancellation of the shared sales signal between
+$\mathrm{AR}$ and $\mathrm{AP}$ ($\rho=+0.907$), (2)~logarithmic amplification of residual noise
+by a small net denominator $W$, and (3)~the narrow finished-goods-only inventory scope.
 \end{remark}
 
 \section{The effect of the scope of inventories on the conclusions}
@@ -884,8 +960,11 @@ tabulated}.
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{The precision of the elasticity estimate is limited.} While $\beta=0.830$ strongly
-supports $\beta>0$, $R^2=0.076$ and most of the variation in $\Delta\ln W$ is unexplained.
-Moreover, $H_0:\beta=1$ is not rejected at the 5\% level (cluster $t=-1.36$).
+supports $\beta>0$, $H_0:\beta=1$ is not rejected at the 5\% level (cluster $t=-1.36$).
+The low $R^2=0.076$ itself is explained structurally in Section~\ref{sec:w-variance-decomp} by
+$\mathrm{AR}$--$\mathrm{AP}$ cancellation ($\rho=+0.907$), small-denominator amplification
+(Quartile~1 $R^2=0.035$ vs.\ Quartile~4 $0.346$), and narrow inventory scope (total inventories
+raise $R^2$ to $0.170$).
 
 \item \textbf{The horizontal axis of the four quadrants is not measured.} No cross-industry
 indicator exists for the ease of capturing surplus, so the classification remains one-dimensional,

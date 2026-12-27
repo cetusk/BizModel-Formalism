@@ -70,6 +70,7 @@ $m$ of small firms & the margin gap by size & explained by directors' remunerati
 Comparison with unincorporated & accounting classification or economic substance & a separate statistic supports Proposition~\ref{prop:officer} (Section~\ref{sec:individual-firms}) \\
 Causes of rising $\CCC$ & composition or within-industry change & within-industry 83\%; the disappearance of trade bills is the main cause \\
 Sales elasticity of working capital & $\Delta\ln W/\Delta\ln r$ and unadjusted share $1-\beta$ & $\hat\beta=0.830$ ($\mathrm{SE}_{\rm CL}=0.125$); $\beta>0$ supported, $\beta=1$ not rejected \\
+Source of low $R^2$ in $\Delta\ln W$ & structural decomposition of $R^2=0.076$ & explained by $\mathrm{AR}$--$\mathrm{AP}$ cancellation ($\rho=+0.907$), small-denominator amplification, and inventory scope (Section~\ref{sec:w-variance-decomp}) \\
 Price of externalization & fees correspond to the functions absorbed & partly supported (Chapter~\ref{sec:platform-fee}) \\
 How the institutional layer acts & caps or manipulation of competitive conditions & the latter dominates recently (Remark~\ref{rem:institution-shift}) \\
 \midrule
@@ -183,25 +184,13 @@ genuine lengthening of collection or a reclassification accompanying the shift t
 electronically recorded monetary claims cannot be separated. Separating them requires
 balances of such claims, which the corporate statistics do not survey
 (Remark~\ref{rem:densai}).
-
-\item \textbf{What drives the variation in $\Delta\ln W$.}
-The contemporaneous negative correlation was separated in
-Section~\ref{sec:denominator-effect}, giving a denominator-effect contribution of about 17\%.
-That the denominator effect is not dominant could be shown.
-
-An estimate allowing for lag structure was attempted but nothing was detectable in annual
-data (Remark~\ref{rem:lag-undetectable}). The $R^2$ of the elasticity estimate is only 0.076
-(0.081 even with the lag model),
-so most of the annual variation in working capital is driven by something other than sales.
-Year-end inventory adjustment, timing shifts on large transactions, and changes in accounting
-policy plausibly contaminate it, but none is separated.
 \end{enumerate}
 
 \subsection{(iv) Access constraint}
 
 It exists but cannot be obtained. A route must be opened, or the attempt abandoned.
 
-\begin{enumerate}[label=(\arabic*),start=6]
+\begin{enumerate}[label=(\arabic*),start=5]
 \item \textbf{Measuring $\phi_{\rm cog}$.}
 Of the three conditions of Proposition~\ref{prop:phicog-requirements}, only (1), the
 contractual right, was reached here. (2), individual realized use, and (3), an exogenous
@@ -245,7 +234,7 @@ series, and there is no means of separating it.
 
 Items that do not fit the taxonomy of obstacles and concern the setting of the object itself.
 
-\begin{enumerate}[label=(\arabic*),start=9]
+\begin{enumerate}[label=(\arabic*),start=8]
 \item \textbf{The simplification of the capacity constraint.}
 As Remark~\ref{rem:cap-simplification} states, $\mathrm{Cap}$ was treated as a constant.
 Section~\ref{sec:cap-observation} records an observation with which this does not agree, but
@@ -270,12 +259,14 @@ Section~\ref{sec:institution-mode}, this is \textbf{a fourth form that regulates
 directly}, and it is of high theoretical interest as a case in which law imposes a ceiling on
 the $\tau_i$ of Section~\ref{sec:tau}.
 
-\item \textbf{Forms in which claims circulate.}
-The $\Phi:\Delta\to\Pi$ of Chapter~\ref{sec:phi} presumes that delivery and settlement
-correspond between the same counterparty. When settlement is resold to a third party, as with
-token issuance, the party receiving delivery changes after the fact and cannot be expressed
-in a setting with $N$ fixed (Section~\ref{sec:token-limit}). An extension of the domain is
-required.
+\item \textbf{Forms in which buyer-side claims circulate.}
+Transferring seller-side receivables to a third party $R$ (factoring and securitization) is
+now formalized in Section~\ref{sec:ext-transfer} via the claim-transfer operator
+$\mathcal{T}_{\alpha,\eta}$ and its critical discount rate $\eta^\star=g^\star(0)$
+(Definition~\ref{def:transfer-op}, Proposition~\ref{prop:factoring-threshold}). What remains
+open is \textbf{secondary resale of buyer-side delivery claims} --- as in token issuance ---
+where the party entitled to receive delivery $\delta$ changes after the fact
+(Section~\ref{sec:token-limit}). This requires extending the domain beyond a fixed set $N$.
 
 \item \textbf{Observation through protocol records. The tests were carried out.}
 They were carried out as reported in Chapter~\ref{ch:protocol-emp}. This was the first test of
@@ -292,7 +283,7 @@ concentration of identifiers pointing to one implementation
 What could be verified, moreover, is the correctness of a deduction, not whether that
 deduction applies to real solo businesses (Remark~\ref{rem:protocol-population}).
 
-This is the same place as item (12): a constraint originating in the setting of the index.
+This is the same place as item (11): a constraint originating in the setting of the index.
 
 \item \textbf{A quantity expressing a degree of unmannedness.}
 ``How unmanned is it?'' cannot be expressed as a ratio. Measured on the delivery side, the
@@ -321,7 +312,7 @@ For the following, the main measurements have been completed, and the obstacles 
 required for the remaining tasks (component decomposition and size cross-sections) have been
 identified.
 
-\begin{enumerate}[label=(\arabic*),start=17]
+\begin{enumerate}[label=(\arabic*),start=16]
 \item \textbf{Decomposing $\lambda_{\rm novel}$ into components.}
 Section~\ref{sec:protocol-byproducts} measured the response rates: 0.048 a year for
 modification and 0.030 for cessation, so the $1/\lambda_{\rm novel}$ of
@@ -362,12 +353,11 @@ what effort will not advance.
 \toprule
  & Item & Category & Feasibility & Consequence \\
 \midrule
-1 & (17) components of $\lambda_{\rm novel}$ (only the breakdown remains) & disclosure & low & medium \\
+1 & (16) components of $\lambda_{\rm novel}$ (only the breakdown remains) & disclosure & low & medium \\
 2 & (3) $H$ and $\beta$ under R2 & (ii)+(iv) & medium & medium \\
-3 & (5) what drives $\Delta\ln W$ & (iii) & medium & medium \\
-4 & (11) $\kappa$ of sole proprietors & choice in aggregation & medium & large \\
-5 & (13) per-party $\kappa_i$ & impossibility of aggregation & low & large \\
-6 & (18) scope of inventory (full cross-section with size) & choice in aggregation & low & small \\
+3 & (10) $\kappa$ of sole proprietors & choice in aggregation & medium & large \\
+4 & (12) per-party $\kappa_i$ & impossibility of aggregation & low & large \\
+5 & (17) scope of inventory (full cross-section with size) & choice in aggregation & low & small \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Priorities among the items that can be started.}
@@ -379,18 +369,18 @@ what effort will not advance.
 \toprule
  & Item & Category & Why effort will not advance it \\
 \midrule
-7 & (6) $\phi_{\rm cog}$ & (iv) & individual records and an exogenous shock are out of reach \\
-8 & (1) directors' remuneration & (i) & no statistics on hours worked exist \\
-9 & (2) measurability hypothesis & (ii)+(vi) & the explanatory variable does not vary \\
-10 & (7) how readily surplus is taken & (iv) & an intermediary is not an attribute of an industry \\
-11 & (4) interpreting receivables growth & (iii) & balances of electronically recorded claims are not surveyed \\
-12 & (8) curvature of the age effect & (iv) & no sample carries firm age \\
-13 & (14) degree of unmannedness & --- & no measure is defined \\
-14 & (15) separating the components of $\phi$ & --- & $p^{\ast}$ is a counterfactual \\
-15 & (10) social optimality of pooling & --- & outside the object as set \\
-16 & (9) capacity constraint & --- & as above \\
-17 & (12) circulation of claims & --- & requires extending the domain \\
-18 & (16) degree of removal of the third party & --- & as above \\
+6 & (5) $\phi_{\rm cog}$ & (iv) & individual records and an exogenous shock are out of reach \\
+7 & (1) directors' remuneration & (i) & no statistics on hours worked exist \\
+8 & (2) measurability hypothesis & (ii)+(vi) & the explanatory variable does not vary \\
+9 & (6) how readily surplus is taken & (iv) & an intermediary is not an attribute of an industry \\
+10 & (4) interpreting receivables growth & (iii) & balances of electronically recorded claims are not surveyed \\
+11 & (7) curvature of the age effect & (iv) & no sample carries firm age \\
+12 & (13) degree of unmannedness & --- & no measure is defined \\
+13 & (14) separating the components of $\phi$ & --- & $p^{\ast}$ is a counterfactual \\
+14 & (9) social optimality of pooling & --- & outside the object as set \\
+15 & (8) capacity constraint & --- & as above \\
+16 & (11) buyer-side claim circulation & --- & requires extending the domain \\
+17 & (15) degree of removal of the third party & --- & as above \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Items that effort will not advance.}
@@ -402,19 +392,19 @@ however, involves obtaining consumer-side contract-choice data alongside refinin
 so it is included in Table~\ref{tab:unresolved-priority} as actionable depending on survey
 design).
 
-Among them, (11), the $\kappa$ of sole proprietors, differs in character. The obstacle is
+Among them, (10), the $\kappa$ of sole proprietors, differs in character. The obstacle is
 neither absence of measurement nor non-identification but \textbf{a choice in aggregation}:
 responses that may already have been collected are not published. As
 Section~\ref{sec:not-tabulated} notes, the Basic Survey on Small and Medium Enterprises has a
 questionnaire for sole proprietors. A request to the statistical authority for the
 tabulation, or an application to use anonymized microdata, is a possible route.
 
-Item (13), protocol records, is one where quantities this text abandoned as requiring
+Item (12), protocol records, is one where quantities this text abandoned as requiring
 per-firm data are in fact published in the ``inside'' partition of
 Chapter~\ref{ch:protocol}. But because Remark~\ref{rem:additivity} blocks aggregation to
 parties, what can be measured is confined to the distribution per identifier.
 
-For both items (17) and (18), the main parts have already been carried out using published data,
+For both items (16) and (17), the main parts have already been carried out using published data,
 leaving only the residual component breakdown (selection into disclosure) and the full size
 cross-section (choice in aggregation via split retrieval); in this respect the kind of work
 required differs from that of the items in Table~\ref{tab:unresolved-blocked}.
@@ -430,25 +420,28 @@ individual proposition; all \textbf{originate in the construction of the framewo
 Several propositions treat as independent quantities that are in fact determined jointly.
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
 \toprule
-Proposition / Remark & Pair treated as independent & The actual relation \\
+Proposition / Remark & Pair & Actual relation & Status in extensions \\
 \midrule
-Proposition~\ref{prop:pooling} pooling & $n$ and $\rho$ & pooling itself induces correlation among pooled units (Remark~\ref{rem:rho-endogenous}) \\
-Remark~\ref{prop:breakage} divergence & $\bar\delta$ and $\delta$ & jointly determined through menu choice \\
-Proposition~\ref{prop:capacity} membership & $n$ and $\E[\delta]$ & the fee moves both \\
-Proposition~\ref{prop:implementable} implementability & $\mathcal{G}$ and $\pi$ & $\mathcal{G}$ is an object of investment (Remark~\ref{rem:G-endogenous}) \\
-Proposition~\ref{prop:fcf} FCF & $m$ and $\CCC$ & both rose together in the measurements (Remark~\ref{rem:m-ccc-independence}) \\
-Proposition~\ref{prop:substitution} substitution & $E$ and $\kappa$ & with capital one can extend credit (Proposition~\ref{prop:credit-needs-equity}) \\
+Proposition~\ref{prop:pooling} pooling & $n$ and $\rho$ & pooling itself induces correlation among pooled units (Remark~\ref{rem:rho-endogenous}) & open \\
+Remark~\ref{prop:breakage} divergence & $\bar\delta$ and $\delta$ & jointly determined through menu choice & open \\
+Proposition~\ref{prop:capacity} membership & $n$ and $\E[\delta]$ & the fee moves both & open \\
+Proposition~\ref{prop:implementable} implementability & $\mathcal{G}$ and $\pi$ & $\mathcal{G}$ is an object of investment (Remark~\ref{rem:G-endogenous}) & lifted in Section~\ref{sec:ext-endogenous} (E5 supported) \\
+Proposition~\ref{prop:fcf} FCF & $m$ and $\CCC$ & both rose together in the measurements (Remark~\ref{rem:m-ccc-independence}) & lifted in Section~\ref{sec:ext-bilateral} (E1 rejected) \\
+Proposition~\ref{prop:substitution} substitution & $E$ and $\kappa$ & with capital one can extend credit (Proposition~\ref{prop:credit-needs-equity}) & partly lifted in Section~\ref{sec:ext-bilateral} \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Propositions and remarks assuming independence, and the quantities that are in fact jointly determined.}
+\captionof{table}{Baseline propositions and remarks assuming independence, actual relations, and status in Chapter~\ref{ch:extensions}.}
 \label{tab:independence-assumptions}
 \end{center}
 
-Each proposition states its independence assumption explicitly, but
-\textbf{no consequence is derived for the case where the assumption is dropped}. The proofs
-are formally correct; the weakness is that their range of application is narrow.
+Each proposition of the baseline system (Chapters~\ref{sec:phi}--\ref{sec:surplus}) states its
+independence assumption explicitly. Three of the six pairs ($\mathcal{G}$--$\pi$, $m$--$\CCC$,
+and $E$--$\kappa$) have now been lifted in Chapter~\ref{ch:extensions}, while the remaining
+three ($n$--$\rho$, $\bar\delta$--$\delta$, and $n$--$\E[\delta]$) remain unlifted. The proofs
+are formally correct; for the unlifted pairs, the weakness is that their range of application
+remains narrow.
 
 Four of the implications fixed in advance failed because of this weakness.
 
@@ -472,19 +465,25 @@ only}.
 
 \subsection{(B) Excessive assumptions of exogeneity}
 
-Institutions, $\Phi$, $v$, $\mathrm{Cap}$ and $\mathcal{G}$ are all treated as exogenous.
+In the baseline system, institutions, $\Phi$, $v$, $\mathrm{Cap}$ and $\mathcal{G}$ were all
+treated as exogenous. Of these, the endogeneity of $\mathcal{G}$ (Remark~\ref{rem:G-endogenous})
+is now formalized in Section~\ref{sec:ext-endogenous} as a verification-investment model
+(Proposition~\ref{prop:G-investment}, Corollary~\ref{cor:G-bstar-complement}, supported in E5),
+while bilateral bargaining over $\Phi$ and switching costs $C_{\mathrm{sw}}$ are incorporated in
+Sections~\ref{sec:ext-transition} and~\ref{sec:ext-bilateral}. Four exogeneity assumptions
+remain open:
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{Subjectivity of the valuation map $v$.}
 The $v$ that measures delivery in money was taken as given, but it is itself subjective, and
 the definition of $\phi_{\mathrm{cog}}$ depends on it.
 
-\item \textbf{Endogeneity of $\Phi$, and switching cost.}
-$\Phi$ was treated as a firm's choice variable, but it is in fact an equilibrium of
-bargaining between parties and cannot be chosen unilaterally. In addition the switching cost
-is set to zero (Remark~\ref{rem:switching-cost}). Where that cost is of the same order as the
-gain in surplus, waiting has value and a question of timing arises --- when to fix $\Phi$.
-This text does not treat it.
+\item \textbf{Dynamic switching timing under uncertainty (real options).}
+While Section~\ref{sec:ext-transition} derives the deterministic transition cash valley with
+$C_{\mathrm{sw}}$ (Proposition~\ref{prop:transition-valley}) and
+Section~\ref{sec:ext-bilateral} derives static bilateral bargaining equilibrium
+(Proposition~\ref{prop:bilateral-sign}), the dynamic timing problem --- when to commit to a
+switch of $\Phi$ under uncertainty when waiting has option value --- remains untreated.
 
 \item \textbf{Exogeneity of the institutional layer.}
 Institutions were treated only as an exogenous constraint. In fact they change endogenously in
@@ -494,10 +493,6 @@ reductions in Chapter~\ref{sec:platform-fee} is an example.
 \item \textbf{Simplification of $\mathrm{Cap}$.}
 It was treated as a constant, but it is properly a function of time and is also a design
 variable through restrictions on hours of use (Remark~\ref{rem:cap-simplification}).
-
-\item \textbf{Endogeneity of $\mathcal{G}$.}
-The information structure was taken as given, but an operator can extend it through follow-up
-surveys (Remark~\ref{rem:G-endogenous}).
 \end{enumerate}
 
 \subsection{(C) Level and change are not separated}
@@ -541,6 +536,9 @@ fundamental inequality of Proposition~\ref{prop:fundamental}: $M\geq 0$ bounds t
 $\dot M\geq 0$ bounds change (Remark~\ref{rem:level-and-change}). The two are independent,
 yet their sensitivity to $\tau_i$ carries the same coefficient $-(r_i/r)/\CCC$
 (Proposition~\ref{prop:tau-substitution}, Table~\ref{tab:comparative-statics}).
+Section~\ref{sec:ext-transition} further embeds $\dot{\CCC}(t)$ directly into $\FCF(t)$, showing
+how the transition term $-r\dot{\CCC}$ creates a cash valley
+(Propositions~\ref{prop:fcf-dynamic} and~\ref{prop:transition-valley}).
 
 \textbf{What remains is constructing a comparable quantity.} The candidate is the deviation
 from the contractual $\tau_i^{\mathrm{contract}}$, but contractual terms do not exist in
@@ -558,7 +556,7 @@ Weakness & Where it appears & Theory that could be connected \\
 \midrule
 (A) $\bar\delta$ and $\delta$ & Remark~\ref{prop:breakage}, family 2, gyms & mechanism design, self-selection and quantity discounts \\
 (A) $b$ and $\sigma^2$ & Proposition~\ref{prop:implementable}, family 5 & the screening effect of contracts \\
-(A) DSO and DPO & Proposition~\ref{prop:substitution}, Chapter~\ref{part:industry} & the theory of trade credit \\
+(A) DSO and DPO & Proposition~\ref{prop:substitution}, Chapter~\ref{part:industry} & the theory of trade credit (connected bilaterally to \cite{petersen1997} in Section~\ref{sec:ext-bilateral}) \\
 (C) level and change & all empirical chapters & --- \\
 \bottomrule
 \end{tabularx}

@@ -70,6 +70,7 @@ $g^\star$ の分子 & $m$ のみか投資も要るか & $I$ を含めると水�
 個人企業との比較 & 会計区分か経済実態か & 別統計で命題\ref{prop:officer}を支持（第\ref{sec:individual-firms}節） \\
 $\CCC$ 上昇の要因 & 構成変化か業種内変化か & 業種内が83\%。手形の消滅が主因 \\
 運転資本の売上弾力性 & $\Delta\ln W/\Delta\ln r$ と未調整率 $1-\beta$ & $\hat\beta=0.830$（$\mathrm{SE}_{\rm CL}=0.125$）。$\beta>0$ は支持、$\beta=1$ は未棄却 \\
+$\Delta\ln W$ の低 $R^2$ 要因 & $R^2=0.076$ の構造分解 & $\mathrm{AR}$--$\mathrm{AP}$ 相殺（$\rho=+0.907$）・小分母増幅・棚卸範囲で解明（第\ref{sec:w-variance-decomp}節） \\
 外部化の対価 & 手数料は吸収した機能に対応 & 部分的に支持（第\ref{sec:platform-fee}章） \\
 制度層の作用形態 & 上限賦課か競争条件の操作か & 後者が近年の主流（注\ref{rem:institution-shift}） \\
 \midrule
@@ -175,22 +176,13 @@ $\CCC$ の長期上昇について、第\ref{sec:ccc-decomposition}節で要因�
 残るのは2010年代の売掛金伸長（$+6.62$ 日）である。
 実質的な回収期間の長期化か、電子記録債権への移行に伴う科目移動かを分離できない。
 分離には電子記録債権の残高を要するが、法人企業統計の調査項目にない（注\ref{rem:densai}）。
-
-\item \textbf{$\Delta\ln W$ の変動要因。}
-同期負相関の分離は第\ref{sec:denominator-effect}節で行い、
-分母効果の寄与は17\%程度と得た。分母効果が支配的でないことは示せた。
-
-遅れ構造を考慮した推定も試みたが、年次データでは検出できなかった（注\ref{rem:lag-undetectable}）。
-弾力性推定の $R^2$ は 0.076（ラグ模型でも 0.081）にとどまり、
-運転資本の年次変動の大半が売上以外の要因で駆動されている。
-決算期の在庫調整、大口取引の期ずれ、会計方針の変更が混入すると考えられるが、分離していない。
 \end{enumerate}
 
 \subsection{（iv）アクセス制約に属するもの}
 
 存在するが取得できない。経路の開拓か断念を要する。
 
-\begin{enumerate}[label=(\arabic*),start=6]
+\begin{enumerate}[label=(\arabic*),start=5]
 \item \textbf{$\phi_{\rm cog}$ の測定。}
 命題\ref{prop:phicog-requirements}の三条件のうち、
 本稿が到達できたのは(1)契約上の権利のみである。
@@ -233,7 +225,7 @@ $\rho$ の推定に要するデータが仲介者の内部にあり、
 
 障害の分類に収まらない、本稿の対象設定そのものに関わる項目。
 
-\begin{enumerate}[label=(\arabic*),start=9]
+\begin{enumerate}[label=(\arabic*),start=8]
 \item \textbf{容量制約の簡略化。}
 注\ref{rem:cap-simplification}のとおり、本稿は $\mathrm{Cap}$ を定数として扱った。
 第\ref{sec:cap-observation}節にこれが合わない観測を記録したが、
@@ -258,12 +250,13 @@ $\tau$ の上限を規定したことの効果を検証できない。
 これは\textbf{時間を直接規定する第四の形式}であり、
 第\ref{sec:tau}節の $\tau_i$ に法が上限を課す事例として理論的な関心が高い。
 
-\item \textbf{請求権が流通する形式。}
-第\ref{sec:phi}章の $\Phi:\Delta\to\Pi$ は、
-履行と決済が同一の相手方との間で対応することを前提とする。
-トークン発行のように決済が第三者へ転売されると
-履行を受ける主体が事後的に変わり、$N$ を固定した設定では表現できない
-（第\ref{sec:token-limit}節）。定義域の拡張を要する。
+\item \textbf{買い手側請求権が流通する形式。}
+売り手側の売掛債権を第三者 $R$ へ譲渡・流動化する操作（ファクタリング・証券化）は、
+第\ref{sec:ext-transfer}節で債権譲渡作用素 $\mathcal{T}_{\alpha,\eta}$ として定式化し
+臨界割引率 $\eta^\star=g^\star(0)$ を導いた（定義\ref{def:transfer-op}・命題\ref{prop:factoring-threshold}）。
+残るのは、トークン発行のように\textbf{買い手側が持つ履行請求権そのものが第三者へ転売され、
+履行を受ける主体が事後的に変わる形式}である（第\ref{sec:token-limit}節）。
+これには主体集合 $N$ を固定しない定義域の拡張を要する。
 
 \item \textbf{手続き上の記録による観測。検定は行った。}
 第\ref{ch:protocol-emp}章のとおり検定した。
@@ -280,7 +273,7 @@ $\tau$ の上限を規定したことの効果を検証できない。
 また検証できたのは演繹の正しさであって、
 その演繹が現実の一人事業に当てはまるかではない（注\ref{rem:protocol-population}）。
 
-前項(12)と同じ箇所、すなわち添字の設定に由来する制約である。
+前項(11)と同じ箇所、すなわち添字の設定に由来する制約である。
 
 \item \textbf{無人化の程度を表す量。}
 「どの程度無人か」を比として表すことができない。
@@ -307,7 +300,7 @@ $\tau$ の上限を規定したことの効果を検証できない。
 
 以下は主要部分の測定を終えており、残る課題（内訳分解や規模交差）の障害と作業量が特定されている。
 
-\begin{enumerate}[label=(\arabic*),start=17]
+\begin{enumerate}[label=(\arabic*),start=16]
 \item \textbf{$\lambda_{\rm novel}$ の成分分解。}
 第\ref{sec:protocol-byproducts}節で応答の率を測った。
 改修が毎年 0.048、停止が 0.030 であり、
@@ -346,12 +339,11 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 \toprule
  & 項目 & 分類 & 実行可能性 & 波及 \\
 \midrule
-1 & (17) $\lambda_{\rm novel}$ の成分分解（残りは内訳のみ） & 開示選択 & 低 & 中 \\
+1 & (16) $\lambda_{\rm novel}$ の成分分解（残りは内訳のみ） & 開示選択 & 低 & 中 \\
 2 & (3) R2 の $H$ と $\beta$ & (ii)+(iv) & 中 & 中 \\
-3 & (5) $\Delta\ln W$ の変動要因 & (iii) & 中 & 中 \\
-4 & (11) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
-5 & (13) 主体単位の $\kappa_i$ & 集計の不能 & 低 & 大 \\
-6 & (18) 棚卸資産の範囲（規模との全面交差） & 集計の選択 & 低 & 小 \\
+3 & (10) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
+4 & (12) 主体単位の $\kappa_i$ & 集計の不能 & 低 & 大 \\
+5 & (17) 棚卸資産の範囲（規模との全面交差） & 集計の選択 & 低 & 小 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{着手できる項目の優先順位。}
@@ -363,18 +355,18 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 \toprule
  & 項目 & 分類 & 前進しない理由 \\
 \midrule
-7 & (6) $\phi_{\rm cog}$ & (iv) & 個票と外生ショックに到達しない \\
-8 & (1) 役員報酬 & (i) & 労働時間の統計が存在しない \\
-9 & (2) 可測性仮説 & (ii)＋(vi) & 説明変数が動いていない \\
-10 & (7) 余剰の取りやすさ & (iv) & 仲介者は業種の属性でない \\
-11 & (4) 売掛金伸長の解釈 & (iii) & 電子記録債権の残高が調査項目にない \\
-12 & (8) 年齢効果の曲率 & (iv) & 企業年齢を持つ標本がない \\
-13 & (14) 無人化の程度 & --- & 測度が定義されない \\
-14 & (15) $\phi$ の成分分離 & --- & $p^{\ast}$ が反実仮想 \\
-15 & (10) 集約の社会的最適性 & --- & 対象設定の外 \\
-16 & (9) 容量制約 & --- & 同上 \\
-17 & (12) 請求権の流通 & --- & 定義域の拡張を要する \\
-18 & (16) 第三者の除去の程度 & --- & 同上 \\
+6 & (5) $\phi_{\rm cog}$ & (iv) & 個票と外生ショックに到達しない \\
+7 & (1) 役員報酬 & (i) & 労働時間の統計が存在しない \\
+8 & (2) 可測性仮説 & (ii)＋(vi) & 説明変数が動いていない \\
+9 & (6) 余剰の取りやすさ & (iv) & 仲介者は業種の属性でない \\
+10 & (4) 売掛金伸長の解釈 & (iii) & 電子記録債権の残高が調査項目にない \\
+11 & (7) 年齢効果の曲率 & (iv) & 企業年齢を持つ標本がない \\
+12 & (13) 無人化の程度 & --- & 測度が定義されない \\
+13 & (14) $\phi$ の成分分離 & --- & $p^{\ast}$ が反実仮想 \\
+14 & (9) 集約の社会的最適性 & --- & 対象設定の外 \\
+15 & (8) 容量制約 & --- & 同上 \\
+16 & (11) 買い手側請求権の流通 & --- & 定義域の拡張を要する \\
+17 & (15) 第三者の除去の程度 & --- & 同上 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{労力の投入では前進しない項目。}
@@ -385,19 +377,19 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 （ただし(3)は仮説の精密化に加え消費者側の契約選択データの取得を伴うため、
 調査設計次第で着手可能として表\ref{tab:unresolved-priority}に含めている）。
 
-このうち(11)個人事業主の $\kappa$ は性質が異なる。
+このうち(10)個人事業主の $\kappa$ は性質が異なる。
 障害は測定の不在でも識別不能でもなく\textbf{集計の選択}であり、
 既に収集されている可能性のある回答が公表されないことによる。
 第\ref{sec:not-tabulated}節のとおり中小企業実態基本調査には
 個人事業者用の調査票が存在する。
 統計作成者に対する集計要望、または匿名データの利用申請という経路がありうる。
 
-(13)手続き上の記録は、第\ref{ch:protocol}章の区分「内」において
+(12)手続き上の記録は、第\ref{ch:protocol}章の区分「内」において
 本稿が個社データを要するとして断念した量が公開されている項目である。
 ただし注\ref{rem:additivity}により主体単位への集計ができないため、
 測れるのは識別子単位の分布にとどまる。
 
-(17)と(18)はいずれも主要部分を公表データで既に実施しており、
+(16)と(17)はいずれも主要部分を公表データで既に実施しており、
 残余の内訳分解（開示選択）や規模交差（分割取得による集計の選択）のみが残る点で、
 表\ref{tab:unresolved-blocked}の項目とは要する作業の種類が異なる。
 
@@ -412,24 +404,26 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 複数の命題が、実際には同時に決まる量を独立として扱っている。
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
 \toprule
-命題・注 & 独立と扱った組 & 実際の関係 \\
+命題・注 & 独立と扱った組 & 実際の関係 & 拡張での扱い \\
 \midrule
-命題\ref{prop:pooling} 集約 & $n$ と $\rho$ & 集約行為そのものが集約者間の相関を生む（注\ref{rem:rho-endogenous}） \\
-注\ref{prop:breakage} 乖離 & $\bar\delta$ と $\delta$ & メニュー選択を通じた同時決定 \\
-命題\ref{prop:capacity} 会員制 & $n$ と $\E[\delta]$ & 会費が両方を動かす \\
-命題\ref{prop:implementable} 実装可能性 & $\mathcal{G}$ と $\pi$ & $\mathcal{G}$ は投資対象（注\ref{rem:G-endogenous}） \\
-命題\ref{prop:fcf} FCF & $m$ と $\CCC$ & 実測で同方向に上昇（注\ref{rem:m-ccc-independence}） \\
-命題\ref{prop:substitution} 代替性 & $E$ と $\kappa$ & 資本があれば与信を出せる（命題\ref{prop:credit-needs-equity}） \\
+命題\ref{prop:pooling} 集約 & $n$ と $\rho$ & 集約行為そのものが集約者間の相関を生む（注\ref{rem:rho-endogenous}） & 未解除 \\
+注\ref{prop:breakage} 乖離 & $\bar\delta$ と $\delta$ & メニュー選択を通じた同時決定 & 未解除 \\
+命題\ref{prop:capacity} 会員制 & $n$ と $\E[\delta]$ & 会費が両方を動かす & 未解除 \\
+命題\ref{prop:implementable} 実装可能性 & $\mathcal{G}$ と $\pi$ & $\mathcal{G}$ は投資対象（注\ref{rem:G-endogenous}） & 第\ref{sec:ext-endogenous}節で解除（E5支持） \\
+命題\ref{prop:fcf} FCF & $m$ と $\CCC$ & 実測で同方向に上昇（注\ref{rem:m-ccc-independence}） & 第\ref{sec:ext-bilateral}節で解除（E1棄却） \\
+命題\ref{prop:substitution} 代替性 & $E$ と $\kappa$ & 資本があれば与信を出せる（命題\ref{prop:credit-needs-equity}） & 第\ref{sec:ext-bilateral}節で一部解除 \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{独立性を仮定した命題・注と、実際には同時に決まる量との対応。}
+\captionof{table}{基礎体系で独立性を仮定した命題・注と、実際の関係および拡張での扱い。}
 \label{tab:independence-assumptions}
 \end{center}
 
-各命題には独立性の仮定を明示したが、\textbf{仮定を外した場合の帰結は導いていない}。
-証明は形式的には正しく、適用範囲が狭いという性質の弱点である。
+基礎体系（第\ref{sec:phi}章〜第\ref{sec:surplus}章）の各命題には独立性の仮定を明示した。
+このうち $\mathcal{G}$--$\pi$、$m$--$\CCC$、および $E$--$\kappa$ の三組は
+第\ref{ch:extensions}章で仮定を解除したが、残る三組（$n$--$\rho$、$\bar\delta$--$\delta$、$n$--$\E[\delta]$）は未解除である。
+証明は形式的には正しく、未解除の組については適用範囲が狭いという性質の弱点が残る。
 
 事前に固定した含意のうち四件が、この弱点に由来して外れた。
 
@@ -452,20 +446,21 @@ BとFは同型である。\textbf{両側に効く変数を片側だけで扱っ�
 
 \subsection{（B）外生性の過剰仮定}
 
-制度、$\Phi$、$v$、$\mathrm{Cap}$、$\mathcal{G}$ を外生として扱っている。
+基礎体系では制度、$\Phi$、$v$、$\mathrm{Cap}$、$\mathcal{G}$ を外生として扱った。
+このうち $\mathcal{G}$ の内生性（注\ref{rem:G-endogenous}）は第\ref{sec:ext-endogenous}節で検証投資モデルとして定式化し（命題\ref{prop:G-investment}・系\ref{cor:G-bstar-complement}、E5 で支持）、
+$\Phi$ の二面交渉と切り替え費用 $C_{\mathrm{sw}}$ も第\ref{sec:ext-transition}節・第\ref{sec:ext-bilateral}節で組み込んだ。
+なお残る外生性の仮定は次の四点である。
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{評価写像 $v$ の主観性。}
 履行を貨幣で測る $v$ を所与としたが、これ自体が主観的であり、
 $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 
-\item \textbf{$\Phi$ の内生性と切り替え費用。}
-$\Phi$ を企業の選択変数として扱ったが、
-実際には主体間の交渉の均衡解であり、単独では選択できない。
-加えて切り替え費用をゼロと置いている（注\ref{rem:switching-cost}）。
-費用が余剰の増分と同程度であれば待機の価値が生じ、
-$\Phi$ をいつ確定させるかというタイミングの問題が現れる。
-本稿はこれを扱わない。
+\item \textbf{不確実性下の切り替えタイミング（実物オプション）。}
+第\ref{sec:ext-transition}節は決定論的な移行期の現金の谷と $C_{\mathrm{sw}}$（命題\ref{prop:transition-valley}）を、
+第\ref{sec:ext-bilateral}節は静学的な二面交渉均衡（命題\ref{prop:bilateral-sign}）を扱ったが、
+切り替え費用が余剰の増分と同程度で不確実性があるときに生じる待機の価値
+（いつ $\Phi$ を確定させるかという動学タイミング問題）は未扱いである。
 
 \item \textbf{制度層の外生性。}
 制度を外生的制約としてのみ扱った。
@@ -475,9 +470,6 @@ $\Phi$ をいつ確定させるかというタイミングの問題が現れる�
 \item \textbf{$\mathrm{Cap}$ の簡略化。}
 定数として扱ったが、本来は時刻の関数であり、
 かつ利用時間帯の制限を通じて設計変数でもある（注\ref{rem:cap-simplification}）。
-
-\item \textbf{$\mathcal{G}$ の内生性。}
-情報構造を所与としたが、事業者は追跡調査により拡張できる（注\ref{rem:G-endogenous}）。
 \end{enumerate}
 
 \subsection{（C）水準と変化の未分離}
@@ -517,6 +509,8 @@ $\Delta\CCC$ を契約・原価構造の変化と運用の変化に分ける道�
 $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:level-and-change}）。
 両者は独立だが、$\tau_i$ に対する感度は同一の係数 $-(r_i/r)/\CCC$ を持つ
 （命題\ref{prop:tau-substitution}、表\ref{tab:comparative-statics}）。
+さらに第\ref{sec:ext-transition}節では $\dot{\CCC}(t)$ を $\FCF(t)$ に直接組み込み、
+移行期の変化項 $-r\dot{\CCC}$ が現金の谷を生むことを導いた（命題\ref{prop:fcf-dynamic}・\ref{prop:transition-valley}）。
 
 \textbf{残るのは比較可能な量の構成である。}
 候補として契約上の $\tau_i^{\mathrm{contract}}$ からの乖離が挙がるが、
@@ -534,7 +528,7 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 \midrule
 (A) $\bar\delta$ と $\delta$ & 注\ref{prop:breakage}、族2、フィットネス & メカニズムデザイン、自己選択と数量割引 \\
 (A) $b$ と $\sigma^2$ & 命題\ref{prop:implementable}、族5 & 契約の選別効果 \\
-(A) DSO と DPO & 命題\ref{prop:substitution}、第\ref{part:industry}章 & 取引信用（trade credit）の理論 \\
+(A) DSO と DPO & 命題\ref{prop:substitution}、第\ref{part:industry}章 & 取引信用（trade credit）の理論（第\ref{sec:ext-bilateral}節で \cite{petersen1997} と二面均衡接続済） \\
 (C) 水準と変化 & 全実証章 & --- \\
 \bottomrule
 \end{tabularx}

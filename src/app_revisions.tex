@@ -59,6 +59,7 @@
 第30段階 & \texttt{v0.29.1} & 第I部の論理順再編 & 第I部を 6 章から 5 章（序論 → 枠組みと実装可能性 → 信用と現金恒等式 → 経路制約と成長限界 → 余剰・リスク・構造階層）へ再構成し、第1章に理論の全体見取り図（表\ref{tab:theory-roadmap}）を追加した。旧第4章の三話題を本来の依存位置へ振り分け、費用節の階層誤りと第\ref{sec:growth}章の $\CCC$ 構造・水準制約・変化制約の順序を整理した \\
 第31段階 & \texttt{v0.29.2} & 五つの基礎仮定を解除する理論拡張 & 第I部に第\ref{ch:extensions}章を新設し、(1) 確率動学（破産確率・必要バッファ・確率的成長限界・負の $\CCC$ の下限 $r^{\min}$）、(2) $\CCC(t)$ の時間変化と移行期の現金の谷、(3) 債権流動化と臨界割引率 $\eta^\star=g^\star(0)$、(4) 売り手・買い手双方の二面均衡と $m$--$\CCC$ 正共変、(5) $C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化を統一的に導出した \\
 第32段階 & \texttt{v0.29.3} & 拡張命題の事前登録検定（E1--E5）と図表拡充 & 第\ref{ch:extensions}章の拡張命題から五つの含意（E1--E5）を事前登録し、第\ref{part:results}部に第\ref{ch:ext-emp}章として検定結果を収録した（支持 1［E5］、部分的支持 1［E3］、棄却 3［E1・E2・E4］）。あわせて第\ref{ch:extensions}章に非対称破綻領域と流動化臨界率の図（図\ref{fig:ruin-asymmetry}・\ref{fig:factoring-threshold}）を追加し、登録総数は 27 件（相異なる 26 件）となった \\
+第33段階 & \texttt{v0.29.4} & 未解決問題・既知の弱点の棚卸しと $\Delta\ln W$ 要因分解 & 旧未解決問題(5)「$\Delta\ln W$ の低 $R^2$（0.076）」を第\ref{sec:w-variance-decomp}節で構造分解し、$\mathrm{AR}$--$\mathrm{AP}$ 相殺（$\rho=+0.907$、$-2\mathrm{Cov}=-212.8\%$）・小分母増幅（第1四分位 $R^2=0.035$ vs 第4四分位 $0.346$）・狭い棚卸範囲（全棚卸で $0.170$）で解明して未解決一覧から落とした（18件 $\to$ 17件）。あわせて第\ref{ch:conclusion}章の請求権流通および既知の弱点（A）--（C）を第\ref{ch:extensions}章・第\ref{ch:ext-emp}章の到達点と整合させた \\
 \end{longtable}
 
 
@@ -966,6 +967,22 @@ $0<\theta<\gamma$ の下では狭義単調減少であるから、
 棄却 3 件（E1・E2・E4）である。
 あわせて第\ref{ch:extensions}章の理解を助けるため、図\ref{fig:ruin-asymmetry}（$\CCC$ の符号による非対称破綻領域）および
 図\ref{fig:factoring-threshold}（流動化比率 $\alpha$ と $g^\star(\alpha)$ の臨界反転）を追加した。
+
+\section{第33段階の未解決問題・既知の弱点の棚卸し}
+
+第\ref{ch:conclusion}章の未解決問題 18 件と「枠組みの既知の弱点」を、第31--32段階の拡張と追加分析に照らして棚卸しした。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{旧未解決問題(5)（$\Delta\ln W$ の変動要因）の解消。}
+第\ref{sec:denominator-effect}節と同一の 44 業種・946 観測で粗項目回帰と $\Delta W/r_{t-1}$ の厳密な分散分解を行い（第\ref{sec:w-variance-decomp}節）、
+売掛債権（$R^2=0.403$）と買掛債務（$R^2=0.327$）が $\rho=+0.907$ で連動して純額差分で相殺されること、
+および純額分母の小さい四分位ほど対数差分が膨張すること（第1四分位 $R^2=0.035$ $\to$ 第4四分位 $0.346$）を定量的に示した。
+これにより未解決問題は 18 件から 17 件（着手可能 5 件・前進しない 12 件）となった。
+\item \textbf{第\ref{ch:extensions}章で解消済みの記述の整合。}
+未解決問題(11)（旧12）は売り手側債権の譲渡が第\ref{sec:ext-transfer}節で定式化済みであることを反映し、
+買い手側請求権の転売に範囲を絞った。
+「既知の弱点（A）独立性の過剰仮定」では $\mathcal{G}$--$\pi$、$m$--$\CCC$、$E$--$\kappa$ の三組が解除済みであることを表\ref{tab:independence-assumptions}に明記し、
+「（B）外生性の過剰仮定」から内生化済みの $\mathcal{G}$ を落として四項目に整理した。
+\end{enumerate}
 
 \section{構成の変更}
 

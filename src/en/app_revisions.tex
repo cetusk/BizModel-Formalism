@@ -61,6 +61,7 @@ Stage 29 & \texttt{v0.29.0} & mathematical refinement and full cross-chapter ali
 Stage 30 & \texttt{v0.29.1} & logical-order reorganization of Part~I & reorganized Part~I from six chapters into five (Introduction $\to$ Framework and Implementability $\to$ Credit Position and Cash Identities $\to$ Path Constraint and Growth Limits $\to$ Surplus, Risk Operations, and Structural Layers), adding a roadmap table (Table~\ref{tab:theory-roadmap}) to Chapter~1. Distributed the three disparate topics of old Chapter~4 to their proper dependency positions, promoted the cost-splitting section out of the risk-operations section, and straightened the order of $\CCC$ structure, level constraints, and change constraints in Chapter~\ref{sec:growth} \\
 Stage 31 & \texttt{v0.29.2} & theoretical extensions lifting five baseline assumptions & added Chapter~\ref{ch:extensions} to Part~I, deriving uniformly (1)~stochastic dynamics (ruin probability, minimum buffer, stochastic growth ceiling, and negative-$\CCC$ scale floor $r^{\min}$), (2)~time-varying $\CCC(t)$ and the transition cash valley, (3)~claim transferability and critical discount rate $\eta^\star=g^\star(0)$, (4)~bilateral equilibrium and positive accounting $m$--$\CCC$ co-movement, and (5)~endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$ \\
 Stage 32 & \texttt{v0.29.3} & pre-registered tests of extensions (E1--E5) and figures & pre-registered five implications (E1--E5) from Chapter~\ref{ch:extensions} and recorded the tests in new Chapter~\ref{ch:ext-emp} of Part~\ref{part:results} (1 supported [E5], 1 partial [E3], 3 rejected [E1, E2, E4]). Added Figures~\ref{fig:ruin-asymmetry} and~\ref{fig:factoring-threshold} to Chapter~\ref{ch:extensions}, bringing total registrations to 27 (26 distinct) \\
+Stage 33 & \texttt{v0.29.4} & inventory of open problems and weaknesses; $\Delta\ln W$ decomposition & resolved former open problem (5) (low $R^2=0.076$ of $\Delta\ln W$) in Section~\ref{sec:w-variance-decomp} via $\mathrm{AR}$--$\mathrm{AP}$ cancellation ($\rho=+0.907$, $-2\mathrm{Cov}=-212.8\%$), small-denominator amplification (Quartile~1 $R^2=0.035$ vs.\ Quartile~4 $0.346$), and narrow inventory scope ($0.170$ with total inventories), reducing open problems from 18 to 17; aligned claim circulation and known weaknesses (A)--(C) in Chapter~\ref{ch:conclusion} with Chapters~\ref{ch:extensions} and~\ref{ch:ext-emp} \\
 \end{longtable}
 
 
@@ -998,6 +999,26 @@ refund strength), one partially supported (E3: down-month TVL outflow confirmed,
 asymmetry not detected), and three rejected (E1, E2, E4). Figures~\ref{fig:ruin-asymmetry}
 (asymmetric failure regions by sign of $\CCC$) and~\ref{fig:factoring-threshold} (reversal
 of $g^\star(\alpha)$ across $\eta^\star$) were also added to Chapter~\ref{ch:extensions}.
+
+\section{Inventory of open problems and known weaknesses at stage 33}
+
+The 18 open problems and the ``known weaknesses of the framework'' in Chapter~\ref{ch:conclusion}
+were audited against stages 31--32 and resolved where possible:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Resolution of former open problem (5) (what drives $\Delta\ln W$).}
+Using the exact 44-industry, 946-observation sample of Section~\ref{sec:denominator-effect},
+Section~\ref{sec:w-variance-decomp} regressed gross components on $\Delta\ln r$ and decomposed
+$\mathrm{Var}(\Delta W/r_{t-1})$: receivables ($R^2=0.403$) and payables ($R^2=0.327$) co-move
+with $\rho=+0.907$ and cancel in the net difference, while small net denominators amplify log
+noise (Quartile~1 $R^2=0.035$ vs.\ Quartile~4 $0.346$). Open problems drop from 18 to 17 (5
+actionable, 12 blocked).
+\item \textbf{Alignment with Chapter~\ref{ch:extensions}.}
+Open problem (11) (formerly 12) was narrowed to buyer-side delivery-claim resale, reflecting
+Section~\ref{sec:ext-transfer}. Table~\ref{tab:independence-assumptions} in weakness~(A) now
+records the three pairs lifted in Chapter~\ref{ch:extensions} ($\mathcal{G}$--$\pi$,
+$m$--$\CCC$, $E$--$\kappa$), and endogenized $\mathcal{G}$ was removed from weakness~(B),
+leaving four remaining exogeneity assumptions.
+\end{enumerate}
 
 \section{Changes of structure}
 
