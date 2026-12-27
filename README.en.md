@@ -4,7 +4,7 @@
 
 🌐 **English** ・ [日本語](README.md)
 
-> **v0.29.6** (28 December 2026) — **This text is under construction.**
+> **v0.29.7** (28 December 2026) — **This text is under construction.**
 > The structure of the theory, the propositions, and the empirical conclusions may all change.
 > Please cite the version.
 
@@ -13,19 +13,19 @@ settlements, from which the credit position κ, the self-financeable growth rate
 three-way decomposition of surplus are derived.
 
 📖 **[Read in HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (283 pages)
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (292 pages)
 
 > The English edition is a complete translation of the Japanese one and is kept in step with
 > it. The Japanese edition:
 > [HTML](https://cetusk.github.io/BizModel-Formalism/book/book.html) ・
-> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (241 pages).
+> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (249 pages).
 
 ## Structure
 
 | | |
 |---|---|
 | Part I | Theory — definitions, propositions, proofs |
-| Part II | The space of maps — 28 types, subspaces under constraints, unmanned operation, protocol settlement |
+| Part II | The space of maps — 28 types, subspaces under constraints, unmanned operation, protocol settlement, AI businesses |
 | Part III | Method — survey design, selection bias, taxonomy of verification obstacles |
 | Part IV | Empirics — measuring theoretical quantities; families 2 and 5, corporate statistics, platform fees, protocol records, extension tests (E1–E5) |
 | Part V | Conclusion — what was established and what remains open |
@@ -52,9 +52,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex        # Japanese PD
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # English PDF
 ./build-figures.sh                                                 # figures to SVG
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.6 ja
+python3 inject-sidebar.py ../docs/book v0.29.7 ja
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.6 en
+python3 inject-sidebar.py ../docs/book-en v0.29.7 en
 ```
 
 Requirements: TeX Live (luatexja, unicode-math), Noto CJK, Latin Modern, make4ht, dvisvgm,
@@ -89,7 +89,7 @@ pages, and over-long tables. Every one of these was missed at some point.
 
 ## Formal Verification (Lean 4)
 
-The principal propositions and corollaries of Part I (Chapters 2–6) and Part II (Chapters 8–10) are machine-checked in Lean 4 (`v4.18.0`) + Mathlib under `lean/` (6 modules, 61 theorems, 0 `sorry`, standard axioms only).
+The principal propositions and corollaries of Part I (Chapters 2–6) and Part II (Chapters 8–11) are machine-checked in Lean 4 (`v4.18.0`) + Mathlib under `lean/` (7 modules, 68 theorems, 0 `sorry`, standard axioms only; verified automatically in GitHub Actions).
 
 ```bash
 cd lean
@@ -122,7 +122,7 @@ Version numbers correspond to the stages in Appendix E.
 | Second digit | structural change, a proposition added or withdrawn, new empirical work |
 | Third digit | typographical corrections, formatting, consistency of references |
 
-Currently v0.29.6 (stage 35 of Appendix E).
+Currently v0.29.7 (stage 36 of Appendix E).
 
 ## Licence
 

@@ -61,7 +61,8 @@
 第32段階 & \texttt{v0.29.3} & 拡張命題の事前登録検定（E1--E5）と図表拡充 & 第\ref{ch:extensions}章の拡張命題から五つの含意（E1--E5）を事前登録し、第\ref{part:results}部に第\ref{ch:ext-emp}章として検定結果を収録した（支持 1［E5］、部分的支持 1［E3］、棄却 3［E1・E2・E4］）。あわせて第\ref{ch:extensions}章に非対称破綻領域と流動化臨界率の図（図\ref{fig:ruin-asymmetry}・\ref{fig:factoring-threshold}）を追加し、登録総数は 27 件（相異なる 26 件）となった \\
 第33段階 & \texttt{v0.29.4} & 未解決問題・既知の弱点の棚卸しと $\Delta\ln W$ 要因分解 & 旧未解決問題(5)「$\Delta\ln W$ の低 $R^2$（0.076）」を第\ref{sec:w-variance-decomp}節で構造分解し、$\mathrm{AR}$--$\mathrm{AP}$ 相殺（$\rho=+0.907$、$-2\mathrm{Cov}=-212.8\%$）・小分母増幅（第1四分位 $R^2=0.035$ vs 第4四分位 $0.346$）・狭い棚卸範囲（全棚卸で $0.170$）で解明して未解決一覧から落とした（18件 $\to$ 17件）。あわせて第\ref{ch:conclusion}章の請求権流通および既知の弱点（A）--（C）を第\ref{ch:extensions}章・第\ref{ch:ext-emp}章の到達点と整合させた \\
 第34段階 & \texttt{v0.29.5} & 残余独立性仮定・時間依存容量の拡張と Q--S の棚卸し & 第\ref{ch:extensions}章に第\ref{sec:ext-indep-cap}節を追加し、内生相関 $\rho(n)$ 下の有限最適規模と社会的過剰集約（命題\ref{prop:pooling-endogenous}）、メニュー自己選択下の認知余剰上界と負荷弾力性比 $\delta^\ast/\bar\mu(F)<1$（命題\ref{prop:menu-selection-breakage}）、時間依存容量の実効上限 $\mathrm{Cap}_{\mathrm{eff}}$ とオフピーク余剰解放（命題\ref{prop:cap-time-varying}）を導出した。これにより基礎体系の独立性仮定 6 組をすべて解除し未解決一覧は 15 件となった。あわせて付録\ref{app:prereg}で取り下げ・対象外の G--I・Q--S を表\ref{tab:prereg-withdrawn}へ整理した \\
-第35段階 & \texttt{v0.29.6} & Lean 4 + Mathlib による理論の機械検証 & 第I部（第2--6章）および第II部（第8--10章）の主要命題・系を Lean 4（\texttt{v4.18.0}）＋ Mathlib で形式証明し、6 モジュール・61 定理（\texttt{sorry} 0 件・標準公理のみ）を \texttt{lean/BizModelFormalism/} へ収録、対応表を付録\ref{app:proofs}（第\ref{sec:lean-verification}節）に追加した。検証で顕在化した系\ref{cor:zero-equity}の $r>0$・$A\geq 0$ 条件も本文へ明記した \\
+第35段階 & \texttt{v0.29.6} & Lean 4 + Mathlib による理論の機械検証 & 第I部（第2--6章）および第II部（第8--10章）の主要命題・系を Lean 4（\texttt{v4.18.0}）＋ Mathlib で形式証明し、6 モジュール・63 定理（\texttt{sorry} 0 件・標準公理のみ）を \texttt{lean/BizModelFormalism/} へ収録、対応表を付録\ref{app:proofs}（第\ref{sec:lean-verification}節）に追加した。検証で顕在化した系\ref{cor:zero-equity}の $r>0$・$A\geq 0$ 条件も本文へ明記した \\
+第36段階 & \texttt{v0.29.7} & AI 事業の演繹章（第\ref{ch:ai}章）と Lean 4 CI 追加 & 第\ref{part:catalog}部に第\ref{ch:ai}章を新設し、AI 事業を三層（基盤モデル・API 従量仕入型 SaaS・成果代行エージェント）へ分解して、非ゼロ推論限界費用下の定額制重尾破綻（命題\ref{prop:ai-flat-rate-collapse}・図\ref{fig:ai-feasibility-map}）、設備投資超過下の最低存続成長率 $g^{\min}$（命題\ref{prop:ai-capex-growth-trap}）、API 仕入型 $\CCC_{\mathrm{AI}}$（命題\ref{prop:ai-wrapper-ccc}）、および検証費用境界と自動オラクル $\mathcal{G}$ の優位（命題\ref{prop:ai-hitl-verification}）を演繹し、7 定理を \texttt{Ch11\_AIBusiness.lean} で機械検証（計 7 モジュール・70 定理）するとともに Lean 4 自動検証 CI を追加した \\
 \end{longtable}
 
 
@@ -1006,11 +1007,23 @@ $0<\theta<\gamma$ の下では狭義単調減少であるから、
 \section{第35段階の Lean 4 による形式検証}
 
 第I部（第2--6章）および第II部（第8--10章）の主要な演繹について、
-Lean 4（\texttt{v4.18.0}）＋ Mathlib 上で 6 モジュール・61 定理を \texttt{sorry} なしで形式証明し、
+Lean 4（\texttt{v4.18.0}）＋ Mathlib 上で 6 モジュール・63 定理を \texttt{sorry} なしで形式証明し、
 全定理が標準公理（\texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound}）のみに依存することを
 \texttt{AxiomCheck.lean} で機械検証した（付録\ref{app:proofs}の第\ref{sec:lean-verification}節）。
 形式化の過程で系\ref{cor:zero-equity}に $r>0$ および $A\geq 0$ の前提を明示する必要があることが確認され、
 本文（日英）へ反映した。
+
+\section{第36段階の AI 事業ユースケース演繹（第\ref{ch:ai}章）と Lean 4 CI}
+
+時事的ユースケースとして AI 事業を取り上げ、第\ref{part:catalog}部に第\ref{ch:ai}章を新設した。
+基盤モデル（層A）・API 従量仕入型 SaaS（層B）・成果代行エージェント（層C）の三層について、
+定額制の重尾破綻閾値 $\alpha>p/(p-c_{\mathrm{inf}})$（命題\ref{prop:ai-flat-rate-collapse}）、
+負の $\CCC$ 下の最低存続成長率 $g^{\min}$ と初期資本下限（命題\ref{prop:ai-capex-growth-trap}）、
+API 仕入型の無資本起動条件 $\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$（命題\ref{prop:ai-wrapper-ccc}）、
+および人手検証境界 $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ と自動オラクル $\mathcal{G}$ の優位
+（命題\ref{prop:ai-hitl-verification}）を演繹し、図\ref{fig:ai-feasibility-map}を付した。
+あわせて 7 定理を \texttt{Ch11\_AIBusiness.lean} で形式証明（合計 7 モジュール・70 定理）し、
+GitHub Actions に Lean 4 自動検証ワークフローを追加した。
 
 \section{構成の変更}
 

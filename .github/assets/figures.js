@@ -81,6 +81,13 @@
       "η = 6% < η*（改善）": "η = 6% < η* (raises g*)",
       "η = η* = g*(0)（不変）": "η = η* = g*(0) (invariant)",
       "η = 24% > η*（悪化）": "η = 24% > η* (lowers g*)",
+      "1/α（裾の重さ）": "1/α (tail heaviness)",
+      "c_inf/p（推論原価率）": "c_inf/p (cost ratio)",
+      "従来 SaaS（c_inf≈0）": "Classic SaaS (c_inf≈0)",
+      "臨界点（α=2, c_inf/p=0.5）": "Threshold (α=2, c_inf/p=0.5)",
+      "定額制（族2-1）成立領域": "Flat-rate (Family 2-1) viable",
+      "従量制（族1）または上限枠（族2-4）必須": "Usage (Family 1) or credit cap (2-4) required",
+      "エージェント型 AI（定額制破綻）": "Agentic AI (flat-rate collapse)",
       "κ<0 前受": "κ<0 advance",
       "κ>0 後払": "κ>0 arrears",
       "頭打ち": "capped",
@@ -975,6 +982,26 @@
     });
   }
 
+  function figAiFeasibilityMap(container) {
+    var W = 500, H = 290, x0 = 64, x1 = 440, y0 = 240, y1 = 32;
+    var svg = svgRoot(W, H);
+    svg.appendChild(el('polygon', { points: x0 + ',' + y0 + ' ' + x1 + ',' + y0 + ' ' + x0 + ',' + y1, fill: 'var(--line)', opacity: .28 }));
+    svg.appendChild(el('polygon', { points: x0 + ',' + y1 + ' ' + x1 + ',' + y1 + ' ' + x1 + ',' + y0, fill: 'var(--line)', opacity: .55 }));
+    svg.appendChild(arrow(x0, y0, x1 + 26, y0));
+    svg.appendChild(arrow(x0, y0, x0, y1 - 18));
+    svg.appendChild(el('line', { x1: x0, y1: y1, x2: x1, y2: y0, class: 'fig-line fig-c-accent' }));
+    svg.appendChild(text(x1 + 20, y0 + 20, T('1/α（裾の重さ）'), 'fig-label', 'end'));
+    svg.appendChild(text(x0 + 6, y1 - 10, T('c_inf/p（推論原価率）'), 'fig-label', 'start'));
+    svg.appendChild(el('circle', { cx: x0 + 38, cy: y0 - 10, r: 3.5, fill: 'var(--fg)' }));
+    svg.appendChild(text(x0 + 46, y0 - 7, T('従来 SaaS（c_inf≈0）'), 'fig-muted', 'start'));
+    svg.appendChild(el('circle', { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, r: 3.5, fill: 'var(--fg)' }));
+    svg.appendChild(text((x0 + x1) / 2 + 8, (y0 + y1) / 2 - 6, T('臨界点（α=2, c_inf/p=0.5）'), 'fig-label', 'start'));
+    svg.appendChild(text(x0 + 95, y0 - 65, T('定額制（族2-1）成立領域'), 'fig-label', 'middle'));
+    svg.appendChild(text(x1 - 95, y1 + 52, T('エージェント型 AI（定額制破綻）'), 'fig-label', 'middle'));
+    svg.appendChild(text(x1 - 95, y1 + 72, T('従量制（族1）または上限枠（族2-4）必須'), 'fig-muted', 'middle'));
+    container.appendChild(svg);
+  }
+
   // ================================================================
   // ディスパッチ
   // ================================================================
@@ -984,7 +1011,8 @@
     'collider': figCollider, 'credit-formation': figCreditFormation, 'deadline': figDeadline,
     'growth-fcf': figGrowthFcf, 'kappa-schedule': figKappaSchedule,
     'phi-quadrant': figPhiQuadrant, 'solo-quadrant': figSoloQuadrant,
-    'ruin-asymmetry': figRuinAsymmetry, 'factoring-threshold': figFactoringThreshold
+    'ruin-asymmetry': figRuinAsymmetry, 'factoring-threshold': figFactoringThreshold,
+    'ai-feasibility-map': figAiFeasibilityMap
   };
 
   document.querySelectorAll('.htmlfig[data-fig]').forEach(function (c) {

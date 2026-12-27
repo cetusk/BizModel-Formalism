@@ -81,3 +81,12 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Part2.prop_beneficiary
 #print axioms BizModelFormalism.Part2.cor_exclusion
 #print axioms BizModelFormalism.Part2.cor_growth_needs_capital
+
+-- Chapter 11 (AI Business Use Case)
+#print axioms BizModelFormalism.Ch11.prop_ai_flat_rate_general
+#print axioms BizModelFormalism.Ch11.prop_ai_pareto_collapse
+#print axioms BizModelFormalism.Ch11.prop_ai_credit_bucket_escape
+#print axioms BizModelFormalism.Ch11.prop_ai_capex_growth_trap
+#print axioms BizModelFormalism.Ch11.prop_ai_initial_capital_bound
+#print axioms BizModelFormalism.Ch11.prop_ai_wrapper_ccc
+#print axioms BizModelFormalism.Ch11.prop_ai_hitl_verification

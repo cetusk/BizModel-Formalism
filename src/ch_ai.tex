@@ -1,0 +1,321 @@
+%============================================================
+\chapter{AI 事業の演繹：成立範囲・初期条件・キャッシュフロー構造}
+\label{ch:ai}
+%============================================================
+
+第\ref{ch:solo}章から第\ref{ch:protocol}章までは、資本・人手の制約、運営者の除去、および情報構造の差し替えによって
+写像 $\Phi$ の実行可能部分空間を切り出した。
+本章では同じ演繹手続きを現代的な計算・推論技術である \textbf{AI（生成モデル・自律エージェント）を用いた事業} に適用し、
+(1) AI 事業はどの範囲で成立するか、
+(2) 成立する場合に生き残るビジネスモデル $\Phi$ はどれか、
+(3) 初期資本条件とキャッシュフロー構造がどう決まるか、
+を第\ref{part:theory}部の基礎体系および第\ref{ch:extensions}章の拡張命題から演繹する。
+
+本章は第\ref{part:catalog}部の他章と同じく演繹であり、実証ではない。
+導出した境界条件はすべて Lean 4（\texttt{Ch11\_AIBusiness.lean}、付録\ref{app:proofs}の第\ref{sec:lean-verification}節）で機械検証済みであり、
+実証検定のための事前登録候補を章末に整理する。
+
+%------------------------------------------------------------
+\section{三層分解：なぜ「AI 事業」を一括りに論じられないか}
+\label{sec:ai-layers}
+%------------------------------------------------------------
+
+「AI を使ったビジネスは成立するか」という問いが噛み合わない最大の理由は、
+本稿の記号（$A,\ I,\ c_{\mathrm{var}},\ \CCC,\ \mathcal{G}$）で見ると性質が正反対の三つの層が
+同一の名称で呼ばれていることにある（表\ref{tab:ai-three-layers}、注\ref{rem:ai-layer-bifurcation}）。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llXXX@{}}
+\toprule
+層 & 代表事業 & 固定資産 $A$・投資 $I$ & 限界費用と検証費用 & 支配的な破綻様式 \\
+\midrule
+層A & 基盤モデル・GPU 基盤 & 極めて大（$A,I/r\gg m+d$） & 非ゼロ推論電力・急速償却 & 設備投資罠（$g<g^{\min}$）と負の $\CCC$ 逆回転（$r<r^{\min}$） \\
+層B & API 従量仕入型 AI SaaS & 極小（$A\approx 0$） & 推論 API 限界費用 $c_{\mathrm{inf}}>0$ & 重尾利用下の定額制破綻と上流前払圧迫 \\
+層C & AI 代行・成果報酬エージェント & 小〜中 & $c_{\mathrm{inf}}+$ 人手検証 $c_{\mathrm{qa}}$ & 検証費用超過（$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$）と長期自律減衰 \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{AI 事業の三層構造とキャッシュフロー・破綻様式の対比。}
+\label{tab:ai-three-layers}
+\end{center}
+
+\begin{remark}[従来ソフトウェア事業との決定的な構造差]
+\label{rem:ai-layer-bifurcation}
+従来の SaaS は限界供給費用がほぼゼロ（$c_{\mathrm{var}}\approx 0$）であり、固定開発費の回収後は
+定額課金（族2-1）と前受決済（$\CCC<0$）が同時に成立した。
+AI 事業では、(i) 推論のたびに厳密に正の限界計算費用 $c_{\mathrm{inf}}>0$ が発生すること、
+(ii) 出力が確率的であり検証費用 $c_{\mathrm{qa}}$（$C_{\mathrm{admin}}$ の一部）を伴うこと、
+(iii) 層A では計算基盤の更新投資 $I$ が営業キャッシュフロー $m+d$ を上回りやすいこと、
+の三点が基礎不等式\eqref{eq:fundamental}と余剰三分解の構造を根本から変える。
+\end{remark}
+
+%------------------------------------------------------------
+\section{層Bの核心：非ゼロ推論限界費用下の定額制破綻}
+\label{sec:ai-flat-collapse}
+%------------------------------------------------------------
+
+層B（API 従量仕入型 AI SaaS・コーディング支援・自律エージェントアプリ）において、
+従来の月額定額制（族2-1）がどこまで成立するかを、第\ref{sec:ext-indep-cap}節の
+メニュー自己選択モデル（命題\ref{prop:menu-selection-breakage}）へ推論限界費用 $c_{\mathrm{inf}}>0$ を導入して導く。
+
+\begin{proposition}[非ゼロ推論限界費用下の定額制成立条件と重尾破綻]
+\label{prop:ai-flat-rate-collapse}
+都度利用の参照単価を $p>0$、利用 1 単位あたりの推論限界費用を $c_{\mathrm{inf}}\in(0,p)$、
+定額会費を $F>0$（損益分岐利用量 $\delta^\ast=F/p>0$）とし、
+定額加入者の条件付き平均利用量を $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ とおく。
+\begin{enumerate}[label=(\arabic*)]
+\item 加入者 1 人あたりの限界利益 $\pi_{\mathrm{flat}}(F)=F-c_{\mathrm{inf}}\,\bar\mu(F)$ が正であるための必要十分条件は
+\begin{equation}
+\frac{\bar\mu(F)}{\delta^\ast} \ <\ \frac{p}{c_{\mathrm{inf}}}
+\label{eq:ai-flat-general}
+\end{equation}
+である。
+\item とくに自律エージェント利用のように利用量分布がパレート重尾（裾指数 $\alpha>1$、
+$\bar\mu(F)=\frac{\alpha}{\alpha-1}\delta^\ast$）に従うとき、
+\begin{equation}
+\pi_{\mathrm{flat}}(F)
+= F\left(1 - \frac{c_{\mathrm{inf}}}{p}\,\frac{\alpha}{\alpha-1}\right)
+\label{eq:ai-pareto-margin}
+\end{equation}
+となり、限界利益の符号は会費水準 $F>0$ に一切依存しない。
+定額制が黒字となるための必要十分条件は
+\begin{equation}
+\frac{c_{\mathrm{inf}}}{p} \ <\ 1 - \frac{1}{\alpha}
+\qquad \Longleftrightarrow \qquad
+\alpha \ >\ \frac{p}{p - c_{\mathrm{inf}}}
+\label{eq:ai-pareto-threshold}
+\end{equation}
+であり、$\alpha\leq p/(p-c_{\mathrm{inf}})$ の領域では\textbf{会費 $F$ をどれだけ引き上げても定額制は赤字のまま}である。
+\item これに対し、利用上限を $\dbar_{\mathrm{cap}} < F/c_{\mathrm{inf}}$ に設定する前払クレジット枠（族2-4）では、
+裾指数 $\alpha$ の値にかかわらず全加入者について $F-c_{\mathrm{inf}}\,\delta > 0$ が保証される。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $F=p\,\delta^\ast$ と $c_{\mathrm{inf}}>0,\ \delta^\ast>0$ より
+$F-c_{\mathrm{inf}}\bar\mu(F)>0 \iff c_{\mathrm{inf}}\bar\mu(F)<p\delta^\ast \iff \bar\mu(F)/\delta^\ast < p/c_{\mathrm{inf}}$ である。
+(2) $\bar\mu(F)=\frac{\alpha}{\alpha-1}(F/p)$ を代入して整理すれば式\eqref{eq:ai-pareto-margin}を得る。
+$F>0$ より正値条件は $(c_{\mathrm{inf}}/p)\cdot\frac{\alpha}{\alpha-1}<1 \iff c_{\mathrm{inf}}/p < (\alpha-1)/\alpha = 1-1/\alpha$ であり、
+$p-c_{\mathrm{inf}}>0$ で整理すれば $\alpha>p/(p-c_{\mathrm{inf}})$ に同値である。
+(3) $\delta\leq\dbar_{\mathrm{cap}}<F/c_{\mathrm{inf}}$ と $c_{\mathrm{inf}}>0$ より
+$c_{\mathrm{inf}}\delta \leq c_{\mathrm{inf}}\dbar_{\mathrm{cap}} < F$ がすべての $\delta$ について成り立つ。
+\end{proof}
+
+式\eqref{eq:ai-pareto-threshold}が画定する成立領域を図\ref{fig:ai-feasibility-map}に示す。
+従来 SaaS（$c_{\mathrm{inf}}/p\approx 0$）は横軸のほぼ全域で定額制が成立するのに対し、
+エージェント型 AI ではヘビーユーザーが数桁多いトークンを消費して裾が重くなるため（$1/\alpha$ が大きい）、
+境界線 $c_{\mathrm{inf}}/p=1-1/\alpha$ を超えて定額制が構造的に破綻する（例\ref{ex:ai-pareto-collapse}）。
+
+\begin{figure}[htbp]
+\centering
+\insertfig{ai-feasibility-map}
+\caption{推論原価率と利用量の裾の重さによる AI 事業の定額制成立領域。境界線より上の領域では会費を引き上げても定額制が黒字化せず、従量制（族1）または前払上限枠（族2-4）への移行を要する。}
+\label{fig:ai-feasibility-map}
+\end{figure}
+
+\begin{example}[推論原価率 50\%・裾指数 $\alpha=2$ における定額制の臨界]
+\label{ex:ai-pareto-collapse}
+従量単価 $p$ に対し推論原価が 50\%（$c_{\mathrm{inf}}/p=0.5$）の AI コーディング支援を考える。
+式\eqref{eq:ai-pareto-threshold}より定額制が成立する臨界裾指数は $\alpha^\star = 1/(1-0.5) = 2$ である。
+自律エージェントによる反復実行で $\alpha=1.8$ となると、加入者の平均利用量は損益分岐点の
+$\alpha/(\alpha-1)=2.25$ 倍に達し、会費を月額 20 ドルから 200 ドルへ 10 倍に値上げしても
+式\eqref{eq:ai-pareto-margin}より限界利益率は常に $1 - 0.5\times 2.25 = -12.5\%$ の赤字にとどまる。
+実務で AI ツールが次々と「月額＋クレジット上限（超過従量）」（族2-4 と族1 の合成）へ移行するのは、
+この境界条件からの必然的な帰結である。
+\end{example}
+
+%------------------------------------------------------------
+\section{層Aの核心：設備投資罠と最低存続成長率 \texorpdfstring{$g^{\min}$}{g\_min}}
+\label{sec:ai-capex-trap}
+%------------------------------------------------------------
+
+次に層A（基盤モデル開発・大規模 GPU 計算基盤）のキャッシュフロー構造を、
+系\ref{cor:gstar}と命題\ref{prop:negative-ccc-run}から演繹する。
+GPU クラスタの世代交代と事前学習投資により、設備投資比率 $I/r$ が営業キャッシュ創出力 $m+d$ を上回る局面
+（$m+d < I/r$）では、$\CCC$ の符号に応じて基本制約の向きが反転する。
+
+\begin{proposition}[設備投資超過下の成長罠と負の $\CCC$ の最低存続成長率]
+\label{prop:ai-capex-growth-trap}
+売上速度 $r>0$ において設備・学習投資比率が営業キャッシュ利益率を上回る（$m+d < I/r$）とする。
+$\FCF = (m+d)r - \CCC\cdot(g\,r) - I$ について次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item $\CCC>0$ のとき、すべての非負成長率 $g\geq 0$ で $\FCF<0$ であり、成長は現金流出を加速させる。
+\item $\CCC<0$（年額前払契約や API クレジット前受）のとき、$\FCF\geq 0$ を保つための必要十分条件は、
+成長率が厳密に正の\textbf{最低存続成長率}
+\begin{equation}
+g \ \geq\ g^{\min} \equiv \frac{I/r - (m+d)}{|\CCC|} \ >\ 0
+\label{eq:ai-gmin}
+\end{equation}
+を上回り続けることである。売上がなお成長していても（$0 < g < g^{\min}$）、
+成長率が $g^{\min}$ を割り込んだ時点で $\FCF$ は負へ転落する。
+\item さらに収益化前の学習期間 $T_{\mathrm{dev}}$（期間中の学習支出速度 $I_{\mathrm{train}}$、固定計算設備 $A_0$）を
+経路制約 $M\geq 0$ の下で通過するには、初期資本が
+\begin{equation}
+E(0) + K_{\mathrm{debt}}(0) \ \geq\ A_0 + I_{\mathrm{train}}\,T_{\mathrm{dev}} + \max\{\CCC\cdot r_0,\,0\}
+\label{eq:ai-init-cap}
+\end{equation}
+を満たすことが必要である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\FCF = r\bigl((m+d-I/r)-\CCC\,g\bigr)$ と書け、$r>0$ かつ $m+d-I/r<0$ である。
+(1) $\CCC>0,\ g\geq 0$ なら $-\CCC g\leq 0$ より括弧内は厳密に負である。
+(2) $\CCC=-|\CCC|<0$ のとき、括弧内が非負であることは
+$|\CCC|\,g \geq I/r-(m+d) \iff g \geq (I/r-(m+d))/|\CCC| = g^{\min}>0$ と同値である。
+(3) 学習期間終了時点の自己資本 $E(0)-I_{\mathrm{train}}T_{\mathrm{dev}}$ に対して
+基本不等式\eqref{eq:fundamental}を評価すれば式\eqref{eq:ai-init-cap}を得る。
+\end{proof}
+
+命題\ref{prop:ai-capex-growth-trap}は、層A の基盤モデル事業が巨大な初期エクイティ $E(0)$ と
+前受契約による負の $\CCC$ を同時に要する理由を示す。
+さらに前受資金を GPU 資産 $A$ へ固定化すると $E+K_{\mathrm{debt}}<A$ の領域へ踏み込むため、
+命題\ref{prop:negative-ccc-run}の規模下限 $r^{\min}$ と式\eqref{eq:ai-gmin}の成長下限 $g^{\min}$ が
+二重の下方リスクとして同時に作動する。
+
+%------------------------------------------------------------
+\section{層Bの初期条件とキャッシュフロー：API 仕入型事業の \texorpdfstring{$\CCC$}{CCC}}
+\label{sec:ai-wrapper}
+%------------------------------------------------------------
+
+対照的に層B（API 従量仕入型 AI SaaS）は固定資産 $A_0\approx 0$、棚卸資産 $\tau_{\mathrm{inv}}=0$ であり、
+キャッシュフロー構造は顧客の決済遅れ $\tau_C$ と上流 LLM API 事業者の決済遅れ $\tau_S$ の差で完全に決まる。
+
+\begin{proposition}[API 従量仕入型 AI 事業の $\CCC$ と無資本起動条件]
+\label{prop:ai-wrapper-ccc}
+棚卸資産ゼロ（$\tau_{\mathrm{inv}}=0$）、粗利率 $m_{\mathrm{gross}}\in(0,1)$
+（API 原価率 $1-m_{\mathrm{gross}}$）、顧客の決済遅れ $\tau_C$、上流 API 供給者の決済遅れ $\tau_S$
+を持つ AI 事業のキャッシュコンバージョンサイクルは、命題\ref{prop:ccc-structure}より
+\begin{equation}
+\CCC_{\mathrm{AI}} = \tau_C - (1 - m_{\mathrm{gross}})\,\tau_S
+\label{eq:ai-wrapper-ccc}
+\end{equation}
+である。
+\begin{enumerate}[label=(\arabic*)]
+\item 系\ref{cor:zero-equity}の無資本起動条件 $\CCC_{\mathrm{AI}}\leq 0$ が成立するための必要十分条件は
+\begin{equation}
+\tau_C \ \leq\ (1 - m_{\mathrm{gross}})\,\tau_S
+\label{eq:ai-bootstrap}
+\end{equation}
+である。
+\item 顧客が後払い（$\tau_C>0$）である一方、上流 API が前払クレジット（$\tau_S<0$）を要求する
+二重圧迫局面では、$\CCC_{\mathrm{AI}} > \tau_C > 0$ となり、売掛サイト単独より厳しい運転資本負担が生じる。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+命題\ref{prop:ccc-structure}に顧客流量比 $r_C/r=+1$、API 仕入流量比 $r_S/r=-(1-m_{\mathrm{gross}})$、
+$\tau_{\mathrm{inv}}=0$ を代入すれば式\eqref{eq:ai-wrapper-ccc}を得る。
+(1) は移項より自明である。
+(2) は $1-m_{\mathrm{gross}}>0$ かつ $\tau_S<0$ より $-(1-m_{\mathrm{gross}})\tau_S>0$ であるため
+$\CCC_{\mathrm{AI}}>\tau_C>0$ が従う。
+\end{proof}
+
+\begin{example}[API 仕入決済条件による起動資本と成長限界の分岐]
+\label{ex:ai-wrapper-squeeze}
+粗利率 $m_{\mathrm{gross}}=60\%$（API 原価率 40\%）、営業キャッシュ利益率 $s=15\%$ の層B AI SaaS を考える。
+\begin{itemize}
+\item \textbf{前受クレジット型＋月末締め API 後払}（$\tau_C=-15$ 日、$\tau_S=+30$ 日）：
+$\CCC_{\mathrm{AI}}=-15-0.4\times 30 = -27$ 日 $<0$。初期資本 $E(0)\approx 0$ で起動でき、成長するほど運転資本が現金を生む。
+\item \textbf{B2B 後払請求＋上流 API 前払クレジット}（$\tau_C=+60$ 日、$\tau_S=-15$ 日）：
+$\CCC_{\mathrm{AI}}=60-0.4\times(-15)=+66$ 日（$0.181$ 年）。
+年商 $r=1$ 億円を支えるだけで $W=1{,}810$ 万円の初期資本を要し、自己金融可能成長率も
+$g^\star = 0.15/0.181 = 83\%/\text{年}$ に制限される。
+\end{itemize}
+\end{example}
+
+%------------------------------------------------------------
+\section{層Cの核心：検証費用 \texorpdfstring{$c_{\mathrm{qa}}$}{c\_qa} と自動オラクル \texorpdfstring{$\mathcal{G}$}{G}}
+\label{sec:ai-hitl}
+%------------------------------------------------------------
+
+最後に、層C（AI による業務代行・成果報酬型エージェント）の成立範囲を、
+費用分割（定義\ref{def:cost}）、無人期間（命題\ref{prop:unmanned-period}）、および
+情報構造への投資条件（命題\ref{prop:G-investment}・系\ref{cor:G-bstar-complement}）から導く。
+
+\begin{proposition}[人手検証の成立境界と自動検証オラクル $\mathcal{G}$ の優位]
+\label{prop:ai-hitl-verification}
+従来人手による単位生産費用を $c_{\mathrm{hum}}>0$、AI の単位推論費用を $c_{\mathrm{inf}}\geq 0$、
+出力のハルシネーションや誤りを検出・修正するための人手検証費用（$C_{\mathrm{admin}}$ の成分）を $c_{\mathrm{qa}}\geq 0$ とする。
+\begin{enumerate}[label=(\arabic*)]
+\item 任意の履行量 $\delta>0$ について、AI 導入が生産余剰 $\phi_{\mathrm{prod}}=p^\ast\delta-C_{\mathrm{prod}}$ を
+厳密に拡大するための必要十分条件は
+\begin{equation}
+c_{\mathrm{inf}} + c_{\mathrm{qa}} \ <\ c_{\mathrm{hum}}
+\label{eq:ai-hitl-boundary}
+\end{equation}
+である。検証費用が人手生産費用に匹敵する領域（$c_{\mathrm{qa}}\geq c_{\mathrm{hum}}$）では、
+推論単価がどれほど低下しても（$c_{\mathrm{inf}}\to 0$）余剰は改善しない。
+\item 命題\ref{prop:G-investment}の線形成果連動契約において、自動検証オラクル（コンパイラ、単体テスト、型検査器等）により
+出力ノイズ分散を $\sigma_0^2>0$ から $\sigma_1^2=0$ へ圧縮できるとき、
+最適成果連動強度は $b^\star(0)=1$ へ到達し、総余剰増分は
+\begin{equation}
+S(0) - S(\sigma_0^2) = \frac{\gamma\,\sigma_0^2}{2\,(1+\gamma\,\sigma_0^2\,k)} \ >\ 0
+\label{eq:ai-oracle-gain}
+\end{equation}
+となる。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $p^\ast\delta-(c_{\mathrm{inf}}+c_{\mathrm{qa}})\delta > p^\ast\delta-c_{\mathrm{hum}}\delta$ の両辺を
+$\delta>0$ で整理すれば式\eqref{eq:ai-hitl-boundary}を得る。$c_{\mathrm{qa}}\geq c_{\mathrm{hum}}$ かつ $c_{\mathrm{inf}}\geq 0$ なら
+逆不等号が常に成り立つ。
+(2) は $b^\star(0)=1/(1+\gamma\cdot 0\cdot k)=1$ および命題\ref{prop:G-investment}の式\eqref{eq:G-discrete}に
+$\sigma_1^2=0$ を代入すれば式\eqref{eq:ai-oracle-gain}を得る。
+\end{proof}
+
+\begin{remark}[なぜソフトウェア開発が AI 事業の最前線になるか]
+\label{rem:ai-oracle-coding}
+命題\ref{prop:ai-hitl-verification}と命題\ref{prop:unmanned-period}（自律実行の成功確率 $e^{-\lambda_{\mathrm{step}} H}$）は、
+AI エージェント事業が早期に成立する領域を明確に特徴づける。
+プログラミングや形式検証のように、出力の正誤をほぼゼロ費用で自動判定できる
+検証可能オラクル $\mathcal{G}$（コンパイラ・自動テスト・型検査器）が存在する領域では、
+$c_{\mathrm{qa}}\ll c_{\mathrm{hum}}$ かつ $\sigma_1^2\approx 0$ が同時に満たされ、
+生産余剰の拡大と高い成果連動 $b^\star\to 1$ が両立する。
+逆に法務・経営助言・対人判断のように、出力の妥当性確認に専門家による再検算を要する領域では
+$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モデル単価の低下だけでは事業が成立しない。
+\end{remark}
+
+%------------------------------------------------------------
+\section{総合：成立する AI ビジネスモデル \texorpdfstring{$\Phi$}{Phi} の設計指針}
+\label{sec:ai-design-summary}
+%------------------------------------------------------------
+
+以上の演繹を第\ref{ch:catalog}章の七族二八類型へ写像すると、
+AI 事業において持続的に生き残る $\Phi$ は表\ref{tab:ai-phi-survivors}のとおり絞り込まれる。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\toprule
+類型 & 適用層 & 成立条件 & 破綻する条件 \\
+\midrule
+族2-4（前払クレジット枠）＋族1（超過従量） & 層B（主戦場） & $\dbar_{\mathrm{cap}}<F/c_{\mathrm{inf}}$、$\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$ & 上限を外した純定額化（$\alpha\leq p/(p-c_{\mathrm{inf}})$） \\
+族1（純従量・トークン課金） & 層A・層B & $p>c_{\mathrm{inf}}$、B2B 与信なら $r\leq r^{\max}$ & 上流前払と下流後払の二重圧迫（$\CCC_{\mathrm{AI}}\gg 0$） \\
+族5（成果連動）＋自動 $\mathcal{G}$ & 層C（検証可能領域） & $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ かつ低費用オラクル $\mathcal{G}$ & 人手検算が必須（$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$） \\
+族2-1（無制限純定額） & 層B の一部のみ & 軽尾利用（$\alpha>p/(p-c_{\mathrm{inf}})$）かつ低原価率 & エージェント型重尾利用 \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{AI 事業において成立する $\Phi$ の類型と境界条件。}
+\label{tab:ai-phi-survivors}
+\end{center}
+
+結論として、\textbf{「AI 事業は成立するか」に対する本稿の演繹的回答は条件付きの肯定}である。
+無資本〜小資本で堅牢に成立するのは、
+(a) \textbf{層B の「前払クレジット枠（族2-4）＋超過従量（族1）」}により重尾赤字を遮断しつつ $\CCC_{\mathrm{AI}}\leq 0$ を保つ設計（例\ref{ex:ai-wrapper-squeeze}の前者）、および
+(b) \textbf{層C の「低費用自動検証オラクル $\mathcal{G}$ を持つ領域」}（注意\ref{rem:ai-oracle-coding}のコード生成・定型テスト・自動データ処理等）である。
+一方、層A の基盤モデル競争は巨大な初期資本（式\eqref{eq:ai-init-cap}）と最低存続成長率 $g^{\min}$（式\eqref{eq:ai-gmin}）を同時に要求する高リスク資本集約領域であり、
+純定額制（族2-1）のまま自律エージェントへ移行する層B 事業は式\eqref{eq:ai-pareto-threshold}により構造的に赤字化する。
+
+%------------------------------------------------------------
+\section{本章の限界と今後の事前登録課題}
+\label{sec:ai-limits}
+%------------------------------------------------------------
+
+本章は第\ref{part:catalog}部の他章と同じく純粋な演繹であり、実証データによる検定は行っていない。
+とくに(1) 推論単価 $c_{\mathrm{inf}}$ の時間低下（ムーア則・モデル蒸留）と需要拡大（ジェボンズの逆説）の動学、
+(2) 大規模モデル間の寡占競争と切替費用 $C_{\mathrm{sw}}$、および
+(3) 実際の AI SaaS 企業における利用量裾指数 $\alpha$ と粗利率の個社分布は本稿の観測範囲外にある。
+今後、AI 専業上場企業の決算パネルおよび公開料金表の経年記録が蓄積された段階で、
+「(A) エージェント機能導入後の無制限プラン廃止・クレジット枠移行率」および
+「(B) 自動検証器を持つ領域（開発・QA）と持たない領域（法務・助言）での成果報酬型契約比率の差」
+を事前登録含意として検定することが課題となる。

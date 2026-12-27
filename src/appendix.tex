@@ -330,10 +330,10 @@ $\kappa<0$ は消費されず、履行によって解消される。
 \section{Lean 4 による形式検証}
 \label{sec:lean-verification}
 
-第\ref{part:theory}部（第2--6章）および第\ref{part:catalog}部（第8--10章）の主要な演繹命題・系について、
+第\ref{part:theory}部（第2--6章）および第\ref{part:catalog}部（第8--11章）の主要な演繹命題・系について、
 定理証明支援系 Lean 4（\texttt{v4.18.0}）および Mathlib を用いた機械検証を実施し、
 証明コード一式をリポジトリの \texttt{lean/BizModelFormalism/} に収録した（表\ref{tab:lean-verification}）。
-全 6 モジュール・61 定理について \texttt{sorry} を一切含まず、
+全 7 モジュール・70 定理について \texttt{sorry} を一切含まず、
 \texttt{AxiomCheck.lean} による \texttt{\#print axioms} 監査で
 Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）のみに依存することを確認済みである。
 
@@ -346,10 +346,11 @@ Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.
 \texttt{Ch03\_CreditCash} & 第3章 & 反対称性・集計相殺・加法性・$\bar\kappa_i=r_i\tau_i$・現金恒等式・$\kappa_K$ 除外 & 8 \\
 \texttt{Ch04\_GrowthLimits} & 第4章 & 経路制約・黒字倒産・$\CCC$ 構造・基本不等式・$r^{\max}$・尖頭・$\FCF$・$g^\star$・$\Tins$・限界代替率 & 14 \\
 \texttt{Ch05\_SurplusRisk} & 第5章 & 集約分散低減と極限・会員制容量・割引組替・三分解・減衰と半減期・現金中立性・累積上限 & 8 \\
-\texttt{Ch06\_Extensions} & 第6章 & 破産指数・バッファ・$r^{\min}$・一般化 $\FCF$・移行の谷・$\eta^\star$・二面均衡と $m$--$\CCC$・$C_{\mathrm{admin}}$・$\mathcal{G}$ 補完性・内生 $\rho(n)$・自己選択負荷弾力性・$\mathrm{Cap}_{\mathrm{eff}}$ & 20 \\
+\texttt{Ch06\_Extensions} & 第6章 & 破産指数・バッファ・$r^{\min}$・一般化 $\FCF$・移行の谷・$\eta^\star$・二面均衡と $m$--$\CCC$・$C_{\mathrm{admin}}$・$\mathcal{G}$ 補完性・内生 $\rho(n)$・自己選択負荷弾力性・$\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
 \texttt{Part2\_Subspaces} & 第8--10章 & $\CCC^\dagger$・一人事業配分・無人期間 $1/\lambda$・粒度・同時性・受益者同定不能・無資産排除・前受資本要件 & 8 \\
+\texttt{Ch11\_AIBusiness} & 第11章 & 非ゼロ推論費用下の定額制重尾破綻・設備投資罠 $g^{\min}$・API 仕入型 $\CCC_{\mathrm{AI}}$・人手検証境界と自動オラクル $\mathcal{G}$ & 7 \\
 \midrule
-合計 & 第2--10章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 61 \\
+合計 & 第2--11章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 70 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Lean 4 + Mathlib による形式検証の対象モジュールと検証済み定理数。}

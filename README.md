@@ -4,7 +4,7 @@
 
 🌐 **日本語** ・ [English](README.en.md)
 
-> **v0.29.6**（2026年12月28日）— **本稿は建設中です。**
+> **v0.29.7**（2026年12月28日）— **本稿は建設中です。**
 > 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 > 引用される場合は版を明記してください。
 
@@ -12,18 +12,18 @@
 信用ポジション κ、自己金融可能成長率 g*、余剰の三分解を導く。
 
 📖 **[HTML で読む](https://cetusk.github.io/BizModel-Formalism/book/book.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（241ページ）
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（249ページ）
 
 English edition（全訳）:
 [HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html) ・
-[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（283 pages）
+[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（292 pages）
 
 ## 構成
 
 | | |
 |---|---|
 | 第I部 | 理論 — 定義、命題、証明 |
-| 第II部 | 写像の空間 — 28類型、制約下の部分空間、無人化、手続きによる決済 |
+| 第II部 | 写像の空間 — 28類型、制約下の部分空間、無人化、手続きによる決済、AI 事業の演繹 |
 | 第III部 | 方法論 — 調査設計、選択バイアス、検証障害の分類 |
 | 第IV部 | 実証 — 理論量の測定対応、族2・族5、法人企業統計、手数料、手続き記録、拡張命題検定（E1–E5） |
 | 第V部 | 総括 — 到達点と未解決問題 |
@@ -53,9 +53,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex   # 日本語 PDF
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # 英語 PDF
 ./build-figures.sh                                            # 図を SVG 化
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.6 ja              # 目次サイドバー
+python3 inject-sidebar.py ../docs/book v0.29.7 ja              # 目次サイドバー
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.6 en
+python3 inject-sidebar.py ../docs/book-en v0.29.7 en
 ```
 
 必要なもの: TeX Live（luatexja, unicode-math）、Noto CJK、Latin Modern、
@@ -90,7 +90,7 @@ python3 scripts/check.py       # 整合性の検査（内容変更のたびに�
 
 ## 形式検証（Lean 4）
 
-第I部（第2–6章）および第II部（第8–10章）の主要命題・系（6モジュール・61定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`）。
+第I部（第2–6章）および第II部（第8–11章）の主要命題・系（7モジュール・68定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
 
 ```bash
 cd lean
@@ -123,7 +123,7 @@ python3 gstar4.py     # g* の算出
 | 第二桁 | 構成の変更、命題の追加・撤回、新たな実証 |
 | 第三桁 | 誤記の修正、体裁の調整、参照の整合 |
 
-現在は v0.29.6（付録Eの第35段階）。
+現在は v0.29.7（付録Eの第36段階）。
 
 ## ライセンス
 
@@ -131,7 +131,7 @@ python3 gstar4.py     # g* の算出
 
 ## 形式検証（Lean 4）
 
-第I部（第2–6章）および第II部（第8–10章）の主要命題・系（6モジュール・61定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`）。
+第I部（第2–6章）および第II部（第8–11章）の主要命題・系（7モジュール・68定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
 
 ```bash
 cd lean

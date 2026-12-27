@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Axes: x = 1/alpha in [0, 1] (tail heaviness, scaled to [0, 6]), y = c_inf / p in [0, 1] (cost ratio, scaled to [0, 4.2])
+  \draw[->] (0,0) -- (6.6,0) node[right,font=\small] {$1/\alpha$（裾の重さ）};
+  \draw[->] (0,0) -- (0,4.5) node[above,font=\small] {$c_{\mathrm{inf}}/p$（推論原価率）};
+
+  % Viable flat-rate triangle: y < 4*(1 - x/6)  (i.e. c_inf/p < 1 - 1/alpha)
+  \fill[gray!14] (0,0) -- (6,0) -- (0,4) -- cycle;
+  % Collapse region: above diagonal
+  \fill[gray!28] (0,4) -- (6,4) -- (6,0) -- cycle;
+
+  % Boundary line: c_inf/p = 1 - 1/alpha
+  \draw[very thick] (0,4) -- (6,0);
+
+  % Ticks
+  \foreach \x/\lbl in {0/0, 1.5/0.25, 3/0.50, 4.5/0.75, 6/1.0} {
+    \draw (\x,0) -- (\x,-0.1) node[below,font=\scriptsize] {\lbl};
+  }
+  \foreach \y/\lbl in {1/0.25, 2/0.50, 3/0.75, 4/1.00} {
+    \draw (0,\y) -- (-0.1,\y) node[left,font=\scriptsize] {\lbl};
+  }
+
+  % Reference markers
+  \fill (0.6,0.2) circle (2.2pt);
+  \node[font=\scriptsize,anchor=west] at (0.72,0.25) {従来 SaaS（$c_{\mathrm{inf}}\approx 0$）};
+
+  \fill (3.0,2.0) circle (2.2pt);
+  \node[font=\scriptsize,anchor=north east] at (2.92,1.92) {臨界点（$\alpha=2,\ c_{\mathrm{inf}}/p=0.5$）};
+
+  \fill (4.2,2.3) circle (2.2pt);
+  \node[font=\scriptsize,anchor=west,align=left] at (4.32,2.30) {エージェント型 AI\\（定額制破綻領域）};
+
+  % Region labels
+  \node[font=\scriptsize,align=center] at (1.45,1.15) {定額制（族2-1）\\成立領域};
+  \node[font=\scriptsize,align=center] at (3.85,3.45) {従量制（族1）または\\上限枠（族2-4）必須};
+
+  % Boundary equation label
+  \node[font=\scriptsize,rotate=-33.7,fill=white,inner sep=1.5pt] at (1.55,2.97) {$c_{\mathrm{inf}}/p = 1 - 1/\alpha$};
+\end{tikzpicture}
