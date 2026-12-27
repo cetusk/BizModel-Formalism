@@ -193,6 +193,58 @@ $\CCC<0$ は前受けであり、系\ref{cor:growth-needs-capital}によれば $
 平均としての $1/\lambda$ はこの二峰性を覆い隠す。
 \end{remark}
 
+\subsection{未想定状態への応答の成分分解}
+\label{sec:lambda-decomp}
+
+表\ref{tab:lambda-measured}の 1,718 件の全数フレーム（総稼働 $4{,}822.25$ プロトコル年、停止 143 件）を
+DefiLlama の公開攻撃データベース（\texttt{api.llama.fi/hacks}、ローカル記録 \texttt{data/raw/phi/llama\_hacks.json}）と
+プロトコル識別子・名称で突合すると、開示選択バイアスを伴うソース読解を経ずに、
+同一母集団フレーム上で攻撃・障害事象と非攻撃停止の成分分解が可能となる（表\ref{tab:lambda-decomp}）。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+成分 & 事象数 & 攻撃内比率 & $\lambda$（/年） & 合算下界比 \\
+\midrule
+コード・実装脆弱性（論理・会計・権限・再入・入力） & 150 & 53.0\% & 0.0311 & 37.1\% \\
+人間・運用・インフラ境界（鍵漏洩・UI・統治・社会工学） & 71 & 25.1\% & 0.0147 & 17.6\% \\
+外部依存・情報構造 $\mathcal{G}$（オラクル操作・クロスチェーン） & 57 & 20.1\% & 0.0118 & 14.1\% \\
+不正退出・市場操作等（Rugpull 等） & 5 & 1.8\% & 0.0010 & 1.2\% \\
+\midrule
+攻撃事象小計（$\lambda_{\mathrm{hack}}$、対象 219 プロトコル） & 283 & 100.0\% & 0.0587 & 70.0\% \\
+非攻撃の経済撤退・需要消滅（$\lambda_{\mathrm{stop,econ}}$、143 停止中 121 件） & 121 & --- & 0.0251 & 30.0\% \\
+\midrule
+排反合算下界（$\lambda_{\mathrm{hack}}+\lambda_{\mathrm{stop,econ}}$） & 404 & --- & \textbf{0.0838} & 100.0\% \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{1,718 プロトコル全数フレーム（4,822.25 プロトコル年）上の $\lambda_{\mathrm{novel}}$ 成分分解。}
+\label{tab:lambda-decomp}
+\end{center}
+
+この分解から三つの観察事実が得られる。
+第一に、同一母集団上で攻撃事象（283 件）と攻撃記録のない停止（121 件）は互いに排反であるため、
+ハック起因停止（22 件、全停止の 15.4\%）の二重計上を除いて直接合算でき、
+\[
+\lambda_{\mathrm{novel}} \;\geq\; \lambda_{\mathrm{hack}} + \lambda_{\mathrm{stop,econ}} \;=\; 0.0838\,/\text{年}
+\quad \Longrightarrow \quad
+\frac{1}{\lambda_{\mathrm{novel}}} \;\leq\; 11.9\text{ 年}
+\]
+を得る。改修率単独による従来の「20.6 年以下」という上限（注\ref{rem:lambda-upper}）は、同一母集団フレーム上で\textbf{11.9 年以下}へ大幅に精密化された。
+第二に、攻撃 283 事象のうち 25.1\%（71 件）が秘密鍵漏洩・フロントエンド・ガバナンス等の
+\textbf{人間・運用境界}に由来し、20.1\%（57 件）がオラクル・ブリッジ等の\textbf{外部依存}に由来する。
+決済手続きをオンチェーンで無人化しても、人間との接点と外部情報構造 $\mathcal{G}$ が攻撃面の約半数（45.2\%）を占め続ける。
+第三に、攻撃を受けた 219 プロトコルのうち停止に至ったのは 22 件（10.0\%）にすぎず、非被害群の停止率（121/1,499 = 8.1\%）と大差ない。
+被害プロトコルの 90.0\% は人手による緊急介入・改修・資金補填で延命しており、
+停止率 $\lambda_{\mathrm{stop}}$ 単独では未想定状態の到来を大幅に過小評価する（注\ref{rem:lambda-decomp-limit}）。
+
+\begin{remark}[成分分解の残余課題]
+\label{rem:lambda-decomp-limit}
+表\ref{tab:lambda-decomp}は攻撃データベースに記録された事象と非攻撃停止の分解であり、
+攻撃を伴わない通常改修（機能追加・依存先変更への追随・制度対応等、$\lambda_{\mathrm{fix}}$ の非攻撃成分）は含んでいない。
+後者の内訳を読むには依然として検証済みソースコードの差分読解（開示選択バイアス）を要するため、
+$0.0838/\text{年}$ は引き続き $\lambda_{\mathrm{novel}}$ の厳密な下界である。
+\end{remark}
+
 \subsection{手続きの継続期間}
 第\ref{ch:platformfee}章は無人継続期間の直接測定を「母集団フレームを欠く」として断念した。
 第\ref{sec:protocol-frame}節のとおり、区分「内」ではこの断念の理由が消える。

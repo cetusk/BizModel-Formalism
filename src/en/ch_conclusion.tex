@@ -47,7 +47,8 @@ Endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$ & optimal lag $-c'_{\mathrm{ad
 Endogenous correlation and excessive pooling & finite optimum $n_{\mathrm{priv}}^\star$ under $\rho(n)$ and $n_{\mathrm{soc}}^\star < n_{\mathrm{priv}}^\star$ & derived (Proposition~\ref{prop:pooling-endogenous}) \\
 Self-selection and capacity load & cognitive surplus bound $p(\hat\mu-\mu)$ and load elasticity ratio $\delta^\ast/\bar\mu(F)<1$ & derived (Proposition~\ref{prop:menu-selection-breakage}) \\
 Time-varying effective capacity & $\mathrm{Cap}_{\mathrm{eff}}=\min_k(\mathrm{Cap}_k/q_k)$ and off-peak slack $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ & derived (Proposition~\ref{prop:cap-time-varying}) \\
-Feasibility of AI businesses & heavy-tail flat-rate threshold $\alpha>p/(p-c_{\mathrm{inf}})$, Layer~A floor $g^{\min}$, Layer~B $\CCC_{\mathrm{AI}}$, Layer~C oracle & derived and Lean-verified (Chapter~\ref{ch:ai}) \\
+Feasibility of AI businesses & heavy-tail flat-rate threshold $\alpha>p/(p-c_{\mathrm{inf}})$, Layer~A floor $g^{\min}$, Layer~B $\CCC_{\mathrm{AI}}$, Layer~C oracle, Jevons dynamics & derived and Lean-verified (Chapter~\ref{ch:ai}) \\
+Three modern use cases & BNPL default/securitization bounds, data-centre leverage/PPA buffer compression, creator zero-MC reversal and antisymmetric $\kappa$ & derived and Lean-verified (Chapter~\ref{ch:modern-cases}) \\
 \end{longtable}
 
 \subsection{Judged empirically}
@@ -93,7 +94,7 @@ Critical factoring rate (E4) & distribution of $g^\star(0)$ and small-firm disad
 $\mathcal{G}$--$b^\star$ complementarity (E5) & positive link between tracking rate and refund strength & \textbf{supported}; $\rho=+0.0889$ ($p=0.0180$), binary $p=0.0098$ (Section~\ref{sec:ext-emp-e5}) \\
 AI tariff design (E6) & Layer~B cap convergence and Layer~C oracle outcome billing & \textbf{supported}; Layer~B $18/18$ ($p=3.8\times 10^{-6}$), Layer~C $6/6$ vs.\ $0/6$ ($p=0.0022$, Section~\ref{sec:ext-emp-e6}) \\
 \midrule
-Unmanned duration & the level of $1/\lambda_{\rm novel}$ & at most 20.6 years (Remark~\ref{rem:lambda-upper}) \\
+Unmanned duration & level and decomposition of $1/\lambda_{\rm novel}$ & at most 11.9 years (283 attacks + 121 economic exits decomposed, Section~\ref{sec:lambda-decomp}) \\
 Duration of procedures & measured on the full population & 8.3\% ceased, median 1.62 years (Section~\ref{sec:protocol-byproducts}) \\
 \end{longtable}
 
@@ -308,15 +309,17 @@ identified.
 
 \begin{enumerate}[label=(\arabic*),start=14]
 \item \textbf{Decomposing $\lambda_{\rm novel}$ into components.}
-Section~\ref{sec:protocol-byproducts} measured the response rates: 0.048 a year for
-modification and 0.030 for cessation, so the $1/\lambda_{\rm novel}$ of
-Proposition~\ref{prop:unmanned-period} is at most 20.6 years.
+Section~\ref{sec:protocol-byproducts} measured response rates (0.048/yr for modification,
+0.030/yr for cessation), and Section~\ref{sec:lambda-decomp} matched the full 1{,}718-protocol
+frame against the public hacks database to decompose 283 attack events
+($\lambda_{\mathrm{hack}}=0.0587/\text{yr}$: 53.0\% code flaws, 25.1\% human/ops boundary,
+20.1\% external oracle/bridge dependence, 1.8\% rugpull/other) and 121 non-hack economic exits
+($\lambda_{\mathrm{stop,econ}}=0.0251/\text{yr}$), tightening the single-frame upper bound to
+$1/\lambda_{\mathrm{novel}}\leq 11.9$ years.
 
-\textbf{What remains is the decomposition into components.} What was measured is the total of
-responses, without separating whether they originate in vulnerabilities, dependencies,
-institutions or demand. Separating them requires reading the content of each modification,
-which is possible only where verified sources exist, so the sample is biased (selection into
-disclosure).
+\textbf{What remains is the breakdown of non-attack routine upgrades inside $\lambda_{\mathrm{fix}}$.}
+Separating feature upgrades, dependency patches, and regulatory changes still requires reading
+verified source diffs, inducing selection into disclosure (Remark~\ref{rem:lambda-decomp-limit}).
 
 \item \textbf{Correcting the scope of inventory.}
 Chapter~\ref{part:industry} uses only ``finished goods and merchandise'' and omits
@@ -347,7 +350,7 @@ what effort will not advance.
 \toprule
  & Item & Category & Feasibility & Consequence \\
 \midrule
-1 & (14) components of $\lambda_{\rm novel}$ (only the breakdown remains) & disclosure & low & medium \\
+1 & (14) components of $\lambda_{\rm novel}$ (attacks/exits done; routine upgrades remain) & disclosure & low & medium \\
 2 & (3) $H$ and $\beta$ under R2 & (ii)+(iv) & medium & medium \\
 3 & (8) $\kappa$ of sole proprietors & choice in aggregation & medium & large \\
 4 & (10) per-party $\kappa_i$ & impossibility of aggregation & low & large \\

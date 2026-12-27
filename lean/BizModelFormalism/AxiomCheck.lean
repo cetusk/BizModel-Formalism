@@ -93,3 +93,12 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch11.prop_ai_jevons_deriv
 #print axioms BizModelFormalism.Ch11.prop_ai_jevons_regime_split
 #print axioms BizModelFormalism.Ch11.prop_ai_dynamic_cap_invariant
+
+-- Chapter 12: Contemporary Business Models (BNPL, Data Centers, Creator Economy)
+#print axioms BizModelFormalism.Ch12.prop_bnpl_unit_margin
+#print axioms BizModelFormalism.Ch12.prop_bnpl_ccc_securitization
+#print axioms BizModelFormalism.Ch12.prop_dc_infra_growth_ceiling
+#print axioms BizModelFormalism.Ch12.prop_dc_leverage_expansion
+#print axioms BizModelFormalism.Ch12.prop_dc_ppa_variance_reduction
+#print axioms BizModelFormalism.Ch12.prop_creator_zero_mc_reversal
+#print axioms BizModelFormalism.Ch12.prop_creator_platform_asymmetry

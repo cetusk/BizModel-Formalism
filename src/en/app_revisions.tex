@@ -66,6 +66,7 @@ Stage 34 & \texttt{v0.29.5} & extensions for remaining independence pairs and $\
 Stage 35 & \texttt{v0.29.6} & formal verification of the theory in Lean 4 + Mathlib & formalized and machine-checked the principal propositions and corollaries of Part~I (Chapters~2--6) and Part~II (Chapters~8--10) in Lean~4 (\texttt{v4.18.0}) + Mathlib (6 modules, 63 theorems, 0 \texttt{sorry}, standard axioms only) under \texttt{lean/BizModelFormalism/}, adding Section~\ref{sec:lean-verification} to Appendix~\ref{app:proofs} and stating $r>0, A\geq 0$ explicitly in Corollary~\ref{cor:zero-equity} \\
 Stage 36 & \texttt{v0.29.7} & AI business deduction (Chapter~\ref{ch:ai}) and Lean 4 CI & added Chapter~\ref{ch:ai} to Part~\ref{part:catalog}, decomposing AI businesses into three layers (foundation/compute, API-wrapper SaaS, outcome/agentic services) and deducing heavy-tail flat-rate collapse (Proposition~\ref{prop:ai-flat-rate-collapse}, Figure~\ref{fig:ai-feasibility-map}), capex survival growth floor $g^{\min}$ (Proposition~\ref{prop:ai-capex-growth-trap}), API-wrapper $\CCC_{\mathrm{AI}}$ (Proposition~\ref{prop:ai-wrapper-ccc}), and HITL verification boundary / automated oracle advantage (Proposition~\ref{prop:ai-hitl-verification}); machine-checked all 7 theorems in \texttt{Ch11\_AIBusiness.lean} (7 modules, 70 theorems total) and added a Lean~4 GitHub Actions workflow \\
 Stage 37 & \texttt{v0.29.8} & AI Jevons dynamics and pre-registered test E6 & added Section~\ref{sec:ai-dynamics} to Chapter~\ref{ch:ai}, deriving the dynamic tug-of-war between falling inference cost $c_{\mathrm{inf}}(t)$ and Jevons tail thickening $\alpha(t)$ together with tail-invariant dynamic credit buckets (Proposition~\ref{prop:ai-jevons-dynamics}), verified 3 additional Lean~4 theorems (73 total), and tested pre-registered Implication~E6 on public tariffs of 30 commercial AI services (Section~\ref{sec:ext-emp-e6}: Layer~B cap/usage $18/18$, Layer~C oracle $6/6$ vs.\ expert $0/6$, supported); fixed \texttt{make4ht} section-heading math expansion \\
+Stage 38 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ decomposition and three modern use cases (Chapter~\ref{ch:modern-cases}) & added Section~\ref{sec:lambda-decomp} to Chapter~\ref{ch:protocol-emp}, matching the full 1{,}718-protocol frame with DefiLlama Hacks to decompose 283 attacks (53.0\% code flaws, 25.1\% human/ops boundary, 20.1\% external dependencies) and 121 non-hack economic exits, tightening $1/\lambda_{\mathrm{novel}}$ from $\leq 20.6$ to $\leq 11.9$ years; added Chapter~\ref{ch:modern-cases} (BNPL, data centres, creator economy) and machine-checked 7 theorems in \texttt{Ch12\_ModernCases.lean} (8 modules, 80 theorems total) \\
 \end{longtable}
 
 
@@ -1082,6 +1083,21 @@ commercial AI services (\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv},
 Section~\ref{sec:ext-emp-e6}), supporting both Layer~B convergence to caps/usage
 ($18/18$, $p=3.8\times 10^{-6}$) and Layer~C outcome-billing divergence by automated
 verification oracles ($6/6$ vs.\ $0/6$, two-sided Fisher $p=0.0022$).
+
+\section{Component decomposition of unforeseen-state responses and three modern use cases at stage 38}
+
+Addressing open problem~(14), Section~\ref{sec:lambda-decomp} matched the full 1{,}718-protocol
+frame (4{,}822.25 protocol-years) against DefiLlama's public hacks database, decomposing 283
+attack events ($\lambda_{\mathrm{hack}}=0.0587/\text{yr}$) into code flaws (53.0\%), human/ops
+boundary failures (25.1\%), external oracle/bridge dependencies (20.1\%), and rugpulls/other
+(1.8\%), and combining them with 121 mutually exclusive non-hack economic exits
+($\lambda_{\mathrm{stop,econ}}=0.0251/\text{yr}$) to tighten the unmanned-duration upper bound
+to $1/\lambda_{\mathrm{novel}}\leq 11.9$ years. In addition, Chapter~\ref{ch:modern-cases} was
+added to Part~\ref{part:catalog} to deduce BNPL (Proposition~\ref{prop:bnpl-viability}),
+data centres and renewable energy (Proposition~\ref{prop:dc-ppa-conversion}), and the creator
+economy (Proposition~\ref{prop:creator-bifurcation}) from the same axiomatic system, with
+seven additional Lean~4 theorems verified in \texttt{Ch12\_ModernCases.lean} (8 modules, 80
+theorems total).
 
 \section{Changes of structure}
 

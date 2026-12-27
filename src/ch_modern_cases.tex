@@ -1,0 +1,218 @@
+%============================================================
+\chapter{現代的ビジネスモデルの演繹：BNPL・データセンター・クリエイター経済}
+\label{ch:modern-cases}
+%============================================================
+
+前章（第\ref{ch:ai}章）では、本稿の枠組みを AI 事業へ適用し、非ゼロ推論限界費用 $c_{\mathrm{inf}}>0$、
+設備投資超過、および検証費用 $c_{\mathrm{qa}}$ から成立範囲を導いた。
+本章では同一の公理系（$\Phi$、$\kappa$、$\CCC$、$g^\star$、債権譲渡作用素 $\mathcal{T}_{\alpha,\eta}$、
+破産指数 $\theta$）を、資金構造・資産強度・限界費用の点で対照的な三つの現代的ユースケース——
+\textbf{BNPL（後払い決済）}、\textbf{データセンター・再生可能エネルギー}、および
+\textbf{クリエイター経済}——へ適用し、それぞれの成立条件と破綻境界を演繹する。
+本章の主要命題はすべて Lean 4（\texttt{Ch12\_ModernCases.lean}）で機械検証済みである。
+
+%------------------------------------------------------------
+\section{BNPL・後払い決済：信用ポジションの肩代わりとデフォルト上限}
+\label{sec:modern-bnpl}
+%------------------------------------------------------------
+
+BNPL（Buy Now, Pay Later）事業者は、加盟店 $S$ に対して購入代金を即時（または短期のサイト $\tau_S\geq 0$ で）立て替え、
+消費者 $C$ から分割後払い（平均回収期間 $\tau_C>0$）で回収する代わりに、
+加盟店から手数料率 $f_{\mathrm{mdr}}\in(0,1)$ を受け取る。
+本稿の枠組みで見れば、BNPL とは\textbf{加盟店が負うはずだった正の信用ポジション $\kappa_C>0$ を、
+第三者 $R$ が丸ごと肩代わりする債権譲渡作用素 $\mathcal{T}$ の制度化}（第\ref{sec:ext-transfer}節）である。
+
+\begin{proposition}[BNPL の単体成立境界・金利感応度・証券化必須条件]
+\label{prop:bnpl-viability}
+加盟店手数料率を $f_{\mathrm{mdr}}\in(0,1)$、消費者デフォルト損失率を $q\in(0,1)$、
+審査・回収管理費率（$C_{\mathrm{admin}}/r$）を $c_{\mathrm{ops}}\geq 0$、資金調達金利を $r_{\mathrm{fund}}>0$、
+平均回収サイトを $\tau_C>0$、加盟店への支払サイトを $\tau_S\in[0,\tau_C]$ とする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{単位経済のデフォルト上限}：純マージン
+$m_{\mathrm{bnpl}} := f_{\mathrm{mdr}} - q - c_{\mathrm{ops}} - r_{\mathrm{fund}}\,\tau_C$
+が正となる必要十分条件は
+\begin{equation}
+q \ <\ q^{\max}(r_{\mathrm{fund}}) \ :=\ f_{\mathrm{mdr}} - c_{\mathrm{ops}} - r_{\mathrm{fund}}\,\tau_C
+\label{eq:bnpl-qmax}
+\end{equation}
+である。調達金利が $r_0$ から $r_1>r_0$ へ上昇すると、許容デフォルト上限は
+$q^{\max}(r_1)-q^{\max}(r_0)=-(r_1-r_0)\tau_C<0$ だけ線形に圧縮される。
+\item \textbf{構造的正の $\CCC$ と証券化による成長拡大}：
+取引総額ベースの回転期間は $\CCC_{\mathrm{bnpl}}=\tau_C-(1-f_{\mathrm{mdr}})\tau_S>0$ であり、
+自己資本のみによる成長限界は $g^\star(0)=m_{\mathrm{bnpl}}/\CCC_{\mathrm{bnpl}}$ に縛られる。
+売掛債権の割合 $\alpha\in(0,1)$ を年率コスト $\eta$ で証券化・倉庫融資へ流動化したときの成長限界
+$g^\star(\alpha)=(m_{\mathrm{bnpl}}-\eta\alpha\CCC_{\mathrm{bnpl}})/((1-\alpha)\CCC_{\mathrm{bnpl}})$
+が $g^\star(0)$ を厳密に上回る必要十分条件は、命題\ref{prop:factoring-threshold}より
+\begin{equation}
+\eta \ <\ g^\star(0) \;=\; \frac{m_{\mathrm{bnpl}}}{\CCC_{\mathrm{bnpl}}}
+\label{eq:bnpl-securitization}
+\end{equation}
+である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $m_{\mathrm{bnpl}}>0$ の移項と $q^{\max}(r_1)-q^{\max}(r_0)=-(r_1-r_0)\tau_C$ から直ちに従う。
+(2) は $\tau_S\leq\tau_C$ かつ $0<f_{\mathrm{mdr}}<1$ より $(1-f_{\mathrm{mdr}})\tau_S\leq(1-f_{\mathrm{mdr}})\tau_C<\tau_C$、
+よって $\CCC_{\mathrm{bnpl}}>0$。$g^\star(\alpha)>g^\star(0)$ の両辺を正の分母で払って整理すれば式\eqref{eq:bnpl-securitization}を得る。
+\end{proof}
+
+\begin{example}[無利子分割 BNPL の金利ショックと成長天井]
+\label{ex:bnpl-rate-shock}
+$f_{\mathrm{mdr}}=4.5\%$、$c_{\mathrm{ops}}=1.5\%$、平均回収 $\tau_C=0.125$ 年（45 日）、$\tau_S=0$ とする。
+低金利期（$r_{\mathrm{fund}}=1\%$）の許容デフォルト上限は $q^{\max}=2.875\%$ だが、
+金利が $r_{\mathrm{fund}}=6\%$ へ上昇すると $q^{\max}=2.25\%$ へ圧縮される。
+仮に実デフォルト率 $q=1.5\%$ で純マージン $m_{\mathrm{bnpl}}=0.75\%$ しか残らないとき、
+自己資本のみの成長天井は $g^\star(0)=0.0075/0.125=6.0\%/\text{年}$ にすぎず、
+調達コスト $\eta=6\%$ の倉庫融資では式\eqref{eq:bnpl-securitization}を満たせず（成長すればするほど自己資本を毀損する）。
+BNPL が高金利下で無利子短期分割から有利子長期ローン（$f_{\mathrm{mdr}}$ に加えて消費者金利を徴収する形）へ
+変質する理由は、式\eqref{eq:bnpl-qmax}・\eqref{eq:bnpl-securitization}から必然的に導かれる。
+\end{example}
+
+%------------------------------------------------------------
+\section{データセンター・再生可能エネルギー：超固定資産と長期契約による変換}
+\label{sec:modern-dc}
+%------------------------------------------------------------
+
+AI 向けデータセンターや再生可能エネルギー発電所は、第\ref{ch:ai}章の層A と同じく
+莫大な固定資産 $A$ を先に建設し、長期にわたって容量を切り売りする設備集約インフラである。
+固定資産対売上高倍率 $k_A := A/r$ が数年分に達する（$k_A\gg |\CCC|$）領域では、
+第\ref{sec:growth}章の運転資本制約に代わって固定資産拡張制約が支配的になる。
+
+\begin{proposition}[設備集約インフラの拡張上限・レバレッジ条件・長期 PPA の分散圧縮]
+\label{prop:dc-ppa-conversion}
+営業キャッシュマージンを $s:=m+d>0$、固定資産倍率を $k_A:=A/r>0$ とし、
+成長率 $g$ に伴う設備投資が $I=k_A g r$ で生じるとする（$k_A+\CCC>0$）。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{無借金自己金融拡張上限}：$\FCF = s r - \CCC\cdot g r - k_A g r \geq 0$ は
+\begin{equation}
+g \ \leq\ g^\star_{\mathrm{infra}} \ :=\ \frac{s}{k_A + \CCC}
+\label{eq:dc-gstar-infra}
+\end{equation}
+と同値である。$\CCC>0$ のとき $g^\star_{\mathrm{infra}} < s/\CCC$ であり、
+$k_A\gg \CCC$ では運転資本改善の寄与が $k_A$ に埋没する。
+\item \textbf{プロジェクトファイナンスの正レバレッジ条件}：
+固定資産の割合 $\lambda_L\in(0,1)$ を金利 $r_K$ の借入（LTV $\lambda_L$）で賄うとき、
+必要自己資本倍率は $(1-\lambda_L)k_A+\CCC>0$ へ縮小し、利払後の拡張上限は
+$g^\star_{\mathrm{lev}}=(s - r_K\lambda_L k_A)/((1-\lambda_L)k_A+\CCC)$ となる。
+借入導入が拡張上限を厳密に押し上げる（$g^\star_{\mathrm{lev}} > g^\star_{\mathrm{infra}}$）必要十分条件は
+\begin{equation}
+r_K \ <\ g^\star_{\mathrm{infra}} \;=\; \frac{s}{k_A + \CCC}
+\label{eq:dc-leverage-cond}
+\end{equation}
+（プロジェクトのキャッシュ利回りが借入金利を上回ること）である。
+\item \textbf{長期 PPA による破産指数の引き上げと必要バッファ縮小}：
+命題\ref{prop:ruin-prob}の破産指数 $\theta(\sigma)=2\mu_M/(\CCC^2\sigma^2)$（$\mu_M>0,\ \CCC\neq 0$）において、
+スポット販売（族1：ボラティリティ $\sigma_{\mathrm{spot}}$）から
+長期固定価格・Take-or-Pay の電力購入契約・容量予約契約（PPA／族2-3・族3：ボラティリティ $0<\sigma_{\mathrm{ppa}}<\sigma_{\mathrm{spot}}$）へ
+$\Phi$ を変換すると、破産指数は厳密に増大し（$\theta(\sigma_{\mathrm{ppa}})>\theta(\sigma_{\mathrm{spot}})$）、
+同一の破産確率 $\epsilon\in(0,1)$ を満たす最小現金バッファ $M_{\min}(\epsilon)$ は比率
+\begin{equation}
+\frac{M_{\min}(\sigma_{\mathrm{ppa}})}{M_{\min}(\sigma_{\mathrm{spot}})} \;=\; \left(\frac{\sigma_{\mathrm{ppa}}}{\sigma_{\mathrm{spot}}}\right)^2 \ <\ 1
+\label{eq:dc-ppa-buffer}
+\end{equation}
+へ二乗で縮小する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $\FCF = r(s-(k_A+\CCC)g)\geq 0$ を $r>0$ と $k_A+\CCC>0$ で整理すれば式\eqref{eq:dc-gstar-infra}を得る。
+(2) は $s/(k_A+\CCC) < (s-r_K\lambda_L k_A)/((1-\lambda_L)k_A+\CCC)$ の分母を払うと
+$\lambda_L k_A r_K (k_A+\CCC) < \lambda_L k_A s$ となり、$\lambda_L k_A>0$ で割れば式\eqref{eq:dc-leverage-cond}を得る。
+(3) は $\sigma_{\mathrm{ppa}}^2<\sigma_{\mathrm{spot}}^2$ より $\theta(\sigma_{\mathrm{ppa}})>\theta(\sigma_{\mathrm{spot}})$ であり、
+$M_{\min}(\sigma)=\ln(1/\epsilon)/\theta(\sigma)$ の比を取れば共通因子 $\ln(1/\epsilon)\cdot\CCC^2/(2\mu_M)$ が約分され式\eqref{eq:dc-ppa-buffer}を得る。
+\end{proof}
+
+\begin{remark}[インフラ事業で $\Phi$ の設計が資金調達を決める機構]
+\label{rem:dc-ppa-mechanism}
+データセンターや再生可能エネルギーが「建設前にハイパースケーラーや電力会社との 10--15 年長期 PPA を締結する」のは、
+単なる売上の先取りではない。命題\ref{prop:dc-ppa-conversion}(3)のとおり、$\Phi$ をスポット従量（族1）から
+長期固定容量予約（族2-3/族3）へ変換することで収益分散 $\sigma^2$ を圧縮し、同一リスク水準で許容される
+プロジェクトファイナンスの LTV $\lambda_L$ を引き上げ（かつ調達金利 $r_K$ を式\eqref{eq:dc-leverage-cond}の下側へ押し下げ）て
+初めて巨額の固定資産 $k_A$ を建設可能にする構造的仕掛けである。
+\end{remark}
+
+%------------------------------------------------------------
+\section{クリエイター経済：限界費用ゼロの重尾反転とプラットフォーム非対称}
+\label{sec:modern-creator}
+%------------------------------------------------------------
+
+最後に、動画配信・ニュースレター・ファンクラブ等のクリエイター経済を分析する。
+デジタルコンテンツは制作費 $F_{\mathrm{prod}}$ が固定である一方、追加ファン一人への配信限界費用はほぼゼロ（$c\approx 0$）である。
+これにより、第\ref{ch:ai}章の層B（AI SaaS）と\textbf{数学的に真逆の符号}が現れる。
+
+\begin{proposition}[限界費用ゼロ下の重尾反転とプラットフォーム留保の非対称性]
+\label{prop:creator-bifurcation}
+クリエイターの追加配信限界費用を $c=0$、プラットフォーム手数料率を $f_{\mathrm{pf}}\in(0,1)$、
+顧客からの即時回収（$\tau_C=0$）とプラットフォームによるクリエイターへの支払留保期間を $\tau_{\mathrm{pf}}>0$、
+クリエイターの固定生活・制作流出を $c_{\mathrm{liv}}>0$ とする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{AI 層B との符号反転}：$c=0$ の下では、任意の料金水準 $F>0$ および任意の利用量平均 $\bar\mu\geq 0$ に対し
+寄与粗利 $F - c\bar\mu = F > 0$ が恒等的に正であり、パレート重尾（熱狂的ファンによる集中視聴・投げ銭）は
+AI 層B のように赤字を引き起こさず（命題\ref{prop:ai-flat-rate-collapse}の完全な反転）、そのまま生産余剰となる。
+\item \textbf{プラットフォームとの反対称な信用ポジション}：
+プラットフォームの回転期間は負の $\CCC_{\mathrm{pf}}=-(1-f_{\mathrm{pf}})\tau_{\mathrm{pf}}<0$（無資本フロート）となる一方、
+売上速度 $r>0$ のクリエイターは同額反対称の正の信用ポジション
+$\kappa_{\mathrm{cr}}=+(1-f_{\mathrm{pf}})r\tau_{\mathrm{pf}}>0$（$\kappa_{\mathrm{pf}}+\kappa_{\mathrm{cr}}=0$）を負担する
+（命題\ref{prop:kappa-antisym}の直接的具現化）。
+\item \textbf{手数料率に対する存続売上の凸加速}：
+クリエイターが固定流出 $c_{\mathrm{liv}}$ を賄うための最低存続売上は
+\begin{equation}
+r^{\min}_{\mathrm{cr}}(f_{\mathrm{pf}}) \;=\; \frac{c_{\mathrm{liv}}}{1 - f_{\mathrm{pf}}}
+\label{eq:creator-rmin}
+\end{equation}
+であり、$f_{\mathrm{pf}}$ に関する微分は $dr^{\min}_{\mathrm{cr}}/df_{\mathrm{pf}} = c_{\mathrm{liv}}/(1-f_{\mathrm{pf}})^2 > 0$
+と厳密に正かつ凸に増加する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $c=0$ の代入から自明。(2) は $1-f_{\mathrm{pf}}>0$ と $\tau_{\mathrm{pf}}>0$ より $\CCC_{\mathrm{pf}}<0$、
+$\kappa_{\mathrm{pf}}=\CCC_{\mathrm{pf}}\cdot r$ と $\kappa_{\mathrm{cr}}=(1-f_{\mathrm{pf}})r\tau_{\mathrm{pf}}>0$ の和が $0$。
+(3) は $(1-f_{\mathrm{pf}})r\geq c_{\mathrm{liv}}$ の整理と $c_{\mathrm{liv}}(1-f)^{-1}$ の微分から直ちに従う。
+\end{proof}
+
+\begin{remark}[スーパーファン課金とプラットフォームの交渉余剰 $\phi_{\mathrm{barg}}$]
+\label{rem:creator-bargaining}
+命題\ref{prop:creator-bifurcation}(3)より、プラットフォーム手数料が 10\% から 30\% へ上がると
+最低存続売上は $1.11\,c_{\mathrm{liv}}$ から $1.43\,c_{\mathrm{liv}}$ へ、50\% では $2.00\,c_{\mathrm{liv}}$ へ急拡大する。
+第\ref{sec:surplus}章の余剰三分解で見れば、配信の決済代行コスト（$C_{\mathrm{admin}}$）を上回る手数料部分は
+集客・発見アルゴリズムへの依存を通じたプラットフォーム側の交渉余剰 $\phi_{\mathrm{barg}}$ であり、
+クリエイターが自立後に独自ドメインの会員制（族2-1：低手数料）へ移住する動学は、
+$\phi_{\mathrm{barg}}$ の奪還と式\eqref{eq:creator-rmin}の存続閾値引き下げとして統一的に記述される。
+\end{remark}
+
+%------------------------------------------------------------
+\section{四つの現代的ユースケースの統一比較}
+\label{sec:modern-synthesis}
+%------------------------------------------------------------
+
+第\ref{ch:ai}章（AI 事業）および本章（BNPL・データセンター・クリエイター経済）の四つの現代的ユースケースを、
+本稿の同一の座標軸で並べると表\ref{tab:modern-comparison}のとおり鮮やかな対照が浮かび上がる。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lllllX@{}}
+\toprule
+領域 & 支配的制約 & 構造的 $\CCC$ & 重尾の符号 & 初期資本 & 生き残る $\Phi$ \\
+\midrule
+AI（層A：基盤） & $I/r > m+d$ & 負でも罠 & 計算負荷増 & 巨大 & 族1（API）＋前受枠（$g\geq g^{\min}$ 必須） \\
+AI（層B：SaaS） & $c_{\mathrm{inf}}>0$ & 設計次第 & \textbf{負（赤字）} & 小〜零 & 族2-4（動的クレジット枠）＋族1（超過） \\
+AI（層C：代行） & $c_{\mathrm{qa}}$・$\mathcal{G}$ & 中立 & 自動検証要 & 小 & 族5（自動オラクル領域のみ） \\
+BNPL & $q<q^{\max}$・$\CCC>0$ & 構造的正 & 延滞集中 & 証券化必須 & 債権譲渡 $\mathcal{T}$（$\eta<g^\star(0)$）＋金利付分割 \\
+データセンター & $k_A = A/r \gg \CCC$ & 希釈される & 電力尖頭 & 巨大・LTV & 族2-3/族3（長期 PPA）＋プロファイ \\
+クリエイター & $c_{\mathrm{liv}}$・$f_{\mathrm{pf}}$ & 個人は正 & \textbf{正（収益）} & 零〜極小 & 族2-1（無制限定額）＋高価格帯・投げ銭 \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{同一の枠組み（$\Phi, \kappa, \CCC, g^\star, \mathcal{G}$）から演繹された四つの現代的ユースケースの比較。}
+\label{tab:modern-comparison}
+\end{center}
+
+表\ref{tab:modern-comparison}が示すとおり、外観がまったく異なる現代的ビジネスであっても、
+「限界費用がゼロか正か」「固定資産倍率 $k_A$ と $\CCC$ のどちらが支配的か」「信用ポジション $\kappa$ を誰が負うか」
+「検証オラクル $\mathcal{G}$ が低費用で存在するか」という四つの構造量によって、
+成立する $\Phi$ の類型と必要初期条件が一意に絞り込まれる
+（金利上昇による BNPL の変質は例\ref{ex:bnpl-rate-shock}、長期 PPA による資金調達解放は注\ref{rem:dc-ppa-mechanism}、
+クリエイターの独立移住動学は注\ref{rem:creator-bargaining}を参照）。
+なお本章の三ユースケースは第\ref{part:catalog}部の他章と同じく純粋な演繹であり、
+実証的検定（BNPL 上場企業の金利局面別デフォルト・証券化スプレッド、データセンター REIT の PPA 比率と LTV、
+クリエイタープラットフォームの留保日数と離脱率）は今後の事前登録課題として残る。

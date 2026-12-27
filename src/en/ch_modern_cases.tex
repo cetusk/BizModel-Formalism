@@ -1,0 +1,238 @@
+%============================================================
+\chapter[Deduction of Contemporary Business Models]{Deduction of Contemporary Business Models: BNPL, Data Centres, and the Creator Economy}
+\label{ch:modern-cases}
+%============================================================
+
+Chapter~\ref{ch:ai} applied our framework to AI businesses, deriving feasible regions from
+positive inference marginal cost $c_{\mathrm{inf}}>0$, excess capex, and verification cost
+$c_{\mathrm{qa}}$. This chapter applies the exact same axiomatic system ($\Phi$, $\kappa$,
+$\CCC$, $g^\star$, claim-transfer operator $\mathcal{T}_{\alpha,\eta}$, and ruin exponent
+$\theta$) to three contrasting contemporary business regimes---\textbf{Buy Now, Pay Later
+(BNPL)}, \textbf{data centres and renewable energy infrastructure}, and \textbf{the creator
+economy}---to deduce their viability boundaries and surviving business models $\Phi$. Every
+proposition below is machine-checked in Lean~4 (\texttt{Ch12\_ModernCases.lean}).
+
+%------------------------------------------------------------
+\section{BNPL and deferred payment: credit substitution and default ceilings}
+\label{sec:modern-bnpl}
+%------------------------------------------------------------
+
+A BNPL provider pays merchant $S$ immediately (or on a short payout lag $\tau_S\geq 0$),
+collects from consumer $C$ in instalments over an average collection lag $\tau_C>0$, and
+earns a merchant discount rate $f_{\mathrm{mdr}}\in(0,1)$. In our formalism, BNPL is the
+institutionalization of the claim-transfer operator $\mathcal{T}$
+(Section~\ref{sec:ext-transfer}), whereby a third party $R$ absorbs the positive credit
+position $\kappa_C>0$ that the merchant would otherwise carry.
+
+\begin{proposition}[BNPL unit-margin default ceiling, rate drag, and securitization threshold]
+\label{prop:bnpl-viability}
+Let $f_{\mathrm{mdr}}\in(0,1)$ be the merchant discount rate, $q\in(0,1)$ the consumer
+default loss rate, $c_{\mathrm{ops}}\geq 0$ the underwriting and collection cost ratio
+($C_{\mathrm{admin}}/r$), $r_{\mathrm{fund}}>0$ the funding interest rate, $\tau_C>0$ the
+average consumer collection lag, and $\tau_S\in[0,\tau_C]$ the merchant payout lag.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Unit-economics default ceiling}: Net margin
+$m_{\mathrm{bnpl}} := f_{\mathrm{mdr}} - q - c_{\mathrm{ops}} - r_{\mathrm{fund}}\,\tau_C$
+is strictly positive if and only if
+\begin{equation}
+q \ <\ q^{\max}(r_{\mathrm{fund}}) \ :=\ f_{\mathrm{mdr}} - c_{\mathrm{ops}} - r_{\mathrm{fund}}\,\tau_C .
+\label{eq:bnpl-qmax}
+\end{equation}
+When the funding rate rises from $r_0$ to $r_1>r_0$, the tolerable default ceiling is
+compressed linearly by $q^{\max}(r_1)-q^{\max}(r_0)=-(r_1-r_0)\tau_C<0$.
+\item \textbf{Structurally positive $\CCC$ and securitization necessity}:
+On a GMV basis, $\CCC_{\mathrm{bnpl}}=\tau_C-(1-f_{\mathrm{mdr}})\tau_S>0$, capping
+equity-only growth at $g^\star(0)=m_{\mathrm{bnpl}}/\CCC_{\mathrm{bnpl}}$. Securitizing
+or warehousing a fraction $\alpha\in(0,1)$ of receivables at annualized funding cost $\eta$
+strictly raises the self-financeable growth ceiling
+$g^\star(\alpha)=(m_{\mathrm{bnpl}}-\eta\alpha\CCC_{\mathrm{bnpl}})/((1-\alpha)\CCC_{\mathrm{bnpl}})$
+above $g^\star(0)$ if and only if (by Proposition~\ref{prop:factoring-threshold})
+\begin{equation}
+\eta \ <\ g^\star(0) \;=\; \frac{m_{\mathrm{bnpl}}}{\CCC_{\mathrm{bnpl}}} .
+\label{eq:bnpl-securitization}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows directly from rearranging $m_{\mathrm{bnpl}}>0$ and taking the difference
+$q^{\max}(r_1)-q^{\max}(r_0)=-(r_1-r_0)\tau_C$. For~(2), $\tau_S\leq\tau_C$ and
+$0<f_{\mathrm{mdr}}<1$ imply $(1-f_{\mathrm{mdr}})\tau_S\leq(1-f_{\mathrm{mdr}})\tau_C<\tau_C$,
+hence $\CCC_{\mathrm{bnpl}}>0$. Clearing the positive denominators in
+$g^\star(\alpha)>g^\star(0)$ yields~\eqref{eq:bnpl-securitization}.
+\end{proof}
+
+\begin{example}[Interest-rate shock and growth ceiling in zero-interest BNPL]
+\label{ex:bnpl-rate-shock}
+Take $f_{\mathrm{mdr}}=4.5\%$, $c_{\mathrm{ops}}=1.5\%$, average collection $\tau_C=0.125$ yr
+(45 days), and $\tau_S=0$. At low rates ($r_{\mathrm{fund}}=1\%$), the default ceiling is
+$q^{\max}=2.875\%$; when funding rates rise to $r_{\mathrm{fund}}=6\%$, it shrinks to
+$q^{\max}=2.25\%$. If realized defaults are $q=1.5\%$, net margin falls to
+$m_{\mathrm{bnpl}}=0.75\%$, capping equity-only growth at $g^\star(0)=0.0075/0.125=6.0\%/\text{yr}$,
+so warehouse financing at $\eta=6\%$ fails~\eqref{eq:bnpl-securitization} and destroys equity
+on expansion. Equations~\eqref{eq:bnpl-qmax}--\eqref{eq:bnpl-securitization} thus explain
+why BNPL providers pivot from zero-interest short instalments toward interest-bearing
+longer loans under higher policy rates.
+\end{example}
+
+%------------------------------------------------------------
+\section{Data centres and renewable energy: fixed-asset dominance and long-term PPAs}
+\label{sec:modern-dc}
+%------------------------------------------------------------
+
+AI data centres and utility-scale renewable plants share with Layer~A of Chapter~\ref{ch:ai}
+the requirement to build massive fixed assets $A$ upfront and sell rigid physical capacity
+over long horizons. When the fixed-asset-to-revenue multiple $k_A := A/r$ spans several
+years ($k_A\gg |\CCC|$), fixed-asset expansion replaces working capital as the binding
+growth bottleneck.
+
+\begin{proposition}[Infrastructure growth ceiling, project-finance leverage, and PPA variance compression]
+\label{prop:dc-ppa-conversion}
+Let $s:=m+d>0$ be the operating cash margin and $k_A:=A/r>0$ the fixed-asset multiple,
+with incremental capex $I=k_A g r$ at growth rate $g$ and $k_A+\CCC>0$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Unlevered self-financeable growth ceiling}: $\FCF = s r - \CCC\cdot g r - k_A g r \geq 0$
+holds if and only if
+\begin{equation}
+g \ \leq\ g^\star_{\mathrm{infra}} \ :=\ \frac{s}{k_A + \CCC} .
+\label{eq:dc-gstar-infra}
+\end{equation}
+Whenever $\CCC>0$, $g^\star_{\mathrm{infra}} < s/\CCC$; for $k_A\gg \CCC$, working-capital
+optimization is swamped by fixed-asset intensity.
+\item \textbf{Project-finance leverage expansion condition}:
+Financing a fraction $\lambda_L\in(0,1)$ of fixed assets with project debt at interest rate
+$r_K$ lowers equity required per unit of growth to $(1-\lambda_L)k_A+\CCC>0$ while absorbing
+interest $r_K\lambda_L k_A$ per unit of sales, giving leveraged ceiling
+$g^\star_{\mathrm{lev}}=(s - r_K\lambda_L k_A)/((1-\lambda_L)k_A+\CCC)$. Leverage strictly
+raises the growth ceiling ($g^\star_{\mathrm{lev}} > g^\star_{\mathrm{infra}}$) if and only if
+\begin{equation}
+r_K \ <\ g^\star_{\mathrm{infra}} \;=\; \frac{s}{k_A + \CCC}
+\label{eq:dc-leverage-cond}
+\end{equation}
+(project cash yield exceeds the debt interest rate).
+\item \textbf{Ruin-exponent gain and buffer compression under long-term PPAs}:
+In Proposition~\ref{prop:ruin-prob}, the ruin exponent is $\theta(\sigma)=2\mu_M/(\CCC^2\sigma^2)$
+($\mu_M>0,\ \CCC\neq 0$). Converting $\Phi$ from spot sales (family~1, volatility
+$\sigma_{\mathrm{spot}}$) to a long-term fixed-price take-or-pay power purchase or capacity
+contract (PPA, family~2-3/family~3, volatility $0<\sigma_{\mathrm{ppa}}<\sigma_{\mathrm{spot}}$)
+strictly raises the ruin exponent ($\theta(\sigma_{\mathrm{ppa}})>\theta(\sigma_{\mathrm{spot}})$)
+and shrinks the minimum cash buffer $M_{\min}(\epsilon)$ required for ruin probability
+$\epsilon\in(0,1)$ quadratically by
+\begin{equation}
+\frac{M_{\min}(\sigma_{\mathrm{ppa}})}{M_{\min}(\sigma_{\mathrm{spot}})} \;=\; \left(\frac{\sigma_{\mathrm{ppa}}}{\sigma_{\mathrm{spot}}}\right)^2 \ <\ 1 .
+\label{eq:dc-ppa-buffer}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) rearranges $\FCF=r(s-(k_A+\CCC)g)\geq 0$ using $r>0$ and $k_A+\CCC>0$.
+For~(2), clearing denominators in $s/(k_A+\CCC)<(s-r_K\lambda_L k_A)/((1-\lambda_L)k_A+\CCC)$
+gives $\lambda_L k_A r_K(k_A+\CCC)<\lambda_L k_A s$, and dividing by $\lambda_L k_A>0$
+yields~\eqref{eq:dc-leverage-cond}. For~(3), $\sigma_{\mathrm{ppa}}^2<\sigma_{\mathrm{spot}}^2$
+implies $\theta(\sigma_{\mathrm{ppa}})>\theta(\sigma_{\mathrm{spot}})$, and taking the ratio
+of $M_{\min}(\sigma)=\ln(1/\epsilon)/\theta(\sigma)$ cancels $\ln(1/\epsilon)\CCC^2/(2\mu_M)$
+to give~\eqref{eq:dc-ppa-buffer}.
+\end{proof}
+
+\begin{remark}[How $\Phi$ design unlocks infrastructure financing]
+\label{rem:dc-ppa-mechanism}
+Signing 10--15 year PPAs or hyperscaler capacity leases before breaking ground is not merely
+advance sales. By Proposition~\ref{prop:dc-ppa-conversion}(3), converting $\Phi$ from spot
+usage (family~1) into fixed long-term capacity reservations (family~2-3/family~3) compresses
+cash-flow variance $\sigma^2$, raising the bankable project-finance LTV $\lambda_L$ and
+pushing debt cost $r_K$ below the threshold~\eqref{eq:dc-leverage-cond} so that massive
+fixed assets $k_A$ become financeable.
+\end{remark}
+
+%------------------------------------------------------------
+\section{The creator economy: zero marginal cost and platform antisymmetry}
+\label{sec:modern-creator}
+%------------------------------------------------------------
+
+Finally, consider digital creators (video channels, newsletters, fan memberships). While
+content creation incurs a fixed cost $F_{\mathrm{prod}}$, marginal delivery cost per
+additional subscriber is effectively zero ($c\approx 0$). This flips the sign of heavy-tailed
+demand relative to Layer~B AI SaaS in Chapter~\ref{ch:ai}.
+
+\begin{proposition}[Heavy-tail sign reversal under zero marginal cost and platform float antisymmetry]
+\label{prop:creator-bifurcation}
+Suppose marginal delivery cost is $c=0$, the platform charges take rate $f_{\mathrm{pf}}\in(0,1)$,
+fans pay upfront ($\tau_C=0$) while the platform retains payouts for $\tau_{\mathrm{pf}}>0$,
+and the creator faces fixed living and production outflow $c_{\mathrm{liv}}>0$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Sign reversal relative to Layer~B AI}: When $c=0$, contribution margin
+$F-c\bar\mu=F>0$ is strictly positive for every fee $F>0$ and every usage mean $\bar\mu\geq 0$.
+Pareto-heavy fan engagement (superfans, tips, top tiers) never triggers flat-rate collapse
+(reversing Proposition~\ref{prop:ai-flat-rate-collapse}) and converts directly into
+production surplus.
+\item \textbf{Antisymmetric platform credit position}: The platform enjoys a negative cash
+conversion cycle $\CCC_{\mathrm{pf}}=-(1-f_{\mathrm{pf}})\tau_{\mathrm{pf}}<0$ (zero-capital
+float), while a creator with sales rate $r>0$ bears the equal-and-opposite positive credit
+position $\kappa_{\mathrm{cr}}=+(1-f_{\mathrm{pf}})r\tau_{\mathrm{pf}}>0$
+($\kappa_{\mathrm{pf}}+\kappa_{\mathrm{cr}}=0$, an immediate instance of
+Proposition~\ref{prop:kappa-antisym}).
+\item \textbf{Convex survival-revenue acceleration in take rate}: The minimum gross revenue
+needed to cover $c_{\mathrm{liv}}$ is
+\begin{equation}
+r^{\min}_{\mathrm{cr}}(f_{\mathrm{pf}}) \;=\; \frac{c_{\mathrm{liv}}}{1 - f_{\mathrm{pf}}} ,
+\label{eq:creator-rmin}
+\end{equation}
+whose derivative $dr^{\min}_{\mathrm{cr}}/df_{\mathrm{pf}}=c_{\mathrm{liv}}/(1-f_{\mathrm{pf}})^2>0$
+is strictly positive and convex in $f_{\mathrm{pf}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is immediate on setting $c=0$. For~(2), $1-f_{\mathrm{pf}}>0$ and $\tau_{\mathrm{pf}}>0$
+give $\CCC_{\mathrm{pf}}<0$ and $\kappa_{\mathrm{pf}}+\kappa_{\mathrm{cr}}=0$. Part~(3)
+follows from solving $(1-f_{\mathrm{pf}})r\geq c_{\mathrm{liv}}$ and differentiating
+$c_{\mathrm{liv}}(1-f)^{-1}$.
+\end{proof}
+
+\begin{remark}[Superfan monetization and platform bargaining surplus $\phi_{\mathrm{barg}}$]
+\label{rem:creator-bargaining}
+By~\eqref{eq:creator-rmin}, raising the platform take rate from 10\% to 30\% pushes a
+creator's survival revenue from $1.11\,c_{\mathrm{liv}}$ to $1.43\,c_{\mathrm{liv}}$, and
+a 50\% take rate doubles it to $2.00\,c_{\mathrm{liv}}$. Under the three-way surplus
+decomposition (Chapter~\ref{sec:surplus}), any take rate above payment-processing
+administration cost $C_{\mathrm{admin}}$ represents platform bargaining surplus
+$\phi_{\mathrm{barg}}$ extracted via discovery bottlenecks. The familiar migration of
+established creators to low-fee direct memberships (family~2-1) is thus unified as
+reclaiming $\phi_{\mathrm{barg}}$ and lowering the survival threshold~\eqref{eq:creator-rmin}.
+\end{remark}
+
+%------------------------------------------------------------
+\section{Unified comparison of the four contemporary use cases}
+\label{sec:modern-synthesis}
+%------------------------------------------------------------
+
+Placing Chapter~\ref{ch:ai} (AI businesses) alongside the three regimes of this chapter on
+the same structural coordinates yields Table~\ref{tab:modern-comparison}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lllllX@{}}
+\toprule
+Domain & Binding constraint & Structural $\CCC$ & Heavy-tail sign & Startup capital & Surviving $\Phi$ \\
+\midrule
+AI (Layer~A: foundation) & $I/r > m+d$ & Trap even if $<0$ & Compute surge & Massive & Family~1 (API) + prepay ($g\geq g^{\min}$ required) \\
+AI (Layer~B: SaaS) & $c_{\mathrm{inf}}>0$ & Design choice & \textbf{Negative (loss)} & Small--zero & Family~2-4 (dynamic credit cap) + family~1 \\
+AI (Layer~C: agents) & $c_{\mathrm{qa}}$, $\mathcal{G}$ & Neutral & Needs oracle & Small & Family~5 (automated-oracle domains only) \\
+BNPL & $q<q^{\max}$, $\CCC>0$ & Positive & Default clusters & Securitization & Transfer $\mathcal{T}$ ($\eta<g^\star(0)$) + interest loans \\
+Data centres / energy & $k_A = A/r \gg \CCC$ & Diluted by $k_A$ & Power peaks & Massive / LTV & Family~2-3/3 (long-term PPA) + project debt \\
+Creator economy & $c_{\mathrm{liv}}$, $f_{\mathrm{pf}}$ & Positive (creator) & \textbf{Positive (gain)} & Zero--minimal & Family~2-1 (unlimited flat) + superfan tiers \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Unified comparison of four contemporary business regimes deduced from the same framework ($\Phi, \kappa, \CCC, g^\star, \mathcal{G}$).}
+\label{tab:modern-comparison}
+\end{center}
+
+As Table~\ref{tab:modern-comparison} shows, outwardly disparate modern businesses are
+sharply partitioned by four structural quantities: whether marginal delivery cost is zero
+or positive, whether $k_A$ or $\CCC$ dominates growth, which counterparty bears $\kappa$,
+and whether a low-cost verification oracle $\mathcal{G}$ exists (see
+Example~\ref{ex:bnpl-rate-shock} on BNPL rate compression, Remark~\ref{rem:dc-ppa-mechanism}
+on PPA bankability, and Remark~\ref{rem:creator-bargaining} on creator migration). Like the other chapters of
+Part~\ref{part:catalog}, the three regimes in this chapter are purely deductive; empirical
+tests (rate-cycle default spreads in listed BNPL firms, PPA coverage versus LTV in data-centre
+REITs, and payout-hold days versus creator migration) remain open for future pre-registration.
