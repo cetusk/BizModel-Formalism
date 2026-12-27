@@ -166,22 +166,22 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | スクリプト | 内容 | 対応する箇所 |
 |---|---|---|
 | `parse.py` | raw/hojin の CSV → derived/*.json（A・B・Am・Bm・C・E・F） | ― |
-| `ccc.py` | $\CCC$ の算出 | 第15章 |
-| `e1.py` | $\CCC$ と売上高のラグ相関 | 予測E（第15章） |
-| `f2.py` | 規模別 $\mathrm{DSO}-\mathrm{DPO}$ | 予測F（第15章） |
-| `gstar.py`〜`gstar4.py` | $g^\star$ の算出（段階的に精密化） | 第4章・第13章 |
-| `decomp.py`, `decomp2.py` | 粗利率と販管費率の分解 | 第13章 |
+| `ccc.py` | $\CCC$ の算出 | 第16章 |
+| `e1.py` | $\CCC$ と売上高のラグ相関 | 予測E（第16章） |
+| `f2.py` | 規模別 $\mathrm{DSO}-\mathrm{DPO}$ | 予測F（第16章） |
+| `gstar.py`〜`gstar4.py` | $g^\star$ の算出（段階的に精密化） | 第4章・第14章 |
+| `decomp.py`, `decomp2.py` | 粗利率と販管費率の分解 | 第14章 |
 | `adj.py` | 人件費を原価に振り替えた上限感度比較 | 同上 |
-| `shift.py` | シフト・シェア分解 | 予測M（第15章） |
-| `comp.py` | DSO/DIO/DPO の成分分解 | 第15章 |
+| `shift.py` | シフト・シェア分解 | 予測M（第16章） |
+| `comp.py` | DSO/DIO/DPO の成分分解 | 第16章 |
 | `dso.py` | DSO の業種別分解 | 同上 |
-| `elast.py` | 運転資本の売上弾力性（OLS・クラスタ標準誤差付き） | 予測N（第15章） |
-| `lag.py` | 分布ラグ推定 | 予測O、P（第15章） |
-| `migration.py`, `ind_stab.py` | 推定の安定性 | 第13章 |
-| `sme.py`, `sme2.py`, `panel2.py` | 中小企業実態基本調査 | 予測U（第13章） |
-| `jinzai_test.py` | 手数料率と離職率の相関（看護師単体） | 予測X（第14章） |
-| `inv.py` | 棚卸資産の範囲が $\CCC$ と $\beta$ に与える影響 | 第15章 |
-| `parse_jinzai.py` | 詳細検索の結果一覧を名寄せして読む | 第14章 |
+| `elast.py` | 運転資本の売上弾力性（OLS・クラスタ標準誤差付き） | 予測N（第16章） |
+| `lag.py` | 分布ラグ推定 | 予測O、P（第16章） |
+| `migration.py`, `ind_stab.py` | 推定の安定性 | 第14章 |
+| `sme.py`, `sme2.py`, `panel2.py` | 中小企業実態基本調査 | 予測U（第14章） |
+| `jinzai_test.py` | 手数料率と離職率の相関（看護師単体） | 予測X（第15章） |
+| `inv.py` | 棚卸資産の範囲が $\CCC$ と $\beta$ に与える影響 | 第16章 |
+| `parse_jinzai.py` | 詳細検索の結果一覧を名寄せして読む | 第15章 |
 | `predY.py` | 予測Y の検定 | 同上 |
 | `fetch_jinzai_detail.py` | 事業所詳細ページを許可番号から取得 | 同上 |
 | `parse_jinzai_detail.py` | 詳細ページ → `derived/jinzai_detail.json` | 同上 |
@@ -191,8 +191,8 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `ocr_henreikin.py` | 文字を持たない PDF を OCR する | 同上 |
 | `henreikin_windows.py` | 判読すべき箇所を切り出す | 同上 |
 | `henreikin_strength.py` | 判読結果 → 強度（6ヶ月窓の積分） | 同上 |
-| `predZ.py` | 予測Z の検定 | 第14章 |
-| `phi/*.py` | 公開台帳（Ethereum / DefiLlama）の取得・検定 | 予測$\Phi$1--$\Phi$4（第17章） |
+| `predZ.py` | 予測Z の検定 | 第15章 |
+| `phi/*.py` | 公開台帳（Ethereum / DefiLlama）の取得・検定 | 予測$\Phi$1--$\Phi$4（第18章） |
 
 実行例。
 

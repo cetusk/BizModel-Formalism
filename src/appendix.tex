@@ -417,6 +417,13 @@ $T_{\rm dev},T_{\rm acq},T_{\rm credit},T_{\rm inst}$ & 立ち上げ費用の各
 $\lambda_{\rm novel}$ & 未想定状態の到来率 & 第\ref{part:unmanned}章 \\
 $\hat\Omega$ & 設計時に想定した状態空間 & 第\ref{part:unmanned}章 \\
 $\mathrm{DSO},\mathrm{DIO},\mathrm{DPO}$ & 売上債権・棚卸・仕入債務の回転日数 & 第\ref{part:industry}章 \\
+$\sigma_r,\ \sigma_{\mathrm{rel}}$ & 需要変動の拡散係数、相対需要ボラティリティ $\sigma_r/\bar{r}$ & 式\eqref{eq:sde-cash}、系\ref{cor:buffer-min} \\
+$M_{\min}(\epsilon),\ g^\star_{\mathrm{stoch}}(\epsilon)$ & 許容破産確率 $\epsilon$ の下の必要現金バッファ、確率的成長上限 & 式\eqref{eq:buffer-min}、式\eqref{eq:gstar-stoch} \\
+$r^{\min}$ & 負の $\CCC$ かつ $E+K_{\mathrm{debt}}<A$ での規模下限 $(A-E-K_{\mathrm{debt}})/|\CCC|$ & 命題\ref{prop:negative-ccc-run} \\
+$c_{\mathrm{sw}},\ C_{\mathrm{sw}},\ T_{\mathrm{tr}}$ & $\Phi$ 切り替え費用速度、総切り替え費用、移行期間 & 命題\ref{prop:fcf-dynamic}・\ref{prop:transition-valley} \\
+$\alpha,\ \eta$ & 売掛債権の流動化比率、年率換算割引率 & 定義\ref{def:transfer-op}、命題\ref{prop:factoring-threshold} \\
+$k_0,\ k_1,\ \theta_0$ & 売り手・買い手の実効資金コスト、売り手の交渉力 & 定義\ref{def:bilateral}、式\eqref{eq:nash-price} \\
+$c_{\mathrm{admin}},\ I_{\mathcal{G}}$ & 売上比の契約運営費用率、情報構造 $\mathcal{G}$ への検証投資 & 命題\ref{prop:cadmin-optimal-tau}・\ref{prop:G-investment} \\
 \end{longtable}
 
 \chapter{既存理論との対応}
@@ -511,6 +518,8 @@ $\Phi$ の切り替え費用と待機の価値（注\ref{rem:switching-cost}） 
 系\ref{cor:exclusion}（資産を持たない主体の排除） & 担保要求と金融包摂の限界 \cite{oecd2024} \\
 注\ref{rem:oracle}（区分「外」における仲介） & 外部状態の取り込みとその検証可能性 \cite{pasdar2023} \\
 命題\ref{prop:beneficiary}（受益者の同定） & 識別子の自由な生成と false-name-proofness \cite{yokoo2004} \\
+命題\ref{prop:ruin-prob}（ブラウン運動の破産確率） & 保険数理の破産理論（Cram\'er--Lundberg 型拡散近似）および最適停止 \\
+命題\ref{prop:bilateral-sign}・系\ref{cor:m-ccc-comovement}（二面均衡） & 取引信用の金融優位仮説 \cite{petersen1997} およびナッシュ交渉解 \\
 \end{longtable}
 
 \begin{center}

@@ -1,0 +1,598 @@
+%============================================================
+\chapter{理論の拡張：確率動学・移行・流動化・二面均衡・内生費用}
+\label{ch:extensions}
+%============================================================
+
+第\ref{sec:phi}章から第\ref{sec:surplus}章までの基礎体系は、
+骨格を明瞭に保つために五つの簡略化仮定を置いていた。
+すなわち、(1) 売上速度の決定論的推移（注\ref{rem:ccc-amplifier}）、
+(2) $\CCC$ 一定かつ切り替え費用ゼロ（注\ref{rem:level-vs-change}・\ref{rem:switching-cost}）、
+(3) 主体集合 $N$ 固定による請求権の譲渡不可（第\ref{sec:token-limit}節）、
+(4) 企業 $0$ の片側視点と $m$・$\CCC$ の独立性（注\ref{rem:m-ccc-independence}）、
+(5) 契約運営費用 $C_{\mathrm{admin}}$ の省略と情報構造 $\mathcal{G}$ の外生性
+（注\ref{rem:cadmin-negligible}・\ref{rem:G-endogenous}）である。
+
+本章ではこれら五つの仮定を一つずつ解除し、
+基礎体系の記号と基本不等式\eqref{eq:fundamental}の上で統一的に拡張する。
+各節の入出力と解除する仮定を表\ref{tab:extensions-overview}に示す。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+節 & 解除する仮定 & 導出する中心命題 \\
+\midrule
+第\ref{sec:ext-stochastic}節 & 決定論的成長 & 破産確率（命題\ref{prop:ruin-prob}）、確率的成長限界（系\ref{cor:buffer-min}）、負の $\CCC$ の下限 $r^{\min}$ と逆回転（命題\ref{prop:negative-ccc-run}） \\
+第\ref{sec:ext-transition}節 & $\CCC$ 一定・$C_{\mathrm{sw}}=0$ & 一般化 $\FCF$（命題\ref{prop:fcf-dynamic}）、移行期の現金の谷と移行不能領域（命題\ref{prop:transition-valley}） \\
+第\ref{sec:ext-transfer}節 & 請求権の譲渡不可 & 譲渡作用素（定義\ref{def:transfer-op}）、流動化の臨界割引率 $\eta^\star=g^\star(0)$（命題\ref{prop:factoring-threshold}） \\
+第\ref{sec:ext-bilateral}節 & 片側最適化・$m\perp\CCC$ & 二面均衡における $\kappa$ の符号決定（命題\ref{prop:bilateral-sign}）、会計上の $m$--$\CCC$ 正共変（系\ref{cor:m-ccc-comovement}） \\
+第\ref{sec:ext-endogenous}節 & $C_{\mathrm{admin}}=0$・$\mathcal{G}$ 外生 & 運営費用込みの最適遅れ $\tau_i^\star$（命題\ref{prop:cadmin-optimal-tau}）、情報構造 $\mathcal{G}$ への投資条件（命題\ref{prop:G-investment}） \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{本章が解除する五つの仮定と中心命題。}
+\label{tab:extensions-overview}
+\end{center}
+
+%------------------------------------------------------------
+\section{確率動学：破産確率・必要資本・負の \texorpdfstring{$\CCC$}{CCC} の逆回転}
+\label{sec:ext-stochastic}
+%------------------------------------------------------------
+
+第\ref{sec:growth}章の命題\ref{prop:depletion}は決定論的成長 $r(t)=r_0e^{gt}$ の下で
+枯渇時刻 $\Tins$ を与えたが、注\ref{rem:ccc-amplifier}が指摘するとおり、
+需要の確率的変動は係数 $-\CCC$ を通じて現金残高の変動へ増幅される。
+基本集合の確率空間 $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in T},\Prob)$ 上で
+需要変動を明示し、破産確率 $\Prob(\Tins<\infty)$ と負の $\CCC$ 固有の破綻機構を導く。
+
+\subsection{ブラウン運動現金過程の下での破産確率と必要バッファ}
+
+基準売上速度 $\bar{r}>0$ の近傍において、現金残高が標準ブラウン運動
+$\{B_t\}_{t\geq 0}$（$\{\mathcal{F}_t\}$ に適合）に駆動される確率微分方程式
+\begin{equation}
+dM_t = \mu_M\,dt - \CCC\,\sigma_r\,dB_t, \qquad M_0 > 0
+\label{eq:sde-cash}
+\end{equation}
+に従うとする。ここで $\mu_M = (m+d)\bar{r} - I - \CCC\,\mu_r$ は基準規模における
+純現金生成ドリフト（$\mu_r$ は売上速度の期待変化率）、$\sigma_r>0$ は需要変動の拡散係数である。
+式\eqref{eq:sde-cash}は、短期の需要衝撃 $\Delta r$ が運転資本経由で引き起こす現金変動
+$-\CCC\,\Delta r$ が、同期間の営業利益変動 $(m+d)\Delta r\cdot\Delta t$ に比べて支配的である
+局面（$|\CCC|\gg (m+d)\Delta t$）を捉えている。
+
+\begin{proposition}[破産確率の閉形式]
+\label{prop:ruin-prob}
+現金残高が式\eqref{eq:sde-cash}に従い、$\CCC\neq 0$ かつ $\sigma_r>0$ とする。
+倒産時刻を $\Tins = \inf\{t\geq 0 : M_t \leq 0\}$ とおくと、
+\begin{equation}
+\Prob(\Tins < \infty) =
+\begin{cases}
+\displaystyle\exp\!\left(-\frac{2\,\mu_M\,M_0}{\CCC^2\,\sigma_r^2}\right) & (\mu_M > 0), \\[10pt]
+1 & (\mu_M \leq 0)
+\end{cases}
+\label{eq:ruin-prob}
+\end{equation}
+が成立する。
+\end{proposition}
+
+\begin{proof}
+$\mu_M>0$ とし、$\theta = 2\mu_M/(\CCC^2\sigma_r^2)>0$ に対して
+過程 $Z_t = \exp(-\theta M_t)$ を定義する。伊藤の公式より
+\begin{align*}
+dZ_t &= -\theta Z_t\,dM_t + \frac{1}{2}\theta^2 Z_t\,(dM_t)^2 \\
+     &= \left(-\theta\mu_M + \frac{1}{2}\theta^2\CCC^2\sigma_r^2\right)Z_t\,dt
+        + \theta\CCC\sigma_r Z_t\,dB_t
+      = \theta\CCC\sigma_r Z_t\,dB_t
+\end{align*}
+となり、$Z_t$ は局所マルチンゲールである。
+任意の確定時刻 $u>0$ について、停止過程 $Z_{t\wedge\Tins}$ は
+$t\leq\Tins$ で $M_t\geq 0$ であるから $0 < Z_{t\wedge\Tins} \leq 1$ と一様有界である。
+したがって任意抽出定理より $\E[Z_{\Tins\wedge u}] = Z_0 = e^{-\theta M_0}$ が成立する。
+$u\to\infty$ とするとき、事象 $\{\Tins<\infty\}$ 上では $M_{\Tins}=0$ より $Z_{\Tins\wedge u}\to 1$ であり、
+事象 $\{\Tins=\infty\}$ 上ではブラウン運動の大数の強法則 $B_u/u\to 0$（a.s.）と $\mu_M>0$ より
+$M_u\to+\infty$ したがって $Z_u\to 0$（a.s.）となる。
+有界収束定理を適用すれば $\Prob(\Tins<\infty) = e^{-\theta M_0}$ を得る。
+$\mu_M\leq 0$ のときは $\liminf_{t\to\infty} M_t = -\infty$（a.s.）より $\Prob(\Tins<\infty)=1$ である。
+\end{proof}
+
+命題\ref{prop:ruin-prob}は、決定論的には $\FCF=\mu_M>0$ で永続する事業であっても、
+$\CCC\neq 0$ かつ $\sigma_r>0$ である限り有限時間内の破産確率が厳密に正であることを示す。
+さらに破産確率の上限を固定すると、必要現金バッファと確率的成長限界が閉形式で得られる。
+
+\begin{corollary}[必要現金バッファと確率的自己金融可能成長率]
+\label{cor:buffer-min}
+許容破産確率を $\epsilon\in(0,1)$ とする。
+式\eqref{eq:sde-cash}の下で $\Prob(\Tins<\infty)\leq\epsilon$ を満たすためには、
+$\mu_M>0$ かつ初期現金残高が
+\begin{equation}
+M_0 \ \geq\ M_{\min}(\epsilon)
+= \frac{\CCC^2\,\sigma_r^2}{2\,\mu_M}\ln\!\left(\frac{1}{\epsilon}\right)
+\label{eq:buffer-min}
+\end{equation}
+を満たすことが必要十分である。
+さらに $\CCC>0$ において、相対需要ボラティリティを $\sigma_{\mathrm{rel}}=\sigma_r/\bar{r}$、
+期待成長率を $g=\mu_r/\bar{r}$、基準運転資本を $W_0=\CCC\cdot\bar{r}$ と書けば、
+$M_0$ を所与として $\Prob(\Tins<\infty)\leq\epsilon$ を満たす成長率の上限は
+\begin{equation}
+g \ \leq\ g^\star_{\mathrm{stoch}}(\epsilon)
+= g^\star - \frac{W_0}{2\,M_0}\,\sigma_{\mathrm{rel}}^2\,\ln\!\left(\frac{1}{\epsilon}\right)
+\label{eq:gstar-stoch}
+\end{equation}
+で与えられる。
+\end{corollary}
+
+\begin{proof}
+式\eqref{eq:ruin-prob}の右辺を $\epsilon$ 以下と置いて対数を取れば式\eqref{eq:buffer-min}を得る。
+$\mu_M = \bar{r}\bigl((m+d-I/\bar{r}) - \CCC\,g\bigr) = \bar{r}\,\CCC\,(g^\star - g)$ を
+式\eqref{eq:buffer-min}に代入し、$W_0=\CCC\cdot\bar{r}>0$ と $\sigma_r=\bar{r}\sigma_{\mathrm{rel}}$
+を用いて $g$ について解けば式\eqref{eq:gstar-stoch}が従う。
+\end{proof}
+
+式\eqref{eq:buffer-min}より、必要な安全現金バッファは $\CCC$ の\textbf{二乗}に比例する。
+$\CCC$ が 2 倍になると、同じ破産確率を維持するために必要な現金は 4 倍に跳ね上がる。
+また式\eqref{eq:gstar-stoch}の第二項は、決定論的上限 $g^\star$ から差し引かれる
+\textbf{ボラティリティ・ペナルティ}であり、運転資本対現金比 $W_0/M_0$ と
+需要分散 $\sigma_{\mathrm{rel}}^2$ の積に比例する（例\ref{ex:gstar-stoch}）。
+
+\begin{example}[確率的成長限界の数値例]
+\label{ex:gstar-stoch}
+決定論的な自己金融可能成長率が $g^\star = 20\%/\text{年}$、
+運転資本が初期現金の 2 倍（$W_0/M_0 = 2$）、年率の相対需要ボラティリティが
+$\sigma_{\mathrm{rel}} = 20\%/\sqrt{\text{年}}$（$\sigma_{\mathrm{rel}}^2 = 0.04$）である事業を考える。
+破産確率を $\epsilon = 5\%$（$\ln 20 \approx 3.00$）以下に抑えるための成長上限は、式\eqref{eq:gstar-stoch}より
+\[
+g^\star_{\mathrm{stoch}}(5\%) = 0.20 - \frac{2}{2}\times 0.04\times 3.00 = 0.08 = 8\%/\text{年}
+\]
+となる。決定論的には年率 20\% で自己金融成長が可能であっても、
+需要の不確実性を織り込むと許容成長率は半分以下に圧縮される。
+\end{example}
+
+\subsection{負の \texorpdfstring{$\CCC$}{CCC} における規模の下限と逆回転リスク}
+
+第\ref{sec:growth}章では $\CCC<0$ のとき $g^\star$ が存在せず、成長が現金を生むことを示した。
+しかし命題\ref{prop:ruin-prob}の分母には $\CCC^2$ が現れるため、
+\textbf{需要変動による破産リスクは $\CCC<0$ でも消えない}。
+さらに基本不等式\eqref{eq:fundamental}を $\CCC<0$ で割ると、
+系\ref{cor:rmax}の規模の上限と完全に対称な\textbf{規模の下限}が現れる。
+
+\begin{proposition}[負の $\CCC$ の規模下限と逆回転破綻]
+\label{prop:negative-ccc-run}
+$\CCC<0$ とする。基本不等式\eqref{eq:fundamental}は次と同値である。
+\begin{enumerate}[label=(\arabic*)]
+\item $E(t)+K_{\mathrm{debt}}(t)-A(t)\geq 0$ のとき、任意の $r\geq 0$ で $M(t)\geq 0$ が成立する。
+\item $E(t)+K_{\mathrm{debt}}(t)-A(t)<0$（前受・買掛等の営業与信を固定資産投資や累積赤字の補填に充当している状態）のとき、
+存続のためには売上速度が正の下限
+\begin{equation}
+r(t,\omega) \ \geq\ r^{\min}(t) \equiv \frac{A(t) - E(t) - K_{\mathrm{debt}}(t)}{|\CCC|} \ >\ 0
+\label{eq:rmin}
+\end{equation}
+を上回り続けることが必要十分である。
+\end{enumerate}
+とくに時刻 $t$ において売上速度が $r_0$ から $r_1<r_0$ へ瞬間的に低下するとき、
+$M(t)$ は $|\CCC|(r_0-r_1)$ だけ直ちに減少し、$r_1 < r^{\min}(t)$（同値に $M(t)<|\CCC|(r_0-r_1)$）であれば
+営業利益率 $m>0$ であっても即座に支払不能となる。
+\end{proposition}
+
+\begin{proof}
+基本不等式 $\CCC\cdot r \leq E+K_{\mathrm{debt}}-A$ の両辺を $\CCC = -|\CCC| < 0$ で割ると、
+不等号の向きが反転して $r \geq (A - E - K_{\mathrm{debt}})/|\CCC|$ を得る。
+分子が非正であれば $r\geq 0$ に対して自明に成立し、分子が正であれば式\eqref{eq:rmin}が
+厳密な正の下限となる。また式\eqref{eq:M-ccc}より $M(t)=E(t)+K_{\mathrm{debt}}(t)-A(t)+|\CCC|\,r(t)$ であるから、
+$E,K_{\mathrm{debt}},A$ が不変のまま $r_0\to r_1$ と低下すれば現金変化は
+$-|\CCC|(r_0-r_1)$ であり、$M(t^+)<0$ は $r_1<r^{\min}(t)$ と同値である。
+\end{proof}
+
+\begin{remark}[正の $\CCC$ と負の $\CCC$ の非対称な破綻構造]
+\label{rem:ccc-asymmetry}
+系\ref{cor:rmax}と命題\ref{prop:negative-ccc-run}は、
+同一の基本不等式\eqref{eq:fundamental}が $\CCC$ の符号によって正反対の破綻様式を生むことを示す。
+$\CCC>0$ の事業は\textbf{成長しすぎること}（$r>r^{\max}$、$g>g^\star$）で破綻し、
+$\CCC<0$ で前受資金を固定資産や赤字補填に回した事業（$E+K_{\mathrm{debt}}<A$）は、
+\textbf{縮小すること}（$r<r^{\min}$）で前受負債の巻き戻し（逆回転）を起こして破綻する。
+注\ref{rem:escrow-cash}で述べた拘束現金 $M_{\mathrm{locked}}$ を運転資金に流用できないのは、
+流用がまさに $E+K_{\mathrm{debt}}<A$ の領域へ踏み込む操作だからである。
+\end{remark}
+
+%------------------------------------------------------------
+\section{時間変化と \texorpdfstring{$\Phi$}{Φ} の切り替え動学}
+\label{sec:ext-transition}
+%------------------------------------------------------------
+
+第\ref{sec:growth}章の命題\ref{prop:fcf}は $\CCC$ を一定とし、
+注\ref{rem:switching-cost}は $\Phi$ の切り替え費用 $C_{\mathrm{sw}}$ をゼロと置いていた。
+さらに注\ref{rem:level-vs-change}が指摘したとおり、水準の比較だけでは
+「ある $\Phi_1$ から別の $\Phi_2$ へ移行する過程」が実行可能かを判定できない。
+本節では $\CCC(t)$ の時間変化と切り替え費用を明示し、移行期の経路制約を導く。
+
+\begin{proposition}[$\CCC(t)$ の変化を含む一般化フリーキャッシュフロー]
+\label{prop:fcf-dynamic}
+$\Phi$ の変更や原価構造の変化により $\CCC(t)$ が微分可能に変化し、
+切り替え費用の支出速度を $c_{\mathrm{sw}}(t)\geq 0$ とする。
+配当および純新規借入がないとき（$\dot{K}_{\mathrm{debt}}=0$）、
+\begin{equation}
+\FCF(t) = \dot{M}(t)
+= \bigl(m(t)+d(t)\bigr)\,r(t)
+  - \CCC(t)\,\dot{r}(t)
+  - r(t)\,\dot{\CCC}(t)
+  - I(t) - c_{\mathrm{sw}}(t)
+\label{eq:fcf-dynamic}
+\end{equation}
+が成立する。$\CCC(t)>0$ かつ $r(t)>0$ のとき、瞬間的な現金非減少条件 $\dot{M}(t)\geq 0$ は
+\begin{equation}
+g(t) \ \leq\ g^\star(t) - \frac{\dot{\CCC}(t) + c_{\mathrm{sw}}(t)/r(t)}{\CCC(t)}
+\label{eq:gstar-dynamic}
+\end{equation}
+と同値である。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:M-ccc}を時間で微分し、積の微分則 $\dot{W}=\frac{d}{dt}(\CCC\,r)=\CCC\dot{r}+r\dot{\CCC}$、
+$\dot{E}=m\,r-c_{\mathrm{sw}}$、$\dot{A}=I-d\,r$、$\dot{K}_{\mathrm{debt}}=0$ を代入すれば
+式\eqref{eq:fcf-dynamic}を得る。両辺を $r(t)>0$ で割り、$\CCC(t)>0$ を用いて
+$g=\dot{r}/r$ について整理すれば式\eqref{eq:gstar-dynamic}が従う。
+\end{proof}
+
+式\eqref{eq:fcf-dynamic}の第三項 $-r(t)\dot{\CCC}(t)$ が、
+\textbf{ビジネスモデルの移行に伴う現金の吸い出し（または吐き出し）}を表す。
+$\CCC$ が増える向きの変更（$\dot{\CCC}>0$）では、売上規模 $r$ が一定であっても
+$-r\dot{\CCC}<0$ の現金流出が発生し、一時的に成長許容上限を押し下げる。
+
+\begin{proposition}[移行期の現金の谷と移行不能領域]
+\label{prop:transition-valley}
+売上速度が $r(t)\equiv r>0$ で一定、$I(t)=d(t)r$、無借金・無配当の事業が、
+区間 $[0,T_{\mathrm{tr}}]$ にわたり $\Phi_1$（$\CCC_1$）から $\Phi_2$（$\CCC_2>\CCC_1$）へ移行し、
+総切り替え費用 $C_{\mathrm{sw}}=\int_0^{T_{\mathrm{tr}}} c_{\mathrm{sw}}(t)\,dt$ を要するとする。
+移行期間中の営業利益率が $m(t)\leq\bar{m}$ で上から抑えられるとき、
+移行完了時点で経路制約 $M(T_{\mathrm{tr}})\geq 0$ を満たすためには
+\begin{equation}
+M(0) \ \geq\ r\,(\CCC_2 - \CCC_1) + C_{\mathrm{sw}} - \bar{m}\,r\,T_{\mathrm{tr}}
+\label{eq:transition-valley}
+\end{equation}
+が必要である。逆に $M(0) + \bar{m}\,r\,T_{\mathrm{tr}} < r(\CCC_2-\CCC_1)+C_{\mathrm{sw}}$ であれば、
+移行後の定常利益率 $m_2$ が $m_1$ をどれだけ上回っていても、外部資金なしには
+$\Phi_1$ から $\Phi_2$ へ移行できない。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:fcf-dynamic}に $\dot{r}=0$ および $I=dr$ を代入し、$[0,T_{\mathrm{tr}}]$ で積分すると
+\[
+M(T_{\mathrm{tr}}) - M(0)
+= r\int_0^{T_{\mathrm{tr}}} m(t)\,dt - r\,(\CCC_2 - \CCC_1) - C_{\mathrm{sw}} .
+\]
+$m(t)\leq\bar{m}$ より右辺第一項は $\bar{m}\,r\,T_{\mathrm{tr}}$ 以下であるから、
+$M(T_{\mathrm{tr}})\geq 0$ は式\eqref{eq:transition-valley}を含意する。
+逆不等号が成り立つときは $M(T_{\mathrm{tr}})<0$ となり、区間 $[0,T_{\mathrm{tr}}]$ 内で
+式\eqref{eq:constraint}が破れる。
+\end{proof}
+
+\begin{example}[買切り・年額前受から月額課金への移行の谷]
+\label{ex:transition-valley}
+年商 $r=1.2$ 億円（月商 1,000 万円）、移行期の上限営業利益率 $\bar{m}=15\%$、
+$C_{\mathrm{sw}}=0$ のソフトウェア事業が、
+年額前受（$\CCC_1=-0.5$ 年）から月額後払い（$\CCC_2=+1/12\approx 0.083$ 年）へ
+$T_{\mathrm{tr}}=1$ 年で移行するとする。
+運転資本の変化による現金流出は $r(\CCC_2-\CCC_1)=1.2\times 0.583 = 7{,}000$ 万円であるのに対し、
+1年間の累積利益は最大でも $\bar{m}rT_{\mathrm{tr}} = 1{,}800$ 万円にとどまる。
+式\eqref{eq:transition-valley}より、初期現金が $5{,}200$ 万円未満であれば、
+移行後の収益性がどれほど高くとも移行途上で資金が枯渇する。
+\end{example}
+
+命題\ref{prop:transition-valley}および例\ref{ex:transition-valley}は、注\ref{rem:switching-cost}の切り替え障壁が
+直接費用 $C_{\mathrm{sw}}$ だけでなく\textbf{運転資本の段差 $r(\CCC_2-\CCC_1)$}
+からも生じることを示す。直接の改修費がゼロであっても、
+$\CCC$ を大きくする方向への $\Phi$ の変更は不可逆的な経路依存性を持つ。
+
+%------------------------------------------------------------
+\section{請求権の譲渡・流動化：ファクタリングと証券化}
+\label{sec:ext-transfer}
+%------------------------------------------------------------
+
+第\ref{sec:token-limit}節で指摘するとおり、主体集合 $N$ を固定した基本枠組みでは、
+発生した信用ポジション（売掛債権や前受請求権）を第三者へ譲渡・流通させる操作が
+陽には記述されていなかった。
+本節では、基本集合のリスク引受第三者 $R\subset N$ を決済の受け皿として用い、
+売掛債権の流動化（ファクタリング・証券化・譲渡可能トークン化）を写像の操作として定式化する。
+
+\begin{definition}[債権譲渡作用素]
+\label{def:transfer-op}
+顧客への売掛債権（$\tau_C>0$、売上比 $\sum_{i\in C}r_i/r=1$）のうち比率 $\alpha\in[0,1]$ を、
+履行と同時に第三者 $R$ へ譲渡し、年率換算の割引率 $\eta>0$（$\eta\tau_C<1$）で即時現金化する
+操作 $\mathcal{T}_{\alpha,\eta}$ を考える。
+この操作の下で、企業 $0$ の実効キャッシュコンバージョンサイクルおよび実効営業利益率は
+\begin{equation}
+\CCC(\alpha) = \CCC_0 - \alpha\,\tau_C, \qquad
+m(\alpha) = m_0 - \alpha\,\eta\,\tau_C
+\label{eq:transfer-op}
+\end{equation}
+となる。ここで $\CCC_0>0$ と $m_0$ は譲渡前（$\alpha=0$）の値である。
+\end{definition}
+
+債権の流動化は、一方では $\CCC$ を短縮して運転資本を解放するが、
+他方では割引料 $\alpha\eta\tau_C$ だけ営業利益率を削る。
+このトレードオフが成長限界 $g^\star$ に与える向きは、驚くほど単純な閾値で完全に決まる
+（注\ref{rem:factoring-level-change}、例\ref{ex:factoring-threshold}）。
+
+\begin{proposition}[流動化の臨界割引率定理]
+\label{prop:factoring-threshold}
+定義\ref{def:transfer-op}の下で、譲渡前の現金利益率を $s_0 = m_0+d-I/r>0$、
+自己金融可能成長率を $g^\star(0)=s_0/\CCC_0>0$ とする。
+$\CCC(\alpha)>0$ を保つ範囲において、流動化後の自己金融可能成長率
+$g^\star(\alpha) = (s_0 - \alpha\eta\tau_C)/(\CCC_0 - \alpha\tau_C)$ の微分は
+\begin{equation}
+\frac{d g^\star(\alpha)}{d\alpha}
+= \frac{\tau_C\,\CCC_0\,\bigl(g^\star(0) - \eta\bigr)}{(\CCC_0 - \alpha\tau_C)^2}
+\label{eq:factoring-deriv}
+\end{equation}
+であり、符号は $\alpha$ に依存しない。したがって臨界割引率は $\eta^\star = g^\star(0)$ である。
+\begin{enumerate}[label=(\arabic*)]
+\item $\eta < g^\star(0)$ のとき、$g^\star(\alpha)$ は $\alpha$ について狭義単調増加し、
+流動化比率を最大化するほど成長限界が拡大する（とくに $\tau_C\geq\CCC_0$ なら
+$\alpha\geq\CCC_0/\tau_C$ で $s(\alpha)>0$ を保ったまま $\CCC(\alpha)\leq 0$ に到達する）。
+\item $\eta > g^\star(0)$ のとき、$g^\star(\alpha)$ は $\alpha$ について狭義単調減少し、
+流動化は成長限界をかえって悪化させる（最適比率は $\alpha^\star=0$）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+商の微分則より
+\[
+\frac{d g^\star}{d\alpha}
+= \frac{(-\eta\tau_C)(\CCC_0-\alpha\tau_C) - (s_0-\alpha\eta\tau_C)(-\tau_C)}{(\CCC_0-\alpha\tau_C)^2}
+= \frac{\tau_C\,(s_0 - \eta\,\CCC_0)}{(\CCC_0-\alpha\tau_C)^2} .
+\]
+$s_0 = \CCC_0\,g^\star(0)$ を代入すれば式\eqref{eq:factoring-deriv}を得る。
+分母と $\tau_C\CCC_0$ は正であるから、符号は $g^\star(0)-\eta$ のみで決まる。
+また $\tau_C\geq\CCC_0$ のとき、$\CCC(\alpha)=0$ となる点 $\alpha_0=\CCC_0/\tau_C\leq 1$ における分子は
+$s(\alpha_0)=s_0-\eta\CCC_0=\CCC_0(g^\star(0)-\eta)$ であり、
+$\eta<g^\star(0)$ のとき厳密に正となる。
+\end{proof}
+
+\begin{remark}[水準制約と変化制約の乖離が流動化に現れる]
+\label{rem:factoring-level-change}
+命題\ref{prop:factoring-threshold}は変化の制約 $g^\star$ についての結果である。
+一方、水準の制約 $r^{\max}(\alpha)=(E+K_{\mathrm{debt}}-A)/(\CCC_0-\alpha\tau_C)$ には
+利益率 $m(\alpha)$ が直接入らないため、割引率 $\eta$ の高低にかかわらず流動化は
+瞬間的な規模上限 $r^{\max}$ を引き上げる。
+したがって $\eta > g^\star(0)$ の高料率ファクタリングは、
+\textbf{当面の資金繰り上限 $r^{\max}$ を広げる代償として、自己金融成長力 $g^\star$ を破壊する}操作にあたる。
+これは注\ref{rem:level-and-change}で述べた水準と変化の独立性の具体例である。
+\end{remark}
+
+\begin{example}[ファクタリング料率と $g^\star$ の逆転]
+\label{ex:factoring-threshold}
+$s_0=4\%$、$\CCC_0=90$ 日（$0.25$ 年）、$\tau_C=60$ 日（$0.164$ 年）の事業では、
+譲渡前の成長限界は $g^\star(0)=0.04/0.25=16\%/\text{年}$ である。
+年率 $\eta=6\%$（$<16\%$）の銀行ファクタリングで全額流動化（$\alpha=1$）すると、
+$\CCC(1)=30$ 日（$0.082$ 年）、$s(1)=4\%-6\%\times 0.164=3.01\%$ となり、
+$g^\star(1)=36.7\%/\text{年}$ へ倍増する。
+一方、年率換算 $\eta=24\%$（60日サイトで手数料 4\%、$>16\%$）の高料率ファクタリングでは
+$s(1)=0.05\%$ まで削られ、$g^\star(1)=0.6\%/\text{年}$ へと急落する。
+\end{example}
+
+%------------------------------------------------------------
+\section{二面均衡：双方の基本不等式と \texorpdfstring{$m$}{m}・\texorpdfstring{$\CCC$}{CCC} の同時決定}
+\label{sec:ext-bilateral}
+%------------------------------------------------------------
+
+これまでの議論は企業 $0$ の片側視点で $\Phi$ を選んできた。
+しかし反対称性（命題\ref{prop:kappa-antisym}）より、企業 $0$ が回収を早めて
+$\kappa_C$ を減らすことは、顧客側の買掛与信を同額だけ削り、顧客の基本不等式を圧迫する。
+本節では売り手と買い手の双方に資金コストと基本不等式を置き、
+$\kappa$ の符号と、注\ref{rem:m-ccc-independence}で未定式化だった $m$ と $\CCC$ の相関を内生的に導く。
+
+\begin{definition}[二面契約環境]
+\label{def:bilateral}
+売り手 $0$（単位生産費用 $c_0>0$、連続時間資金コスト $k_0>0$）と
+買い手 $1$（単位評価 $u_1>c_0$、連続時間資金コスト $k_1>0$）が、
+単位取引の価格 $p>0$ と決済の遅れ $\tau\in\R$（$\tau>0$ が掛売、$\tau<0$ が前受）を交渉する。
+双方の現在価値余剰を
+\begin{equation}
+\Pi_0(p,\tau) = p\,e^{-k_0\tau} - c_0, \qquad
+\Pi_1(p,\tau) = u_1 - p\,e^{-k_1\tau}
+\label{eq:bilateral-payoffs}
+\end{equation}
+とする。また、売り手・買い手それぞれの基本不等式\eqref{eq:fundamental}が課す
+決済遅れの実行可能範囲を $\tau\in[\underline{\tau}_1,\,\overline{\tau}_0]$
+（$\overline{\tau}_0$ は売り手の与信上限、$\underline{\tau}_1$ は買い手の前払上限）と書く。
+\end{definition}
+
+ここで $k_0, k_1$ は資金調達金利だけでなく、各主体の基本不等式に付随する
+流動性制約のシャドウプライスを含んだ実効資金コストと読む。
+
+\begin{proposition}[二面均衡における信用ポジションの符号決定]
+\label{prop:bilateral-sign}
+定義\ref{def:bilateral}において、双方の参加制約 $\Pi_0\geq 0,\ \Pi_1\geq 0$ を同時に満たす価格 $p$ が
+存在する範囲は $c_0 e^{k_0\tau} \leq p \leq u_1 e^{k_1\tau}$ である。
+二面実行可能区間 $[\underline{\tau}_1,\overline{\tau}_0]$ が空でないとき、
+パレート効率的な契約 $(p^\star,\tau^\star)$ の決済遅れは次で定まる。
+\begin{enumerate}[label=(\arabic*)]
+\item $k_0 < k_1$（売り手の方が資金コストが低い）のとき、$\tau^\star = \overline{\tau}_0$（掛売方向へ最大化、$\overline{\tau}_0>0$ なら $\kappa_C>0$）。
+\item $k_0 > k_1$（買い手の方が資金コストが低い）のとき、$\tau^\star = \underline{\tau}_1$（前受方向へ最大化、$\underline{\tau}_1<0$ なら $\kappa_C<0$）。
+\end{enumerate}
+さらに $\underline{\tau}_1 > \overline{\tau}_0$ となるほど双方の資本制約が厳しい場合、
+二面間では契約が成立せず、より低い資金コスト $k_R$ を持つ第三者 $R$ の介入（第\ref{sec:ext-transfer}節）を要する。
+\end{proposition}
+
+\begin{proof}
+$p$ を調整して買い手の余剰 $\Pi_1 = \bar{\Pi}_1 \geq 0$ を固定すると、
+$p = (u_1 - \bar{\Pi}_1)e^{k_1\tau}$ であり、これを $\Pi_0$ に代入すれば
+\[
+\Pi_0 = (u_1 - \bar{\Pi}_1)\,e^{(k_1 - k_0)\tau} - c_0
+\]
+を得る。$u_1 - \bar{\Pi}_1 > 0$ であるから、$\Pi_0$ は $k_0<k_1$ のとき $\tau$ について狭義単調増加、
+$k_0>k_1$ のとき $\tau$ について狭義単調減少である。
+したがってパレート効率的な $\tau^\star$ は実行可能区間 $[\underline{\tau}_1,\overline{\tau}_0]$ の
+それぞれ右端 $\overline{\tau}_0$、左端 $\underline{\tau}_1$ に一意に定まる。
+\end{proof}
+
+命題\ref{prop:bilateral-sign}は、取引信用理論（\cite{petersen1997}）の金融優位仮説と、
+第\ref{ch:solo}章の「無資産・高資金コストの個人は前受 $\tau<0$ に押し込まれる」という帰結を、
+単一の符号条件 $k_0\lessgtr k_1$ として統合する。
+さらに、価格 $p$ が交渉によって決まるとき、会計上の利益率 $m$ と $\CCC$ の関係が直ちに出る。
+
+\begin{corollary}[均衡価格と会計上の $m$・$\CCC$ の正の共変]
+\label{cor:m-ccc-comovement}
+定義\ref{def:bilateral}において、任意の $\tau$ の下で売り手の交渉力を $\theta_0\in(0,1)$ とする
+ナッシュ交渉解 $p^\star(\tau) = \arg\max_p \Pi_0(p,\tau)^{\theta_0}\,\Pi_1(p,\tau)^{1-\theta_0}$ は
+\begin{equation}
+p^\star(\tau) = \theta_0\,u_1\,e^{k_1\tau} + (1-\theta_0)\,c_0\,e^{k_0\tau}
+\label{eq:nash-price}
+\end{equation}
+で与えられる。したがって名目上の会計利益率 $m(\tau) = 1 - c_0/p^\star(\tau)$ は
+\begin{equation}
+\frac{dm(\tau)}{d\tau}
+= \frac{c_0}{\bigl(p^\star(\tau)\bigr)^2}
+  \Bigl(\theta_0 k_1 u_1 e^{k_1\tau} + (1-\theta_0) k_0 c_0 e^{k_0\tau}\Bigr) \ >\ 0
+\label{eq:m-ccc-comovement}
+\end{equation}
+を満たす。すなわち与信期間 $\tau$ の延長は名目利益率 $m$ を厳密に押し上げ、
+前受化（$\tau$ の短縮）は割引を通じて名目利益率を押し下げる。
+\end{corollary}
+
+\begin{proof}
+$A_0=e^{-k_0\tau}, A_1=e^{-k_1\tau}$ とおき、
+$\theta_0\ln(A_0 p-c_0)+(1-\theta_0)\ln(u_1-A_1 p)$ の一階条件
+$\theta_0 A_0/(A_0 p-c_0) = (1-\theta_0)A_1/(u_1-A_1 p)$ を解くと
+$A_0 A_1 p = \theta_0 A_0 u_1 + (1-\theta_0)A_1 c_0$、すなわち式\eqref{eq:nash-price}を得る。
+目的関数は $p$ について狭義凹であるため唯一の大域最大である。
+$k_0,k_1,u_1,c_0>0$ より $dp^\star/d\tau>0$ であり、
+$m(\tau)=1-c_0/p^\star(\tau)$ を微分して式\eqref{eq:m-ccc-comovement}を得る。
+\end{proof}
+
+系\ref{cor:m-ccc-comovement}は、注\ref{rem:m-ccc-independence}で保留していた
+「なぜ $m$ と $\CCC$ が独立でないか」に対する理論的回答を与える。
+財務会計は名目決済額 $p^\star(\tau)$ を時間割引せずに売上として計上するため、
+顧客に与信を与える対価としての暗黙の金利上乗せが営業利益率 $m$ に混入する。
+逆に年額前受割引のように $\tau<0$ を引き出す契約では、割引分だけ名目の $m$ が低くなる。
+
+%------------------------------------------------------------
+\section{契約運営費用 \texorpdfstring{$C_{\mathrm{admin}}$}{C\_admin} と情報構造 \texorpdfstring{$\mathcal{G}$}{G} の内生化}
+\label{sec:ext-endogenous}
+%------------------------------------------------------------
+
+最後に、第\ref{sec:production}節で省略した契約運営費用 $C_{\mathrm{admin}}$（注\ref{rem:cadmin-negligible}）と、
+第\ref{sec:verifiable}節で所与とした情報構造 $\mathcal{G}$（注\ref{rem:G-endogenous}）を内生化する。
+
+\subsection{契約運営費用を組み戻した最適決済遅れ}
+
+売上高に対する契約運営費用の比率を $c_{\mathrm{admin}}(\Phi)=C_{\mathrm{admin}}(\Phi,r)/r\geq 0$ と書く。
+これを営業利益率から控除すると、正味の現金利益率は
+$s_{\mathrm{net}}(\Phi) = m_0 - c_{\mathrm{admin}}(\Phi) + d - I/r$ となり、
+$\CCC(\Phi)>0$ における正味の自己金融可能成長率は
+\begin{equation}
+g^\star_{\mathrm{net}}(\Phi) = \frac{m_0 - c_{\mathrm{admin}}(\Phi) + d - I/r}{\CCC(\Phi)}
+\label{eq:gstar-net}
+\end{equation}
+となる。表\ref{tab:cadmin-routes}に挙げたとおり、$\tau_C$ が大きすぎれば請求・督促・貸倒れ費用が増え、
+逆に $\tau_C<0$ の前受を深めすぎれば供託・返金・仲介手数料が増えるため、
+$c_{\mathrm{admin}}(\tau_i)$ は一般に $\tau_i$ について非単調（凸）になりうる。
+
+\begin{proposition}[契約運営費用下の最適決済遅れ]
+\label{prop:cadmin-optimal-tau}
+主体 $i\in N_{\mathrm{op}}$ について $c_{\mathrm{admin}}(\tau_i)$ が二階微分可能かつ狭義凸
+（$c''_{\mathrm{admin}}(\tau_i)>0$）であり、領域 $\{\tau_i : \CCC(\tau_i)>0,\ s_{\mathrm{net}}(\tau_i)>0\}$
+において式\eqref{eq:gstar-net}が内点解 $\tau_i^\star$ を持つとする。このとき $\tau_i^\star$ は一意であり、
+一階条件
+\begin{equation}
+-\frac{\partial c_{\mathrm{admin}}(\tau_i^\star)}{\partial \tau_i}
+= g^\star_{\mathrm{net}}(\tau_i^\star)\,\frac{r_i}{r}
+\label{eq:cadmin-foc}
+\end{equation}
+を満たす。
+\end{proposition}
+
+\begin{proof}
+$\partial\CCC/\partial\tau_i = r_i/r$（命題\ref{prop:ccc-structure}）より、式\eqref{eq:gstar-net}を微分すると
+\[
+\frac{\partial g^\star_{\mathrm{net}}}{\partial\tau_i}
+= \frac{-c'_{\mathrm{admin}}(\tau_i)\,\CCC - s_{\mathrm{net}}\,(r_i/r)}{\CCC^2}
+= \frac{1}{\CCC}\left(-c'_{\mathrm{admin}}(\tau_i) - g^\star_{\mathrm{net}}\,\frac{r_i}{r}\right)
+\]
+を得る。右辺がゼロとなる条件が式\eqref{eq:cadmin-foc}である。
+任意の停留点 $\tau_i^\star$ において、括弧内と $\partial g^\star_{\mathrm{net}}/\partial\tau_i$ がともにゼロであるため、
+二階微分は
+\[
+\frac{\partial^2 g^\star_{\mathrm{net}}}{\partial\tau_i^2}\bigg|_{\tau_i^\star}
+= -\frac{c''_{\mathrm{admin}}(\tau_i^\star)}{\CCC(\tau_i^\star)} \ <\ 0
+\]
+となる。したがって任意の停留点は厳密な極大点であり、連続微分可能な一変数関数が
+二つの極大点を持てないことより $\tau_i^\star$ は一意の大域最大である。
+\end{proof}
+
+式\eqref{eq:cadmin-foc}は、命題\ref{prop:tau-substitution}（流量比 $r_i/r$ による限界代替率）と
+命題\ref{prop:factoring-threshold}（流動化の臨界割引率 $\eta^\star=g^\star$）の両方を特殊ケースとして含む。
+顧客側（$r_C/r=1$）で決済代行や前受管理のために $\tau_C$ を 1 日縮める追加費用
+$-c'_{\mathrm{admin}}(\tau_C)$ が $g^\star_{\mathrm{net}}$ を下回る間だけ短縮が有利であり、
+上回った時点で短縮は逆効果に転じる。第\ref{sec:platform-fee}章で測るプラットフォーム手数料は、
+まさにこの $c_{\mathrm{admin}}(\Phi)$ の実測値に対応する。
+
+\subsection{情報構造 \texorpdfstring{$\mathcal{G}$}{G} への投資条件}
+
+最後に、例\ref{ex:bstar}の線形成果連動契約（\cite{holmstrom1991}）に
+検証投資 $I_{\mathcal{G}}\geq 0$ を導入する。
+エージェントの努力を $a$、努力費用を $\frac{1}{2}ka^2$、絶対的リスク回避度を $\gamma>0$、
+観測可能な成果を $y = a + \varepsilon$（$\varepsilon\sim N(0,\sigma^2)$）とする。
+線形契約 $\pi=\alpha+by$ の下でエージェントは $a=b/k$ を選び、
+最適強度 $b^\star(\sigma^2)=1/(1+\gamma\sigma^2 k)$ の下での確実性等価総余剰は
+\[
+S(\sigma^2) = a - \frac{1}{2}ka^2 - \frac{1}{2}\gamma b^2\sigma^2\bigg|_{b=b^\star}
+= \frac{b^\star(\sigma^2)}{2k}
+= \frac{1}{2k\,(1 + \gamma\sigma^2 k)}
+\]
+で与えられる。投資 $I_{\mathcal{G}}$ によって情報構造 $\mathcal{G}$ を拡張し、
+ノイズ分散を $\sigma^2(I_{\mathcal{G}})$ へ引き下げられるとき、次が成立する。
+
+\begin{proposition}[情報構造 $\mathcal{G}$ への投資条件]
+\label{prop:G-investment}
+上の線形契約環境において、
+\begin{enumerate}[label=(\arabic*)]
+\item 費用 $I_{\mathcal{G}}>0$ の離散的な追跡・検証投資によって分散を $\sigma_0^2$ から $\sigma_1^2<\sigma_0^2$ へ
+低下させるとき、純余剰が増加するための必要十分条件は
+\begin{equation}
+I_{\mathcal{G}} \ <\ \frac{b^\star(\sigma_1^2) - b^\star(\sigma_0^2)}{2k}
+= \frac{\gamma\,(\sigma_0^2 - \sigma_1^2)}{2\,(1+\gamma\sigma_0^2 k)(1+\gamma\sigma_1^2 k)}
+\label{eq:G-discrete}
+\end{equation}
+である。
+\item 連続的な検証投資 $I_{\mathcal{G}}$ に対して $\sigma^2(I_{\mathcal{G}})$ が微分可能・狭義減少のとき、
+$\mathcal{G}$ 拡張の限界収益は
+\begin{equation}
+\frac{dS}{dI_{\mathcal{G}}}
+= \frac{\gamma}{2}\,\bigl(b^\star(\sigma^2(I_{\mathcal{G}}))\bigr)^2\,
+  \bigl|(\sigma^2)'(I_{\mathcal{G}})\bigr|
+\label{eq:G-marginal}
+\end{equation}
+であり、内点最適投資は $dS/dI_{\mathcal{G}}=1$ を満たす。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $S(\sigma_1^2)-S(\sigma_0^2)>I_{\mathcal{G}}$ に $S(\sigma^2)=b^\star(\sigma^2)/(2k)$ を代入し、
+通分して $b^\star(\sigma_1^2)-b^\star(\sigma_0^2) = \gamma k(\sigma_0^2-\sigma_1^2)/[(1+\gamma\sigma_0^2 k)(1+\gamma\sigma_1^2 k)]$
+を用いることで直ちに従う。
+(2) は $S(\sigma^2)$ を $\sigma^2$ で微分すると
+$dS/d(\sigma^2) = -\gamma/[2(1+\gamma\sigma^2 k)^2] = -\frac{\gamma}{2}(b^\star)^2$ であるから、
+連鎖律より式\eqref{eq:G-marginal}を得る。
+\end{proof}
+
+\begin{corollary}[$\mathcal{G}$ の拡張と成果連動強度の補完性]
+\label{cor:G-bstar-complement}
+式\eqref{eq:G-marginal}より、検証投資の限界収益は $(b^\star)^2$ に比例して増加する。
+したがって\textbf{情報構造 $\mathcal{G}$ の拡張と成果連動強度 $b^\star$ の引き上げは戦略的補完財}である。
+逆に、初期ノイズ $\sigma_0^2$ が大きく追跡費用 $I_{\mathcal{G}}$ が高い領域では、
+$b^\star$ が低いため $\mathcal{G}$ に投資する誘因も弱まり、
+事業者は追跡投資を行わず「結果不明」を残したまま弱い連動に留まることが最適となる。
+\end{corollary}
+
+系\ref{cor:G-bstar-complement}は、第\ref{sec:jinzai-structure}節で観測される
+人材紹介事業所の「離職が判明せず」欄の多寡や、
+返戻金制度の強度と離職追跡の選択が同時に決まる構造に理論的な基盤を与える。
+
+\section{基礎体系と拡張の接続}
+\label{sec:ext-summary}
+
+本章の五つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
+五つの境界（確率化、移行、流通、二面均衡、費用・情報の内生化）が
+いずれも基本不等式\eqref{eq:fundamental}および自己金融可能成長率\eqref{eq:gstar}の
+延長上で閉じた形に定式化された。
+ただし本章の命題はいずれも演繹であり、第\ref{part:results}部の事前登録検定の対象には含まれていない。
+これらの拡張命題（とくに破産確率の $\CCC^2$ 依存、負の $\CCC$ の下限 $r^{\min}$ と非対称破綻［注\ref{rem:ccc-asymmetry}］、
+流動化の臨界率 $\eta^\star=g^\star(0)$、および $m$--$\CCC$ 共変）に対する実証検定は、
+今後の事前登録課題として位置づけられる。

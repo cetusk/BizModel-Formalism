@@ -402,6 +402,13 @@ $T_{\rm dev},T_{\rm acq},T_{\rm credit},T_{\rm inst}$ & the terms of the start-u
 $\lambda_{\rm novel}$ & arrival rate of unanticipated states & Chapter~\ref{part:unmanned} \\
 $\hat\Omega$ & the state space anticipated at design time & Chapter~\ref{part:unmanned} \\
 $\mathrm{DSO},\mathrm{DIO},\mathrm{DPO}$ & days sales outstanding, days inventory outstanding, days payable outstanding & Chapter~\ref{part:industry} \\
+$\sigma_r,\ \sigma_{\mathrm{rel}}$ & demand diffusion coefficient, relative demand volatility $\sigma_r/\bar{r}$ & equation~\eqref{eq:sde-cash}, Corollary~\ref{cor:buffer-min} \\
+$M_{\min}(\epsilon),\ g^\star_{\mathrm{stoch}}(\epsilon)$ & minimum cash buffer and stochastic growth ceiling at ruin tolerance $\epsilon$ & equations~\eqref{eq:buffer-min} and~\eqref{eq:gstar-stoch} \\
+$r^{\min}$ & scale floor under $\CCC<0$ and $E+K_{\mathrm{debt}}<A$, $(A-E-K_{\mathrm{debt}})/|\CCC|$ & Proposition~\ref{prop:negative-ccc-run} \\
+$c_{\mathrm{sw}},\ C_{\mathrm{sw}},\ T_{\mathrm{tr}}$ & switching-cost rate, total switching cost, transition horizon & Propositions~\ref{prop:fcf-dynamic} and~\ref{prop:transition-valley} \\
+$\alpha,\ \eta$ & transferred receivables fraction, annualized discount rate & Definition~\ref{def:transfer-op}, Proposition~\ref{prop:factoring-threshold} \\
+$k_0,\ k_1,\ \theta_0$ & effective funding costs of seller and buyer, seller bargaining power & Definition~\ref{def:bilateral}, equation~\eqref{eq:nash-price} \\
+$c_{\mathrm{admin}},\ I_{\mathcal{G}}$ & administration cost ratio on sales, verification investment in $\mathcal{G}$ & Propositions~\ref{prop:cadmin-optimal-tau} and~\ref{prop:G-investment} \\
 \end{longtable}
 
 \chapter{Correspondences with existing theory}
@@ -496,6 +503,8 @@ The divergence of identifier and agent (Section~\ref{sec:identifier}) & the Sybi
 Corollary~\ref{cor:exclusion} (exclusion of agents holding no assets) & collateral requirements and the limits of financial inclusion \cite{oecd2024} \\
 Remark~\ref{rem:oracle} (intermediation ``outside'' the partition) & importing external states and their verifiability \cite{pasdar2023} \\
 Proposition~\ref{prop:beneficiary} (identifying the beneficiary) & free generation of identifiers and false-name-proofness \cite{yokoo2004} \\
+Proposition~\ref{prop:ruin-prob} (Brownian ruin probability) & actuarial ruin theory (Cram\'er--Lundberg diffusion limit) and optimal stopping \\
+Proposition~\ref{prop:bilateral-sign}, Corollary~\ref{cor:m-ccc-comovement} (bilateral equilibrium) & financing-advantage hypothesis of trade credit \cite{petersen1997} and Nash bargaining \\
 \end{longtable}
 
 \begin{center}

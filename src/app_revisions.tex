@@ -57,6 +57,7 @@
 第28段階 & \texttt{v0.28.0} & 基本不等式による演繹の集約 & 現金制約を $\CCC\cdot r\leq E-A$ の形に整理し（命題\ref{prop:fundamental}）、規模の上限、枯渇時刻、尖頭、比較静学、拘束の入れ替わりをその帰結として導いた。$\kappa$ の反対称性と加法性を加え、集計の $\CCC$ が何を測っているかを特定した。個別に導入されていた第\ref{ch:solo}章の資金制約と期限を基本不等式の特例に改めた \\
 第29段階 & \texttt{v0.29.0} & 数理の精密化と全章の整合修正 & 有利子負債 $K_{\mathrm{debt}}$ と拘束現金 $M_{\mathrm{locked}}$ を明示的に分離し、主体別流量 $r_i$ に基づく $\bar\kappa_i=r_i\tau_i$・$\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$・流量比による限界代替率（命題\ref{prop:tau-substitution}）へ刷新した。$\FCF$・$m$・余剰三分解の定義整合、第II部の演繹修正（包含記号、同時性、担保と拘束現金、役割分岐型 7-2）、実証の符号・計量解釈・章再配置（族2-1と個人事業主 $\kappa$）、構造破損と記号衝突の一掃を実施した \\
 第30段階 & \texttt{v0.29.1} & 第I部の論理順再編 & 第I部を 6 章から 5 章（序論 → 枠組みと実装可能性 → 信用と現金恒等式 → 経路制約と成長限界 → 余剰・リスク・構造階層）へ再構成し、第1章に理論の全体見取り図（表\ref{tab:theory-roadmap}）を追加した。旧第4章の三話題を本来の依存位置へ振り分け、費用節の階層誤りと第\ref{sec:growth}章の $\CCC$ 構造・水準制約・変化制約の順序を整理した \\
+第31段階 & \texttt{v0.29.2} & 五つの基礎仮定を解除する理論拡張 & 第I部に第\ref{ch:extensions}章を新設し、(1) 確率動学（破産確率・必要バッファ・確率的成長限界・負の $\CCC$ の下限 $r^{\min}$）、(2) $\CCC(t)$ の時間変化と移行期の現金の谷、(3) 債権流動化と臨界割引率 $\eta^\star=g^\star(0)$、(4) 売り手・買い手双方の二面均衡と $m$--$\CCC$ 正共変、(5) $C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化を統一的に導出した \\
 \end{longtable}
 
 
@@ -943,6 +944,17 @@ $0<\theta<\gamma$ の下では狭義単調減少であるから、
 第\ref{sec:kappa}章「信用ポジションと現金恒等式」、第\ref{sec:growth}章「経路制約と成長限界」、
 第\ref{sec:surplus}章「余剰・リスク操作・構造階層」）へ再編し、各章が前章の帰結のみを前提とする依存順に揃えた。
 あわせて第1章に理論の全体見取り図（表\ref{tab:theory-roadmap}）と各章冒頭の橋渡しを新設した。
+
+\section{第31段階の理論拡張（第\ref{ch:extensions}章の新設）}
+
+第30段階で整えた第I部の基礎体系（第2〜5章）が残していた五つの簡略化仮定を解除し、
+第\ref{ch:extensions}章として統一的に拡張した。
+追加した主な演繹は、(1) ブラウン運動現金過程の破産確率 $\exp(-2\mu_M M_0/(\CCC^2\sigma_r^2))$、
+確率的成長限界 $g^\star_{\mathrm{stoch}}(\epsilon)$、および負の $\CCC$ における規模下限 $r^{\min}$（命題\ref{prop:ruin-prob}・\ref{prop:negative-ccc-run}、系\ref{cor:buffer-min}）、
+(2) 変化項 $-r\dot{\CCC}$ を含む一般化 $\FCF$ と移行不能領域（命題\ref{prop:fcf-dynamic}・\ref{prop:transition-valley}）、
+(3) 売掛債権の譲渡作用素と流動化の臨界割引率 $\eta^\star=g^\star(0)$（命題\ref{prop:factoring-threshold}）、
+(4) 双方の基本不等式とナッシュ交渉解による $\kappa$ 符号決定および $dm/d\tau>0$（命題\ref{prop:bilateral-sign}、系\ref{cor:m-ccc-comovement}）、
+(5) 契約運営費用 $c_{\mathrm{admin}}(\tau_i)$ 下の最適遅れと $\mathcal{G}$--$b^\star$ の戦略的補完性（命題\ref{prop:cadmin-optimal-tau}・\ref{prop:G-investment}、系\ref{cor:G-bstar-complement}）である。
 
 \section{構成の変更}
 

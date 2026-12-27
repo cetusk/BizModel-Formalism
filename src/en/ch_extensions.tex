@@ -1,0 +1,646 @@
+%============================================================
+\chapter[Extensions of the Theory]{Extensions of the Theory: Stochastic Dynamics, Transitions, Transferability, Bilateral Equilibrium, and Endogenous Cost}
+\label{ch:extensions}
+%============================================================
+
+To keep its deductive skeleton transparent, the baseline system of
+Chapters~\ref{sec:phi}--\ref{sec:surplus} imposed five simplifying assumptions:
+(1)~deterministic sales evolution (Remark~\ref{rem:ccc-amplifier}),
+(2)~constant $\CCC$ and zero switching cost
+(Remarks~\ref{rem:level-vs-change} and~\ref{rem:switching-cost}),
+(3)~non-transferability of claims under a fixed party set $N$
+(Section~\ref{sec:token-limit}),
+(4)~a one-sided viewpoint of firm $0$ and independence of $m$ and $\CCC$
+(Remark~\ref{rem:m-ccc-independence}), and
+(5)~omission of contract administration cost $C_{\mathrm{admin}}$ together with an
+exogenous information structure $\mathcal{G}$
+(Remarks~\ref{rem:cadmin-negligible} and~\ref{rem:G-endogenous}).
+
+This chapter lifts those five assumptions one by one and extends the framework uniformly
+on top of the baseline notation and the fundamental inequality~\eqref{eq:fundamental}.
+Table~\ref{tab:extensions-overview} summarizes the assumption lifted and the main results
+derived in each section.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}P{0.15\textwidth}P{0.25\textwidth}X@{}}
+\toprule
+Section & Assumption lifted & Central results derived \\
+\midrule
+Section~\ref{sec:ext-stochastic} & Deterministic growth & Ruin probability (Proposition~\ref{prop:ruin-prob}), stochastic growth bound (Corollary~\ref{cor:buffer-min}), scale floor $r^{\min}$ and unwinding run for $\CCC<0$ (Proposition~\ref{prop:negative-ccc-run}) \\
+Section~\ref{sec:ext-transition} & Constant $\CCC$, $C_{\mathrm{sw}}=0$ & Generalized $\FCF$ (Proposition~\ref{prop:fcf-dynamic}), transition cash valley and unreachable region (Proposition~\ref{prop:transition-valley}) \\
+Section~\ref{sec:ext-transfer} & Non-transferable claims & Transfer operator (Definition~\ref{def:transfer-op}), critical discount rate $\eta^\star=g^\star(0)$ (Proposition~\ref{prop:factoring-threshold}) \\
+Section~\ref{sec:ext-bilateral} & One-sided choice, $m\perp\CCC$ & Endogenous sign of $\kappa$ in bilateral equilibrium (Proposition~\ref{prop:bilateral-sign}), positive accounting $m$--$\CCC$ co-movement (Corollary~\ref{cor:m-ccc-comovement}) \\
+Section~\ref{sec:ext-endogenous} & $C_{\mathrm{admin}}=0$, exogenous $\mathcal{G}$ & Optimal lag under administration cost $\tau_i^\star$ (Proposition~\ref{prop:cadmin-optimal-tau}), investment condition for $\mathcal{G}$ (Proposition~\ref{prop:G-investment}) \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{The five simplifying assumptions lifted in this chapter and the central results derived.}
+\label{tab:extensions-overview}
+\end{center}
+
+%------------------------------------------------------------
+\section{Stochastic dynamics: ruin probability, required buffer, and negative-\texorpdfstring{$\CCC$}{CCC} unwinding}
+\label{sec:ext-stochastic}
+%------------------------------------------------------------
+
+Proposition~\ref{prop:depletion} of Chapter~\ref{sec:growth} gave the depletion time
+$\Tins$ under deterministic growth $r(t)=r_0e^{gt}$, while Remark~\ref{rem:ccc-amplifier}
+noted that stochastic demand variation is amplified into cash variation by the factor
+$-\CCC$. On the primitive probability space
+$(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in T},\Prob)$, we make demand noise explicit
+and derive both the ruin probability $\Prob(\Tins<\infty)$ and the failure mode specific
+to negative $\CCC$.
+
+\subsection{Ruin probability and minimum cash buffer under Brownian cash dynamics}
+
+Near a reference rate of sales $\bar{r}>0$, suppose the cash balance follows the
+stochastic differential equation driven by a standard $\{\mathcal{F}_t\}$-adapted Brownian
+motion $\{B_t\}_{t\geq 0}$,
+\begin{equation}
+dM_t = \mu_M\,dt - \CCC\,\sigma_r\,dB_t, \qquad M_0 > 0
+\label{eq:sde-cash}
+\end{equation}
+where $\mu_M = (m+d)\bar{r} - I - \CCC\,\mu_r$ is the net expected cash-generation drift
+at reference scale ($\mu_r$ being the expected rate of change of sales) and $\sigma_r>0$
+is the diffusion coefficient of demand fluctuations. Equation~\eqref{eq:sde-cash} captures
+the short-horizon regime ($|\CCC|\gg (m+d)\Delta t$) in which the working-capital cash
+jump $-\CCC\,\Delta r$ triggered by a demand shock $\Delta r$ dominates the contemporaneous
+profit flow variation $(m+d)\Delta r\cdot\Delta t$.
+
+\begin{proposition}[Closed-form ruin probability]
+\label{prop:ruin-prob}
+Suppose the cash balance follows~\eqref{eq:sde-cash} with $\CCC\neq 0$ and $\sigma_r>0$.
+Defining the insolvency time $\Tins = \inf\{t\geq 0 : M_t \leq 0\}$,
+\begin{equation}
+\Prob(\Tins < \infty) =
+\begin{cases}
+\displaystyle\exp\!\left(-\frac{2\,\mu_M\,M_0}{\CCC^2\,\sigma_r^2}\right) & (\mu_M > 0), \\[10pt]
+1 & (\mu_M \leq 0)
+\end{cases}
+\label{eq:ruin-prob}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\mu_M>0$, set $\theta = 2\mu_M/(\CCC^2\sigma_r^2)>0$ and define
+$Z_t = \exp(-\theta M_t)$. By It\^o's lemma,
+\begin{align*}
+dZ_t &= -\theta Z_t\,dM_t + \frac{1}{2}\theta^2 Z_t\,(dM_t)^2 \\
+     &= \left(-\theta\mu_M + \frac{1}{2}\theta^2\CCC^2\sigma_r^2\right)Z_t\,dt
+        + \theta\CCC\sigma_r Z_t\,dB_t
+      = \theta\CCC\sigma_r Z_t\,dB_t
+\end{align*}
+so $Z_t$ is a local martingale. For any deterministic $u>0$, the stopped process
+$Z_{t\wedge\Tins}$ satisfies $M_t\geq 0$ for $t\leq\Tins$ and is therefore uniformly
+bounded with $0 < Z_{t\wedge\Tins} \leq 1$. By the optional stopping theorem,
+$\E[Z_{\Tins\wedge u}] = Z_0 = e^{-\theta M_0}$. As $u\to\infty$, on $\{\Tins<\infty\}$ we
+have $M_{\Tins}=0$ and hence $Z_{\Tins\wedge u}\to 1$; on $\{\Tins=\infty\}$, the strong
+law of large numbers for Brownian motion ($B_u/u\to 0$ a.s.) together with $\mu_M>0$
+implies $M_u\to+\infty$ and thus $Z_u\to 0$ a.s. The bounded convergence theorem then
+yields $\Prob(\Tins<\infty) = e^{-\theta M_0}$. When $\mu_M\leq 0$,
+$\liminf_{t\to\infty} M_t = -\infty$ a.s., so $\Prob(\Tins<\infty)=1$.
+\end{proof}
+
+Proposition~\ref{prop:ruin-prob} shows that even a business with strictly positive
+deterministic free cash flow $\FCF=\mu_M>0$ faces a strictly positive probability of ruin
+in finite time whenever $\CCC\neq 0$ and $\sigma_r>0$. Fixing an upper bound on ruin
+probability yields closed forms for both the required cash buffer and the stochastic
+growth ceiling.
+
+\begin{corollary}[Minimum cash buffer and stochastic self-financeable growth rate]
+\label{cor:buffer-min}
+Let $\epsilon\in(0,1)$ be the maximum tolerable ruin probability. Under~\eqref{eq:sde-cash},
+$\Prob(\Tins<\infty)\leq\epsilon$ holds if and only if $\mu_M>0$ and initial cash
+satisfies
+\begin{equation}
+M_0 \ \geq\ M_{\min}(\epsilon)
+= \frac{\CCC^2\,\sigma_r^2}{2\,\mu_M}\ln\!\left(\frac{1}{\epsilon}\right)
+\label{eq:buffer-min}
+\end{equation}
+Moreover, when $\CCC>0$, writing $\sigma_{\mathrm{rel}}=\sigma_r/\bar{r}$ for relative
+demand volatility, $g=\mu_r/\bar{r}$ for expected growth, and $W_0=\CCC\cdot\bar{r}$ for
+baseline working capital, the growth ceiling that keeps $\Prob(\Tins<\infty)\leq\epsilon$
+for a given $M_0$ is
+\begin{equation}
+g \ \leq\ g^\star_{\mathrm{stoch}}(\epsilon)
+= g^\star - \frac{W_0}{2\,M_0}\,\sigma_{\mathrm{rel}}^2\,\ln\!\left(\frac{1}{\epsilon}\right)
+\label{eq:gstar-stoch}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Setting the right-hand side of~\eqref{eq:ruin-prob} to at most $\epsilon$ and taking
+logarithms gives~\eqref{eq:buffer-min}. Substituting
+$\mu_M = \bar{r}\bigl((m+d-I/\bar{r}) - \CCC\,g\bigr) = \bar{r}\,\CCC\,(g^\star - g)$,
+$W_0=\CCC\cdot\bar{r}>0$, and $\sigma_r=\bar{r}\sigma_{\mathrm{rel}}$
+into~\eqref{eq:buffer-min} and solving for $g$ gives~\eqref{eq:gstar-stoch}.
+\end{proof}
+
+By~\eqref{eq:buffer-min}, the required safety buffer scales with the \textbf{square} of
+$\CCC$: doubling $\CCC$ quadruples the cash needed to maintain the same ruin probability.
+The second term of~\eqref{eq:gstar-stoch} is a \textbf{volatility penalty} deducted from
+the deterministic ceiling $g^\star$, proportional to the working-capital-to-cash ratio
+$W_0/M_0$ times the demand variance $\sigma_{\mathrm{rel}}^2$ (Example~\ref{ex:gstar-stoch}).
+
+\begin{example}[Stochastic growth ceiling, numerically]
+\label{ex:gstar-stoch}
+Consider a business with deterministic self-financeable growth rate $g^\star = 20\%/\text{yr}$,
+working capital equal to twice initial cash ($W_0/M_0 = 2$), and annualized relative
+demand volatility $\sigma_{\mathrm{rel}} = 20\%/\sqrt{\text{yr}}$
+($\sigma_{\mathrm{rel}}^2 = 0.04$). Keeping ruin probability below $\epsilon = 5\%$
+($\ln 20 \approx 3.00$) restricts growth by~\eqref{eq:gstar-stoch} to
+\[
+g^\star_{\mathrm{stoch}}(5\%) = 0.20 - \frac{2}{2}\times 0.04\times 3.00 = 0.08 = 8\%/\text{yr} .
+\]
+Even though deterministic analysis permits 20\% self-financed growth, accounting for
+demand uncertainty cuts the safe growth rate by more than half.
+\end{example}
+
+\subsection{Scale floor and unwinding run when \texorpdfstring{$\CCC < 0$}{CCC < 0}}
+
+Chapter~\ref{sec:growth} showed that when $\CCC<0$ there is no $g^\star$ and growth
+generates cash. Yet because $\CCC^2$ enters the denominator of
+Proposition~\ref{prop:ruin-prob}, \textbf{ruin risk from demand fluctuations does not
+vanish when $\CCC<0$}. Furthermore, dividing the fundamental
+inequality~\eqref{eq:fundamental} by $\CCC<0$ produces a \textbf{lower bound on scale}
+completely dual to the upper bound of Corollary~\ref{cor:rmax}.
+
+\begin{proposition}[Scale floor and unwinding insolvency under negative $\CCC$]
+\label{prop:negative-ccc-run}
+Let $\CCC<0$. The fundamental inequality~\eqref{eq:fundamental} is equivalent to:
+\begin{enumerate}[label=(\arabic*)]
+\item When $E(t)+K_{\mathrm{debt}}(t)-A(t)\geq 0$, $M(t)\geq 0$ holds for every $r\geq 0$.
+\item When $E(t)+K_{\mathrm{debt}}(t)-A(t)<0$ (a state in which operating credit drawn
+from advances or payables has been deployed into fixed assets or used to cover accumulated
+losses), survival holds if and only if sales velocity remains above the strictly positive
+floor
+\begin{equation}
+r(t,\omega) \ \geq\ r^{\min}(t) \equiv \frac{A(t) - E(t) - K_{\mathrm{debt}}(t)}{|\CCC|} \ >\ 0 .
+\label{eq:rmin}
+\end{equation}
+\end{enumerate}
+In particular, if sales drop instantaneously from $r_0$ to $r_1<r_0$ at time $t$, cash
+falls immediately by $|\CCC|(r_0-r_1)$; whenever $r_1 < r^{\min}(t)$ (equivalently
+$M(t)<|\CCC|(r_0-r_1)$), the firm becomes immediately insolvent even with positive
+operating margin $m>0$.
+\end{proposition}
+
+\begin{proof}
+Dividing both sides of $\CCC\cdot r \leq E+K_{\mathrm{debt}}-A$ by $\CCC = -|\CCC| < 0$
+reverses the inequality to $r \geq (A - E - K_{\mathrm{debt}})/|\CCC|$. When the numerator
+is non-positive this holds trivially for all $r\geq 0$; when it is positive,
+\eqref{eq:rmin} is a strict positive lower bound. By~\eqref{eq:M-ccc},
+$M(t)=E(t)+K_{\mathrm{debt}}(t)-A(t)+|\CCC|\,r(t)$, so an instantaneous fall from $r_0$ to
+$r_1$ at fixed $E,K_{\mathrm{debt}},A$ reduces cash by $|\CCC|(r_0-r_1)$, and $M(t^+)<0$
+is equivalent to $r_1<r^{\min}(t)$.
+\end{proof}
+
+\begin{remark}[Asymmetric failure modes of positive and negative $\CCC$]
+\label{rem:ccc-asymmetry}
+Corollary~\ref{cor:rmax} and Proposition~\ref{prop:negative-ccc-run} show that the very
+same fundamental inequality~\eqref{eq:fundamental} produces opposite failure modes
+depending on the sign of $\CCC$. A firm with $\CCC>0$ fails by \textbf{growing too fast}
+($r>r^{\max}$, $g>g^\star$). A firm with $\CCC<0$ that has spent its float on fixed assets
+or losses ($E+K_{\mathrm{debt}}<A$) fails by \textbf{shrinking} ($r<r^{\min}$), as
+prepaid liabilities unwind faster than new inflows arrive. Locked cash $M_{\mathrm{locked}}$
+(Remark~\ref{rem:escrow-cash}) cannot safely be diverted to working capital precisely
+because doing so pushes the firm into the $E+K_{\mathrm{debt}}<A$ regime.
+\end{remark}
+
+%------------------------------------------------------------
+\section{Time variation and the dynamics of switching \texorpdfstring{$\Phi$}{Phi}}
+\label{sec:ext-transition}
+%------------------------------------------------------------
+
+Proposition~\ref{prop:fcf} of Chapter~\ref{sec:growth} held $\CCC$ constant, and
+Remark~\ref{rem:switching-cost} set the switching cost $C_{\mathrm{sw}}$ of changing
+$\Phi$ to zero. Moreover, as Remark~\ref{rem:level-vs-change} noted, comparing steady-state
+levels cannot determine whether the transition path from one map $\Phi_1$ to another
+$\Phi_2$ is feasible. This section makes $\CCC(t)$ and switching costs time-varying and
+derives the pathwise constraint during a transition.
+
+\begin{proposition}[Generalized free cash flow with time-varying $\CCC(t)$]
+\label{prop:fcf-dynamic}
+Suppose $\CCC(t)$ varies differentiably owing to changes in $\Phi$ or cost structure, and
+let $c_{\mathrm{sw}}(t)\geq 0$ be the expenditure rate of switching costs. With no
+dividends and no net new borrowing ($\dot{K}_{\mathrm{debt}}=0$),
+\begin{equation}
+\FCF(t) = \dot{M}(t)
+= \bigl(m(t)+d(t)\bigr)\,r(t)
+  - \CCC(t)\,\dot{r}(t)
+  - r(t)\,\dot{\CCC}(t)
+  - I(t) - c_{\mathrm{sw}}(t) .
+\label{eq:fcf-dynamic}
+\end{equation}
+When $\CCC(t)>0$ and $r(t)>0$, the instantaneous cash-preservation condition
+$\dot{M}(t)\geq 0$ is equivalent to
+\begin{equation}
+g(t) \ \leq\ g^\star(t) - \frac{\dot{\CCC}(t) + c_{\mathrm{sw}}(t)/r(t)}{\CCC(t)} .
+\label{eq:gstar-dynamic}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Differentiating~\eqref{eq:M-ccc} with respect to time and substituting the product rule
+$\dot{W}=\frac{d}{dt}(\CCC\,r)=\CCC\dot{r}+r\dot{\CCC}$ together with
+$\dot{E}=m\,r-c_{\mathrm{sw}}$, $\dot{A}=I-d\,r$, and $\dot{K}_{\mathrm{debt}}=0$
+gives~\eqref{eq:fcf-dynamic}. Dividing by $r(t)>0$ and rearranging for $g=\dot{r}/r$
+under $\CCC(t)>0$ yields~\eqref{eq:gstar-dynamic}.
+\end{proof}
+
+The third term $-r(t)\dot{\CCC}(t)$ in~\eqref{eq:fcf-dynamic} represents the \textbf{cash
+drain (or release) induced by shifting the business model itself}. Any transition that
+raises $\CCC$ ($\dot{\CCC}>0$) absorbs cash at rate $r\dot{\CCC}$ even at constant sales
+scale $r$, tightening the instantaneous growth ceiling.
+
+\begin{proposition}[Transition cash valley and unreachable $\Phi$]
+\label{prop:transition-valley}
+Consider a debt-free, non-dividend-paying business with constant sales velocity
+$r(t)\equiv r>0$ and maintenance investment $I(t)=d(t)r$ transitioning over
+$[0,T_{\mathrm{tr}}]$ from $\Phi_1$ ($\CCC_1$) to $\Phi_2$ ($\CCC_2>\CCC_1$) at total
+switching cost $C_{\mathrm{sw}}=\int_0^{T_{\mathrm{tr}}} c_{\mathrm{sw}}(t)\,dt$. If
+operating margin during the transition is bounded above by $m(t)\leq\bar{m}$, then
+satisfying the path constraint at completion ($M(T_{\mathrm{tr}})\geq 0$) requires
+\begin{equation}
+M(0) \ \geq\ r\,(\CCC_2 - \CCC_1) + C_{\mathrm{sw}} - \bar{m}\,r\,T_{\mathrm{tr}} .
+\label{eq:transition-valley}
+\end{equation}
+Conversely, whenever $M(0) + \bar{m}\,r\,T_{\mathrm{tr}} < r(\CCC_2-\CCC_1)+C_{\mathrm{sw}}$,
+the business cannot transition from $\Phi_1$ to $\Phi_2$ without external financing, no
+matter how much higher the post-transition steady-state margin $m_2$ is than $m_1$.
+\end{proposition}
+
+\begin{proof}
+Setting $\dot{r}=0$ and $I=dr$ in~\eqref{eq:fcf-dynamic} and integrating over
+$[0,T_{\mathrm{tr}}]$ gives
+\[
+M(T_{\mathrm{tr}}) - M(0)
+= r\int_0^{T_{\mathrm{tr}}} m(t)\,dt - r\,(\CCC_2 - \CCC_1) - C_{\mathrm{sw}} .
+\]
+Since $m(t)\leq\bar{m}$, the first term on the right is at most $\bar{m}\,r\,T_{\mathrm{tr}}$,
+so $M(T_{\mathrm{tr}})\geq 0$ implies~\eqref{eq:transition-valley}. Under the reverse
+inequality, $M(T_{\mathrm{tr}})<0$ and~\eqref{eq:constraint} is violated during the
+transition.
+\end{proof}
+
+\begin{example}[Cash valley when migrating from annual upfront to monthly billing]
+\label{ex:transition-valley}
+Suppose a software business with annual sales $r=120$ million yen (10 million yen per
+month), upper-bound transition margin $\bar{m}=15\%$, and zero direct switching cost
+($C_{\mathrm{sw}}=0$) migrates over $T_{\mathrm{tr}}=1$ year from annual prepayment
+($\CCC_1=-0.5$ yr) to monthly billing in arrears ($\CCC_2=+1/12\approx 0.083$ yr). The
+working-capital step drains $r(\CCC_2-\CCC_1)=120\times 0.583 = 70$ million yen, whereas
+cumulative profit over the year is at most $\bar{m}rT_{\mathrm{tr}}=18$ million yen.
+By~\eqref{eq:transition-valley}, any firm starting with less than 52 million yen in cash
+runs out of cash mid-transition regardless of how profitable the new model is in steady
+state.
+\end{example}
+
+Proposition~\ref{prop:transition-valley} and Example~\ref{ex:transition-valley} show that
+the switching barrier of Remark~\ref{rem:switching-cost} arises not only from direct
+outlays $C_{\mathrm{sw}}$ but also from the \textbf{working-capital step
+$r(\CCC_2-\CCC_1)$}. Even with zero engineering or contractual cost, changing $\Phi$ in
+the direction of higher $\CCC$ exhibits path-dependent irreversibility.
+
+%------------------------------------------------------------
+\section{Transferability and securitization of claims}
+\label{sec:ext-transfer}
+%------------------------------------------------------------
+
+As Section~\ref{sec:token-limit} notes, the baseline framework with a fixed party set $N$
+did not explicitly model selling or circulating credit positions to third parties. Using
+the risk-assuming third party $R\subset N$ from the primitive sets as the settlement
+counterparty, we formalize receivables transfer (factoring, securitization, and
+transferable debt tokens) as an operator on $\Phi$.
+
+\begin{definition}[Claim-transfer operator]
+\label{def:transfer-op}
+Consider transferring a fraction $\alpha\in[0,1]$ of positive customer receivables
+($\tau_C>0$, sales share $\sum_{i\in C}r_i/r=1$) immediately upon delivery to a third
+party $R$ at an annualized discount rate $\eta>0$ ($\eta\tau_C<1$) for immediate cash.
+Under this operator $\mathcal{T}_{\alpha,\eta}$, the firm's effective cash conversion
+cycle and effective operating margin become
+\begin{equation}
+\CCC(\alpha) = \CCC_0 - \alpha\,\tau_C, \qquad
+m(\alpha) = m_0 - \alpha\,\eta\,\tau_C
+\label{eq:transfer-op}
+\end{equation}
+where $\CCC_0>0$ and $m_0$ denote the baseline values without transfer ($\alpha=0$).
+\end{definition}
+
+Transferring receivables shortens $\CCC$ and releases working capital, but simultaneously
+reduces operating margin by the discount fee $\alpha\eta\tau_C$. The net effect on the
+growth ceiling $g^\star$ is governed by a remarkably clean threshold
+(Remark~\ref{rem:factoring-level-change}, Example~\ref{ex:factoring-threshold}).
+
+\begin{proposition}[Critical discount rate for claim transfer]
+\label{prop:factoring-threshold}
+Under Definition~\ref{def:transfer-op}, let $s_0 = m_0+d-I/r>0$ be the baseline cash
+margin and $g^\star(0)=s_0/\CCC_0>0$ the baseline self-financeable growth rate. On the
+region where $\CCC(\alpha)>0$, the derivative of
+$g^\star(\alpha)=(s_0-\alpha\eta\tau_C)/(\CCC_0-\alpha\tau_C)$ with respect to $\alpha$ is
+\begin{equation}
+\frac{d g^\star(\alpha)}{d\alpha}
+= \frac{\tau_C\,\CCC_0\,\bigl(g^\star(0) - \eta\bigr)}{(\CCC_0 - \alpha\tau_C)^2}
+\label{eq:factoring-deriv}
+\end{equation}
+whose sign is independent of $\alpha$. The critical discount rate is therefore
+$\eta^\star = g^\star(0)$:
+\begin{enumerate}[label=(\arabic*)]
+\item When $\eta < g^\star(0)$, $g^\star(\alpha)$ is strictly increasing in $\alpha$, so
+maximizing the transfer fraction expands the growth ceiling (in particular, if
+$\tau_C\geq\CCC_0$, setting $\alpha\geq\CCC_0/\tau_C$ achieves $\CCC(\alpha)\leq 0$ while
+preserving $s(\alpha)>0$).
+\item When $\eta > g^\star(0)$, $g^\star(\alpha)$ is strictly decreasing in $\alpha$, so
+transferring claims lowers the growth ceiling (the optimum is $\alpha^\star=0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the quotient rule,
+\[
+\frac{d g^\star}{d\alpha}
+= \frac{(-\eta\tau_C)(\CCC_0-\alpha\tau_C) - (s_0-\alpha\eta\tau_C)(-\tau_C)}{(\CCC_0-\alpha\tau_C)^2}
+= \frac{\tau_C\,(s_0 - \eta\,\CCC_0)}{(\CCC_0-\alpha\tau_C)^2} .
+\]
+Substituting $s_0 = \CCC_0\,g^\star(0)$ gives~\eqref{eq:factoring-deriv}. Since the
+denominator and $\tau_C\CCC_0$ are positive, the sign depends solely on $g^\star(0)-\eta$.
+When $\tau_C\geq\CCC_0$, at $\alpha_0=\CCC_0/\tau_C\leq 1$ where $\CCC(\alpha_0)=0$, the
+numerator is $s(\alpha_0)=s_0-\eta\CCC_0=\CCC_0(g^\star(0)-\eta)$, which is strictly
+positive whenever $\eta<g^\star(0)$.
+\end{proof}
+
+\begin{remark}[Divergence of level and change constraints under factoring]
+\label{rem:factoring-level-change}
+Proposition~\ref{prop:factoring-threshold} governs the change constraint $g^\star$. By
+contrast, the level ceiling $r^{\max}(\alpha)=(E+K_{\mathrm{debt}}-A)/(\CCC_0-\alpha\tau_C)$
+does not contain $m(\alpha)$ directly, so factoring raises the instantaneous scale bound
+$r^{\max}$ regardless of $\eta$. High-fee factoring with $\eta > g^\star(0)$ is therefore
+an operation that \textbf{widens the short-run liquidity ceiling $r^{\max}$ at the cost of
+destroying self-financeable growth $g^\star$} --- a concrete instance of the independence
+of level and change constraints (Remark~\ref{rem:level-and-change}).
+\end{remark}
+
+\begin{example}[Reversal of $g^\star$ across factoring rates]
+\label{ex:factoring-threshold}
+For a firm with $s_0=4\%$, $\CCC_0=90$ days ($0.25$ yr), and $\tau_C=60$ days ($0.164$ yr),
+the baseline growth ceiling is $g^\star(0)=0.04/0.25=16\%/\text{yr}$. Full bank factoring
+($\alpha=1$) at annualized $\eta=6\%$ ($<16\%$) lowers $\CCC(1)$ to 30 days ($0.082$ yr)
+and $s(1)$ to $4\%-6\%\times 0.164=3.01\%$, more than doubling $g^\star(1)$ to
+$36.7\%/\text{yr}$. By contrast, high-fee factoring at annualized $\eta=24\%$ (4\% fee on
+60-day receivables, $>16\%$) cuts $s(1)$ to $0.05\%$ and collapses $g^\star(1)$ to
+$0.6\%/\text{yr}$.
+\end{example}
+
+%------------------------------------------------------------
+\section{Bilateral equilibrium: joint fundamental inequalities and \texorpdfstring{$m$}{m}--\texorpdfstring{$\CCC$}{CCC} co-movement}
+\label{sec:ext-bilateral}
+%------------------------------------------------------------
+
+The baseline model treated $\Phi$ from the one-sided perspective of firm $0$. Yet by
+antisymmetry (Proposition~\ref{prop:kappa-antisym}), shortening collection to reduce firm
+$0$'s $\kappa_C$ shrinks the customer's trade-credit funding by the exact same amount and
+tightens the customer's fundamental inequality. Putting funding costs and fundamental
+inequalities on both sides of the transaction endogenously determines both the sign of
+$\kappa$ and the correlation between $m$ and $\CCC$ left open in
+Remark~\ref{rem:m-ccc-independence}.
+
+\begin{definition}[Bilateral contracting environment]
+\label{def:bilateral}
+A seller $0$ (unit production cost $c_0>0$, continuous-time funding cost $k_0>0$) and a
+buyer $1$ (unit gross value $u_1>c_0$, continuous-time funding cost $k_1>0$) bargain over
+the price $p>0$ and settlement lag $\tau\in\R$ ($\tau>0$ for credit in arrears, $\tau<0$
+for prepayment) of a unit transaction. Their present-value surpluses are
+\begin{equation}
+\Pi_0(p,\tau) = p\,e^{-k_0\tau} - c_0, \qquad
+\Pi_1(p,\tau) = u_1 - p\,e^{-k_1\tau} .
+\label{eq:bilateral-payoffs}
+\end{equation}
+Write $\tau\in[\underline{\tau}_1,\,\overline{\tau}_0]$ for the bilateral feasible
+interval imposed by the two parties' respective fundamental
+inequalities~\eqref{eq:fundamental}, where $\overline{\tau}_0$ is the seller's upper bound
+on credit extended and $\underline{\tau}_1$ is the buyer's lower bound on prepayment.
+\end{definition}
+
+Here $k_0$ and $k_1$ represent effective marginal costs of liquidity, encompassing both
+explicit borrowing rates and the shadow prices of each party's fundamental inequality.
+
+\begin{proposition}[Endogenous sign of the credit position in bilateral equilibrium]
+\label{prop:bilateral-sign}
+Under Definition~\ref{def:bilateral}, a price $p$ satisfying both participation
+constraints ($\Pi_0\geq 0$ and $\Pi_1\geq 0$) exists on the interval
+$c_0 e^{k_0\tau} \leq p \leq u_1 e^{k_1\tau}$. Whenever the bilateral feasible interval
+$[\underline{\tau}_1,\overline{\tau}_0]$ is non-empty, every Pareto-efficient contract
+$(p^\star,\tau^\star)$ sets the lag as follows:
+\begin{enumerate}[label=(\arabic*)]
+\item When $k_0 < k_1$ (the seller has the lower cost of liquidity),
+$\tau^\star = \overline{\tau}_0$ (credit maximized toward arrears; $\kappa_C>0$ if
+$\overline{\tau}_0>0$).
+\item When $k_0 > k_1$ (the buyer has the lower cost of liquidity),
+$\tau^\star = \underline{\tau}_1$ (prepayment maximized; $\kappa_C<0$ if
+$\underline{\tau}_1<0$).
+\end{enumerate}
+If both parties are so capital-constrained that $\underline{\tau}_1 > \overline{\tau}_0$,
+no bilateral contract is feasible without intermediation by a third party $R$ with lower
+funding cost $k_R$ (Section~\ref{sec:ext-transfer}).
+\end{proposition}
+
+\begin{proof}
+Holding the buyer's surplus fixed at $\Pi_1 = \bar{\Pi}_1 \geq 0$ determines
+$p = (u_1 - \bar{\Pi}_1)e^{k_1\tau}$. Substituting into $\Pi_0$ yields
+\[
+\Pi_0 = (u_1 - \bar{\Pi}_1)\,e^{(k_1 - k_0)\tau} - c_0 .
+\]
+Since $u_1 - \bar{\Pi}_1 > 0$, $\Pi_0$ is strictly increasing in $\tau$ when $k_0<k_1$ and
+strictly decreasing in $\tau$ when $k_0>k_1$. Hence Pareto efficiency uniquely selects the
+right endpoint $\overline{\tau}_0$ in case (1) and the left endpoint $\underline{\tau}_1$
+in case (2).
+\end{proof}
+
+Proposition~\ref{prop:bilateral-sign} unifies the financing-advantage hypothesis of trade
+credit (\cite{petersen1997}) with the result of Chapter~\ref{ch:solo} that asset-poor,
+high-funding-cost solo operators are pushed into prepayment ($\tau<0$), reducing both to
+the single sign comparison $k_0\lessgtr k_1$. When the price $p$ is settled by bargaining,
+the relation between accounting margin $m$ and $\CCC$ follows immediately.
+
+\begin{corollary}[Equilibrium price and positive accounting co-movement of $m$ and $\CCC$]
+\label{cor:m-ccc-comovement}
+Under Definition~\ref{def:bilateral}, for any fixed $\tau$ and seller bargaining power
+$\theta_0\in(0,1)$, the Nash bargaining price
+$p^\star(\tau) = \arg\max_p \Pi_0(p,\tau)^{\theta_0}\,\Pi_1(p,\tau)^{1-\theta_0}$ is
+\begin{equation}
+p^\star(\tau) = \theta_0\,u_1\,e^{k_1\tau} + (1-\theta_0)\,c_0\,e^{k_0\tau} .
+\label{eq:nash-price}
+\end{equation}
+Consequently, the nominal accounting operating margin $m(\tau) = 1 - c_0/p^\star(\tau)$
+satisfies
+\begin{equation}
+\frac{dm(\tau)}{d\tau}
+= \frac{c_0}{\bigl(p^\star(\tau)\bigr)^2}
+  \Bigl(\theta_0 k_1 u_1 e^{k_1\tau} + (1-\theta_0) k_0 c_0 e^{k_0\tau}\Bigr) \ >\ 0 .
+\label{eq:m-ccc-comovement}
+\end{equation}
+Extending customer credit $\tau$ strictly raises the nominal accounting margin $m$, while
+shifting to prepayment lowers nominal $m$ through the accompanying discount.
+\end{corollary}
+
+\begin{proof}
+Writing $A_0=e^{-k_0\tau}$ and $A_1=e^{-k_1\tau}$, the first-order condition of
+$\theta_0\ln(A_0 p-c_0)+(1-\theta_0)\ln(u_1-A_1 p)$ is
+$\theta_0 A_0/(A_0 p-c_0) = (1-\theta_0)A_1/(u_1-A_1 p)$, which solves uniquely to
+$A_0 A_1 p = \theta_0 A_0 u_1 + (1-\theta_0)A_1 c_0$, giving~\eqref{eq:nash-price}. Strict
+concavity in $p$ ensures a unique global maximum. Since $k_0,k_1,u_1,c_0>0$, we have
+$dp^\star/d\tau>0$, and differentiating $m(\tau)=1-c_0/p^\star(\tau)$ yields
+\eqref{eq:m-ccc-comovement}.
+\end{proof}
+
+Corollary~\ref{cor:m-ccc-comovement} provides a theoretical answer to why $m$ and $\CCC$
+are not independent (Remark~\ref{rem:m-ccc-independence}). Because financial accounting
+books nominal revenue $p^\star(\tau)$ without discounting for the credit period $\tau$,
+the implicit financing charge for extending customer credit enters the recorded operating
+margin $m$, whereas prepayments compress nominal $m$ via upfront discounts.
+
+%------------------------------------------------------------
+\section{Endogenizing contract administration cost \texorpdfstring{$C_{\mathrm{admin}}$}{C\_admin} and information structure \texorpdfstring{$\mathcal{G}$}{G}}
+\label{sec:ext-endogenous}
+%------------------------------------------------------------
+
+Finally, we restore the contract administration cost $C_{\mathrm{admin}}$ omitted in
+Section~\ref{sec:production} (Remark~\ref{rem:cadmin-negligible}) and endogenize the
+information structure $\mathcal{G}$ taken as given in Section~\ref{sec:verifiable}
+(Remark~\ref{rem:G-endogenous}).
+
+\subsection{Optimal settlement lag under contract administration cost}
+
+Write $c_{\mathrm{admin}}(\Phi)=C_{\mathrm{admin}}(\Phi,r)/r\geq 0$ for contract
+administration cost as a share of sales. Deducting it from operating margin gives the net
+cash margin $s_{\mathrm{net}}(\Phi) = m_0 - c_{\mathrm{admin}}(\Phi) + d - I/r$, and for
+$\CCC(\Phi)>0$ the net self-financeable growth rate
+\begin{equation}
+g^\star_{\mathrm{net}}(\Phi) = \frac{m_0 - c_{\mathrm{admin}}(\Phi) + d - I/r}{\CCC(\Phi)} .
+\label{eq:gstar-net}
+\end{equation}
+As listed in Table~\ref{tab:cadmin-routes}, large $\tau_C>0$ raises invoicing, chasing,
+and bad-debt costs, while deep prepayment $\tau_C<0$ raises custody, refund, compliance,
+and intermediation costs; $c_{\mathrm{admin}}(\tau_i)$ is therefore generally convex in
+$\tau_i$.
+
+\begin{proposition}[Optimal settlement lag with administration cost]
+\label{prop:cadmin-optimal-tau}
+For a counterparty $i\in N_{\mathrm{op}}$, suppose $c_{\mathrm{admin}}(\tau_i)$ is twice
+differentiable and strictly convex ($c''_{\mathrm{admin}}(\tau_i)>0$), and that
+\eqref{eq:gstar-net} attains an interior stationary point $\tau_i^\star$ on
+$\{\tau_i : \CCC(\tau_i)>0,\ s_{\mathrm{net}}(\tau_i)>0\}$. Then $\tau_i^\star$ is the
+unique global maximizer on that region and satisfies the first-order condition
+\begin{equation}
+-\frac{\partial c_{\mathrm{admin}}(\tau_i^\star)}{\partial \tau_i}
+= g^\star_{\mathrm{net}}(\tau_i^\star)\,\frac{r_i}{r} .
+\label{eq:cadmin-foc}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Using $\partial\CCC/\partial\tau_i = r_i/r$ (Proposition~\ref{prop:ccc-structure}),
+differentiating~\eqref{eq:gstar-net} gives
+\[
+\frac{\partial g^\star_{\mathrm{net}}}{\partial\tau_i}
+= \frac{-c'_{\mathrm{admin}}(\tau_i)\,\CCC - s_{\mathrm{net}}\,(r_i/r)}{\CCC^2}
+= \frac{1}{\CCC}\left(-c'_{\mathrm{admin}}(\tau_i) - g^\star_{\mathrm{net}}\,\frac{r_i}{r}\right) ,
+\]
+whose vanishing is~\eqref{eq:cadmin-foc}. At any stationary point $\tau_i^\star$, both the
+parenthetical expression and $\partial g^\star_{\mathrm{net}}/\partial\tau_i$ are zero, so
+the second derivative evaluates to
+\[
+\frac{\partial^2 g^\star_{\mathrm{net}}}{\partial\tau_i^2}\bigg|_{\tau_i^\star}
+= -\frac{c''_{\mathrm{admin}}(\tau_i^\star)}{\CCC(\tau_i^\star)} \ <\ 0 .
+\]
+Every stationary point is therefore a strict local maximum; because a continuously
+differentiable function of one variable cannot have two strict local maxima without an
+intervening local minimum, $\tau_i^\star$ is the unique global maximizer.
+\end{proof}
+
+Equation~\eqref{eq:cadmin-foc} nests both Proposition~\ref{prop:tau-substitution} (the
+flow-ratio marginal rate of substitution $r_i/r$) and
+Proposition~\ref{prop:factoring-threshold} (the linear factoring threshold
+$\eta^\star=g^\star$). On the customer side ($r_C/r=1$), shortening $\tau_C$ via payment
+intermediaries or prepayment infrastructure raises $g^\star_{\mathrm{net}}$ only so long
+as the marginal administrative cost $-c'_{\mathrm{admin}}(\tau_C)$ stays below
+$g^\star_{\mathrm{net}}$. The platform fees measured in Chapter~\ref{sec:platform-fee}
+correspond directly to this $c_{\mathrm{admin}}(\Phi)$.
+
+\subsection{Investment condition for the information structure \texorpdfstring{$\mathcal{G}$}{G}}
+
+Finally, introduce verification investment $I_{\mathcal{G}}\geq 0$ into the linear
+outcome-contingent contract of Example~\ref{ex:bstar} (\cite{holmstrom1991}). With agent
+effort $a$, effort cost $\frac{1}{2}ka^2$, absolute risk aversion $\gamma>0$, and
+observable outcome $y = a + \varepsilon$ ($\varepsilon\sim N(0,\sigma^2)$), the agent
+chooses $a=b/k$ under $\pi=\alpha+by$, and certainty-equivalent total surplus at the
+optimal slope $b^\star(\sigma^2)=1/(1+\gamma\sigma^2 k)$ is
+\[
+S(\sigma^2) = a - \frac{1}{2}ka^2 - \frac{1}{2}\gamma b^2\sigma^2\bigg|_{b=b^\star}
+= \frac{b^\star(\sigma^2)}{2k}
+= \frac{1}{2k\,(1 + \gamma\sigma^2 k)} .
+\]
+Suppose investing $I_{\mathcal{G}}$ expands $\mathcal{G}$ and reduces outcome noise
+variance to $\sigma^2(I_{\mathcal{G}})$.
+
+\begin{proposition}[Condition for investing in the information structure $\mathcal{G}$]
+\label{prop:G-investment}
+In the linear-contract environment above:
+\begin{enumerate}[label=(\arabic*)]
+\item A discrete tracking or verification investment costing $I_{\mathcal{G}}>0$ that
+reduces variance from $\sigma_0^2$ to $\sigma_1^2<\sigma_0^2$ raises net surplus if and
+only if
+\begin{equation}
+I_{\mathcal{G}} \ <\ \frac{b^\star(\sigma_1^2) - b^\star(\sigma_0^2)}{2k}
+= \frac{\gamma\,(\sigma_0^2 - \sigma_1^2)}{2\,(1+\gamma\sigma_0^2 k)(1+\gamma\sigma_1^2 k)} .
+\label{eq:G-discrete}
+\end{equation}
+\item For continuous investment $I_{\mathcal{G}}$ with $\sigma^2(I_{\mathcal{G}})$
+differentiable and strictly decreasing, the marginal return to expanding $\mathcal{G}$ is
+\begin{equation}
+\frac{dS}{dI_{\mathcal{G}}}
+= \frac{\gamma}{2}\,\bigl(b^\star(\sigma^2(I_{\mathcal{G}}))\bigr)^2\,
+  \bigl|(\sigma^2)'(I_{\mathcal{G}})\bigr|
+\label{eq:G-marginal}
+\end{equation}
+and an interior optimum satisfies $dS/dI_{\mathcal{G}}=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows immediately from $S(\sigma_1^2)-S(\sigma_0^2)>I_{\mathcal{G}}$ using
+$S(\sigma^2)=b^\star(\sigma^2)/(2k)$ and
+$b^\star(\sigma_1^2)-b^\star(\sigma_0^2) = \gamma k(\sigma_0^2-\sigma_1^2)/[(1+\gamma\sigma_0^2 k)(1+\gamma\sigma_1^2 k)]$.
+For Part~(2), differentiating $S(\sigma^2)$ with respect to $\sigma^2$ gives
+$dS/d(\sigma^2) = -\gamma/[2(1+\gamma\sigma^2 k)^2] = -\frac{\gamma}{2}(b^\star)^2$, and
+the chain rule yields~\eqref{eq:G-marginal}.
+\end{proof}
+
+\begin{corollary}[Strategic complementarity between $\mathcal{G}$ and outcome contingency]
+\label{cor:G-bstar-complement}
+By~\eqref{eq:G-marginal}, the marginal return to verification investment rises in
+proportion to $(b^\star)^2$. \textbf{Expanding $\mathcal{G}$ and strengthening outcome
+contingency $b^\star$ are therefore strategic complements.} Conversely, where baseline
+noise $\sigma_0^2$ and tracking cost $I_{\mathcal{G}}$ are high, low $b^\star$ weakens the
+incentive to invest in $\mathcal{G}$, making it optimal for operators to leave outcomes
+untracked and remain at weak contingency.
+\end{corollary}
+
+Corollary~\ref{cor:G-bstar-complement} supplies a theoretical basis for the prevalence of
+``separation unknown'' counts among staffing agencies in
+Section~\ref{sec:jinzai-structure} and for the joint determination of refund-clause
+strength and follow-up tracking.
+
+\section{Connecting the baseline system and its extensions}
+\label{sec:ext-summary}
+
+Through the five extensions in this chapter, the five boundaries left open by the baseline
+system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics, transitions,
+transferability, bilateral equilibrium, and endogenous cost and information) are all
+closed directly atop the fundamental inequality~\eqref{eq:fundamental} and the
+self-financeable growth rate~\eqref{eq:gstar}. Every result in this chapter is purely
+deductive and lies outside the pre-registered empirical tests of Part~\ref{part:results}.
+Empirical testing of these extended implications --- in particular the $\CCC^2$ scaling of
+ruin buffers, the negative-$\CCC$ floor $r^{\min}$ and asymmetric failure
+(Remark~\ref{rem:ccc-asymmetry}), the critical factoring rate $\eta^\star=g^\star(0)$, and
+accounting $m$--$\CCC$ co-movement --- remains a task for future pre-registration.

@@ -24,7 +24,8 @@ from accounting; it keeps the indices that accounting collapses.
 \section{Roadmap of the theory}
 \label{sec:theory-roadmap}
 
-Part~\ref{part:theory} builds four stages in strict order of logical dependence.
+Part~\ref{part:theory} builds four foundational chapters in strict order of logical
+dependence and then lifts their simplifying assumptions in Chapter~\ref{ch:extensions}.
 Table~\ref{tab:theory-roadmap} shows what each chapter takes from the preceding one and what
 it hands on to the next.
 
@@ -37,6 +38,7 @@ Chapter~\ref{sec:phi} & Framework and implementability & Primitive sets, the map
 Chapter~\ref{sec:kappa} & Credit and the cash identity & Credit position $\kappa_i=D_i-P_i$ (antisymmetry, additivity, $\bar\kappa_i=r_i\tau_i$), working capital $W$, cash identity $M=E+K_{\mathrm{debt}}-W-A$ (Propositions~\ref{prop:cash} and~\ref{prop:cash-net}), boundaries of locked cash and $\kappa_K$ \\
 Chapter~\ref{sec:growth} & Path constraint and growth limits & Pathwise constraint $M(t,\omega)\geq 0$ (insolvency while profitable), $\CCC=\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$, level constraints (fundamental inequality, $r^{\max}$, peak), change constraints ($\FCF$, $g^\star$, depletion time), comparative statics (marginal rate of substitution) \\
 Chapter~\ref{sec:surplus} & Surplus, risk, and layers & Three risk operations and pooling (Proposition~\ref{prop:pooling}), right--exercise divergence and capacity constraint (Proposition~\ref{prop:capacity}), discount-factor heterogeneity, three-way surplus decomposition $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$, cash neutrality of cognitive surplus, five layers \\
+Chapter~\ref{ch:extensions} & Extensions lifting baseline assumptions & Stochastic dynamics (ruin probability, $r^{\min}$), $\Phi$-transition cash valley, claim transfer (critical rate $\eta^\star=g^\star$), bilateral equilibrium ($m$--$\CCC$ co-movement), endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$ \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{The chain of deduction in Part~\ref{part:theory}. Each chapter presupposes only the results of earlier chapters.}
@@ -45,10 +47,11 @@ Chapter~\ref{sec:surplus} & Surplus, risk, and layers & Three risk operations an
 
 Chapters~\ref{sec:phi} and~\ref{sec:kappa} lay down the \textbf{definitions and accounting
 identities}; Chapter~\ref{sec:growth} imposes the pathwise non-negativity of cash to derive
-\textbf{limits on survival and growth}; and Chapter~\ref{sec:surplus} unifies the
-\textbf{sources, durability, and mutability of surplus}. Every deduction and empirical test
-from Part~\ref{part:catalog} onwards rests on the notation and propositions of these four
-chapters.
+\textbf{limits on survival and growth}; Chapter~\ref{sec:surplus} unifies the
+\textbf{sources, durability, and mutability of surplus}; and Chapter~\ref{ch:extensions}
+lifts five baseline assumptions to extend the framework to \textbf{stochastics,
+transitions, transferability, equilibrium, and endogenous cost}. Every deduction and
+empirical test from Part~\ref{part:catalog} onwards rests on this baseline system.
 
 \section{Structure of the text, and how to read it}
 
@@ -270,8 +273,10 @@ confirms repeatedly, the levels of these quantities differ by two orders of magn
 industries and product forms, and \textbf{cross-sectional comparison cannot be interpreted}.
 What can be read is change over time within one object.
 
-The text has no theoretical apparatus for change and deals with it case by case in the
-empirical work (Section~\ref{sec:level-change-gap}).
+The baseline system of Chapters~\ref{sec:phi}--\ref{sec:surplus} has no notation for
+change; time-varying $\CCC(t)$ and transition dynamics are developed in
+Section~\ref{sec:ext-transition}, while empirical handling is summarized in
+Section~\ref{sec:level-change-gap}.
 \end{remark}
 
 \begin{example}[The three indices made concrete]
@@ -455,11 +460,10 @@ Chapter~\ref{ch:solo} and for family 2 in Part~\ref{part:results}, but
 \textbf{not for the small firms treated in Chapter~\ref{part:industry}}.
 Where invoicing and chasing are done by hand, $C_{\mathrm{admin}}$ cannot be ignored.
 
-The price of the omission should be stated. Because $C_{\mathrm{admin}}$ is dropped, this
-text \textbf{cannot treat the route by which the choice of $\Phi$ feeds back into $\phi$
-through cost}. Equation~\eqref{eq:cost-split} is not used again; only $C_{\mathrm{prod}}$
-appears. A relation such as ``lengthening $\tau_i$ raises collection cost'' cannot be
-written within this framework.
+The price of the omission should be stated. Because $C_{\mathrm{admin}}$ is dropped in
+the baseline system, it \textbf{cannot treat the route by which the choice of $\Phi$ feeds
+back into $\phi$ through cost}. The extension restoring $C_{\mathrm{admin}}$ into
+$g^\star$ is given in Section~\ref{sec:ext-endogenous}.
 \end{remark}
 
 What is called a business model here is therefore the freedom to choose different
@@ -490,9 +494,10 @@ $C_{\mathrm{sw}} \sim \Delta\phi$ & there is value in delaying the choice \\
 \label{tab:switching-cost-cases}
 \end{center}
 In the third case \textbf{waiting has value}: it can be optimal not to fix $\Phi$ until the
-uncertainty resolves. This implication is not treated here. For the solo business of
-Chapter~\ref{ch:solo}, where the switching cost is relatively large, the point may not be
-negligible.
+uncertainty resolves. The unreachable transition region created by switching costs and the
+working-capital step is formalized in Section~\ref{sec:ext-transition}. For the solo
+business of Chapter~\ref{ch:solo}, where the switching cost is relatively large, the point
+may not be negligible.
 \end{remark}
 
 \begin{remark}[Where $C$ appears]
@@ -597,7 +602,9 @@ field for the number of placements whose separation could not be ascertained, wh
 that the breadth of $\mathcal{G}$ differs by operator and is itself a choice.
 
 Proposition~\ref{prop:implementable} should therefore be read as a short-run condition with
-$\mathcal{G}$ held fixed. In the long run $\mathcal{G}$ becomes part of $\Phi$.
+$\mathcal{G}$ held fixed. In the long run $\mathcal{G}$ becomes part of $\Phi$
+(endogenization through verification investment is treated in
+Section~\ref{sec:ext-endogenous}).
 \end{remark}
 
 \begin{remark}[A distinction of direction]
@@ -1155,7 +1162,8 @@ such as escrow, statutory deposits, or on-protocol custody balances --- require 
 cash balance into free cash $M_{\mathrm{free}}$ and locked cash $M_{\mathrm{locked}}$ so that
 $M(t) = M_{\mathrm{free}}(t) + M_{\mathrm{locked}}(t)$. They occupy the same place
 in~\eqref{eq:cash}, but $M_{\mathrm{locked}}$ cannot be applied to working capital and drains
-rapidly when volume falls. This distinction bears directly on the collateral constraint of
+rapidly when volume falls (for the unwinding run under negative $\CCC$, see
+Section~\ref{sec:ext-stochastic} and Remark~\ref{rem:ccc-asymmetry}). This distinction bears directly on the collateral constraint of
 Chapter~\ref{ch:protocol}.
 \end{remark}
 
@@ -1637,8 +1645,10 @@ So \textbf{$\CCC$ not only fixes the bound on the level; it amplifies variation 
 into variation in cash.} The larger a sector's $\CCC$, the more readily
 \eqref{eq:constraint} is violated for the same variation in demand.
 
-Because no process is specified for $r$, no $\Prob(\Tins\leq t)$ is given here. That the
-amplification coefficient is $\CCC$ can be stated without specifying the process.
+Because this chapter specifies no process for $r$, it gives no $\Prob(\Tins\leq t)$,
+though that the amplification coefficient is $\CCC$ can be stated without specifying the
+process. Closed-form ruin probabilities and required cash buffers under Brownian cash
+dynamics are derived in Section~\ref{sec:ext-stochastic}.
 \end{remark}
 
 \section{Comparative statics}
@@ -1731,8 +1741,10 @@ The measurements of Section~\ref{sec:gstar-measured} show $\CCC$ rising 49\% and
 working capital and earning a higher margin are positively related, a change in $g^\star$
 cannot be read as a loosening of the constraint.
 
-This text does not formalize the relation between the two. $g^\star$ is reported as the
-value of a ratio and given no causal interpretation.
+This chapter does not formalize the relation between the two, reporting $g^\star$ simply
+as a ratio. The extension deriving positive accounting co-movement between $m$ and $\CCC$
+from bilateral bargaining equilibrium is given in Section~\ref{sec:ext-bilateral}
+(Corollary~\ref{cor:m-ccc-comovement}).
 \end{remark}
 
 %============================================================

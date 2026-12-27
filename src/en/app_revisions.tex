@@ -59,6 +59,7 @@ Stage 27 & \texttt{v0.27.2} & Part~I systematized & the chain of derivations sta
 Stage 28 & \texttt{v0.28.0} & deductions gathered under the fundamental inequality & the cash constraint arranged as $\CCC\cdot r\leq E-A$ (Proposition~\ref{prop:fundamental}), from which the bound on scale, the time of depletion, the peak, the comparative statics and the switching of the binding constraint are derived. Antisymmetry and additivity of $\kappa$ added, and what the aggregate $\CCC$ measures identified. The funding constraint and the deadline of Chapter~\ref{ch:solo}, previously introduced separately, recast as special cases of the fundamental inequality \\
 Stage 29 & \texttt{v0.29.0} & mathematical refinement and full cross-chapter alignment & interest-bearing debt $K_{\mathrm{debt}}$ and locked cash $M_{\mathrm{locked}}$ separated explicitly; $\bar\kappa_i=r_i\tau_i$, $\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$, and the flow-ratio marginal rate of substitution (Proposition~\ref{prop:tau-substitution}) recast using party-specific flows $r_i$. Aligned definitions of $\FCF$, $m$, and the three-way surplus decomposition; corrected Part~II deductions (set-inclusion direction, simultaneity, collateral and locked cash, role-branched type 7-2), empirical signs, econometric interpretation, chapter placement (family 2-1 and sole-proprietor $\kappa$), structural nesting, and symbol collisions \\
 Stage 30 & \texttt{v0.29.1} & logical-order reorganization of Part~I & reorganized Part~I from six chapters into five (Introduction $\to$ Framework and Implementability $\to$ Credit Position and Cash Identities $\to$ Path Constraint and Growth Limits $\to$ Surplus, Risk Operations, and Structural Layers), adding a roadmap table (Table~\ref{tab:theory-roadmap}) to Chapter~1. Distributed the three disparate topics of old Chapter~4 to their proper dependency positions, promoted the cost-splitting section out of the risk-operations section, and straightened the order of $\CCC$ structure, level constraints, and change constraints in Chapter~\ref{sec:growth} \\
+Stage 31 & \texttt{v0.29.2} & theoretical extensions lifting five baseline assumptions & added Chapter~\ref{ch:extensions} to Part~I, deriving uniformly (1)~stochastic dynamics (ruin probability, minimum buffer, stochastic growth ceiling, and negative-$\CCC$ scale floor $r^{\min}$), (2)~time-varying $\CCC(t)$ and the transition cash valley, (3)~claim transferability and critical discount rate $\eta^\star=g^\star(0)$, (4)~bilateral equilibrium and positive accounting $m$--$\CCC$ co-movement, and (5)~endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$ \\
 \end{longtable}
 
 
@@ -966,6 +967,25 @@ Identities'', Chapter~\ref{sec:growth} ``The Path Constraint and Growth Limits''
 Chapter~\ref{sec:surplus} ``Surplus, Risk Operations, and Structural Layers''), so that each chapter
 presupposes only results established in earlier chapters. A roadmap of the deductive chain
 (Table~\ref{tab:theory-roadmap}) was added to Chapter~1 together with chapter-opening bridges.
+
+\section{Theoretical extensions at stage 31 (addition of Chapter~\ref{ch:extensions})}
+
+Five simplifying assumptions retained by the baseline system of Part~I (Chapters~2--5 as
+reorganized at stage~30) were lifted uniformly in the new Chapter~\ref{ch:extensions}.
+The main deductions added are: (1)~closed-form ruin probability
+$\exp(-2\mu_M M_0/(\CCC^2\sigma_r^2))$, the stochastic growth bound
+$g^\star_{\mathrm{stoch}}(\epsilon)$, and the negative-$\CCC$ scale floor $r^{\min}$
+(Propositions~\ref{prop:ruin-prob} and~\ref{prop:negative-ccc-run},
+Corollary~\ref{cor:buffer-min}); (2)~generalized $\FCF$ with the $-r\dot{\CCC}$ term and
+the unreachable transition region (Propositions~\ref{prop:fcf-dynamic}
+and~\ref{prop:transition-valley}); (3)~the receivables transfer operator and critical
+discount rate $\eta^\star=g^\star(0)$ (Proposition~\ref{prop:factoring-threshold});
+(4)~bilateral equilibrium determining the sign of $\kappa$ and positive accounting
+co-movement $dm/d\tau>0$ (Proposition~\ref{prop:bilateral-sign},
+Corollary~\ref{cor:m-ccc-comovement}); and (5)~optimal settlement lags under
+$c_{\mathrm{admin}}(\tau_i)$ together with strategic complementarity between $\mathcal{G}$
+and $b^\star$ (Propositions~\ref{prop:cadmin-optimal-tau} and~\ref{prop:G-investment},
+Corollary~\ref{cor:G-bstar-complement}).
 
 \section{Changes of structure}
 

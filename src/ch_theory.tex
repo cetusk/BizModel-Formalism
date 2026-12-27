@@ -21,7 +21,8 @@
 \section{理論の全体見取り図}
 \label{sec:theory-roadmap}
 
-第\ref{part:theory}部は、四つの段階を論理的な依存順に積み上げる。
+第\ref{part:theory}部は、四つの基礎章を論理的な依存順に積み上げ、
+さらに第\ref{ch:extensions}章で基礎仮定を解除した拡張を与える。
 各章が前章から何を受け取り、何を導いて次章へ渡すかを表\ref{tab:theory-roadmap}に示す。
 
 \begin{center}
@@ -33,6 +34,7 @@
 第\ref{sec:kappa}章 & 信用と現金恒等式 & 信用ポジション $\kappa_i=D_i-P_i$（反対称性・加法性・$\bar\kappa_i=r_i\tau_i$）、運転資本 $W$、現金恒等式 $M=E+K_{\mathrm{debt}}-W-A$（命題\ref{prop:cash}・\ref{prop:cash-net}）、拘束現金と $\kappa_K$ の境界 \\
 第\ref{sec:growth}章 & 経路制約と成長限界 & 経路制約 $M(t,\omega)\geq 0$（黒字倒産）、$\CCC=\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$、水準制約（基本不等式・$r^{\max}$・尖頭）、変化制約（$\FCF$・$g^\star$・枯渇時刻）、比較静学（限界代替率） \\
 第\ref{sec:surplus}章 & 余剰・リスク・構造階層 & リスク操作三分類と集約（命題\ref{prop:pooling}）、権利と行使の乖離と容量制約（命題\ref{prop:capacity}）、割引因子異質性、余剰三分解 $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$、認知余剰の現金中立性、五層構造 \\
+第\ref{ch:extensions}章 & 基礎仮定の拡張 & 確率動学（破産確率・$r^{\min}$）、$\Phi$ 移行の現金の谷、債権流動化（臨界率 $\eta^\star=g^\star$）、二面均衡（$m$--$\CCC$ 共変）、$C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{第\ref{part:theory}部の導出鎖。各章は前章の結果のみを前提とする。}
@@ -41,8 +43,9 @@
 
 第\ref{sec:phi}章と第\ref{sec:kappa}章が\textbf{定義と会計恒等式の土台}を与え、
 第\ref{sec:growth}章がそこに現金非負の経路制約を課して\textbf{存続と成長の限界}を導き、
-第\ref{sec:surplus}章が\textbf{余剰の源泉・耐久性・可変性}を統合する。
-第\ref{part:catalog}部以降の演繹と実証は、すべてこの四章の記号と命題の上で展開される。
+第\ref{sec:surplus}章が\textbf{余剰の源泉・耐久性・可変性}を統合し、
+第\ref{ch:extensions}章が五つの基礎仮定を解除して\textbf{確率・移行・流動化・均衡・内生費用}へ拡張する。
+第\ref{part:catalog}部以降の演繹と実証は、すべてこの基礎体系の上で展開される。
 
 \section{本稿の構成と読み方}
 
@@ -257,8 +260,9 @@ $\Phi$ が返した $\pi_i$ が持つ。
 これらの量の水準は業種や商品形態によって二桁の差を持ち、
 \textbf{横断比較は解釈できない}。読めるのは同一対象内の時系列変化のみである。
 
-本稿は変化を扱う理論的な道具を持たず、
-実証の各局面で個別に対処している（第\ref{sec:level-change-gap}節）。
+第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系は変化を扱う記法を持たず、
+$\CCC(t)$ の時間変化と移行の動学は第\ref{sec:ext-transition}節で拡張する。
+実証の各局面での対処は第\ref{sec:level-change-gap}節にまとめる。
 \end{remark}
 
 \begin{example}[三重添字の具体化]
@@ -436,11 +440,9 @@ $\tau_C<0$（前受）は回収費用を要しないが、
 \textbf{第\ref{part:industry}章が扱う小規模企業では成立しない}。
 請求と督促が人手で行われる場合、$C_{\mathrm{admin}}$ は無視できない。
 
-この省略の代償を明示しておく。$C_{\mathrm{admin}}$ を落とすため、
-本稿は\textbf{$\Phi$ の選択が費用を通じて $\phi$ に跳ね返る経路を扱えない}。
-式\eqref{eq:cost-split}は以降で使わず、$C_{\mathrm{prod}}$ のみが現れる。
-$\tau_i$ を延ばす契約変更が回収費用を増やす、といった対応関係は、
-本稿の枠組みの中では書けない。
+この省略の代償を明示しておく。基礎体系では $C_{\mathrm{admin}}$ を落とすため、
+\textbf{$\Phi$ の選択が費用を通じて $\phi$ に跳ね返る経路を扱えない}。
+$C_{\mathrm{admin}}$ を $g^\star$ に組み戻した拡張は第\ref{sec:ext-endogenous}節で与える。
 \end{remark}
 
 以上より、費用構造が同一でも異なる契約形態を選べるという自由度が、
@@ -474,8 +476,8 @@ $C_{\mathrm{sw}} \sim \Delta\phi$ & 選択を遅らせることに価値があ�
 
 第三の場合には\textbf{待機の価値}が生じる。
 不確実性が解消するまで $\Phi$ を確定させないことが最適になりうる。
-本稿はこの含意を扱わない。第\ref{ch:solo}章の一人事業では
-切り替え費用が相対的に大きいため、この論点は無視できない可能性がある。
+切り替え費用と運転資本の段差による移行不能領域は第\ref{sec:ext-transition}節で定式化する。
+第\ref{ch:solo}章の一人事業では切り替え費用が相対的に大きいため、この論点は無視できない可能性がある。
 \end{remark}
 
 \begin{remark}[$C$ が現れる箇所]
@@ -575,7 +577,7 @@ $\mathcal{G}$ の広さが事業者ごとに異なり、かつ選択の対象で
 
 したがって命題\ref{prop:implementable}は、
 $\mathcal{G}$ を固定した短期の条件として読むべきである。
-長期には $\mathcal{G}$ 自体が $\Phi$ の一部となる。
+長期には $\mathcal{G}$ 自体が $\Phi$ の一部となる（検証投資による内生化は第\ref{sec:ext-endogenous}節）。
 \end{remark}
 
 \begin{remark}[方向の区別]
@@ -1125,7 +1127,8 @@ $\kappa_i<0$ のうち、エスクローや供託金、手続き上の保管残�
 現金残高を自由現金 $M_{\mathrm{free}}$ と拘束現金 $M_{\mathrm{locked}}$ に分けて
 $M(t) = M_{\mathrm{free}}(t) + M_{\mathrm{locked}}(t)$ と扱う必要がある。
 式\eqref{eq:cash}上は同じ位置に現れるが、$M_{\mathrm{locked}}$ は運転資金に充当できず、
-流量が減少すると急速に流出する。この区別は第\ref{ch:protocol}章の担保制約で直接効く。
+流量が減少すると急速に流出する（負の $\CCC$ の逆回転は第\ref{sec:ext-stochastic}節、注\ref{rem:ccc-asymmetry}）。
+この区別は第\ref{ch:protocol}章の担保制約で直接効く。
 \end{remark}
 
 %============================================================
@@ -1594,8 +1597,9 @@ $E$ と $A$ が短期に $r$ と独立であれば
 需要の変動を現金の変動に増幅する。}
 $\CCC$ が大きい業種ほど、同じ需要変動に対して式\eqref{eq:constraint}が破れやすい。
 
-本稿は $r$ の過程を指定しないため $\Prob(\Tins\leq t)$ を与えない。
+本章は $r$ の過程を指定しないため $\Prob(\Tins\leq t)$ を与えないが、
 増幅係数が $\CCC$ であることは過程の指定なしに言える。
+ブラウン運動現金過程の下での破産確率と必要バッファの閉形式は第\ref{sec:ext-stochastic}節で導く。
 \end{remark}
 
 \section{比較静学}
@@ -1684,8 +1688,9 @@ $\CCC$ が 49\%、$m$ が 91\% と\textbf{ともに上昇している}。
 運転資本を厚く持つことと利益率が高いことが正の関係にあるならば、
 $g^\star$ の変化を「制約の緩和」と解釈することはできない。
 
-本稿は両者の関係を定式化しない。
-$g^\star$ は比の値として報告するにとどめ、因果的な解釈を与えない。
+本章では両者の関係を定式化せず $g^\star$ を比の値として報告するにとどめる。
+売り手・買い手双方の交渉均衡から会計上の $m$ と $\CCC$ の正の共変を導く拡張は
+第\ref{sec:ext-bilateral}節（系\ref{cor:m-ccc-comovement}）で与える。
 \end{remark}
 
 %============================================================
