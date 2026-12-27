@@ -42,6 +42,8 @@ for f in "$SRCDIR"/*.tex; do
 \\newcommand{\\Ind}{\\mathbf{1}}
 \\newcommand{\\dbar}{\\bar{\\delta}}
 \\newcommand{\\CCC}{\\mathrm{CCC}}
+\\newcommand{\\Tins}{T_{\\mathrm{ins}}}
+\\newcommand{\\Ccl}{\\mathrm{Cap}_{\\mathrm{cl}}}
 \\newcommand{\\FCF}{\\mathrm{FCF}}
 \\usepackage[active,tightpage]{preview}
 \\PreviewEnvironment{tikzpicture}
