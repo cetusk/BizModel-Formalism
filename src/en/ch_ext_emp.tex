@@ -1,0 +1,348 @@
+%============================================================
+\chapter[Pre-registered Tests of the Extended Propositions]{Pre-registered Tests of the Extended Propositions: E1--E5}
+\label{ch:ext-emp}
+%============================================================
+
+This chapter tests five implications (E1--E5) derived from the extended propositions of
+Chapter~\ref{ch:extensions}. Following the procedure of Section~\ref{sec:prereg-procedure},
+decision criteria were fixed in advance and then confronted with the three empirical
+datasets assembled in this work: the Financial Statements Statistics of Corporations by
+Industry, the monthly public-ledger protocol panel, and the staffing-agency office panel.
+Table~\ref{tab:ext-emp-quantities} lists the theoretical quantities tested and their
+empirical counterparts.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Quantity & Source & Empirical counterpart in this chapter \\
+\midrule
+$m,\ \mathrm{DSO},\ \CCC$ & Corollary~\ref{cor:m-ccc-comovement} & Operating margin, DSO, and $\CCC$ across 59 industries $\times$ 25 fiscal years (Section~\ref{sec:ext-emp-e1}) \\
+$\sigma_{\mathrm{rel}},\ g$ & Corollary~\ref{cor:buffer-min} & Standard deviation and median of annual log sales growth by industry (Section~\ref{sec:ext-emp-e2}) \\
+$r(t),\ M_{\mathrm{locked}}(t)$ & Proposition~\ref{prop:negative-ccc-run} & Monthly protocol fee flow and locked balance TVL on public ledgers (Section~\ref{sec:ext-emp-e3}) \\
+$g^\star(0),\ \eta^\star$ & Proposition~\ref{prop:factoring-threshold} & Exact $g^\star(0)$ for 10 industries (including size strata) and $m/\CCC$ proxy for 55 industries (Section~\ref{sec:ext-emp-e4}) \\
+$\mathcal{G},\ b^\star$ & Proposition~\ref{prop:G-investment}, Corollary~\ref{cor:G-bstar-complement} & Post-placement tracking rate $p_{\mathrm{obs}}$ and refund-schedule strength among staffing agencies (Section~\ref{sec:ext-emp-e5}) \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Theoretical quantities handled in this chapter and their empirical counterparts.}
+\label{tab:ext-emp-quantities}
+\end{center}
+
+%------------------------------------------------------------
+\section{Pre-registered implications and summary of verdicts}
+\label{sec:ext-emp-overview}
+%------------------------------------------------------------
+
+Before running the estimations, five implications (E1--E5) and their support/rejection
+criteria were fixed in writing.
+
+\begin{quote}
+\textbf{Implication E1 (positive $m$--$\CCC$ co-movement in bilateral equilibrium)}:
+By Corollary~\ref{cor:m-ccc-comovement}, even within-industry after controlling for both
+industry and year fixed effects, lengthening DSO (or $\CCC$) significantly raises the
+nominal operating margin $m$ ($\hat\beta>0$ and $p<0.05$ with industry-clustered
+standard errors).
+
+\textbf{Alternative}: Lengthening receivables reflects cyclical distress or slow
+collection rather than an implicit financing charge, so within-industry variation exhibits
+zero or negative co-movement.
+\end{quote}
+
+\begin{quote}
+\textbf{Implication E2 (stochastic growth penalty)}:
+By~\eqref{eq:gstar-stoch} in Corollary~\ref{cor:buffer-min}, industries with larger
+$\CCC\cdot\hat\sigma_{\mathrm{rel}}^2$ realize lower long-run sales growth rates
+(Spearman $\rho<0$ and $p<0.05$ across all industries with $\CCC>0$).
+
+\textbf{Alternative}: Aggregate growth in mature industries is demand-constrained well
+below the stochastic solvency ceiling $g^\star_{\mathrm{stoch}}(\epsilon)$, so no
+negative correlation appears.
+\end{quote}
+
+\begin{quote}
+\textbf{Implication E3 (unwinding outflows under negative $\CCC$ and locked balances)}:
+By Proposition~\ref{prop:negative-ccc-run} and Remark~\ref{rem:ccc-asymmetry}, among
+public-ledger protocols holding user deposits (TVL), (a)~months with declining fee revenue
+($\Delta\ln\mathrm{fee}<0$) exhibit significant net balance outflows (mean
+$\Delta\ln\mathrm{TVL}<0$, $p<0.05$), and (b)~the elasticity of TVL to fees is larger
+in down months than in up months ($b_{\mathrm{down}}>b_{\mathrm{up}}$, $p<0.05$).
+
+\textbf{Alternative}: Balance changes are unrelated to fee flows, or respond symmetrically
+to increases and decreases.
+\end{quote}
+
+\begin{quote}
+\textbf{Implication E4 (distribution of the critical factoring rate $\eta^\star=g^\star(0)$)}:
+Comparing $\eta^\star=g^\star(0)$ from Proposition~\ref{prop:factoring-threshold} against
+typical commercial factoring rates (6\% bank factoring vs.\ 24\% high-fee factoring),
+(a)~fewer than 50\% of industries lie above 24\% in exact $g^\star(0)$ (and in the
+55-industry $m/\CCC$ proxy), and (b)~small capital-size strata have lower $g^\star(0)$
+than large strata, making high-fee factoring more likely to erode their growth ceiling.
+
+\textbf{Alternative}: Aggregate industry $g^\star(0)$ lies mostly above 24\%, with no
+significant gap across capital-size strata.
+\end{quote}
+
+\begin{quote}
+\textbf{Implication E5 (strategic complementarity between $\mathcal{G}$ and outcome contingency)}:
+By Proposition~\ref{prop:G-investment} and Corollary~\ref{cor:G-bstar-complement},
+staffing agencies with a higher post-placement separation tracking rate
+$p_{\mathrm{obs}} = 1 - (\text{separations unknown})/(\text{permanent placements})$ adopt
+stronger refund schedules (larger six-month refund area; Spearman $\rho>0$, $p<0.05$).
+
+\textbf{Alternative}: Separation tracking and refund-clause design are independent, so no
+positive association appears.
+\end{quote}
+
+Table~\ref{tab:ext-emp-results} summarizes all five tests. One implication was supported
+(E5), one was partially supported (E3), and three were rejected (E1, E2, E4).
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llXl@{}}
+\toprule
+Impl. & Sample & Summary of result & Verdict \\
+\midrule
+E1 & Corporate stats, 59 ind.\ $\times$ 25 yrs ($n=1{,}289$) & Two-way FE: DSO $\hat\beta=-0.0562$ ($p=0.245$); $\CCC$ $+0.0067$ ($p=0.760$) & Rejected \\
+E2 & Corporate stats, 59 ind.\ ($\CCC>0$) & $\mathrm{Spearman}(\CCC\cdot\hat\sigma_{\mathrm{rel}}^2, g_{\mathrm{med}})=-0.026$ ($p=0.847$) & Rejected \\
+E3 & Public ledger, 392 protocols ($n=8{,}561$ mo.) & Down months $\overline{\Delta\ln\mathrm{TVL}}=-0.1232$ ($p=2.9\times 10^{-54}$); asymmetry $z=-0.88$ ($p=0.378$) & Partial \\
+E4 & 10-ind.\ exact (8 valid); 55-ind.\ proxy & Exact $>24\%$: 75\% (proxy 60\%); size gap $z=+0.68$ ($p=0.499$) & Rejected \\
+E5 & Staffing agencies ($n=708$) & $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{area})=+0.0889$ ($p=0.0180$); binary $z=+2.58$ ($p=0.0098$) & Supported \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Results of the five pre-registered tests (E1--E5) of the extended propositions.}
+\label{tab:ext-emp-results}
+\end{center}
+
+%------------------------------------------------------------
+\section{E1: Accounting \texorpdfstring{$m$}{m}--\texorpdfstring{$\CCC$}{CCC} co-movement in bilateral equilibrium}
+\label{sec:ext-emp-e1}
+%------------------------------------------------------------
+
+Using the unbalanced panel of 59 leaf industries (excluding the three aggregate rows: all
+industries, manufacturing, and non-manufacturing) over 25 fiscal years (2000--2024;
+$n=1{,}289$ industry-years, $G=59$) from the Financial Statements Statistics of
+Corporations by Industry, we regressed operating margin $m$ on DSO (in years) and on
+$\CCC$ (in years). Two-way fixed-effects (industry and year FE) estimates with
+industry-clustered standard errors are:
+\begin{itemize}
+\item Regression on DSO (yr): $\hat\beta = -0.0562$, $\mathrm{SE}_{\mathrm{CL}} = 0.0478$,
+$t_{\mathrm{CL}} = -1.18$, $p = 0.2445$, $R^2_{\mathrm{within}} = 0.0035$.
+\item Regression on $\CCC$ (yr): $\hat\beta = +0.0067$, $\mathrm{SE}_{\mathrm{CL}} = 0.0219$,
+$t_{\mathrm{CL}} = +0.31$, $p = 0.7602$, $R^2_{\mathrm{within}} = 0.0001$.
+\end{itemize}
+Neither specification yields a significant positive slope; E1 is therefore
+\textbf{rejected}.
+
+By contrast, across industry time-series means ($G=59$), a positive cross-sectional
+correlation does exist: $\mathrm{Spearman}(\overline{\mathrm{DSO}}, \bar m) = +0.376$
+($p = 0.0034$) and $\mathrm{Spearman}(\overline{\CCC}, \bar m) = +0.247$ ($p = 0.0596$).
+Remark~\ref{rem:e1-cross-vs-within} explains why the cross-sectional and within-industry
+patterns diverge.
+
+\begin{remark}[Divergence between cross-sectional and within-industry associations]
+\label{rem:e1-cross-vs-within}
+Across industries, longer receivables periods coincide with higher nominal margins $m$,
+but this cross-sectional pattern cannot be read as support for
+Corollary~\ref{cor:m-ccc-comovement} because capital intensity and market structure
+confound cross-industry comparisons. Once industry attributes are absorbed by fixed
+effects, year-to-year increases in DSO are contaminated by cyclical slowdowns and
+delayed collections that simultaneously depress $m$, offsetting the bilateral
+financing-charge channel ($dm/d\tau>0$).
+\end{remark}
+
+%------------------------------------------------------------
+\section{E2: Stochastic growth penalty and realized growth}
+\label{sec:ext-emp-e2}
+%------------------------------------------------------------
+
+For the same 59 industries (all with positive full-period median $\CCC$), we computed
+relative demand volatility $\hat\sigma_{\mathrm{rel}} = \mathrm{sd}(g_t)$ and median
+(and mean) realized annual log sales growth $g_{\mathrm{med}}$ ($g_{\mathrm{mean}}$) from
+$g_t = \ln(r_t/r_{t-1})$. Across the 59 industries, the median volatility is
+$\hat\sigma_{\mathrm{rel}} = 12.69\%/\text{yr}$ and median $\CCC$ is $47.5$ days
+($0.130$ yr).
+
+Rank correlations between the penalty proxy $\CCC\cdot\hat\sigma_{\mathrm{rel}}^2$ and
+realized growth are close to zero:
+\begin{itemize}
+\item $\mathrm{Spearman}(\CCC\cdot\hat\sigma_{\mathrm{rel}}^2,\ g_{\mathrm{med}}) = -0.026$ ($p = 0.8467$);
+\item $\mathrm{Spearman}(\CCC\cdot\hat\sigma_{\mathrm{rel}}^2,\ g_{\mathrm{mean}}) = -0.041$ ($p = 0.7587$).
+\end{itemize}
+Component correlations are also insignificant
+($\mathrm{Spearman}(\hat\sigma_{\mathrm{rel}}, g_{\mathrm{med}}) = +0.025$, $p = 0.8536$;
+$\mathrm{Spearman}(\CCC, g_{\mathrm{med}}) = -0.174$, $p = 0.1881$). E2 is therefore
+\textbf{rejected}.
+
+Evaluating the diagnostic magnitude of the penalty term in~\eqref{eq:gstar-stoch} at
+$W_0/M_0 = 1$ and $\epsilon = 5\%$ ($\ln 20 \approx 3.00$) gives a median volatility
+penalty $\frac{1}{2}\hat\sigma_{\mathrm{rel}}^2\ln(1/\epsilon)$ of \textbf{$2.41\%/\text{yr}$}
+(interquartile range $0.92\%$--$3.70\%$). This is an order of magnitude smaller than the
+industry median deterministic $g^\star$ (above 20--30\% in Section~\ref{sec:gstar-measured}),
+as noted in Remark~\ref{rem:e2-slack-ceiling}.
+
+\begin{remark}[Slack solvency ceiling and missing cash balances $M_0$]
+\label{rem:e2-slack-ceiling}
+In mature Japanese industry aggregates, median realized growth is only a few percent per
+year, leaving the stochastic ceiling $g^\star_{\mathrm{stoch}}(5\%)$ far above realized
+growth even after deducting the volatility penalty. Aggregate industry growth is thus
+demand-constrained rather than cash-constrained, so shifts in the solvency ceiling do not
+bind. Furthermore, the corporate statistics tables used here do not report cash and
+deposit balances $M_0$, preventing direct measurement of the leverage factor $W_0/M_0$ in
+\eqref{eq:gstar-stoch}.
+\end{remark}
+
+%------------------------------------------------------------
+\section{E3: Unwinding outflows under negative \texorpdfstring{$\CCC$}{CCC} and locked balances}
+\label{sec:ext-emp-e3}
+%------------------------------------------------------------
+
+Using the public-ledger dataset of Chapter~\ref{ch:protocol-emp} (daily DeFiLlama fee
+flows and total value locked, TVL), we aggregated to a protocol-month panel covering all
+392 protocols with positive fee and TVL observations ($n = 8{,}561$ protocol-months).
+Relating monthly log changes $\Delta\ln\mathrm{TVL}_{i,t}$ to $\Delta\ln\mathrm{fee}_{i,t}$
+with protocol-clustered standard errors yields:
+\begin{itemize}
+\item \textbf{Fee-contraction months} ($\Delta\ln\mathrm{fee}<0$, $n=4{,}522$, $G=379$):
+mean $\Delta\ln\mathrm{TVL} = -0.1232$ ($\mathrm{SE}_{\mathrm{CL}} = 0.0067$,
+$t_{\mathrm{CL}} = -18.36$, $p = 2.9\times 10^{-54}$). Criterion~(a) is strongly supported.
+\item \textbf{Fee-expansion months} ($\Delta\ln\mathrm{fee}>0$, $n=4{,}037$, $G=384$):
+mean $\Delta\ln\mathrm{TVL} = +0.0970$ ($\mathrm{SE}_{\mathrm{CL}} = 0.0071$,
+$t_{\mathrm{CL}} = +13.62$, $p = 9.8\times 10^{-35}$).
+\item \textbf{Overall elasticity}: the slope of $\Delta\ln\mathrm{TVL} = a + b\,\Delta\ln\mathrm{fee}$
+is $\hat b = +0.1570$ ($\mathrm{SE}_{\mathrm{CL}} = 0.0135$, $t_{\mathrm{CL}} = +11.60$).
+\item \textbf{Asymmetry test}: the down-month slope $\hat b_{\mathrm{down}} = +0.1030$
+($\mathrm{SE}_{\mathrm{CL}} = 0.0198$, $t_{\mathrm{CL}} = +5.20$) minus the up-month slope
+$\hat b_{\mathrm{up}} = +0.1284$ ($\mathrm{SE}_{\mathrm{CL}} = 0.0209$, $t_{\mathrm{CL}} = +6.15$)
+is $-0.0254$ ($z = -0.88$, $p = 0.3782$). Criterion~(b) fails.
+\end{itemize}
+With criterion~(a) confirmed and criterion~(b) unconfirmed, E3 receives a verdict of
+\textbf{partial support} (Remark~\ref{rem:e3-monthly-frequency}).
+
+\begin{remark}[Monthly smoothing and valuation effects in TVL]
+\label{rem:e3-monthly-frequency}
+The substantial balance outflow during fee contractions (mean $-12.3\%$ per month) aligns
+with the unwinding mechanism of Proposition~\ref{prop:negative-ccc-run}. However, acute
+ledger runs typically unfold over hours or days, so monthly aggregation averages out
+non-linear acceleration. In addition, USD-denominated TVL conflates physical token
+withdrawals with market-price movements of collateral tokens; separating pure quantity
+runs from valuation co-movement remains beyond this monthly panel.
+\end{remark}
+
+%------------------------------------------------------------
+\section{E4: Distribution of the critical factoring rate \texorpdfstring{$\eta^\star=g^\star(0)$}{eta* = g*(0)}}
+\label{sec:ext-emp-e4}
+%------------------------------------------------------------
+
+We evaluated the critical discount rate $\eta^\star=g^\star(0)=(m+d-I/r)/\CCC$ of
+Proposition~\ref{prop:factoring-threshold} using both the 10-industry exact dataset
+(2015--2024 medians including $d$ and $I$) and the 55-industry $m/\CCC$ proxy (2016--2024
+medians). Table~\ref{tab:e4-gstar} lists the eight industries with strictly positive
+exact $g^\star(0)$.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Industry & Exact $g^\star(0)$ (annual) & $>6\%$ & $>24\%$ \\
+\midrule
+Wholesale trade & $14.9\%$ & Yes & No \\
+Construction & $21.9\%$ & Yes & No \\
+Information and communications & $31.0\%$ & Yes & Yes \\
+Employment and staffing services & $42.7\%$ & Yes & Yes \\
+Retail trade & $44.2\%$ & Yes & Yes \\
+Other services & $80.1\%$ & Yes & Yes \\
+Food and beverage services & $544.7\%$ & Yes & Yes \\
+Accommodations & $784.9\%$ & Yes & Yes \\
+\midrule
+Share of 8 valid industries & Median $43.5\%$ & $8/8\ (100.0\%)$ & $6/8\ (75.0\%)$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Exact $g^\star(0)$ across major industries (2015--2024 medians) compared against commercial factoring thresholds.}
+\label{tab:e4-gstar}
+\end{center}
+
+As Table~\ref{tab:e4-gstar} shows, $6/8$ ($75.0\%$) of the exact industries exceed 24\%.
+In the broader 55-industry $m/\CCC$ proxy, the median is $29.2\%$, with $52/55$ ($94.5\%$)
+above 6\% and $33/55$ ($60.0\%$) above 24\%, violating the pre-registered threshold
+($<50\%$ above 24\%).
+
+Comparing exact $g^\star(0)$ across industry $\times$ capital-size cells, the four small
+strata ($<100$ million yen, $n=32$ valid cells) have a median of $101.8\%$ ($\leq 24\%$ in
+$2/32=6.2\%$), whereas the large stratum ($\geq 1$ billion yen, $n=8$ valid cells) has a
+median of $107.4\%$ ($\leq 24\%$ in $2/8=25.0\%$), with Mann--Whitney $z=+0.68$
+($p=0.4989$). Both criteria (a) and (b) fail, and E4 is \textbf{rejected}
+(Remark~\ref{rem:e4-agg-vs-firm}).
+
+\begin{remark}[Industry medians versus the left tail that uses factoring]
+\label{rem:e4-agg-vs-firm}
+E4 failed because industry-level medians are dominated by cash-rich averages and
+short-$\CCC$ service sectors: wholesale ($14.9\%$) and construction ($21.9\%$) do fall
+below the 24\% high-fee rate, whereas food services and accommodations have tiny $\CCC$
+denominators that push $g^\star(0)$ into the hundreds of percent. High-fee factoring is
+adopted not by industry-average firms but by individual liquidity-strained firms in the
+left tail of $g^\star(0)$ (low $s_0$, long $\CCC_0$). Directly testing
+Proposition~\ref{prop:factoring-threshold} requires firm-level balance-sheet panels
+matched to actual factoring usage.
+\end{remark}
+
+%------------------------------------------------------------
+\section{E5: Complementarity between \texorpdfstring{$\mathcal{G}$}{G} and outcome contingency}
+\label{sec:ext-emp-e5}
+%------------------------------------------------------------
+
+From the staffing-agency office panel built in Sections~\ref{sec:jinzai-structure}
+and~\ref{sec:predZ-result}, we selected all $n = 708$ offices having positive permanent
+placements ($\mathrm{emp}>0$) and readable refund schedules (six-month integral area).
+We proxy investment in the information structure $\mathcal{G}$ by the post-placement
+tracking rate
+\[
+p_{\mathrm{obs}} = 1 - \frac{\text{separations unknown}}{\text{permanent placements}} \ \in\ [0, 1]
+\]
+and outcome contingency $b^\star$ by the refund-schedule strength area.
+
+Across the 708 offices, $p_{\mathrm{obs}}$ has mean $96.6\%$ and median $100.0\%$:
+complete tracking ($p_{\mathrm{obs}}=1$) occurs in $621/708$ ($87.7\%$) and incomplete
+tracking ($p_{\mathrm{obs}}<1$) in $87/708$ ($12.3\%$). The test statistics are:
+\begin{itemize}
+\item \textbf{Primary test (all $n=708$)}: $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{refund strength}) = +0.0889$, $p = 0.0180$ (two-sided).
+\item \textbf{Robustness ($\mathrm{emp}\geq 10$, $n=556$)}: $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{refund strength}) = +0.0885$, $p = 0.0369$.
+\item \textbf{Binary comparison (full vs.\ incomplete tracking)}: full-tracking offices
+($n=621$) have median refund strength $26.67$ (mean $28.61$), compared with median $25.00$
+(mean $26.55$) for incomplete-tracking offices ($n=87$); Mann--Whitney $z = +2.58$
+($p = 0.0098$).
+\end{itemize}
+Both the primary test and robustness check meet the pre-registered criterion ($\rho>0$,
+$p<0.05$), so E5 is \textbf{supported}. Qualifications regarding effect size and
+confounding are stated in Remark~\ref{rem:e5-effect-size}.
+
+\begin{remark}[Modest effect size and cross-sectional confounding]
+\label{rem:e5-effect-size}
+Although statistically significant and robust to the size cutoff, the effect size is
+modest ($\rho \approx 0.09$, binary mean difference $\approx 2$ area units), and 87.7\%
+of agencies sit at the ceiling $p_{\mathrm{obs}}=1$. Moreover, because the test is
+cross-sectional, unobserved agency quality or compliance discipline could simultaneously
+raise both follow-up tracking and refund generosity. Support for E5 is therefore
+consistent with Corollary~\ref{cor:G-bstar-complement} but does not establish causation.
+\end{remark}
+
+%------------------------------------------------------------
+\section{Limitations of this chapter}
+\label{sec:ext-emp-limits}
+%------------------------------------------------------------
+
+The outcome of one support, one partial support, and three rejections maps directly onto
+the taxonomy of verification obstacles in Chapter~\ref{part:obstacles}:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Aggregates versus firm-level tails (E1, E2, E4)}:
+The propositions of Chapter~\ref{ch:extensions} govern firm-level financing constraints
+and bilateral bargaining, whereas the corporate statistics provide industry-size
+aggregates where solvency ceilings rarely bind (E2), short-$\CCC$ sectors dominate
+medians (E4), and cyclical slowdowns confound annual within-industry changes (E1).
+\item \textbf{Missing items and sampling frequency (E2, E3)}:
+Corporate statistics omit cash balances $M_0$, preventing measurement of $W_0/M_0$ (E2),
+while monthly public-ledger panels cannot separate sub-daily runs from collateral price
+co-movement (E3).
+\item \textbf{Cross-sectional identification (E5)}:
+Even the supported implication E5 rests on cross-sectional association rather than an
+exogenous shock to tracking technology or disclosure rules.
+\end{enumerate}
+All five outcomes are incorporated into the pre-registration list
+(Appendix~\ref{app:prereg}) and synthesized in Chapter~\ref{ch:conclusion}.

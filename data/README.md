@@ -193,6 +193,7 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `henreikin_strength.py` | 判読結果 → 強度（6ヶ月窓の積分） | 同上 |
 | `predZ.py` | 予測Z の検定 | 第15章 |
 | `phi/*.py` | 公開台帳（Ethereum / DefiLlama）の取得・検定 | 予測$\Phi$1--$\Phi$4（第18章） |
+| `ext_tests.py` | 拡張命題（第6章）に対する事前登録検定 E1--E5 | 第19章（`ch_ext_emp.tex`） |
 
 実行例。
 

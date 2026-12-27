@@ -4,7 +4,7 @@
 
 🌐 **English** ・ [日本語](README.md)
 
-> **v0.29.2** (28 December 2026) — **This text is under construction.**
+> **v0.29.3** (28 December 2026) — **This text is under construction.**
 > The structure of the theory, the propositions, and the empirical conclusions may all change.
 > Please cite the version.
 
@@ -13,12 +13,12 @@ settlements, from which the credit position κ, the self-financeable growth rate
 three-way decomposition of surplus are derived.
 
 📖 **[Read in HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (264 pages)
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (274 pages)
 
 > The English edition is a complete translation of the Japanese one and is kept in step with
 > it. The Japanese edition:
 > [HTML](https://cetusk.github.io/BizModel-Formalism/book/book.html) ・
-> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (225 pages).
+> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (234 pages).
 
 ## Structure
 
@@ -27,7 +27,7 @@ three-way decomposition of surplus are derived.
 | Part I | Theory — definitions, propositions, proofs |
 | Part II | The space of maps — 28 types, subspaces under constraints, unmanned operation, protocol settlement |
 | Part III | Method — survey design, selection bias, taxonomy of verification obstacles |
-| Part IV | Empirics — measuring theoretical quantities; families 2 and 5, corporate statistics, platform fees, protocol records |
+| Part IV | Empirics — measuring theoretical quantities; families 2 and 5, corporate statistics, platform fees, protocol records, extension tests (E1–E5) |
 | Part V | Conclusion — what was established and what remains open |
 | Appendices | Supplementary proofs, notation, correspondences with existing theory, pre-registered implications, revision history, data sources |
 
@@ -52,9 +52,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex        # Japanese PD
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # English PDF
 ./build-figures.sh                                                 # figures to SVG
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.2 ja
+python3 inject-sidebar.py ../docs/book v0.29.3 ja
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.2 en
+python3 inject-sidebar.py ../docs/book-en v0.29.3 en
 ```
 
 Requirements: TeX Live (luatexja, unicode-math), Noto CJK, Latin Modern, make4ht, dvisvgm,
@@ -113,7 +113,7 @@ Version numbers correspond to the stages in Appendix E.
 | Second digit | structural change, a proposition added or withdrawn, new empirical work |
 | Third digit | typographical corrections, formatting, consistency of references |
 
-Currently v0.29.2 (stage 31 of Appendix E).
+Currently v0.29.3 (stage 32 of Appendix E).
 
 ## Licence
 

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % x in [0, 6] maps alpha in [0, 1]; y in [0, 4] maps g*(alpha) in [0%, 40%] (1 unit = 10%)
+  \draw[->] (0,0) -- (6.8,0) node[right,font=\small] {$\alpha$ (transfer share)};
+  \draw[->] (0,0) -- (0,4.3) node[above,font=\small] {$g^\star(\alpha)$};
+
+  % Y-axis ticks
+  \foreach \y/\lbl in {1/10\%, 2/20\%, 3/30\%, 4/40\%} {
+    \draw (0,\y) -- (-0.1,\y) node[left,font=\scriptsize] {\lbl};
+  }
+  % X-axis ticks
+  \foreach \x/\lbl in {0/0, 3/0.5, 6/1.0} {
+    \draw (\x,0) -- (\x,-0.1) node[below,font=\scriptsize] {\lbl};
+  }
+
+  % Baseline point g*(0) = 16% -> y = 1.6
+  \fill (0,1.6) circle (2.2pt);
+  \node[left,font=\scriptsize] at (-0.1,1.6) {$g^\star(0){=}16\%$};
+
+  % Curve 1: eta = 6% < g*(0)
+  \draw[very thick,domain=0:6,samples=40]
+    plot (\x, {(0.04 - 0.00986*(\x/6)) / (0.25 - 0.16438*(\x/6)) * 10});
+  \node[right,font=\scriptsize] at (6.05,3.52) {$\eta = 6\% < \eta^\star$ (raises $g^\star$)};
+
+  % Curve 2: eta = 16% = g*(0)
+  \draw[very thick,dash pattern=on 4pt off 2pt] (0,1.6) -- (6,1.6);
+  \node[right,font=\scriptsize] at (6.05,1.6) {$\eta = \eta^\star = g^\star(0)$ (invariant)};
+
+  % Curve 3: eta = 24% > g*(0)
+  \draw[very thick,dotted,domain=0:6,samples=40]
+    plot (\x, {(0.04 - 0.03945*(\x/6)) / (0.25 - 0.16438*(\x/6)) * 10});
+  \node[right,font=\scriptsize] at (6.05,0.22) {$\eta = 24\% > \eta^\star$ (lowers $g^\star$)};
+\end{tikzpicture}

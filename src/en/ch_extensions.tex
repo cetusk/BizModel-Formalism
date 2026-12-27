@@ -203,8 +203,16 @@ depending on the sign of $\CCC$. A firm with $\CCC>0$ fails by \textbf{growing t
 or losses ($E+K_{\mathrm{debt}}<A$) fails by \textbf{shrinking} ($r<r^{\min}$), as
 prepaid liabilities unwind faster than new inflows arrive. Locked cash $M_{\mathrm{locked}}$
 (Remark~\ref{rem:escrow-cash}) cannot safely be diverted to working capital precisely
-because doing so pushes the firm into the $E+K_{\mathrm{debt}}<A$ regime.
+because doing so pushes the firm into the $E+K_{\mathrm{debt}}<A$ regime
+(Figure~\ref{fig:ruin-asymmetry}).
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\insertfig{ruin-asymmetry}
+\caption{Asymmetry of feasible regions and failure modes by the sign of $\CCC$. When $\CCC>0$, growing past $r^{\max}$ causes insolvency; when $\CCC<0$ with $E+K_{\mathrm{debt}}<A$, shrinking below $r^{\min}$ triggers an unwinding run.}
+\label{fig:ruin-asymmetry}
+\end{figure}
 
 %------------------------------------------------------------
 \section{Time variation and the dynamics of switching \texorpdfstring{$\Phi$}{Phi}}
@@ -388,8 +396,15 @@ the baseline growth ceiling is $g^\star(0)=0.04/0.25=16\%/\text{yr}$. Full bank 
 and $s(1)$ to $4\%-6\%\times 0.164=3.01\%$, more than doubling $g^\star(1)$ to
 $36.7\%/\text{yr}$. By contrast, high-fee factoring at annualized $\eta=24\%$ (4\% fee on
 60-day receivables, $>16\%$) cuts $s(1)$ to $0.05\%$ and collapses $g^\star(1)$ to
-$0.6\%/\text{yr}$.
+$0.6\%/\text{yr}$ (Figure~\ref{fig:factoring-threshold}).
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\insertfig{factoring-threshold}
+\caption{Self-financeable growth rate $g^\star(\alpha)$ as a function of the transfer fraction $\alpha$ (Example~\ref{ex:factoring-threshold}). The curve rises monotonically when $\eta<\eta^\star=g^\star(0)=16\%$ and falls monotonically when $\eta>\eta^\star$.}
+\label{fig:factoring-threshold}
+\end{figure}
 
 %------------------------------------------------------------
 \section{Bilateral equilibrium: joint fundamental inequalities and \texorpdfstring{$m$}{m}--\texorpdfstring{$\CCC$}{CCC} co-movement}
@@ -638,9 +653,9 @@ Through the five extensions in this chapter, the five boundaries left open by th
 system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics, transitions,
 transferability, bilateral equilibrium, and endogenous cost and information) are all
 closed directly atop the fundamental inequality~\eqref{eq:fundamental} and the
-self-financeable growth rate~\eqref{eq:gstar}. Every result in this chapter is purely
-deductive and lies outside the pre-registered empirical tests of Part~\ref{part:results}.
-Empirical testing of these extended implications --- in particular the $\CCC^2$ scaling of
-ruin buffers, the negative-$\CCC$ floor $r^{\min}$ and asymmetric failure
-(Remark~\ref{rem:ccc-asymmetry}), the critical factoring rate $\eta^\star=g^\star(0)$, and
-accounting $m$--$\CCC$ co-movement --- remains a task for future pre-registration.
+self-financeable growth rate~\eqref{eq:gstar}. Every result in this chapter is purely deductive and must be tested separately against
+observation. Pre-registered empirical tests of five implications derived from this chapter
+--- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows
+under negative $\CCC$ / locked balances, the critical factoring discount rate
+$\eta^\star=g^\star(0)$, and strategic complementarity between $\mathcal{G}$ and outcome
+contingency --- are reported in Chapter~\ref{ch:ext-emp} of Part~\ref{part:results}.

@@ -58,6 +58,7 @@
 第29段階 & \texttt{v0.29.0} & 数理の精密化と全章の整合修正 & 有利子負債 $K_{\mathrm{debt}}$ と拘束現金 $M_{\mathrm{locked}}$ を明示的に分離し、主体別流量 $r_i$ に基づく $\bar\kappa_i=r_i\tau_i$・$\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$・流量比による限界代替率（命題\ref{prop:tau-substitution}）へ刷新した。$\FCF$・$m$・余剰三分解の定義整合、第II部の演繹修正（包含記号、同時性、担保と拘束現金、役割分岐型 7-2）、実証の符号・計量解釈・章再配置（族2-1と個人事業主 $\kappa$）、構造破損と記号衝突の一掃を実施した \\
 第30段階 & \texttt{v0.29.1} & 第I部の論理順再編 & 第I部を 6 章から 5 章（序論 → 枠組みと実装可能性 → 信用と現金恒等式 → 経路制約と成長限界 → 余剰・リスク・構造階層）へ再構成し、第1章に理論の全体見取り図（表\ref{tab:theory-roadmap}）を追加した。旧第4章の三話題を本来の依存位置へ振り分け、費用節の階層誤りと第\ref{sec:growth}章の $\CCC$ 構造・水準制約・変化制約の順序を整理した \\
 第31段階 & \texttt{v0.29.2} & 五つの基礎仮定を解除する理論拡張 & 第I部に第\ref{ch:extensions}章を新設し、(1) 確率動学（破産確率・必要バッファ・確率的成長限界・負の $\CCC$ の下限 $r^{\min}$）、(2) $\CCC(t)$ の時間変化と移行期の現金の谷、(3) 債権流動化と臨界割引率 $\eta^\star=g^\star(0)$、(4) 売り手・買い手双方の二面均衡と $m$--$\CCC$ 正共変、(5) $C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化を統一的に導出した \\
+第32段階 & \texttt{v0.29.3} & 拡張命題の事前登録検定（E1--E5）と図表拡充 & 第\ref{ch:extensions}章の拡張命題から五つの含意（E1--E5）を事前登録し、第\ref{part:results}部に第\ref{ch:ext-emp}章として検定結果を収録した（支持 1［E5］、部分的支持 1［E3］、棄却 3［E1・E2・E4］）。あわせて第\ref{ch:extensions}章に非対称破綻領域と流動化臨界率の図（図\ref{fig:ruin-asymmetry}・\ref{fig:factoring-threshold}）を追加し、登録総数は 27 件（相異なる 26 件）となった \\
 \end{longtable}
 
 
@@ -955,6 +956,16 @@ $0<\theta<\gamma$ の下では狭義単調減少であるから、
 (3) 売掛債権の譲渡作用素と流動化の臨界割引率 $\eta^\star=g^\star(0)$（命題\ref{prop:factoring-threshold}）、
 (4) 双方の基本不等式とナッシュ交渉解による $\kappa$ 符号決定および $dm/d\tau>0$（命題\ref{prop:bilateral-sign}、系\ref{cor:m-ccc-comovement}）、
 (5) 契約運営費用 $c_{\mathrm{admin}}(\tau_i)$ 下の最適遅れと $\mathcal{G}$--$b^\star$ の戦略的補完性（命題\ref{prop:cadmin-optimal-tau}・\ref{prop:G-investment}、系\ref{cor:G-bstar-complement}）である。
+
+\section{第32段階の拡張命題検定（E1--E5）と図表追加}
+
+第31段階で新設した第\ref{ch:extensions}章の五つの拡張命題から含意 E1--E5 を事前に固定し、
+本稿の三つのデータセット（法人企業統計・公開台帳月次パネル・人材紹介事業所パネル）上で
+検定して第\ref{ch:ext-emp}章に収録した。
+結果は支持 1 件（E5：離職把握率と返戻金強度の補完性）、部分的支持 1 件（E3：手数料低下月の TVL 流出は有意だが月次非対称性は未検出）、
+棄却 3 件（E1・E2・E4）である。
+あわせて第\ref{ch:extensions}章の理解を助けるため、図\ref{fig:ruin-asymmetry}（$\CCC$ の符号による非対称破綻領域）および
+図\ref{fig:factoring-threshold}（流動化比率 $\alpha$ と $g^\star(\alpha)$ の臨界反転）を追加した。
 
 \section{構成の変更}
 

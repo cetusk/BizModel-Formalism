@@ -187,8 +187,15 @@ $\CCC>0$ の事業は\textbf{成長しすぎること}（$r>r^{\max}$、$g>g^\st
 $\CCC<0$ で前受資金を固定資産や赤字補填に回した事業（$E+K_{\mathrm{debt}}<A$）は、
 \textbf{縮小すること}（$r<r^{\min}$）で前受負債の巻き戻し（逆回転）を起こして破綻する。
 注\ref{rem:escrow-cash}で述べた拘束現金 $M_{\mathrm{locked}}$ を運転資金に流用できないのは、
-流用がまさに $E+K_{\mathrm{debt}}<A$ の領域へ踏み込む操作だからである。
+流用がまさに $E+K_{\mathrm{debt}}<A$ の領域へ踏み込む操作だからである（図\ref{fig:ruin-asymmetry}）。
 \end{remark}
+
+\begin{figure}[htbp]
+\centering
+\insertfig{ruin-asymmetry}
+\caption{$\CCC$ の符号による存続領域と破綻様式の非対称性。$\CCC>0$ では $r^{\max}$ を超える過成長が破綻を招き、$\CCC<0$（かつ $E+K_{\mathrm{debt}}<A$）では $r^{\min}$ を下回る縮小が逆回転破綻を招く。}
+\label{fig:ruin-asymmetry}
+\end{figure}
 
 %------------------------------------------------------------
 \section{時間変化と \texorpdfstring{$\Phi$}{Φ} の切り替え動学}
@@ -363,8 +370,15 @@ $s_0=4\%$、$\CCC_0=90$ 日（$0.25$ 年）、$\tau_C=60$ 日（$0.164$ 年）�
 $\CCC(1)=30$ 日（$0.082$ 年）、$s(1)=4\%-6\%\times 0.164=3.01\%$ となり、
 $g^\star(1)=36.7\%/\text{年}$ へ倍増する。
 一方、年率換算 $\eta=24\%$（60日サイトで手数料 4\%、$>16\%$）の高料率ファクタリングでは
-$s(1)=0.05\%$ まで削られ、$g^\star(1)=0.6\%/\text{年}$ へと急落する。
+$s(1)=0.05\%$ まで削られ、$g^\star(1)=0.6\%/\text{年}$ へと急落する（図\ref{fig:factoring-threshold}）。
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\insertfig{factoring-threshold}
+\caption{流動化比率 $\alpha$ と自己金融可能成長率 $g^\star(\alpha)$（例\ref{ex:factoring-threshold}）。割引率 $\eta$ が臨界値 $\eta^\star=g^\star(0)=16\%$ を下回れば単調増加、上回れば単調減少となる。}
+\label{fig:factoring-threshold}
+\end{figure}
 
 %------------------------------------------------------------
 \section{二面均衡：双方の基本不等式と \texorpdfstring{$m$}{m}・\texorpdfstring{$\CCC$}{CCC} の同時決定}
@@ -592,7 +606,7 @@ $b^\star$ が低いため $\mathcal{G}$ に投資する誘因も弱まり、
 五つの境界（確率化、移行、流通、二面均衡、費用・情報の内生化）が
 いずれも基本不等式\eqref{eq:fundamental}および自己金融可能成長率\eqref{eq:gstar}の
 延長上で閉じた形に定式化された。
-ただし本章の命題はいずれも演繹であり、第\ref{part:results}部の事前登録検定の対象には含まれていない。
-これらの拡張命題（とくに破産確率の $\CCC^2$ 依存、負の $\CCC$ の下限 $r^{\min}$ と非対称破綻［注\ref{rem:ccc-asymmetry}］、
-流動化の臨界率 $\eta^\star=g^\star(0)$、および $m$--$\CCC$ 共変）に対する実証検定は、
-今後の事前登録課題として位置づけられる。
+ただし本章の命題はいずれも演繹であり、その妥当性は観測によって別途検証される必要がある。
+本章から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
+流動化の臨界割引率 $\eta^\star=g^\star(0)$、および $\mathcal{G}$ 拡張と成果連動強度の補完性）に対する事前登録検定は、
+第\ref{part:results}部の第\ref{ch:ext-emp}章に置く。

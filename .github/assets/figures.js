@@ -73,6 +73,14 @@
       "掛売・卸": "trade credit, wholesale",
       "履行が人手に依存": "delivery needs a person",
       "履行が複製可能": "delivery is replicable",
+      "過成長による破綻領域": "Overgrowth insolvency",
+      "存続可能（CCC>0）": "Feasible (CCC>0)",
+      "存続可能（E+K_debt<A）": "Feasible (E+K_debt<A)",
+      "縮小による逆回転破綻": "Unwinding insolvency",
+      "α（流動化比率）": "α (transfer share)",
+      "η = 6% < η*（改善）": "η = 6% < η* (raises g*)",
+      "η = η* = g*(0)（不変）": "η = η* = g*(0) (invariant)",
+      "η = 24% > η*（悪化）": "η = 24% > η* (lowers g*)",
       "κ<0 前受": "κ<0 advance",
       "κ>0 後払": "κ>0 arrears",
       "頭打ち": "capped",
@@ -914,6 +922,59 @@
     container.appendChild(svg);
   }
 
+  function figRuinAsymmetry(container) {
+    var W = 520, H = 260, cx = 260, y0 = 225, y1 = 28;
+    var svg = svgRoot(W, H);
+    svg.appendChild(arrow(24, y0, 496, y0));
+    svg.appendChild(arrow(cx, y0, cx, y1));
+    svg.appendChild(text(500, y0 + 4, 'CCC', 'fig-label', 'start'));
+    svg.appendChild(text(cx, y1 - 8, 'r', 'fig-label', 'middle'));
+    // Right curve (CCC > 0 ceiling) & left curve (CCC < 0 floor)
+    var ptsR = [], ptsL = [];
+    for (var i = 0; i <= 40; i++) {
+      var u = 0.55 + (3.85 * i) / 40;
+      var yv = 2.09 / u;
+      ptsR.push((cx + u * 50).toFixed(1) + ',' + (y0 - yv * 46).toFixed(1));
+      ptsL.push((cx - u * 50).toFixed(1) + ',' + (y0 - yv * 46).toFixed(1));
+    }
+    svg.appendChild(el('polygon', {
+      points: (cx + 27.5) + ',' + y0 + ' ' + ptsR.join(' ') + ' ' + (cx + 220) + ',' + y0,
+      fill: 'var(--line)', opacity: .35
+    }));
+    svg.appendChild(el('polygon', {
+      points: (cx - 220) + ',' + (y0 - 175) + ' ' + (cx - 27.5) + ',' + (y0 - 175) + ' ' + ptsL.slice().reverse().join(' '),
+      fill: 'var(--line)', opacity: .55
+    }));
+    svg.appendChild(el('polyline', { points: ptsR.join(' '), class: 'fig-line fig-c-accent', fill: 'none' }));
+    svg.appendChild(el('polyline', { points: ptsL.join(' '), class: 'fig-line fig-c-fg fig-p-dashed', fill: 'none' }));
+    svg.appendChild(text(cx + 125, y0 - 102, T('過成長による破綻領域'), 'fig-muted', 'middle'));
+    svg.appendChild(text(cx + 80, y0 - 24, T('存続可能（CCC>0）'), 'fig-label', 'middle'));
+    svg.appendChild(text(cx - 125, y0 - 102, T('存続可能（E+K_debt<A）'), 'fig-label', 'middle'));
+    svg.appendChild(text(cx - 100, y0 - 24, T('縮小による逆回転破綻'), 'fig-muted', 'middle'));
+    container.appendChild(svg);
+  }
+
+  function figFactoringThreshold(container) {
+    var alphas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
+    function gcurve(eta) {
+      return alphas.map(function (a) {
+        return ((0.04 - eta * 0.16438 * a) / (0.25 - 0.16438 * a)) * 100;
+      });
+    }
+    lineChart(container, {
+      xValues: alphas, xTickEvery: 5,
+      xFmt: function (a) { return a.toFixed(1); },
+      xAxisLabel: T('α（流動化比率）'), yAxisLabel: 'g*(α) %',
+      series: [
+        { key: 'lo', label: T('η = 6% < η*（改善）'), colorClass: 'fig-c-accent', values: gcurve(0.06) },
+        { key: 'eq', label: T('η = η* = g*(0)（不変）'), colorClass: 'fig-c-fg fig-p-dashed', values: gcurve(0.16) },
+        { key: 'hi', label: T('η = 24% > η*（悪化）'), colorClass: 'fig-c-fg fig-p-dotted', values: gcurve(0.24) }
+      ],
+      yDomain: [0, 40], yTicks: [0, 10, 20, 30, 40], yFmt: function (v) { return v; },
+      fmt: function (v) { return v.toFixed(1) + ' %'; }
+    });
+  }
+
   // ================================================================
   // ディスパッチ
   // ================================================================
@@ -922,7 +983,8 @@
     'lag-corr': figLagCorr, 'media-panel': figMediaPanel,
     'collider': figCollider, 'credit-formation': figCreditFormation, 'deadline': figDeadline,
     'growth-fcf': figGrowthFcf, 'kappa-schedule': figKappaSchedule,
-    'phi-quadrant': figPhiQuadrant, 'solo-quadrant': figSoloQuadrant
+    'phi-quadrant': figPhiQuadrant, 'solo-quadrant': figSoloQuadrant,
+    'ruin-asymmetry': figRuinAsymmetry, 'factoring-threshold': figFactoringThreshold
   };
 
   document.querySelectorAll('.htmlfig[data-fig]').forEach(function (c) {

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Axes: CCC (horizontal) and r (vertical)
+  \draw[->] (-4.6,0) -- (4.8,0) node[right,font=\small] {$\CCC$};
+  \draw[->] (0,0) -- (0,4.2) node[above,font=\small] {$r$};
+  \node[below,font=\scriptsize] at (0,-0.05) {$0$};
+
+  % Right half-plane: CCC > 0, E+K_debt-A > 0 -> ceiling r <= r^max
+  \fill[gray!14] (0.55,0) -- (0.55,3.8)
+    plot[domain=0.55:4.4,samples=50] (\x, {2.09/\x}) -- (4.4,0) -- cycle;
+  \draw[very thick,domain=0.55:4.4,samples=50] plot (\x, {2.09/\x});
+  \node[font=\scriptsize,anchor=west] at (1.05,3.35) {$r = r^{\max} = \frac{E+K_{\mathrm{debt}}-A}{\CCC}$};
+  \node[font=\scriptsize,align=center] at (3.25,1.85) {Overgrowth\\insolvency};
+  \node[font=\scriptsize,align=center] at (1.50,0.52) {Feasible\\($\CCC>0$)};
+
+  % Left half-plane: CCC < 0, E+K_debt-A < 0 -> floor r >= r^min
+  \fill[gray!28] (-4.4,3.8) -- (-0.55,3.8)
+    plot[domain=-0.55:-4.4,samples=50] (\x, {2.09/(-\x)}) -- cycle;
+  \draw[very thick,dash pattern=on 4pt off 2pt,domain=-4.4:-0.55,samples=50] plot (\x, {2.09/(-\x)});
+  \node[font=\scriptsize,anchor=east] at (-1.05,3.35) {$r = r^{\min} = \frac{A-E-K_{\mathrm{debt}}}{|\CCC|}$};
+  \node[font=\scriptsize,align=center] at (-3.25,1.85) {Feasible\\($E+K_{\mathrm{debt}}<A$)};
+  \node[font=\scriptsize,align=center] at (-2.25,0.48) {Unwinding\\insolvency};
+\end{tikzpicture}
