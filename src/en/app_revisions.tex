@@ -57,6 +57,8 @@ Stage 25 & \texttt{v0.25.0} & quantities measured incidentally & $\lambda$ and t
 Stage 26 & \texttt{v0.26.0} & organized as a book & 22 chapters merged into 20 and the symbols of the implications cleared from the body; the wording of the registrations and their verdicts gathered into Appendix~\ref{app:prereg}, and the empirics of the procedure moved to the empirical part as Chapter~\ref{ch:protocol-emp}; verification obstacles presented as six classes from the outset \\
 Stage 27 & \texttt{v0.27.2} & Part~I systematized & the chain of derivations starting from $\Phi$ carried through. Chapters 2 and 4 merged, reducing seven chapters to six; $\Delta$ and $\Pi$ defined from the primitives and $X=\Phi(\delta)$ adopted. The degrees of freedom of $\Phi$ organized into three groups and matched to the three ways of operating on risk \\
 Stage 28 & \texttt{v0.28.0} & deductions gathered under the fundamental inequality & the cash constraint arranged as $\CCC\cdot r\leq E-A$ (Proposition~\ref{prop:fundamental}), from which the bound on scale, the time of depletion, the peak, the comparative statics and the switching of the binding constraint are derived. Antisymmetry and additivity of $\kappa$ added, and what the aggregate $\CCC$ measures identified. The funding constraint and the deadline of Chapter~\ref{ch:solo}, previously introduced separately, recast as special cases of the fundamental inequality \\
+Stage 29 & \texttt{v0.29.0} & mathematical refinement and full cross-chapter alignment & interest-bearing debt $K_{\mathrm{debt}}$ and locked cash $M_{\mathrm{locked}}$ separated explicitly; $\bar\kappa_i=r_i\tau_i$, $\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$, and the flow-ratio marginal rate of substitution (Proposition~\ref{prop:tau-substitution}) recast using party-specific flows $r_i$. Aligned definitions of $\FCF$, $m$, and the three-way surplus decomposition; corrected Part~II deductions (set-inclusion direction, simultaneity, collateral and locked cash, role-branched type 7-2), empirical signs, econometric interpretation, chapter placement (family 2-1 and sole-proprietor $\kappa$), structural nesting, and symbol collisions \\
+Stage 30 & \texttt{v0.29.1} & logical-order reorganization of Part~I & reorganized Part~I from six chapters into five (Introduction $\to$ Framework and Implementability $\to$ Credit Position and Cash Identities $\to$ Path Constraint and Growth Limits $\to$ Surplus, Risk Operations, and Structural Layers), adding a roadmap table (Table~\ref{tab:theory-roadmap}) to Chapter~1. Distributed the three disparate topics of old Chapter~4 to their proper dependency positions, promoted the cost-splitting section out of the risk-operations section, and straightened the order of $\CCC$ structure, level constraints, and change constraints in Chapter~\ref{sec:growth} \\
 \end{longtable}
 
 
@@ -98,7 +100,7 @@ In R2, $\phi$ is demoted from the objective to a constraint
 & checking prior work (Remark~\ref{rem:phi-demotion-retracted}) \\
 \addlinespace
 Time dependence of the capacity constraint should be taken into the theory
-& withdrawn; it would rewrite the generating set of 27 types from an $n=1$ observation
+& withdrawn; it would rewrite the generating set of 28 types from an $n=1$ observation
 & recognizing the asymmetry of the abstract and the concrete (Remark~\ref{rem:no-generalization}) \\
 \addlinespace
 The ill-posedness of implication B is a failure of the author's design
@@ -178,15 +180,15 @@ being treated as independent, and the assumptions were written into each proposi
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXl@{}}
 \toprule
-Proposition & Assumption added & Occasion \\
+Proposition / Remark & Assumption added & Occasion \\
 \midrule
-\ref{prop:pooling} & $\rho$ does not depend on $n$ & examining implication J \\
-\ref{prop:breakage} & $\dbar$ is given exogenously & testing implication K (tiered menus) \\
-\ref{prop:capacity} & $m$ and $\E[\delta]$ are independent & ibid. \\
-\ref{prop:fcf} & $m$ and $\CCC$ are independent & obtaining $m$ (Proposition~\ref{prop:gstar-flat}) \\
+Proposition~\ref{prop:pooling} & $\rho$ does not depend on $n$ & examining implication J \\
+Remark~\ref{prop:breakage} & $\dbar$ is given exogenously & testing implication K (tiered menus) \\
+Proposition~\ref{prop:capacity} & $n$ and $\E[\delta]$ are independent & ibid. \\
+Proposition~\ref{prop:fcf} & $m$ and $\CCC$ are independent & obtaining $m$ (Proposition~\ref{prop:gstar-flat}) \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Independence assumptions added to each proposition, and the occasion for adding them.}
+\captionof{table}{Independence assumptions added to each proposition and remark, and the occasion for adding them.}
 \label{tab:assumption-additions}
 \end{center}
 
@@ -316,7 +318,7 @@ withdrawn (Remark~\ref{rem:worker-constraints}). The Labour Standards Act constr
 six degrees of freedom of Section~\ref{sec:dof}, and $\phi_{\mathrm{prod}}$ and
 $\phi_{\mathrm{cog}}$ have no counterparts.
 
-Four implications were registered in the course of this examination.
+Five implications (Q--U) were registered in the course of this examination.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXl@{}}
@@ -676,6 +678,22 @@ Up to stage 22, implication Z was left untested as ``the sample is already retri
 missing is only the strength of the refund scheme''. It was tested at stage 23 and
 \textbf{rejected}.
 
+How strength was to be measured had not been laid down at registration. Deciding after reading the
+documents would be fitting after the fact, so it was fixed as
+equation~\eqref{eq:henreikin-strength} before they were read.
+
+\textbf{Extraction by regular expression was abandoned.} Checking 8 documents produced errors in 3,
+and the errors were biased towards overstating strength. Not being random error, they do not vanish
+on averaging. All 907 were read by a person, and the 132 carrying no text layer were put through
+OCR. None was illegible.
+
+The reading brought several facts about publication practice to light. Some documents paste the
+rate table as an image alone, so the body is legible while the content is not. Some offices have a
+refund-field link pointing to a fee schedule. Some display the scheme as ``yes'' while filing a
+rate of 0\%. \textbf{Filing a document and having its content legible are different things.}
+
+\section{Tests and notational cleanup at stages 24--27}
+
 \subsection{Implications \texorpdfstring{$\Phi$}{Phi}1--\texorpdfstring{$\Phi$}{Phi}4: three different failures}
 
 Registered at stage 16 and tested at stage 24. Of the four, only $\Phi$2 is supported, and the
@@ -697,9 +715,10 @@ same thing, and observation cannot tell them apart. This is ill-posedness of the
 implication B in Section~\ref{sec:predB-illposed} (Remark~\ref{rem:phi3-illposed}).
 
 \textbf{$\Phi$4: mistaking the implication.} Proposition~\ref{prop:beneficiary} states that a
-$\Phi$ requiring identification of the beneficiary cannot be implemented. From this ``only 7-4
-survives among family 7'' was derived, but the proposition speaks of implementability, not
-frequency of appearance. The quantitative part — that family 7 is rare — was right; the part about
+$\Phi$ requiring real-party identification of the beneficiary cannot be implemented. From this
+``only 7-4 survives among family 7'' was derived, but the proposition speaks of implementability,
+not frequency of appearance, and moreover 7-2 can be implemented via role branching or
+off-chain signatures. The quantitative part — that family 7 is rare — was right; the part about
 the surviving type was wrong (Remark~\ref{rem:implementable-not-observed}).
 
 \textbf{What the three have in common is that each was noticeable at the time of registration.}
@@ -716,8 +735,8 @@ $C_{\mathrm{prod}}$.
 
 At stage 27, $f$ was dropped and the technology side unified into $C_{\mathrm{prod}}$ (the
 correspondence from delivery to cost). The definition of production surplus
-(Definition~\ref{def:phi-prod}) already referred to $c(\delta)=dC_{\mathrm{prod}}/d\delta$ and
-holds without $f$.
+(Definition~\ref{def:phi-prod}) refers directly to $C_{\mathrm{prod}}(\delta)$ and holds
+without $f$.
 
 \textbf{A symbol with a name and no substance had been left in place.}
 
@@ -749,20 +768,6 @@ The test of $\Phi$1 at stage 24 is also a test of D. The verdict was changed to 
 
 Registering the same relation twice is itself a failure in operating the pre-registration. The
 cause was keeping the register by chapter and never reconciling it as a whole.
-
-How strength was to be measured had not been laid down at registration. Deciding after reading the
-documents would be fitting after the fact, so it was fixed as
-equation~\eqref{eq:henreikin-strength} before they were read.
-
-\textbf{Extraction by regular expression was abandoned.} Checking 8 documents produced errors in 3,
-and the errors were biased towards overstating strength. Not being random error, they do not vanish
-on averaging. All 907 were read by a person, and the 132 carrying no text layer were put through
-OCR. None was illegible.
-
-The reading brought several facts about publication practice to light. Some documents paste the
-rate table as an image alone, so the body is legible while the content is not. Some offices have a
-refund-field link pointing to a fee schedule. Some display the scheme as ``yes'' while filing a
-rate of 0\%. \textbf{Filing a document and having its content legible are different things.}
 
 \section{Giving deductive grounds for choosing families 2 and 5}
 
@@ -887,7 +892,7 @@ table of correspondences added to Appendix~\ref{app:priorwork}
 
 The chapter was retained because, in the position of showing how the theory of
 Part~\ref{part:theory} functions under concrete conditions, an example varying the $\mathcal{G}$ of
-Chapter~\ref{sec:info} was missing. Its role is the same as that of Chapter~\ref{ch:solo} and
+Section~\ref{sec:verifiable} was missing. Its role is the same as that of Chapter~\ref{ch:solo} and
 Chapter~\ref{part:unmanned}.
 
 \subsection{Describing an allocation that is not an interior solution as one}
@@ -903,6 +908,64 @@ At stage 28 the cash the fundamental inequality demands was made explicit as a c
 optimal allocation re-derived as the edge of the constraint,
 $\Ccl^\ast=c_{\rm liv}/w$ (Proposition~\ref{prop:allocation}). The direction of the conclusion —
 that the criterion for selecting engagements moves from the fee to $\theta$ — is unchanged.
+
+\section{Comprehensive revision of theory, empirics and structure at stage 29}
+
+The system up to stage 28 was audited end to end, correcting deductive errors, numerical slips,
+inverted empirical interpretations, and structural inconsistencies.
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Separation of interest-bearing debt $K_{\mathrm{debt}}$ and locked cash $M_{\mathrm{locked}}$.}
+Borrowings were moved outside operating working capital $W$, recasting the cash decomposition as
+$M=E+K_{\mathrm{debt}}-W-A$ and the fundamental inequality as
+$\CCC\cdot r\leq E+K_{\mathrm{debt}}-A$. This makes the identity hold for levered firms as well,
+and brings the collateral constraint of Chapter~\ref{ch:protocol} into consistency with locked
+custody arrangements such as escrow and liquidity pools (equation~\eqref{eq:protocol-finance}).
+
+\item \textbf{Party-specific flows $r_i$ in $\bar\kappa_i=r_i\tau_i$ and the flow-weighted $\CCC$.}
+The error of multiplying every party by sales velocity $r$ and the sign contradiction on payables
+lags were corrected. It follows that shortening collection by one day and extending payment by one
+day are not equivalent in calendar days, but act in proportion to the flow ratio $r_i/r$
+($1:(1-m_{\mathrm{gross}})$ for customers versus suppliers;
+Proposition~\ref{prop:tau-substitution}).
+
+\item \textbf{Alignment of $\FCF$, $m$, surplus decomposition, and Part~II deductions.}
+Proposition~\ref{prop:fcf} and Remark~\ref{rem:fcf-is-mdot} were unified from the outset in terms
+of operating margin $m$ and depreciation $d$, and the non-negativity of depreciable fixed assets
+was stated explicitly in Proposition~\ref{prop:depletion}. Production surplus was defined as
+$p^\ast\delta-C_{\mathrm{prod}}(\delta)$ so that the three-way decomposition closes exactly even
+with fixed costs or non-linear marginal cost, and the reversed set inclusion in
+Chapter~\ref{part:unmanned} as well as the quantification of simultaneity and the treatment of
+role-branched type 7-2 in Chapter~\ref{ch:protocol} were corrected.
+
+\item \textbf{Empirical signs, econometric interpretation, and chapter placement.}
+The $\CCC$ of family 2 was standardized as negative ($-37.5$ days), and standard errors (OLS 0.094
+/ industry-clustered 0.125) were attached to $\beta=0.830$ in Chapter~\ref{part:industry},
+correcting the inverted reading ``17\% denominator effect, 83\% demand information''. Numerical
+slips in the pooling example ($305.5\to 3{,}070$), all-industry $\mathrm{DSO}-\mathrm{DPO}$
+($13\text{ days}\to 18.5\text{ days}$), and the count of non-$\Phi$ ledger entries
+($131\to 141$) were fixed, fitness fee schedules were moved to Part~\ref{part:results} (family 2),
+and sole-proprietor $\kappa$ was moved to Chapter~\ref{part:industry}.
+\end{enumerate}
+
+\section{Logical-order reorganization of Part~I at stage 30}
+
+Although the revisions through stage 29 secured internal mathematical consistency, the accumulated
+additions had left the expository order of Part~\ref{part:theory} tangled in four ways:
+(1)~the condition for writing contracts ($\mathcal{G}$-measurability) sat in old Chapter~4, separated
+from the chapter defining $\Phi$; (2)~cost splitting (Section~\ref{sec:production}) was nested as a
+subsection under risk operations; (3)~right--exercise divergence (Section~\ref{sec:breakage}) and
+the three-way surplus decomposition (Section~\ref{sec:surplus-decomp}) stood four chapters apart;
+and (4)~the lag decomposition of $\CCC$ (Section~\ref{sec:ccc-as-tau}) appeared after the
+fundamental inequality and $g^\star$.
+
+At stage 30, without altering the substance of the propositions, Part~\ref{part:theory} was
+reorganized into five chapters in strict dependency order (Introduction, Chapter~\ref{sec:phi}
+``Framework and Implementability'', Chapter~\ref{sec:kappa} ``The Credit Position and Cash
+Identities'', Chapter~\ref{sec:growth} ``The Path Constraint and Growth Limits'', and
+Chapter~\ref{sec:surplus} ``Surplus, Risk Operations, and Structural Layers''), so that each chapter
+presupposes only results established in earlier chapters. A roadmap of the deductive chain
+(Table~\ref{tab:theory-roadmap}) was added to Chapter~1 together with chapter-opening bridges.
 
 \section{Changes of structure}
 

@@ -6,7 +6,7 @@
 \section{The premises imposed in this chapter}
 
 Chapter~\ref{ch:solo} imposed constraints on resources and Chapter~\ref{part:unmanned} took
-their limit. Both take the information structure $\mathcal{G}$ of Chapter~\ref{sec:info} as
+their limit. Both take the information structure $\mathcal{G}$ of Section~\ref{sec:verifiable} as
 given. This chapter varies $\mathcal{G}$ itself and asks
 \textbf{how the set of feasible $\Phi$ changes when the supplier of $\mathcal{G}$ is
 replaced}.
@@ -21,7 +21,7 @@ literature, and a correspondence table is given in Appendix~\ref{app:priorwork}.
 of the chapter is to show how the theory built in Part~\ref{part:theory} works under
 specific conditions.
 
-What is replaced is the $\mathcal{G}$ of Chapter~\ref{sec:info}; the question is who
+What is replaced is the $\mathcal{G}$ of Section~\ref{sec:verifiable}; the question is who
 guarantees the measurability condition of Proposition~\ref{prop:implementable}.
 
 \begin{definition}[Protocol]
@@ -46,7 +46,7 @@ premises, however. Where verifiers are restricted, or where the state is held by
 operator, (2) fails and the deductions of this chapter do not apply.
 
 Premises (1) and (2) are a relaxation. The $\mathcal{G}=\bigcap_i\mathcal{G}_i$ of
-Chapter~\ref{sec:info} is normally supplied by a third party outside the transacting
+Section~\ref{sec:verifiable} is normally supplied by a third party outside the transacting
 parties, on whom verification and enforcement of $\pi$ depended. Premises (1) and (2) make
 that unnecessary.
 
@@ -58,7 +58,7 @@ split.
 \toprule
 \multicolumn{3}{@{}l}{\textbf{Theoretical quantities in this chapter}}\\
 \midrule
-$\mathcal{G}$ & Chapter~\ref{sec:info} & the object whose supplier is replaced \\
+$\mathcal{G}$ & Section~\ref{sec:verifiable} & the object whose supplier is replaced \\
 The index $i$ of $\kappa_i$ & Eq.~\eqref{eq:kappa} & becomes an identifier on the protocol. \textbf{additivity is lost} \\
 $\dbar-\delta$ & Definition~\ref{def:breakage-def} & observable as protocol state in the ``inside'' partition \\
 $E$ & Eq.~\eqref{eq:cash} & appears as collateral \\
@@ -115,17 +115,18 @@ Section~\ref{sec:dof}, timing, and fixes the sign of $\kappa_i$ in~\eqref{eq:kap
 
 \begin{proposition}[Simultaneity]
 \label{prop:simultaneity}
-In the ``inside'' partition, for any $\Phi$ there is an implementation with $\kappa_i=0$.
-In the ``outside'' partition, $\kappa_i=0$ cannot be achieved for a $\Phi$ that involves
-$\delta$.
+In the ``inside'' partition, for any on-protocol delivery $\delta$ there exists an
+implementation of a settlement map $\Phi$ (atomic simultaneous exchange) with
+$\kappa_i\equiv 0$. In the ``outside'' partition, $\kappa_i\equiv 0$ cannot be achieved by
+the protocol alone for a $\Phi$ that involves $\delta$.
 \end{proposition}
 
 \begin{proof}
 In the ``inside'' partition both $\delta$ and $\pi$ are state transitions of $\mathcal{P}$.
-By the atomicity of Definition~\ref{def:protocol} the two can be composed as a single
-transition,
-and $D_i$ and $P_i$ then move together, so the $\kappa_i$ of~\eqref{eq:kappa} is identically
-$0$.
+By the atomicity of Definition~\ref{def:protocol} there exists a $\Phi$ composing the two
+as a single transition, and $D_i$ and $P_i$ then move together, so the $\kappa_i$
+of~\eqref{eq:kappa} is identically $0$ (of course, choosing a different $\Phi$ that
+deliberately introduces a time lag can make $\kappa_i\neq 0$).
 
 In the ``outside'' partition $\delta$ is not a state of $\mathcal{P}$, so $\mathcal{P}$ has
 no time for $\delta$. $\kappa_i=0$ requires $\tau_i=0$, but $\tau_i$ is not determined on
@@ -213,24 +214,27 @@ of the domain. The theory is not amended.
 
 Remark~\ref{rem:additivity} bears directly on family 7.
 
-\begin{proposition}[A $\Phi$ requiring identification of the beneficiary cannot be implemented]
+\begin{proposition}[A $\Phi$ requiring real-party identification of the beneficiary cannot be implemented]
 \label{prop:beneficiary}
-When $\iota$ is not observable, a $\pi$ conditioned on the beneficiary and the payer being
-different is not $\mathcal{G}$-measurable.
+When $\iota$ is not observable, a $\pi$ whose payment condition includes that the
+beneficiary and the payer are distinct real parties ($\iota(j_1)\neq\iota(j_2)$) is not
+$\mathcal{G}$-measurable.
 \end{proposition}
 
 \begin{proof}
-The defining property of family 7 is that the party receiving $\delta$ differs from the party
-paying $\pi$.
 $\mathcal{P}$ identifies an identifier $j$ and $\iota(j)$ is not observable, so
 $\iota(j_1)\neq\iota(j_2)$ cannot be judged on $\mathcal{G}$. By
 Proposition~\ref{prop:implementable}, a $\pi$ depending on this condition cannot be written.
 \end{proof}
 
 Proposition~\ref{prop:beneficiary} does not depend on the partition: even when $\delta$ is a
-state of $\mathcal{P}$, the \emph{party} receiving it cannot be identified. This is why 7-1
-and 7-2 drop out in both partitions. 7-4 survives because it makes no explicit exchange and
-therefore needs no identification of the beneficiary.
+state of $\mathcal{P}$, the \emph{real party} receiving it cannot be identified. This is why
+7-1 (advertising, referral fees, and other forms where a single party profits by creating
+multiple identifiers to self-deal) drops out in both partitions. By contrast, 7-2
+(cross-subsidy) can be implemented when charging can be branched solely on protocol role
+(the function invoked) rather than on distinctness of real parties, or when recipient
+selection is moved outside the protocol via signatures. 7-4 survives because it makes no
+explicit exchange and therefore needs no identification of the beneficiary.
 
 That mechanisms presuming parties to be distinct fail when identifiers can be created freely
 is treated in mechanism design as false-name-proofness \cite{yokoo2004}.
@@ -274,7 +278,7 @@ per $\Phi$, not per type (Remark~\ref{rem:case-is-phi}).
 \multicolumn{5}{@{}l}{\textbf{Family 4: recovery through a complement}}\\
 4-1 & lock-in consumables & conditionally & --- & the family presumes the device lies outside the protocol, which fails inside \\
 4-2 & freemium & yes & yes & $\kappa>0$, but it is self-issued credit and asks no enforcement of the protocol \\
-4-3 & hardware subsidy plus finance & yes & --- & outside, the device lies outside the protocol \\
+4-3 & hardware subsidy plus finance & conditionally & --- & only where the device itself is a protocol state; outside, the device lies outside the protocol \\
 }
 \newcommand{\protocolfilterrowsB}{%
 \multicolumn{5}{@{}l}{\textbf{Family 5: outcome- and state-contingent}}\\
@@ -292,7 +296,7 @@ per $\Phi$, not per type (Remark~\ref{rem:case-is-phi}).
 \midrule
 \multicolumn{5}{@{}l}{\textbf{Family 7: separating beneficiary from payer}}\\
 7-1 & advertising & --- & --- & that beneficiary and payer differ cannot be verified (Section~\ref{sec:identifier}) \\
-7-2 & cross-subsidy & --- & --- & as above \\
+7-2 & cross-subsidy & conditionally & --- & only where charging branches on role alone or recipient selection is delegated to off-protocol signatures (Proposition~\ref{prop:beneficiary}) \\
 7-3 & public payment & --- & --- & the payer sets the price and design freedom sits in the institutional layer \\
 7-4 & donation and support & yes & yes & no explicit exchange, so no identification of the beneficiary is required \\
 }
@@ -337,8 +341,8 @@ No. & Type & Inside & Outside & Grounds \\
 \end{center}
 \fi
 
-Twenty types receive a contribution in the ``inside'' partition and five in the ``outside''
-partition. Where the sieve of Chapter~\ref{ch:solo} cut 28 types down to about ten, the
+Nineteen types receive a contribution unconditionally in the ``inside'' partition
+(twenty-four including conditional ones) and five in the ``outside'' partition. Where the sieve of Chapter~\ref{ch:solo} cut 28 types down to about ten, the
 ``inside'' sieve barely cuts at all. \textbf{This chapter's premises are a relaxation, not a
 constraint.}
 
@@ -388,50 +392,65 @@ of $\mathcal{P}$. But $\mathcal{G}$ consists only of states of $\mathcal{P}$, so
 $\mathcal{G}$}.
 
 Credit can therefore be provided for only through states locked in advance, that is,
-collateral. Writing $B_i$ for the collateral one has locked for counterparty $i$ and $B_i'$
-for the collateral $i$ has locked for oneself, the $\kappa_i$ of~\eqref{eq:kappa} satisfies
+collateral. Here, however, the distinction of Remark~\ref{rem:escrow-cash} is decisive.
+When advances or custody balances received are themselves kept locked on the protocol
+(escrow 6-2, locked prepaid 2-4, automated market-maker liquidity pools, and the like),
+the locked cash $M_{\mathrm{locked}}$ itself serves as collateral for delivery and requires
+no equity. By contrast, \textbf{when credit received is withdrawn as free cash to fund
+working capital or growth}, separate collateral $B_i$ must be locked from one's own equity
+to protect the counterparty.
 
+Writing $B_i$ for the collateral one has locked from equity for counterparty $i$ and $B_i'$
+for the collateral $i$ has locked for oneself, the freely usable portion of credit net of
+locked cash $M_{\mathrm{locked}}$ satisfies
 \begin{equation}
 \max\{\kappa_i,0\} \;\leq\; B_i',
 \qquad
-\max\{-\kappa_i,0\} \;\leq\; B_i
+\sum_{i\in N_{\mathrm{op}}}\max\{-\kappa_i,0\} - M_{\mathrm{locked}} \;\leq\; \sum_{i\in N_{\mathrm{op}}} B_i
 \label{eq:protocol-collateral}
 \end{equation}
-
-Collateral is provided from one's own assets without duplication, so $\sum_i B_i\leq E$, and
-summing~\eqref{eq:protocol-collateral} over $i$ gives the following.
+Collateral from equity is provided without duplication, so $\sum_i B_i\leq E$, giving the
+following.
 
 \begin{proposition}[Collateral constraint]
 \label{prop:collateral}
-In the ``inside'' partition, the total credit that can be received does not exceed equity.
+In the ``inside'' partition, the total credit received that can be used freely beyond
+locked cash $M_{\mathrm{locked}}$ (the uncollateralized advance or borrowing equivalent)
+does not exceed equity:
 \begin{equation}
-\sum_i \max\{-\kappa_i,0\} \;\leq\; E
+\sum_{i\in N_{\mathrm{op}}} \max\{-\kappa_i,0\} - M_{\mathrm{locked}} \;\leq\; E
 \label{eq:protocol-finance}
 \end{equation}
+In particular, when all funds received are used freely as working capital
+($M_{\mathrm{locked}}=0$), $\sum_{i\in N_{\mathrm{op}}}\max\{-\kappa_i,0\}\leq E$.
 \end{proposition}
 
 \begin{proof}
-Summing the second inequality of~\eqref{eq:protocol-collateral} over all $i$ gives
-$\sum_i\max\{-\kappa_i,0\}\leq\sum_i B_i$. The same asset cannot be locked for several
-counterparties at once, so $\sum_i B_i\leq E$; combining the two gives the result.
+In the second inequality of~\eqref{eq:protocol-collateral}, the same equity cannot be
+locked for several counterparties at once, so $\sum_i B_i\leq E$; combining the two gives
+the result.
 \end{proof}
 
 Compare~\eqref{eq:protocol-finance} with~\eqref{eq:solo-finance} of Chapter~\ref{ch:solo}.
 There, under $E\approx 0$, the requirement was
-$\sum\max\{-\kappa_i,0\}\geq\sum\max\{\kappa_i,0\}$: the credit drawn had to exceed the
-credit extended. Here the credit that can be drawn is itself bounded by $E$.
+$\sum\max\{-\kappa_i,0\}\geq\sum\max\{\kappa_i,0\}$: credit drawn had to be used freely as
+working capital. Here the credit that can be used freely is itself bounded by $E$. So long
+as custody funds remain on the protocol ($M_{\mathrm{locked}}>0$), even a zero-equity
+protocol can hold massive locked balances (TVL), but it cannot draw them out as working
+capital.
 
 \begin{corollary}[The substitution degenerates to one direction]
 \label{cor:one-way-substitution}
-In the ``inside'' partition, the substitution of Proposition~\ref{prop:substitution} becomes
+In the ``inside'' partition, insofar as freely usable working capital ($M_{\mathrm{locked}}=0$)
+is concerned, the substitution of Proposition~\ref{prop:substitution} becomes
 one-directional: capital substitutes for credit, but credit does not substitute for capital.
 \end{corollary}
 
 \begin{proof}
-By Proposition~\ref{prop:collateral} the terms with $\kappa<0$ are bounded above by $E$.
-In~\eqref{eq:cash}, terms with $\kappa<0$ cannot raise funding beyond $E$. The reverse
-substitution --- $E$ substituting for $\kappa<0$ --- holds as in
-Proposition~\ref{prop:substitution}.
+By Proposition~\ref{prop:collateral} (with $M_{\mathrm{locked}}=0$), the freely usable terms
+with $\kappa<0$ are bounded above by $E$. In~\eqref{eq:cash}, terms with $\kappa<0$ cannot
+increase free cash beyond $E$. The reverse substitution --- $E$ substituting for $\kappa<0$
+--- holds as in Proposition~\ref{prop:substitution}.
 \end{proof}
 
 Corollary~\ref{cor:one-way-substitution} is the third place in this text where
@@ -444,7 +463,7 @@ Place & $E$ & Credit & What binds there \\
 \midrule
 Chapter~\ref{ch:solo}, solo business & 0 & the only means of funding & the credit bootstrap problem \\
 Section~\ref{sec:retiree}, those with assets & positive & built from zero & capital buys the period in which credit is built \\
-This chapter, ``inside'' & the only means of funding & 0 & there is no period in which to build \\
+This chapter, ``inside'' (free funds) & the only means of funding & 0 & there is no period in which to build \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{The three places Proposition~\ref{prop:substitution} appears. The two ends line up.}
@@ -458,26 +477,33 @@ attribute a past record of performance to a party.
 
 \begin{corollary}[Exclusion of parties without assets]
 \label{cor:exclusion}
-When $A=\mathrm{Inv}=0$ and $E=0$, the only feasible $\Phi$ are those with $\kappa_i=0$ for
-every $i$.
+When $A=\mathrm{Inv}=K_{\mathrm{debt}}=0$, $E=0$, and custody funds are operated without
+locking ($M_{\mathrm{locked}}=0$), the only feasible $\Phi$ are those with $\kappa_i=0$
+for every $i\in N_{\mathrm{op}}$. Even when $M_{\mathrm{locked}}>0$ is permitted, all
+custody funds received are locked in full, and the net credit freely usable as working
+capital is $0$.
 \end{corollary}
 
 \begin{proof}
-Substituting $E=0$ into~\eqref{eq:protocol-finance} gives $\kappa_i\geq 0$ for every $i$.
-On the other hand, by Proposition~\ref{prop:substitution}, when $A=\mathrm{Inv}=E=0$ the
-requirement is $\sum_i\max\{-\kappa_i,0\}\geq\sum_i\max\{\kappa_i,0\}$, whose left-hand side
-is $0$, giving $\kappa_i\leq 0$.
+Substituting $E=0$ into~\eqref{eq:protocol-finance} gives
+$\sum_i\max\{-\kappa_i,0\}\leq M_{\mathrm{locked}}$. If $M_{\mathrm{locked}}=0$, then
+$\kappa_i\geq 0$ for every $i$. On the other hand, by Proposition~\ref{prop:substitution},
+when $A=\mathrm{Inv}=K_{\mathrm{debt}}=E=0$ the requirement is
+$\sum_i\max\{-\kappa_i,0\}\geq\sum_i\max\{\kappa_i,0\}$, whose left-hand side is $0$,
+giving $\kappa_i\leq 0$, that is $\kappa_i=0$ for every $i$.
 \end{proof}
 
-\begin{corollary}[Growth through advance payment requires capital]
+\begin{corollary}[Advance-funded growth that generates free cash requires capital]
 \label{cor:growth-needs-capital}
-In the ``inside'' partition, achieving $\CCC<0$ requires $E>0$.
+In the ``inside'' partition, achieving $\CCC<0$ without locking custody funds
+($M_{\mathrm{locked}}=0$) requires $E>0$.
 \end{corollary}
 
 \begin{proof}
-By~\eqref{eq:ccc}, $\CCC=W/r$ with $W=\sum_i\kappa_i+\mathrm{Inv}$. Substituting $E=0$ into
-Proposition~\ref{prop:collateral} gives $\kappa_i\geq 0$ for every $i$, which together with
-$\mathrm{Inv}\geq 0$ gives $W\geq 0$ and hence $\CCC\geq 0$.
+By~\eqref{eq:ccc}, $\CCC=W/r$ with $W=\sum_{i\in N_{\mathrm{op}}}\kappa_i+\mathrm{Inv}$.
+Substituting $E=M_{\mathrm{locked}}=0$ into Proposition~\ref{prop:collateral} gives
+$\kappa_i\geq 0$ for every $i$, which together with $\mathrm{Inv}\geq 0$ gives $W\geq 0$
+and hence $\CCC\geq 0$.
 \end{proof}
 
 Chapter~\ref{ch:solo} showed a route by which a solo business without assets creates

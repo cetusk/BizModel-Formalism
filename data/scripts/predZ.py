@@ -31,11 +31,20 @@ def corr(x, y):
 
 def spearman(a, b):
     def rk(v):
-        s = sorted(range(len(v)), key=lambda i: v[i]); r = [0]*len(v)
-        for p, i in enumerate(s): r[i] = p
+        s = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0]*len(v)
+        k = 0
+        while k < len(s):
+            j = k
+            while j + 1 < len(s) and v[s[j+1]] == v[s[k]]: j += 1
+            avg = (k + j) / 2.0 + 1.0
+            for t in range(k, j + 1): r[s[t]] = avg
+            k = j + 1
         return r
     ra, rb = rk(a), rk(b); n = len(a)
-    return 1 - 6*sum((ra[i]-rb[i])**2 for i in range(n))/(n*(n*n-1))
+    ma, mb = st.mean(ra), st.mean(rb)
+    sa, sb = st.pstdev(ra), st.pstdev(rb)
+    if sa == 0 or sb == 0: return float("nan")
+    return sum((x - ma)*(y - mb) for x, y in zip(ra, rb)) / (n * sa * sb)
 
 def build(fill_missing_zero):
     """職種 → 強度の並び。fill_missing_zero が真なら undisc/misfiled を 0 とする。"""

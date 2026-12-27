@@ -1,3 +1,6 @@
+# 注意：C.json の人件費（役員給与・賞与＋従業員給与・賞与）は、法人企業統計では
+# 売上原価内の労務費と販管費内の人件費の合計である。したがって「売上原価 + hr」は
+# 原価計上済みの労務費を二重加算する上限感度（上界）であり、正確な会計振替ではない。
 import os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "derived") + "/"
 import json, statistics as st

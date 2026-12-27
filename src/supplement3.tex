@@ -26,7 +26,7 @@
 \toprule
 \multicolumn{3}{@{}l}{\textbf{本章で扱う理論量}}\\
 \midrule
-$E,\ A,\ \mathrm{Inv}$ & 式\eqref{eq:cash} & 前提により 0 とおく \\
+$E,\ K_{\mathrm{debt}},\ A,\ \mathrm{Inv}$ & 式\eqref{eq:cash} & 前提により 0 とおく \\
 $\kappa_i$ & 式\eqref{eq:kappa} & 符号が設計変数となる \\
 $\mathrm{Cap}$ & 式\eqref{eq:solo-capacity} & 一人分の時間。\textbf{未測定} \\
 $M(t)$ & 式\eqref{eq:cash} & 経路制約の対象。\textbf{未測定} \\
@@ -42,19 +42,19 @@ $T_{\rm dev},T_{\rm acq},T_{\rm credit}$ & 式\eqref{eq:E-required-2} & 価格�
 
 \subsection{財務制約}
 
-前提(2)(3)から $E(0)\approx 0$、$A\approx 0$ とおく。
+前提(2)(3)から $E(0)\approx 0$、$K_{\mathrm{debt}}=0$、$A\approx 0$ とおく。
 ソフトウェアであれば $\mathrm{Inv}\approx 0$ である。
 これは系\ref{cor:zero-equity}の条件であり、$\CCC\leq 0$、
-すなわち $\sum_i\kappa_i\leq 0$ が要求される。総額の形で書けば
+すなわち $\sum_{i\in N_{\mathrm{op}}}\kappa_i\leq 0$ が要求される。総額の形で書けば
 
 \begin{equation}
-\sum_{i} \max\{-\kappa_i,0\} \;\geq\; \sum_{i} \max\{\kappa_i,0\}
+\sum_{i\in N_{\mathrm{op}}} \max\{-\kappa_i,0\} \;\geq\; \sum_{i\in N_{\mathrm{op}}} \max\{\kappa_i,0\}
 \label{eq:solo-finance}
 \end{equation}
 
 である。式\eqref{eq:solo-finance}は、\textbf{引き出した与信が与えた与信を常に上回っていなければならない}
 ことを述べている。これは仮定ではなく、式\eqref{eq:fundamental}の基本不等式に
-$E=A=0$ を代入した特例である。命題\ref{prop:substitution}の代替関係が
+$E=K_{\mathrm{debt}}=A=0$ を代入した特例である。命題\ref{prop:substitution}の代替関係が
 $E=0$ の端点で現れた形でもある。
 なお $A\approx 0$ という仮定は、個人企業の設備投資の実データと整合する（注\ref{rem:individual-capex}）。自己資本という緩衝がないため、
 第\ref{sec:objective}節の経路制約により毎時点で成立する必要がある。
@@ -80,20 +80,23 @@ $\mathrm{Cap}$ は命題\ref{prop:capacity}で会員制の実行可能性を規�
 
 \begin{proposition}[拘束の入れ替わり]
 \label{prop:binding-switch}
-系\ref{cor:rmax}より、$\CCC>0$ のとき現金制約は $r\leq(E-A)/\CCC$ を与える。
-式\eqref{eq:solo-capacity}を価値に直すと容量制約は $r\leq v(\mathrm{Cap})$ を与える。
-したがって
+系\ref{cor:rmax}より、$\CCC>0$ かつ $E+K_{\mathrm{debt}}>A$ のとき現金制約は
+$r\leq(E+K_{\mathrm{debt}}-A)/\CCC$ を与える。
+履行の評価 $v$ が線形であり、式\eqref{eq:solo-capacity}（単位時間あたりの容量上限 $\mathrm{Cap}$）を
+価値速度に直して $r\leq v(\mathrm{Cap})$ と書けるとき、
 \begin{equation}
-\CCC^{\dagger} = \frac{E-A}{v(\mathrm{Cap})}
+\CCC^{\dagger} = \frac{E + K_{\mathrm{debt}} - A}{v(\mathrm{Cap})}
 \label{eq:ccc-dagger}
 \end{equation}
 を境として、式\eqref{eq:ccc-dagger}の $\CCC>\CCC^{\dagger}$ では現金制約が、
 $\CCC<\CCC^{\dagger}$ では容量制約が拘束する。
+$E+K_{\mathrm{debt}}\leq A$ のときは $\CCC>0$ 自体が実行不能であり、$\CCC\leq 0$ で容量制約が拘束する。
 \end{proposition}
 
 \begin{proof}
 二つの上限のうち小さいほうが拘束する。
-$(E-A)/\CCC \leq v(\mathrm{Cap})$ となるのは $\CCC\geq(E-A)/v(\mathrm{Cap})$ のときである。
+$E+K_{\mathrm{debt}}>A$ のとき $(E+K_{\mathrm{debt}}-A)/\CCC \leq v(\mathrm{Cap})$ となるのは
+$\CCC\geq(E+K_{\mathrm{debt}}-A)/v(\mathrm{Cap})=\CCC^{\dagger}$ のときである。
 \end{proof}
 
 \textbf{$\CCC$ を下げる努力が規模を増やすのは $\CCC>\CCC^{\dagger}$ の範囲だけである。}
@@ -146,6 +149,7 @@ $\kappa_S<0$ が生じる。すなわちインフラ事業者からの与信で�
 一人でIT事業を開始できるようになったことは、これで説明される。
 
 \section{類型のふるい分け}
+\label{sec:solo-filter}
 
 第\ref{part:catalog}部の28類型を、式\eqref{eq:solo-finance}と\eqref{eq:solo-capacity}で篩にかける。
 
@@ -433,7 +437,7 @@ $E(0)>0$ を入れれば族3 は復活するはずである。
 いずれも一人事業の拘束制約を外す装置である。
 \textbf{年金は R2 という選択肢そのものを生成している}。
 制度層が $\Phi$ の実現可能集合を広げる例であり、
-前節の剥奪とは逆向きの作用である。
+第\ref{sec:solo-filter}節の剥奪とは逆向きの作用である。
 
 \subsection{経路制約の再設定}
 
@@ -445,11 +449,11 @@ M(t,\omega) \;\geq\; M_{\rm floor}, \qquad M_{\rm floor} \gg 0
 
 $E(0)$ は労働により再取得できない。同額の損失であっても、
 効用の非対称性が現役世代とは異なる。実質的には、投入してよい額を
-事業予算 $B$ として先に切り出し、$E(0)-B$ には手をつけない設計となる。
+事業予算 $B_{\rm bud}$ として先に切り出し、$E(0)-B_{\rm bud}$ には手をつけない設計となる。
 図\ref{fig:trajectory}のR2 が下限で止まるのは、この規律が働く場合である。
 
 なおこの層を対象とする起業支援や情報提供には、
-$B$ を超えて $E$ に手をつけさせる誘因が働く。
+$B_{\rm bud}$ を超えて $E$ に手をつけさせる誘因が働く。
 $M_{\rm floor}$ を事前に確定しておくことは、モデル上の技巧ではなく実務的な防御である。
 
 \section{信用の形成}
@@ -459,7 +463,7 @@ $M_{\rm floor}$ を事前に確定しておくことは、モデル上の技巧�
 
 $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
 結論として $S_{\rm ind}\approx 0$ となるが、これは経験則ではなく
-第\ref{sec:info}章の可測性条件の帰結である。
+第\ref{sec:verifiable}節の可測性条件の帰結である。
 
 信用とは、相手が $\kappa_C<0$ を受け入れる根拠、
 すなわち検証可能な履行履歴であり、$\mathcal{G}$ に載っている必要がある。
@@ -539,7 +543,8 @@ $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
 最大となるのは\textbf{変換原資}、すなわち人脈と技術知識である。
 これは信用ではないが、公開という操作を通じて信用に変換できる材料である。
 したがって正しくは、最大となるのは信用ではなく変換可能性の原資であり、
-以後 $e^{-\lambda t}$ で減衰する。
+以後 $e^{-\lambda_{\rm res} t}$ で減衰する（$\lambda_{\rm res}$ は変換原資の減衰率であり、
+第\ref{sec:surplus}章の認知余剰の減衰率 $\lambda(\nu)$ とは別の量である）。
 
 結論としての「早期に動くべき」は変わらないが、理由が異なる。
 保有資産が目減りするからではなく、
@@ -548,7 +553,7 @@ $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
 
 図\ref{fig:credit-jump}の網掛け部が構造的な問題である。
 競業避止義務の期間は原資が最も速く減衰する時期と重なり、
-その間は変換ができない。減衰率 $\lambda$ が高い分野ほど損失は大きい。
+その間は変換ができない。減衰率 $\lambda_{\rm res}$ が高い分野ほど損失は大きい。
 
 この時間差への対処は、在職中に個人名で成果を出しておくこと以外にない。
 退職後の対処では間に合わない構造だからである。
@@ -669,8 +674,8 @@ $\kappa<0$ への効き方はむしろ公開型より直接的である。
 $\Ccl$、公開に充てる分を $\mathrm{Cap}-\Ccl$ とすると、
 
 \begin{equation}
-\text{公開型信用の蓄積} = \gamma\,(\mathrm{Cap}-\Ccl) + \theta\,\Ccl,
-\qquad 0<\theta<\gamma
+\text{公開型信用の蓄積} = \alpha_{\rm pub}\,(\mathrm{Cap}-\Ccl) + \theta\,\Ccl,
+\qquad 0<\theta<\alpha_{\rm pub}
 \label{eq:leakage}
 \end{equation}
 
@@ -679,29 +684,31 @@ $\Ccl$、公開に充てる分を $\mathrm{Cap}-\Ccl$ とすると、
 そこで直面した一般的な技術問題は書ける。しかも思考は既に済んでいるため、
 書く限界費用が低い。
 
-式\eqref{eq:leakage}は $\Ccl$ について線形であり、$0<\theta<\gamma$ より狭義単調減少である。
+式\eqref{eq:leakage}は $\Ccl$ について線形であり、$0<\theta<\alpha_{\rm pub}$ より狭義単調減少である。
 これだけでは最適な配分は $\Ccl=0$、すなわち受託をまったく行わないことになる。
 配分が内点で決まるのは、受託が現金をもたらすからである。
 
 \begin{proposition}[受託は制約が要求する最小限にとどまる]
 \label{prop:allocation}
-受託の時間あたり報酬を $w$、生活費の速度を $c_{\rm liv}$ とする。
-式\eqref{eq:fundamental}の基本不等式が要求する現金は $w\,\Ccl\geq c_{\rm liv}$ であり、
-式\eqref{eq:leakage}を最大化する配分は
+受託の時間あたり報酬を $w$、生活費の速度を $c_{\rm liv}$ とし、
+実行可能条件 $c_{\rm liv}/w \leq \mathrm{Cap}$ が満たされるとする。
+$E(0)=K_{\mathrm{debt}}=0$ かつ $\CCC=0$ の下で現金を維持するフロー条件 $\dot M\geq 0$ は
+$w\,\Ccl\geq c_{\rm liv}$ であり、この制約のもとで式\eqref{eq:leakage}を最大化する配分は
 \begin{equation}
 \Ccl^{\ast} = \frac{c_{\rm liv}}{w}
 \label{eq:allocation}
 \end{equation}
-である。
+である。$c_{\rm liv}/w > \mathrm{Cap}$ のとき実行可能解は存在しない。
 \end{proposition}
 
 \begin{proof}
-目的は $\Ccl$ の狭義減少関数であり、実行可能集合は $\Ccl\geq c_{\rm liv}/w$ である。
-したがって最小の実行可能な $\Ccl$ が最適となる。
+目的は $\Ccl$ の狭義減少関数であり、実行可能集合は $[c_{\rm liv}/w,\ \mathrm{Cap}]$ である。
+$c_{\rm liv}/w\leq\mathrm{Cap}$ のとき最小の実行可能な $\Ccl$ が最適となる。
 \end{proof}
 
 \textbf{最適解は目的関数の内点ではなく、制約の縁である。}
-$E(0)>0$ であれば制約が $w\,\Ccl\geq c_{\rm liv} - E(0)/T$ に緩み、$\Ccl^\ast$ は下がる。
+計画期間 $H$ にわたり取り崩せる自己資本 $E(0)>0$ があれば、制約は
+$w\,\Ccl\geq \max\{c_{\rm liv} - E(0)/H,\ 0\}$ に緩み、$\Ccl^\ast$ は下がる。
 第\ref{sec:retiree}節の「資本は信用を積む期間を買う」は、
 式\eqref{eq:allocation}の右辺が下がることとして書ける。
 
@@ -748,7 +755,7 @@ $H$ と $\beta$ の変化として書けることは示したが、
 それで十分かを検証していない。したがってR2 について「最適」を論じることは、
 厳密にはできていない。
 
-\item \textbf{変換原資の減衰率 $\lambda$ を測定していない。}
-図\ref{fig:credit-jump}の時間差が実務上どれだけ深刻かは $\lambda$ に依存するが、
+\item \textbf{変換原資の減衰率 $\lambda_{\rm res}$ を測定していない。}
+図\ref{fig:credit-jump}の時間差が実務上どれだけ深刻かは $\lambda_{\rm res}$ に依存するが、
 その値についての根拠を持たない。
 \end{enumerate}

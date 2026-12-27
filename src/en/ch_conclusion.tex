@@ -23,12 +23,12 @@ Claim & Content & Status \\
 Description by $\Phi$ & can be written as a map from delivery to settlement & worked \\
 Unification through $\kappa$ & receivables, advances and payables become one quantity & works \\
 Integration through $\kappa_i$ & four literatures enter the same sum & the central contribution (Remark~\ref{rem:disjoint-literatures}) \\
-$\CCC\cdot r\leq E-A$ & the cash constraint is a constraint on working capital & the fundamental inequality (Proposition~\ref{prop:fundamental}) \\
-$r^{\max}=(E-A)/\CCC$ & a bound on scale, separate from $g^\star$ & derived (Corollary~\ref{cor:rmax}) \\
+$\CCC\cdot r\leq E+K_{\mathrm{debt}}-A$ & the cash constraint is a constraint on working capital & the fundamental inequality (Proposition~\ref{prop:fundamental}) \\
+$r^{\max}=(E+K_{\mathrm{debt}}-A)/\CCC$ & a bound on scale, separate from $g^\star$ & derived (Corollary~\ref{cor:rmax}) \\
 $g^\star = (m+d-I/r)/\CCC$ & self-financeable growth rate; the boundary of $\dot M\geq 0$ & derived (Corollary~\ref{cor:gstar}) \\
 Time to cash depletion & how long before $g>g^\star$ bites & closed form (Proposition~\ref{prop:depletion}, Example~\ref{ex:depletion}) \\
-$\CCC=\sum\tau_i+\tau_{\mathrm{inv}}$ & $\CCC$ is a sum of lags & derived (Proposition~\ref{prop:ccc-structure}) \\
-Perfect substitution of $\tau_i$ & collecting sooner and paying later are equivalent & derived (Proposition~\ref{prop:tau-substitution}) \\
+$\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$ & $\CCC$ is a flow-weighted sum of lags & derived (Proposition~\ref{prop:ccc-structure}) \\
+Marginal rate of substitution of $\tau_i$ & the ratio between shortening collection and extending payment is fixed by the flow ratio $r_i/r$ & derived (Proposition~\ref{prop:tau-substitution}) \\
 Antisymmetry of $\kappa$ & inter-firm credit vanishes on aggregation & derived (Proposition~\ref{prop:kappa-antisym}) \\
 Peak versus average & the capital required is fixed by $\CCC+T_b/2$ & derived (Proposition~\ref{prop:peak}) \\
 Cash neutrality of cognitive surplus & no cash moves at recognition & derived (Proposition~\ref{prop:cog-cash-neutral}) \\
@@ -64,7 +64,7 @@ Numerator of $g^\star$ & $m$ alone or investment too & including $I$ moves the l
 $m$ of small firms & the margin gap by size & explained by directors' remuneration (Proposition~\ref{prop:officer}) \\
 Comparison with unincorporated & accounting classification or economic substance & a separate statistic supports Proposition~\ref{prop:officer} (Section~\ref{sec:individual-firms}) \\
 Causes of rising $\CCC$ & composition or within-industry change & within-industry 83\%; the disappearance of trade bills is the main cause \\
-Contribution of the denominator effect & mechanical variation of $\CCC=W/r$ & about 17\%; the sales elasticity of $\CCC$ is $-0.17$ \\
+Sales elasticity of working capital & $\Delta\ln W/\Delta\ln r$ and unadjusted share $1-\beta$ & $\hat\beta=0.830$ ($\mathrm{SE}_{\rm CL}=0.125$); $\beta>0$ supported, $\beta=1$ not rejected \\
 Price of externalization & fees correspond to the functions absorbed & partly supported (Chapter~\ref{sec:platform-fee}) \\
 How the institutional layer acts & caps or manipulation of competitive conditions & the latter dominates recently (Remark~\ref{rem:institution-shift}) \\
 \midrule
@@ -77,7 +77,7 @@ Absorbency of the path constraint & does $M(t)$ fall before cessation & \textbf{
 Dependencies and unmanned duration & do fewer dependencies mean later modification & \textbf{rejected}; the concentration of clones drives the result \\
 Implementability of family 7 & is 7-4 what remains & \textbf{rejected}; only the rarity was right \\
 \midrule
-Unmanned duration & the level of $1/\lambda_{\rm novel}$ & shorter than 20 years (Remark~\ref{rem:lambda-upper}) \\
+Unmanned duration & the level of $1/\lambda_{\rm novel}$ & at most 20.6 years (Remark~\ref{rem:lambda-upper}) \\
 Duration of procedures & measured on the full population & 8.3\% ceased, median 1.62 years (Section~\ref{sec:protocol-byproducts}) \\
 \end{longtable}
 
@@ -89,8 +89,10 @@ different properties, and only the former is claimed here.
 
 The implications derived from the theory were fixed in writing before the observations, so
 that support and rejection could not be chosen afterwards. Twenty-two were registered: six
-supported, eleven rejected, five untestable. The wording and the verdicts are listed in
-Appendix~\ref{app:prereg}.
+supported, eleven rejected, five untestable (of which D and $\Phi$1 are duplicate registrations of
+the same implication, leaving 21 distinct implications and 10 rejections; three unstarted items Q,
+R and S are recorded separately in Appendix~\ref{app:prereg}). The wording and the verdicts are
+listed in Appendix~\ref{app:prereg}.
 
 \textbf{The number of rejections is not a failure of the method.} Without the fixing, an
 after-the-fact account could have been given for any fact observed. Appendix~\ref{app:prereg}
@@ -178,7 +180,8 @@ Section~\ref{sec:denominator-effect}, giving a denominator-effect contribution o
 That the denominator effect is not dominant could be shown.
 
 An estimate allowing for lag structure was attempted but nothing was detectable in annual
-data (Remark~\ref{rem:lag-undetectable}). The $R^2$ of the elasticity estimate is only 0.081,
+data (Remark~\ref{rem:lag-undetectable}). The $R^2$ of the elasticity estimate is only 0.076
+(0.081 even with the lag model),
 so most of the annual variation in working capital is driven by something other than sales.
 Year-end inventory adjustment, timing shifts on large transactions, and changes in accounting
 policy plausibly contaminate it, but none is separated.
@@ -302,33 +305,36 @@ enforcement of settlement entirely and not at all, not the middle
 varies, and most existing arrangements are in the middle.
 \end{enumerate}
 
-\subsection{Items with no obstacle}
+\subsection{Partially carried out, with remaining tasks identified}
 
-The following fall under none of the obstacles of Section~\ref{sec:obstacle-taxonomy}. Either
-the route of acquisition is established or the work can be done with data already obtained.
-They have simply not been started.
+For the following, the main measurements have been completed, and the obstacles and effort
+required for the remaining tasks (component decomposition and size cross-sections) have been
+identified.
 
 \begin{enumerate}[label=(\arabic*),start=17]
 \item \textbf{Decomposing $\lambda_{\rm novel}$ into components.}
 Section~\ref{sec:protocol-byproducts} measured the response rates: 0.048 a year for
 modification and 0.030 for cessation, so the $1/\lambda_{\rm novel}$ of
-Proposition~\ref{prop:unmanned-period} is shorter than 20 years.
+Proposition~\ref{prop:unmanned-period} is at most 20.6 years.
 
 \textbf{What remains is the decomposition into components.} What was measured is the total of
 responses, without separating whether they originate in vulnerabilities, dependencies,
 institutions or demand. Separating them requires reading the content of each modification,
-which is possible only where verified sources exist, so the sample is biased.
+which is possible only where verified sources exist, so the sample is biased (selection into
+disclosure).
 
 \item \textbf{Correcting the scope of inventory.}
 Chapter~\ref{part:industry} uses only ``finished goods and merchandise'' and omits
 work in progress and raw materials, so $\mathrm{DIO}$ is understated.
 
-\textbf{This was carried out for 62 industries} (Section~\ref{sec:inventory-scope}). The
-median $\CCC$ moves from 28.0 to 43.9 days, but the correlation of $\Delta\CCC$ is 0.882 and
-the denominator effect moves only from 0.160 to 0.172. The chapter's conclusions stand.
+\textbf{This was carried out for 62 industries (all sizes) and 10 industries (by size class)}
+(Section~\ref{sec:inventory-scope}). The median $\CCC$ moves from 28.0 to 43.9 days, but the
+correlation of $\Delta\CCC$ is 0.882 and the unadjusted share $1-\beta$ moves only from 0.160 to
+0.172. The chapter's conclusions stand.
 
-What remains is the cross-section with size classes. ``Inventory (period end)'' is available
-for 62 industries only for all sizes together, and by size class for only 10 industries.
+What remains is the full cross-section of 62 industries by size classes. ``Inventory (period
+end)'' cannot be retrieved in bulk for 62 industries except for all sizes together, and is
+available by size class for only 10 industries.
 \textbf{A cross-section split by both industry and size exceeds e-Stat's 100{,}000-cell
 limit.} It is possible by splitting the retrieval, but what would be obtained is information
 linking the two cross-sections of Remark~\ref{rem:inventory-cut}, which would not move the
@@ -347,11 +353,11 @@ what effort will not advance.
  & Item & Category & Feasibility & Consequence \\
 \midrule
 1 & (17) components of $\lambda_{\rm novel}$ (only the breakdown remains) & disclosure & low & medium \\
-2 & (3) $H$ and $\beta$ under R2 & (ii) & medium & medium \\
+2 & (3) $H$ and $\beta$ under R2 & (ii)+(iv) & medium & medium \\
 3 & (5) what drives $\Delta\ln W$ & (iii) & medium & medium \\
 4 & (11) $\kappa$ of sole proprietors & choice in aggregation & medium & large \\
 5 & (13) per-party $\kappa_i$ & impossibility of aggregation & low & large \\
-6 & (18) scope of inventory (crossed with size) & choice in aggregation & low & small \\
+6 & (18) scope of inventory (full cross-section with size) & choice in aggregation & low & small \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Priorities among the items that can be started.}
@@ -381,7 +387,10 @@ what effort will not advance.
 \label{tab:unresolved-blocked}
 \end{center}
 
-Items in categories (i) and (ii) do not advance with effort.
+Items in category (i) and purely in category (ii) do not advance with effort alone (item (3),
+however, involves obtaining consumer-side contract-choice data alongside refining the hypothesis,
+so it is included in Table~\ref{tab:unresolved-priority} as actionable depending on survey
+design).
 
 Among them, (11), the $\kappa$ of sole proprietors, differs in character. The obstacle is
 neither absence of measurement nor non-identification but \textbf{a choice in aggregation}:
@@ -395,9 +404,9 @@ per-firm data are in fact published in the ``inside'' partition of
 Chapter~\ref{ch:protocol}. But because Remark~\ref{rem:additivity} blocks aggregation to
 parties, what can be measured is confined to the distribution per identifier.
 
-\textbf{Two items have no obstacle, and both can be started with published data or an
-established acquisition procedure.} Item (18) has been done for 62 industries and what remains
-is the cross-section with size classes (Section~\ref{sec:inventory-scope}). The kind of work
+For both items (17) and (18), the main parts have already been carried out using published data,
+leaving only the residual component breakdown (selection into disclosure) and the full size
+cross-section (choice in aggregation via split retrieval); in this respect the kind of work
 required differs from that of the items in Table~\ref{tab:unresolved-blocked}.
 
 \section{Known weaknesses of the framework}
@@ -413,17 +422,17 @@ Several propositions treat as independent quantities that are in fact determined
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
 \toprule
-Proposition & Pair treated as independent & The actual relation \\
+Proposition / Remark & Pair treated as independent & The actual relation \\
 \midrule
-\ref{prop:pooling} pooling & $n$ and $\rho$ & scale exhausts weakly correlated objects (Remark~\ref{rem:rho-endogenous}) \\
-\ref{prop:breakage} divergence & $\bar\delta$ and $\delta$ & jointly determined through menu choice \\
-\ref{prop:capacity} membership & $n$ and $\E[\delta]$ & the fee moves both \\
-\ref{prop:implementable} implementability & $\mathcal{G}$ and $\pi$ & $\mathcal{G}$ is an object of investment (Remark~\ref{rem:G-endogenous}) \\
-\ref{prop:fcf} FCF & $m$ and $\CCC$ & both rose together in the measurements (Remark~\ref{rem:m-ccc-independence}) \\
-\ref{prop:substitution} substitution & $E$ and $\kappa$ & with capital one can extend credit (a corollary of Proposition~\ref{prop:officer}) \\
+Proposition~\ref{prop:pooling} pooling & $n$ and $\rho$ & pooling itself induces correlation among pooled units (Remark~\ref{rem:rho-endogenous}) \\
+Remark~\ref{prop:breakage} divergence & $\bar\delta$ and $\delta$ & jointly determined through menu choice \\
+Proposition~\ref{prop:capacity} membership & $n$ and $\E[\delta]$ & the fee moves both \\
+Proposition~\ref{prop:implementable} implementability & $\mathcal{G}$ and $\pi$ & $\mathcal{G}$ is an object of investment (Remark~\ref{rem:G-endogenous}) \\
+Proposition~\ref{prop:fcf} FCF & $m$ and $\CCC$ & both rose together in the measurements (Remark~\ref{rem:m-ccc-independence}) \\
+Proposition~\ref{prop:substitution} substitution & $E$ and $\kappa$ & with capital one can extend credit (Proposition~\ref{prop:credit-needs-equity}) \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Propositions assuming independence, and the quantities that are in fact jointly determined.}
+\captionof{table}{Propositions and remarks assuming independence, and the quantities that are in fact jointly determined.}
 \label{tab:independence-assumptions}
 \end{center}
 
@@ -511,16 +520,16 @@ Elasticity estimation & $\beta$ estimated as a relation between changes \\
 
 Part of this mismatch was resolved by introducing the lag $\tau_i$ in
 Section~\ref{sec:tau}. Proposition~\ref{prop:ccc-structure} gives
-$\CCC=\sum_i\tau_i+\tau_{\mathrm{inv}}$, from which it is deduced that the level of $\CCC$ is
-fixed by $\Phi$ (Corollary~\ref{cor:ccc-level}) and that cross-sectional comparison is
-meaningless (Corollary~\ref{cor:no-cross-comparison}). A tool for splitting $\Delta\CCC$ into
-change in contracts and change in operations was also obtained
-(Corollary~\ref{cor:ccc-change}).
+$\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$, from which it is deduced that given the cost
+structure the level of $\CCC$ is fixed by $\Phi$ (Corollary~\ref{cor:ccc-level}) and that
+cross-sectional comparison is meaningless (Corollary~\ref{cor:no-cross-comparison}). A tool for
+splitting $\Delta\CCC$ into change in contracts and cost structure and change in operations was
+also obtained (Corollary~\ref{cor:ccc-change}).
 
 That level and change are separate constraints was likewise settled at the boundary of the
 fundamental inequality of Proposition~\ref{prop:fundamental}: $M\geq 0$ bounds the level and
 $\dot M\geq 0$ bounds change (Remark~\ref{rem:level-and-change}). The two are independent,
-yet their sensitivity to $\tau_i$ carries the same coefficient $-1/\CCC$
+yet their sensitivity to $\tau_i$ carries the same coefficient $-(r_i/r)/\CCC$
 (Proposition~\ref{prop:tau-substitution}, Table~\ref{tab:comparative-statics}).
 
 \textbf{What remains is constructing a comparable quantity.} The candidate is the deviation
@@ -548,7 +557,7 @@ Weakness & Where it appears & Theory that could be connected \\
 \end{center}
 
 \textbf{These were referred to but not connected systematically.} Borrowing the informativeness
-principle in Chapter~\ref{sec:info} while failing to check its contested status when framing
+principle in Section~\ref{sec:verifiable} while failing to check its contested status when framing
 an implication in Section~\ref{sec:predB-illposed} happened because the same theory was
 handled at different depths when citing it and when framing an implication.
 

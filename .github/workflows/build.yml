@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERSION: v0.28.9
+  VERSION: v0.29.1
 
 jobs:
   build:
@@ -86,11 +86,24 @@ jobs:
             lualatex -interaction=nonstopmode book-en.tex > /dev/null
           done
           pdfinfo book-en.pdf
+          fail=0
           if grep -q "^!" book-en.log; then
             echo "::error::LaTeX errors in the English edition"
             grep -A3 "^!" book-en.log | head -40
-            exit 1
+            fail=1
           fi
+          for pat in "Reference.*undefined" "Citation.*undefined" "multiply defined"; do
+            n=$(grep -c "$pat" book-en.log || true)
+            echo "en $pat: $n"
+            if [ "$n" -ne 0 ]; then
+              grep "$pat" book-en.log | head -5
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: Run static consistency and parity checks
+        run: python3 scripts/check.py --static
 
       - name: Build figures
         working-directory: src

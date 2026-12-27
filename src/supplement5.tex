@@ -77,8 +77,8 @@ $\kappa_C$ & 式\eqref{eq:kappa} & DSO。35--71 日（規模別） \\
 $\kappa_S$ & 式\eqref{eq:kappa} & \textminus DPO。DPO は 21--44 日（規模別） \\
 $W,\ r$ & 第\ref{sec:growth}章 & 運転資本、売上高 \\
 $\CCC$ & 式\eqref{eq:ccc} & 全産業 37 日、業種別 5--210 日 \\
-$g^\star$ & 式\eqref{eq:gstar} & $m$ 未取得のため仮定値で例示 \\
-$m$ & 第\ref{sec:growth}章 & \textbf{未取得} \\
+$g^\star$ & 式\eqref{eq:gstar} & 全産業 9年平均 37.7\%（第\ref{sec:gstar-measured}節で算出） \\
+$m$ & 第\ref{sec:growth}章 & 全産業 2.62\% $\to$ 5.01\%（2000--2024年度） \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{本章で扱う理論量の一覧。}
@@ -169,16 +169,16 @@ $m$ & 第\ref{sec:growth}章 & \textbf{未取得} \\
 交渉力の欠如は両側に作用する。回収も遅いが支払いも早い。
 差し引きすると\textbf{交渉力の弱さは正味の与信ポジションには現れない}。
 
-\begin{proposition}[与信を出すには資本が要る]
+\begin{proposition}[与信を出すには長期資本が要る]
 \label{prop:credit-needs-equity}
-正味の与信の出し手、すなわち $\sum_i\kappa_i>0$ である主体は
-$E > A$ を満たす。
+正味の与信の出し手、すなわち $\sum_{i\in N_{\mathrm{op}}}\kappa_i>0$ である主体は
+$E + K_{\mathrm{debt}} > A$ を満たす（無借金 $K_{\mathrm{debt}}=0$ であれば $E > A$）。
 \end{proposition}
 
 \begin{proof}
-命題\ref{prop:fundamental}の基本不等式より $W\leq E-A$ である。
-$W=\sum_i\kappa_i+\mathrm{Inv}$ で $\mathrm{Inv}\geq 0$ であるから、
-$\sum_i\kappa_i>0$ なら $W>0$、したがって $E-A>0$ を得る。
+命題\ref{prop:fundamental}の基本不等式より $W\leq E+K_{\mathrm{debt}}-A$ である。
+$W=\sum_{i\in N_{\mathrm{op}}}\kappa_i+\mathrm{Inv}$ で $\mathrm{Inv}\geq 0$ であるから、
+$\sum_{i\in N_{\mathrm{op}}}\kappa_i>0$ なら $W>0$、したがって $E+K_{\mathrm{debt}}-A>0$ を得る。
 \end{proof}
 
 第\ref{part:solo}章の $E\approx 0$ では逆に $\kappa<0$ が要求された（系\ref{cor:zero-equity}）。
@@ -217,7 +217,7 @@ DSO 71日という長期の回収を許容できるのは、それを支える�
 第\ref{part:results}部で「$\kappa$ の水準は業種間で構造的に異なるため横断比較は無意味」と
 記録した教訓が、規模軸でも成立していた。
 
-\subsection{第\texorpdfstring{\ref{part:solo}}{VII}部への含意}
+\subsection{第\texorpdfstring{\ref{ch:solo}}{7}章への含意}
 
 第\ref{part:solo}章では、無資産の一人事業には $\kappa_C<0$ が要求されると演繹した。
 データはその要求が満たされていないことを示す。
@@ -317,9 +317,10 @@ $\CCC$ が景気先行指標になる & \textbf{棄却} \\
 式\eqref{eq:gstar}の $g^\star$ が拘束している領域にあたる。
 
 したがって $\CCC$ の変化には分母効果以外の成分も含まれる。
-ただし本データでは分離できていない。
+この分離は第\ref{sec:denominator-effect}節で行う。
 
 \section{予期しなかった観測：\texorpdfstring{$\CCC$}{CCC} の長期上昇}
+\label{sec:ccc-long-trend}
 
 検証とは別に、事前に想定していなかった事実が観測された。
 
@@ -338,9 +339,10 @@ $\CCC$ が景気先行指標になる & \textbf{棄却} \\
 系\ref{cor:kappa-nets-out}より、法人部門の内部で閉じた信用ポジションは
 集計で相殺されて消える。したがってここでの $\CCC$ は企業間信用の指標ではなく、
 対非法人ポジションと在庫の合計を売上で割った量である。
-実際、表\ref{tab:dso-dpo-by-size}の全産業で DSO $-$ DPO は 13 日であり、
-$\CCC=37.2$ 日との差の大部分を在庫が占める。
-\textbf{集計の $\CCC$ の主成分は在庫である。}
+実際、2024年度の全産業では正味与信ポジション（DSO$-$DPO）が 18.5 日であるのに対し、
+製品・商品在庫（DIO）が 18.7 日と両者がほぼ折半しており、
+仕掛品・原材料を含めた棚卸資産総額では在庫が 35.0 日（$\CCC=53.5$ 日の約 65\%）を占める（表\ref{tab:inventory-scope}）。
+\textbf{集計の $\CCC$ において、在庫の比重は極めて大きい。}
 個別企業に現れる負の $\CCC$ が集計に現れないのも同じ理由による。
 \end{remark}
 
@@ -382,10 +384,9 @@ $\CCC$ の上昇のみを観測して結論を導けば、比の一方だけを�
 これは測定の不足を推論で埋めようとする点にある。
 \end{remark}
 
-$\CCC$ 上昇そのものの要因は依然として未検証である。
-産業構成の変化、支払サイト規制、手形の減少、金利水準のいずれが寄与しているかは
-本稿では分離していない。ただしこの問いの重要性は、
-$g^\star$ が悪化していない以上、大きくない。
+$\CCC$ 上昇そのものの要因分解は第\ref{sec:ccc-decomposition}節で行う。
+ただし成長制約の観点からは、$m/\CCC$ が悪化していない以上、
+$\CCC$ の上昇単独で制約の悪化と読むことはできない。
 
 \section{業種別の水準（参考）}
 \label{sec:ccc-extremes-by-industry}
@@ -414,12 +415,12 @@ $\CCC$ が長い業種 & 日 & $\CCC$ が短い業種 & 日 \\
 序列は第\ref{part:catalog}部の類型と整合する。
 リース業（族3-1）と不動産業は資産を先に取得して時間で回収する構造であり、
 飲食サービス業（族1-1、即時交換）は $\kappa\approx 0$ に張り付く。
-第1回に述べた業種差の構造が、そのまま現れている。
+第\ref{part:catalog}部で整理した業種差の構造が、そのまま現れている。
 
 \section{\texorpdfstring{$\CCC$}{CCC} 上昇の要因分解}
 \label{sec:ccc-decomposition}
 
-前節の $\CCC$ 上昇について、要因を分解する。
+第\ref{sec:ccc-long-trend}節の $\CCC$ 上昇について、要因を分解する。
 事前に次の含意を固定した。
 
 \begin{quote}
@@ -486,19 +487,19 @@ $\CCC$ が比であること（系\ref{cor:ccc-weighted}）の帰結である。
 \end{center}
 \begin{center}\footnotesize 単位は $\CCC$ への寄与日数\end{center}
 
-系\ref{cor:ccc-change}に照らすと、DSO と DPO は $\tau_C$ と $\tau_S$、
+系\ref{cor:ccc-change}に照らすと、DSO と $-$DPO は売上換算の遅れ $\tilde{\tau}_C$ と $\tilde{\tau}_S$、
 DIO は $\tau_{\mathrm{inv}}$ に対応する。したがって
 
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-期間 & 契約の変化 $\sum\Delta\tau_i$ & 運用の変化 $\Delta\tau_{\mathrm{inv}}$ \\
+期間 & 契約・原価構造の変化 $\sum\Delta\tilde{\tau}_i$ & 運用の変化 $\Delta\tau_{\mathrm{inv}}$ \\
 \midrule
 2000$\to$2024 & +5.97 日 & +3.49 日 \\
 2010$\to$2024 & +5.88 日 & +4.02 日 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{系\ref{cor:ccc-change}による契約の変化と運用の変化の分解。}
+\captionof{table}{系\ref{cor:ccc-change}による契約・原価構造の変化と運用の変化の分解。}
 \label{tab:contract-vs-operation-change}
 \end{center}
 
@@ -543,29 +544,32 @@ DPO の短縮6.9日はほぼこれで説明がつく。
 第\ref{sec:obstacle-taxonomy}節の分類では（iii）識別不能に属する。
 \end{remark}
 
-\section{同期負相関の分離：分母効果の寄与}
+\section{同期負相関の分離：運転資本の売上弾力性}
 \label{sec:denominator-effect}
 
-第\ref{sec:e-verification}節で観測した同期負相関について、
-需要の情報か $\CCC=W/r$ の定義に由来する分母効果かを分離する。
+第\ref{sec:e-verification}節で観測した同期負相関の構造を、運転資本と売上の関係から確かめる。
 
 対数差分をとると $\Delta\ln\CCC = \Delta\ln W - \Delta\ln r$ である。
-分母効果のみであれば $W$ は動かない。したがって弾力性
+回帰模型 $\Delta\ln W = \alpha + \beta\,\Delta\ln r + u$ を置けば、
+OLS 残差 $u$ は $\Delta\ln r$ と直交するため、
 \begin{equation}
-\beta = \frac{\Delta \ln W}{\Delta \ln r}
+\beta = \frac{\operatorname{Cov}(\Delta\ln W,\ \Delta\ln r)}{\operatorname{Var}(\Delta\ln r)}
 \label{eq:wc-elasticity}
 \end{equation}
-を推定すれば、$1-\beta$ が分母効果の寄与となる。
-
-\textbf{$\beta$ の理論値は $1$ である。}
-式\eqref{eq:ccc}より $W=\CCC\cdot r$ であり、
-$\CCC$ が一定なら $\Delta\ln W=\Delta\ln r$ となる。したがって
+に対し、$\CCC$ の売上変化への応答は
 \begin{equation}
-\Delta\ln\CCC = (\beta-1)\,\Delta\ln r
+\Delta\ln\CCC = \alpha + (\beta-1)\,\Delta\ln r + u
 \label{eq:beta-ccc}
 \end{equation}
-であり、$\beta$ の $1$ からの乖離は $\CCC$ の売上弾力性そのものである。
-系\ref{cor:ccc-change}の式\eqref{eq:ccc-change}はこの動きを契約の変化と運用の変化に分解している。
+と書ける。
+
+\textbf{$\beta$ の理論値は $1$ である。}
+式\eqref{eq:ccc}より $W=\CCC\cdot r$ であり、$\CCC$ が一定なら $\Delta\ln W=\Delta\ln r$（$\beta=1$）となる。
+このとき $\Delta\ln\CCC$ と $\Delta\ln r$ の同期相関はゼロである。
+逆に $W$ がまったく動かない（純粋な分母効果、$\beta=0$）なら $\Delta\ln\CCC=-\Delta\ln r$ となる。
+したがって $1-\beta$ は売上変化に対する $W$ の未調整率（$\CCC$ の売上弾力性の符号反転）であり、
+第\ref{sec:e-verification}節の同期負相関を生んでいるのは、ほかならぬ $\beta<1$ の部分である。
+系\ref{cor:ccc-change}の式\eqref{eq:ccc-change}はこの動きを契約・原価構造の変化と運用の変化に分解している。
 
 \begin{quote}
 \textbf{登録した含意}：$\Delta\ln W$ と $\Delta\ln r$ は正の相関を持つ。
@@ -578,27 +582,29 @@ $\CCC$ が一定なら $\Delta\ln W=\Delta\ln r$ となる。したがって
 \begin{tabularx}{\textwidth}{@{}Xr@{}}
 \toprule
 プール推定（44業種、946観測） & $\beta = 0.830$ \\
+標準誤差（OLS ／ 業種クラスタ頑健） & $0.094$ ／ $0.125$ \\
+検定統計量 $t(\beta=0)$（OLS ／ クラスタ） & $+8.81$ ／ $+6.65$ \\
+検定統計量 $t(\beta=1)$（OLS ／ クラスタ） & $-1.80$ ／ $-1.36$ \\
 決定係数 & $R^2 = 0.076$ \\
 業種別 $\beta$ の中央値 & 0.625 \\
 業種別 $\beta$ の標準偏差 & 1.161 \\
 \midrule
-分母効果の寄与 $1-\beta$ & 0.170 \\
+$\CCC$ の売上弾力性 $\beta-1$（未調整率 $1-\beta$） & $-0.170$（$0.170$） \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{$\Delta\ln W$ と $\Delta\ln r$ の弾力性推定（式\eqref{eq:wc-elasticity}）。}
 \label{tab:wc-elasticity-result}
 \end{center}
 
-\textbf{この含意は支持される。} 運転資本は売上にほぼ比例して動き、
-分母効果に帰せられるのは17\%程度である。
-第\ref{sec:e-verification}節の同期負相関は、大部分が需要側の情報を含む。
+\textbf{登録した含意（$\beta>0$）は強く支持される}（$t=8.81$、業種クラスタ頑健 $t=6.65$）。
+運転資本は売上に概ね比例して動いており、$W$ が固定されたまま分母だけが動くという極端な分母効果（$\beta=0$）は棄却される。
 
-式\eqref{eq:beta-ccc}に $\beta=0.830$ を入れると、$\CCC$ の売上弾力性は $-0.170$ である。
-すなわち\textbf{売上が落ちる局面で $\CCC$ は上がる}。
-注\ref{rem:ccc-amplifier}の増幅係数はこのとき大きくなるから、
-需要の下振れが現金に伝わる度合いは不況期に強まる。
-$1-\beta$ を「分母効果」と呼ぶのは計算上の呼称であって、
-$\CCC$ が動いていないという意味ではない。
+他方、式\eqref{eq:beta-ccc}のとおり $\Delta\ln\CCC$ の同期負相関は $1-\beta=0.170$ の未調整（粘着性）から生じており、
+残る 83\% は分子と分母が同方向に動いて相殺される部分であって同期負相関の源泉ではない。
+さらに帰無仮説 $H_0:\beta=1$（$\CCC$ の売上弾力性がゼロ）は
+5\%水準では棄却されない（OLS $t=-1.80$、業種クラスタ $t=-1.36$）。
+点推定としては不況期に $\CCC$ が上昇し注\ref{rem:ccc-amplifier}の増幅が強まる向き（$\hat\beta-1=-0.170$）を示すものの、
+統計的確度は限定的である。
 
 \subsection{遅れ構造}
 \label{sec:lag-test}
@@ -686,7 +692,7 @@ $R^2=0.076$ は極めて低い。$\Delta\ln W$ の分散の92\%は $\Delta\ln r$
 \label{tab:inventory-cuts}
 \end{center}
 
-本章の推定（第\ref{sec:denominator-effect}節）は45業種946観測であり、
+本章の推定（第\ref{sec:denominator-effect}節）は44業種946観測であり、
 \textbf{業種断面と同じ設計である}。したがって本章を是正する数値は業種断面のほうであり、
 規模断面は別の問いに答えている。以下、断りのない数値は業種断面による。
 
@@ -813,102 +819,52 @@ $1-\beta$ が 0.172 であることは、運転資本の増加のうち
 売上に比例しない部分が 17\% あるということであり、
 支配的ではないが無視もできない。
 
-\section{容量制約の簡略化が合わない観測}
-\label{sec:cap-observation}
+\section{集計されない量：個人事業主の信用ポジション}
+\label{sec:not-tabulated}
 
-注\ref{rem:cap-simplification}で、$\mathrm{Cap}$ を定数とする簡略化を導入した。
-本節はこれが現実と合わない事例を記録する。理論の修正ではなく、限界の記録である。
-
-\subsection{観測}
-
-総合型フィットネスクラブ大手一社の2026年時点の料金体系を確認した。
-同社は60歳以上を対象とする平日昼間限定プランを、通常プランと並行して提供している。
-両者は週1（月4回まで）、週2（月8回まで）、無制限の三段階で構成が同一であり、
-価格のみが異なる。
+法人企業統計は営利法人を対象とする。個人事業主の $\kappa$ を測ろうとした際、二つの統計に当たった。
 
 \begin{center}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
 \toprule
-施設カテゴリ & 週1 & 週2 & 無制限 \\
+統計 & 状態 & 判定 \\
 \midrule
-I & 4.0\% & 10.3\% & 22.1\% \\
-II & 4.8\% & 9.9\% & 21.5\% \\
-III & 4.1\% & 9.6\% & 21.7\% \\
-IV & 4.6\% & 10.0\% & 21.5\% \\
+個人企業経済調査 & 資産・負債を調査していたが2019年度に廃止 & 測定の\emph{喪失} \\
+中小企業実態基本調査 & 個人事業者用の調査票は存在するが、資産・負債の集計表は法人企業のみ & 調査されるが\emph{集計されない} \\
 \bottomrule
-\end{tabular}
-\captionof{table}{60歳以上プランの割引率（施設カテゴリ別、利用量段階別）。}
-\label{tab:senior-plan-discount}
+\end{tabularx}
+\captionof{table}{個人事業主の $\kappa$ に関わる二つの統計の状態。}
+\label{tab:individual-kappa-stats}
 \end{center}
-\begin{center}\footnotesize 60歳以上プランの通常プランに対する割引率\end{center}
 
-\textbf{四カテゴリすべてで、割引率が利用量とともに単調に増加する。}
-週1では約4\%にとどまるが、無制限プランでは約22\%に達する。
-週1から無制限への価格倍率は、通常プランで1.67--1.74倍、
-60歳以上プランで1.36--1.43倍である。
+前者は（i）測定の不在だが、\textbf{過去には測定されていた}点で通常の事例と異なる。
+2018年度以前のデータは存在するため、過去については分析可能である。
 
-\subsection{簡略化との不整合}
+後者はより特異である。調査票が存在する以上、
+回答は収集されている可能性が高い。しかし公表される集計表に含まれない。
+これは（i）でも（iv）でもなく、\textbf{集計の選択}という第五の障害である。
 
-式\eqref{eq:cap-simplified}の下では、無制限プランを大幅に値引きすることは
-容量制約を圧迫するため説明が難しい。
-一方、式\eqref{eq:cap-general}の一般形では説明がつく。
-平日昼間という時間帯の限定により $\operatorname{supp}\delta_i$ が
-$\mathrm{Cap}(t)$ の遊休部分に収まるため、
-ピーク時刻の制約を悪化させずに総量を増やせる。
+\begin{remark}[集計の選択が観測を規定する]
+\label{rem:tabulation-choice}
+第\ref{part:method}部で扱った選択バイアスは、
+標本の選択と変数の測定に関するものであった。
+本節が示すのは\textbf{集計の段階での選択}である。
 
-すなわち\textbf{事業者は総量ではなく時間分布を操作している}。
-本稿の簡略化はこの手段を表現できない。
+どの断面を公表するかは統計作成者が決める。
+法人企業について資産・負債を集計し個人企業について集計しないという判断は、
+中小企業施策の必要性に基づくものであろうが、
+結果として\textbf{個人事業主の信用ポジションは観測されない}。
 
-\subsection{この観測から理論を修正しない理由}
-
-\begin{remark}[事例からの一般化を行わない]
-\label{rem:no-generalization}
-本節の観測は一社の料金表に基づく。第\ref{part:theory}部は
-全ての $\Phi$ を覆うことを意図した抽象であり、
-第\ref{part:results}部は特定の業種と企業に限定された具体である。
-\textbf{具体は網羅性を持たない。}
-
-$n=1$ の観測から式\eqref{eq:cap-simplified}を書き換えれば、
-一つの事例が28類型すべてに波及する。
-これは第\ref{sec:narrative}節が戒める事後的物語化と同型であり、
-標本一件から母集団の構造を改訂することにあたる。
-
-理論の修正が正当化されるのは、演繹的な誤りが見つかった場合、
-複数の独立な領域で同じ限界が現れた場合、
-または第\ref{part:catalog}部の演繹に影響する場合である。
-本節はいずれにも該当しない。
-したがって観測として記録し、修正は行わない。
+第\ref{sec:frame}節で述べた「フレームの網羅性は標本規模を保証しない」に加え、
+\textbf{標本に含まれることは集計されることを保証しない}。
 \end{remark}
-
-\subsection{容量制約の簡略化}
-
-第\ref{sec:retiree}節に関連して、次の含意を事前に固定した。
-
-\begin{quote}
-\textbf{登録した含意}：高齢層ほど定額契約より都度払いを選ぶ。
-社会情動的選択性理論が予測する「限られた時間展望のもとでは確実なものを選ぶ」
-という選好の帰結。定額契約はオプションの束であり、都度払いは確実である。
-
-\textbf{対抗仮説}：高齢層は可処分時間が多く利用回数が増えるため、
-定額のほうが有利になる。この説では定額選好が\emph{高まる}。
-\end{quote}
-
-符号が逆であるため識別可能な形をしている。
-
-しかし\textbf{消費者側の選択データが得られず、検証できていない}。
-必要なのは年齢別の契約形態選択分布であり、事業者は保有するが公開しない。
-
-得られたのは供給側の価格設計のみである。
-上記の割引構造は、高齢層がより多く利用するという前提に立っており、
-対抗仮説と整合し、登録した含意とは逆を向く。
-ただし\textbf{これは事業者の信念であって消費者の選択ではない}。
-企業が需要を正しく読んでいるという前提を要するため、間接証拠にとどまる。
 
 \section{本章の限界}
 
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{分母効果の分離は確度が低い。} 弾力性推定により寄与は17\%程度と得たが、
-$R^2=0.076$ であり、$\Delta\ln W$ の変動の大半が未説明である。
+\item \textbf{弾力性推定の確度は限定的である。} $\beta=0.830$ は $\beta>0$ を強く支持するが、
+$R^2=0.076$ であり $\Delta\ln W$ の変動の大半が未説明である。
+また $H_0:\beta=1$ は5\%水準で棄却されない（クラスタ $t=-1.36$）。
 
 \item \textbf{四象限の左右が測れていない。} 余剰の取りやすさについて
 業種横断の指標が存在せず、需要側のみの一次元判定にとどまる。
@@ -917,15 +873,13 @@ $R^2=0.076$ であり、$\Delta\ln W$ の変動の大半が未説明である。
 産業構成は排除し、手形の消滅で半分を説明したが、
 2010年代の売掛金伸長が実質的な長期化か科目移動かを分離できていない（注\ref{rem:densai}）。
 
-\item \textbf{高齢層の契約選択を検証していない。} 第\ref{sec:cap-observation}節のとおり、
-消費者側の選択データが得られていない。供給側の価格設計は対抗仮説と整合するが、
-間接証拠にとどまる。
+\item \textbf{棚卸資産の範囲と規模階層の交差が未取得である。} 第\ref{sec:inventory-scope}節で
+62業種（全規模）および10業種（規模階層別）の双方について棚卸資産総額による突合を実施し、
+差分と弾力性の結論が維持されることを確認した。
+残る62業種 $\times$ 規模階層の全面交差は e-Stat のセル上限を超えるため未取得である。
 
-\item \textbf{棚卸資産が「製品又は商品」のみである。} 仕掛品と原材料を含めていないため、
-$\mathrm{DIO}$ は過小であり、$\CCC$ の水準は実際より短く出ている。
-第\ref{sec:inventory-scope}節で10業種について差を測り、
-差分と相関を扱う分析には影響が小さいことを確認したが、
-\textbf{45業種の推定を是正するには当該項目を全業種について取得する必要がある}。
+\item \textbf{個人事業主の $\kappa$ が集計されない。} 第\ref{sec:not-tabulated}節のとおり、
+法人企業統計の外にある個人企業の信用ポジションは公表集計から観測できない。
 \end{enumerate}
 
 \section{二つの含意が両方外れたことについて}

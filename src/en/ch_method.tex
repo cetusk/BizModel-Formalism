@@ -14,11 +14,11 @@ those that can be handled are separated from those that cannot be, in principle.
 
 An observable firm is the realization of a path that did not violate the
 constraint~\eqref{eq:constraint}. Writing the insolvency time as
-$\tau=\inf\{t:M(t)<0\}$, what is observed is
+$\Tins=\inf\{t:M(t)<0\}$, what is observed is
 \begin{equation}
-\Prob(X \mid \tau > t)
+\Prob(X \mid \Tins > t)
 \end{equation}
-and not $\Prob(X)$. And what fixes $\tau$ is precisely $\Phi$, the object of estimation.
+and not $\Prob(X)$. And what fixes $\Tins$ is precisely $\Phi$, the object of estimation.
 The structure is shown in Figure~\ref{fig:dag}.
 
 \begin{figure}[htbp]
@@ -228,7 +228,7 @@ Grouping instead by the structural features the framework of Part~\ref{part:theo
 \begin{itemize}
 \item presence of a capacity constraint (Section~\ref{sec:breakage})
 \item transaction frequency $\nu$ (\eqref{eq:decay})
-\item observability of effort (Chapter~\ref{sec:info})
+\item observability of effort (Section~\ref{sec:verifiable})
 \item capital intensity (the weight of $A$ in~\eqref{eq:cash})
 \end{itemize}
 makes comparison meaningful across industries and eras. This is the return on having

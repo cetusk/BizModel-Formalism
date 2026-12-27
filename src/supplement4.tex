@@ -17,9 +17,9 @@
 \toprule
 \multicolumn{3}{@{}l}{\textbf{本章で扱う理論量}}\\
 \midrule
-$\Omega,\ \hat\Omega$ & 第\ref{sec:info}章 & 状態空間と、設計時に想定した部分集合 \\
+$\Omega,\ \hat\Omega$ & 第\ref{sec:verifiable}節 & 状態空間と、設計時に想定した部分集合 \\
 $\lambda_{\rm novel}$ & 本章 & $\Omega\setminus\hat\Omega$ の到来率 \\
-$\mathcal{G}$ & 第\ref{sec:info}章 & 自動化はこれより強い条件を要求する \\
+$\mathcal{G}$ & 第\ref{sec:verifiable}節 & 自動化はこれより強い条件を要求する \\
 $\kappa_C>0$ & 式\eqref{eq:kappa} & 無料期間として自ら発行する信用 \\
 \bottomrule
 \end{tabularx}
@@ -31,7 +31,7 @@ $\kappa_C>0$ & 式\eqref{eq:kappa} & 無料期間として自ら発行する信�
 
 \subsection{自動化は可測性より強い条件である}
 
-第\ref{sec:info}章では、契約が実装可能である条件を $\mathcal{G}$ 可測性とした。
+第\ref{sec:verifiable}節では、契約が実装可能である条件を $\mathcal{G}$ 可測性とした。
 自動化はこれより強い。
 
 \begin{definition}[自動化]
@@ -43,13 +43,13 @@ $\mathcal{A}$ は取りうる応答の集合である（固定資産 $A$ とは�
 自動化はこれに加えて、応答が\emph{事前に}書き下されていることを要求する。
 契約は事後に検証できれば足りるが、自動化はそうではない。
 アルゴリズムとは、事前に指定された可測関数にほかならない。
-すなわち
+すなわち集合の包含関係として
 \begin{equation}
-\text{実装可能}\;:\;\pi\ \text{が}\ \mathcal{G}\ \text{可測}
+\{\,\text{自動化可能}\;:\;a\ \text{が}\ \hat\Omega\ \text{上で事前指定済}\,\}
 \qquad\subsetneq\qquad
-\text{自動化可能}\;:\;a\ \text{が}\ \hat\Omega\ \text{上で事前指定済}
+\{\,\text{実装可能}\;:\;\pi\ \text{が}\ \mathcal{G}\ \text{可測}\,\}
 \end{equation}
-という包含関係が成立する。
+が成立する（自動化は可測性より強い条件であるため、自動化可能な対象は実装可能な対象の真部分集合である）。
 
 問題は $\Omega$ が閉じていないことである。
 設計時に想定した状態空間を $\hat\Omega\subset\Omega$ とすると、
@@ -58,10 +58,19 @@ $\omega\in\Omega\setminus\hat\Omega$ が到来したとき $a$ は定義され�
 
 \begin{proposition}[無人化は期間の関数である]
 \label{prop:unmanned-period}
-未想定状態の到来率を $\lambda_{\rm novel}$ とすると、
-無人で運転できる期間はおよそ $1/\lambda_{\rm novel}$ である。
-有限期間の完全無人は成立するが、無期限には成立しない。
+未想定状態 $\omega\in\Omega\setminus\hat\Omega$ の到来が率 $\lambda_{\rm novel}>0$ の
+定常ポアソン過程に従うとき、最初の未想定状態が到来するまでの期待時間、
+すなわち無人で運転できる期間の期待値は $1/\lambda_{\rm novel}$ である。
+有限期間の完全無人は正の確率で成立するが、無期限には確率 $0$ である。
 \end{proposition}
+
+\begin{proof}
+率 $\lambda_{\rm novel}>0$ のポアソン過程において最初の到来時刻 $T_{\rm novel}$ は
+指数分布 $\mathrm{Exp}(\lambda_{\rm novel})$ に従う。したがって
+$\E[T_{\rm novel}]=1/\lambda_{\rm novel}$ であり、任意の $t<\infty$ について
+$\Prob(T_{\rm novel}>t)=e^{-\lambda_{\rm novel}t}>0$ だが、
+$t\to\infty$ で $\Prob(T_{\rm novel}>t)\to 0$ となる。
+\end{proof}
 
 \begin{remark}[$\lambda_{\rm novel}$ の上限が測れる]
 \label{rem:lambda-upper}
@@ -69,7 +78,7 @@ $\omega\in\Omega\setminus\hat\Omega$ が到来したとき $a$ は定義され�
 改修が 0.048、停止が 0.030（いずれも毎年）であり、
 応答を要さなかった到来は数えられないから、これらは $\lambda_{\rm novel}$ の下限である
 （第\ref{sec:protocol-byproducts}節、注\ref{rem:lambda-is-response}）。
-したがって本命題の $1/\lambda_{\rm novel}$ は 20 年より短い。
+したがって本命題の $1/\lambda_{\rm novel}$ は 20.6 年以下である。
 
 分布は二峰である。手を入れるものは中央値 42 日で入れ、
 入れないものは中央値 4.6 年にわたり入れない。
@@ -116,16 +125,17 @@ $\omega\in\Omega\setminus\hat\Omega$ の到来から応答までに許される�
 
 \begin{proposition}[可用性は容量の粒度を制限する]
 \label{prop:granularity}
-式\eqref{eq:availability}の下では、履行に充てられる時間は
-長さ $T_{\rm resp}$ 以下の区間に分断される。
-したがって連続した $T_{\rm resp}$ 超の時間を要する履行は、
+履行が途中で中断できない（非割込み的である）とき、式\eqref{eq:availability}の下では
+履行に充てられる連続区間は長さ $T_{\rm resp}$ 以下に分断される。
+したがって連続した $T_{\rm resp}$ 超の時間を要する非割込み的履行は、
 式\eqref{eq:solo-capacity}の $\mathrm{Cap}$ に余裕があっても実行できない。
 \end{proposition}
 
 \begin{proof}
 $\sup u\leq T_{\rm resp}$ は、応答しない区間の長さが $T_{\rm resp}$ を超えないことを要求する。
-履行に専念している区間は応答しない区間であるから、その長さも $T_{\rm resp}$ 以下である。
-連続した $T_{\rm resp}$ 超の時間を要する履行はこの区間に収まらない。
+非割込み的な履行に専念している区間は応答できない区間であるから、その長さも $T_{\rm resp}$ 以下である。
+連続した $T_{\rm resp}$ 超の時間を要する履行はこの区間に収まらない
+（なお作業を任意に中断・再開できる場合はこの制限は弱まるが、切替費用が残る）。
 \end{proof}
 
 \textbf{可用性制約は容量を減らすのではなく、容量の粒度を制限する。}
@@ -225,9 +235,13 @@ $\Phi$ の選択 & 契約形態の決定 & \textbf{不可} & --- \\
 \label{tab:bootstrap-outsourcing}
 \end{center}
 
-\begin{proposition}[削減不能な残余]
-外部化できないのは $\Phi$ の選択と $\hat\Omega$ の列挙の二つのみである。
-\end{proposition}
+\begin{remark}[外部化の残余]
+\label{rem:irreducible-residual}
+表\ref{tab:bootstrap-outsourcing}の枠内では、設計の自律性を保ったまま外部化できないのは
+$\Phi$ の選択と $\hat\Omega$ の列挙の二つである。
+なおフランチャイズ契約のように、$\Phi$ の選択と $\hat\Omega$ の列挙そのものを
+第三者に委ねる形態も存在するが、その場合は事業者が $\Phi$ の設計変数そのものを手放すことになる。
+\end{remark}
 
 外部化には一貫した代償がある。
 \textbf{$\phi_{\rm barg}$ を恒久的に手放すこと}である。

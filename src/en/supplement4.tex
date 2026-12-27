@@ -16,9 +16,9 @@ launch cost itself is examined to see how far it can be reduced.
 \toprule
 \multicolumn{3}{@{}l}{\textbf{Theoretical quantities in this chapter}}\\
 \midrule
-$\Omega,\ \hat\Omega$ & Chapter~\ref{sec:info} & the state space, and the subset envisaged at design time \\
+$\Omega,\ \hat\Omega$ & Section~\ref{sec:verifiable} & the state space, and the subset envisaged at design time \\
 $\lambda_{\rm novel}$ & this chapter & the arrival rate of $\Omega\setminus\hat\Omega$ \\
-$\mathcal{G}$ & Chapter~\ref{sec:info} & automation demands a stronger condition than this \\
+$\mathcal{G}$ & Section~\ref{sec:verifiable} & automation demands a stronger condition than this \\
 $\kappa_C>0$ & Eq.~\eqref{eq:kappa} & credit issued by the operator as a free period \\
 \bottomrule
 \end{tabularx}
@@ -30,7 +30,7 @@ $\kappa_C>0$ & Eq.~\eqref{eq:kappa} & credit issued by the operator as a free pe
 
 \subsection{Automation is a stronger condition than measurability}
 
-Chapter~\ref{sec:info} made $\mathcal{G}$-measurability the condition for a contract to be
+Section~\ref{sec:verifiable} made $\mathcal{G}$-measurability the condition for a contract to be
 implementable. Automation is stronger.
 
 \begin{definition}[Automation]
@@ -43,12 +43,15 @@ distinguished by typeface).
 Proposition~\ref{prop:implementable} required $\pi$ to be $\mathcal{G}$-measurable.
 Automation adds the requirement that the response be written down \emph{in advance}. A
 contract need only be verifiable after the fact; automation does not have that luxury. An
-algorithm is nothing other than a measurable function specified in advance. Thus
+algorithm is nothing other than a measurable function specified in advance. Thus, as an
+inclusion of sets,
 \begin{equation}
-\text{implementable}\;:\;\pi\ \text{is}\ \mathcal{G}\text{-measurable}
-\qquad\subsetneq\qquad
-\text{automatable}\;:\;a\ \text{specified in advance on}\ \hat\Omega
+\{\,\text{automatable}\;:\;a\ \text{specified in advance on}\ \hat\Omega\,\}
+\quad\subsetneq\quad
+\{\,\text{implementable}\;:\;\pi\ \text{is}\ \mathcal{G}\text{-measurable}\,\}
 \end{equation}
+holds (because automation is a stronger condition than measurability, the automatable objects
+form a strict subset of the implementable ones).
 
 The difficulty is that $\Omega$ is not closed. Writing $\hat\Omega\subset\Omega$ for the
 state space envisaged at design time, $a$ is undefined when
@@ -57,10 +60,20 @@ payment provider's change of terms, and unforeseen use are such cases.
 
 \begin{proposition}[Unmanned operation is a function of duration]
 \label{prop:unmanned-period}
-Writing $\lambda_{\rm novel}$ for the arrival rate of unforeseen states, the period over
-which operation can be unmanned is about $1/\lambda_{\rm novel}$. Fully unmanned operation
-holds for a finite period but not indefinitely.
+When the arrival of unforeseen states $\omega\in\Omega\setminus\hat\Omega$ follows a
+homogeneous Poisson process with rate $\lambda_{\rm novel}>0$, the expected time until the
+first unforeseen state arrives --- that is, the expected duration of unmanned operation ---
+is $1/\lambda_{\rm novel}$. Fully unmanned operation holds over any finite duration with
+positive probability, but indefinitely with probability $0$.
 \end{proposition}
+
+\begin{proof}
+In a Poisson process of rate $\lambda_{\rm novel}>0$, the first arrival time $T_{\rm novel}$
+follows the exponential distribution $\mathrm{Exp}(\lambda_{\rm novel})$. Hence
+$\E[T_{\rm novel}]=1/\lambda_{\rm novel}$; for any $t<\infty$ we have
+$\Prob(T_{\rm novel}>t)=e^{-\lambda_{\rm novel}t}>0$, while $\Prob(T_{\rm novel}>t)\to 0$
+as $t\to\infty$.
+\end{proof}
 
 \begin{remark}[An upper bound on $\lambda_{\rm novel}$ can be measured]
 \label{rem:lambda-upper}
@@ -69,7 +82,7 @@ states leave a record. Modification runs at 0.048 and cessation at 0.030 a year,
 arrivals requiring no response cannot be counted, so these are a lower bound on
 $\lambda_{\rm novel}$ (Section~\ref{sec:protocol-byproducts},
 Remark~\ref{rem:lambda-is-response}). The $1/\lambda_{\rm novel}$ of this proposition is
-therefore shorter than 20 years.
+therefore at most 20.6 years.
 
 The distribution is bimodal. Those that are touched are touched with a median of 42 days;
 those that are not go untouched for a median of 4.6 years.
@@ -117,17 +130,19 @@ Imposing both together makes the content of that burden more concrete.
 
 \begin{proposition}[Availability restricts the granularity of capacity]
 \label{prop:granularity}
-Under~\eqref{eq:availability}, the time available for delivery is fragmented into intervals
-of length at most $T_{\rm resp}$. A delivery requiring an uninterrupted stretch longer than
+When delivery cannot be interrupted mid-way (is non-preemptive), under~\eqref{eq:availability}
+the contiguous intervals available for delivery are fragmented into lengths of at most
+$T_{\rm resp}$. A non-preemptive delivery requiring an uninterrupted stretch longer than
 $T_{\rm resp}$ therefore cannot be performed even when the $\mathrm{Cap}$
 of~\eqref{eq:solo-capacity} has room to spare.
 \end{proposition}
 
 \begin{proof}
 $\sup u\leq T_{\rm resp}$ requires that no interval without response exceed $T_{\rm resp}$.
-An interval devoted to delivery is an interval without response, so its length is also at
-most $T_{\rm resp}$. A delivery requiring an uninterrupted stretch longer than
-$T_{\rm resp}$ does not fit into such an interval.
+An interval devoted to non-preemptive delivery is an interval during which no response can be
+made, so its length is also at most $T_{\rm resp}$. A delivery requiring an uninterrupted
+stretch longer than $T_{\rm resp}$ does not fit into such an interval (if work can be
+interrupted and resumed at will, this restriction is weakened, though switching costs remain).
 \end{proof}
 
 \textbf{The availability constraint does not reduce capacity; it restricts its granularity.}
@@ -227,10 +242,14 @@ Choosing $\Phi$ & deciding the contract form & \textbf{not possible} & --- \\
 \label{tab:bootstrap-outsourcing}
 \end{center}
 
-\begin{proposition}[The irreducible residue]
-The only two things that cannot be externalized are the choice of $\Phi$ and the enumeration
-of $\hat\Omega$.
-\end{proposition}
+\begin{remark}[The residue of externalization]
+\label{rem:irreducible-residual}
+Within the scope of Table~\ref{tab:bootstrap-outsourcing}, the two elements that cannot be
+externalized while retaining design autonomy are the choice of $\Phi$ and the enumeration of
+$\hat\Omega$. Arrangements such as franchising do delegate even the choice of $\Phi$ and the
+enumeration of $\hat\Omega$ to a third party, but in that case the operator gives up the
+design variables of $\Phi$ themselves.
+\end{remark}
 
 Externalization has a consistent price: \textbf{permanently giving up $\phi_{\rm barg}$}.
 A one-off launch cost is converted into a perpetual cost in the form of fees.

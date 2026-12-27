@@ -72,7 +72,7 @@ Three checks.
 \end{enumerate}
 
 Some quantities of Part~\ref{part:theory} are operationalized by their definitions and some
-are not. For the former, Chapter~\ref{ch:next} lists the variables to be recorded for each
+are not. For the former, Section~\ref{sec:variables-to-record} lists the variables to be recorded for each
 $\Phi$.
 
 For the latter --- quantities that are defined but whose unit or object of observation is
@@ -95,7 +95,7 @@ Three checks.
 
 Items (2) and (3) are the central theme of this part and are treated in
 Chapter~\ref{ch:method}. In this framework (3) weighs particularly heavily: the insolvency
-time of Section~\ref{sec:objective} depends on $\Phi$, so an attempt to estimate $\Phi$
+time $\Tins$ of Section~\ref{sec:objective} depends on $\Phi$, so an attempt to estimate $\Phi$
 makes the composition of the sample itself a function of the object of estimation.
 
 \subsection{Stage 3: measurement}
@@ -193,11 +193,11 @@ for illustration and not for inference. Both require that
 \toprule
 Stage & Where handled & Content \\
 \midrule
-1 Operationalization & Part~\ref{part:theory}, Chapter~\ref{ch:next} & the definitions, and the variables to record for each $\Phi$ \\
+1 Operationalization & Part~\ref{part:theory}, Section~\ref{sec:variables-to-record} & the definitions, and the variables to record for each $\Phi$ \\
 2 Population & Chapter~\ref{ch:method} & decomposition of selection bias and how to handle it \\
 3 Measurement & Chapters~\ref{ch:instantiation} and~\ref{part:obstacles} & what could and could not be measured; the taxonomy of obstacles \\
 4 Reconciliation & this chapter & the discipline of Section~\ref{sec:comparison-vs-test} \\
-5 Verification & Chapter~\ref{ch:next}, Part~\ref{part:results} & the pre-registration procedure and the judgments on 22 implications \\
+5 Verification & Section~\ref{sec:prereg-procedure}, Part~\ref{part:results} & the pre-registration procedure and the judgments on 22 implications \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{The five stages and where this text handles them.}
@@ -221,18 +221,15 @@ The stage reached can only be stated quantity by quantity.
 %============================================================
 
 %---- Survey plan ----
-\label{ch:next}
-
-%============================================================
-
 \section{Priorities for the survey}
+\label{ch:next}
 
 The objects are narrowed to families 2 and 5. The selection can be derived deductively.
 
 \paragraph{$\phi_{\mathrm{prod}}$ does not depend on $\Phi$.}
 
-Of the three terms of~\eqref{eq:surplus}, $\phi_{\mathrm{prod}}=(p^{\ast}-c(\delta))\delta$
-is fixed by marginal cost and the competitive price and contains nothing about the shape of
+Of the three terms of~\eqref{eq:surplus}, $\phi_{\mathrm{prod}}=p^{\ast}\delta-C_{\mathrm{prod}}(\delta)$
+is fixed by production cost and the competitive price and contains nothing about the shape of
 the map from delivery to settlement. Replacing $\Phi$ alone, holding $C_{\mathrm{prod}}$ and
 marginal cost fixed, changes the sign of $\kappa$ and the working capital required, not the
 production surplus (Table~\ref{tab:same-f-different-phi}).
@@ -270,7 +267,7 @@ proposition. In particular, that one and the same flat membership divides in two
 whether a capacity constraint is present is the clearest instance of outwardly similar $\Phi$
 having different durability.
 
-Family 5 permits a direct test of the measurability condition (Chapter~\ref{sec:info}). The
+Family 5 permits a direct test of the measurability condition (Section~\ref{sec:verifiable}). The
 claim that success fees and cost plus transfer risk in opposite directions is testable as a
 correspondence between contract form and observability.
 
@@ -288,6 +285,7 @@ variables}. Setting side by side two families with different foundations makes i
 separate which side is stuck. That is a further reason for taking both.
 
 \section{Variables to record}
+\label{sec:variables-to-record}
 
 For each $\Phi$, at minimum the following are recorded.
 
@@ -312,6 +310,7 @@ Estimated split of $\phi$ & a qualitative allocation across $\phi_{\mathrm{prod}
 \end{center}
 
 \section{What must be pre-registered}
+\label{sec:prereg-procedure}
 
 Following the conclusions of Part~\ref{part:method}, the following are fixed and recorded
 before the survey begins.

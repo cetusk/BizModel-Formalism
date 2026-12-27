@@ -750,7 +750,7 @@
     var r2Label = text(x0 + (x1 - x0) * 0.8, floorY - 8, 'R2', 'fig-c-accent', 'middle');
     r2Label.style.fontSize = '.72rem';
     svg.appendChild(r2Label);
-    svg.appendChild(mathLabel(r1end, y0 + 16, '<math><mi>τ</mi><mo>=</mo><mi>E</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>/</mo><mi>c</mi></math>', 90, 20));
+    svg.appendChild(mathLabel(r1end, y0 + 16, '<math><msub><mi>T</mi><mi>ins</mi></msub><mo>=</mo><mi>E</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>/</mo><msub><mi>c</mi><mi>liv</mi></msub></math>', 110, 20));
     container.appendChild(svg);
   }
 

@@ -1,5 +1,5 @@
 \appendix
-\part{付録}
+\part{付録}\label{part:appendix}
 
 \chapter{補遺：方法論に関する証明}
 \label{app:proofs}
@@ -142,7 +142,7 @@ $a=p-c$ という恒等式にあり、関数形の工夫では回避できない
 \label{prop:apc}
 本命題は Age--Period--Cohort 文献の記法に従う。
 $a,p,c,\pi,y$ は本節に限り年齢・時点・コホート・時点効果・観測値を表し、
-本稿の他の箇所での用法（受託配分・単価・限界費用・決済・成果）とは無関係である。
+本稿の他の箇所での用法（応答・努力、単価、限界費用、決済、成果）とは無関係である。
 
 観測値 $y$ を年齢 $a$、時点 $p$、コホート $c$ の線形和
 \[
@@ -247,7 +247,7 @@ $qT_1+(1-q)T_2=\E[\Theta]$ を満たすようにとれば、成功確率は $q>0
 $T_{\max}$ を1日超えても1年超えても結果は同じであり、
 目的関数は二値になる。この不連続性が分散選好を反転させる。
 
-第\ref{sec:objective}節の倒産時刻 $\tau$ も吸収状態であり同じ性質を持つ。
+第\ref{sec:objective}節の倒産時刻 $\Tins$ も吸収状態であり同じ性質を持つ。
 すなわち\textbf{本稿の枠組みは、目的関数が滑らかでない領域を含んでいる}。
 命題\ref{prop:pathwise}の経路制約はその現れである。
 \end{remark}
@@ -269,15 +269,15 @@ $\E[\Theta]$ を事前に知ることは通常できない。
 
 \begin{proposition}[代替関係]
 \label{prop:substitution}
-$A=\mathrm{Inv}=0$ のとき、制約 $M\geq 0$ は
+$A=\mathrm{Inv}=K_{\mathrm{debt}}=0$ のとき、制約 $M\geq 0$ は
 \begin{equation}
-E \;+\; \sum_i \max\{-\kappa_i,0\} \;\geq\; \sum_i \max\{\kappa_i,0\}
+E \;+\; \sum_{i\in N_{\mathrm{op}}} \max\{-\kappa_i,0\} \;\geq\; \sum_{i\in N_{\mathrm{op}}} \max\{\kappa_i,0\}
 \end{equation}
-と同値である。すなわち $E$ と負の $\kappa$ は制約式において完全代替である。
+と同値である。すなわち無借金のもとで $E$ と負の $\kappa$ は制約式において完全代替である。
 \end{proposition}
 
 \begin{proof}
-命題\ref{prop:cash}の式\eqref{eq:cash}に $A=\mathrm{Inv}=0$ を代入し、
+命題\ref{prop:cash}の式\eqref{eq:cash}に $A=\mathrm{Inv}=K_{\mathrm{debt}}=0$ を代入し、
 $M\geq 0$ を整理すれば直ちに従う。
 左辺の二項は同一の係数 $1$ で入るから、
 一方の減少は他方の同額の増加で正確に補償される。
@@ -350,12 +350,16 @@ $\kappa<0$ は消費されず、履行によって解消される。
 $X(i,t,\omega)$ & キャッシュフロー & 式\eqref{eq:X} \\
 $\delta_i,\ \pi_i$ & 履行、決済 & 第\ref{sec:phi}章 \\
 $\dbar$ & 契約上の権利 & 第\ref{sec:breakage}節 \\
-$D_i,\ P_i$ & 累積履行、累積決済 & 第\ref{sec:phi}章 \\
+$D_i,\ P_i$ & 累積履行、累積決済 & 式\eqref{eq:cum} \\
+$N_{\mathrm{op}}$ & 営業取引の相手方 $N\setminus(\{0\}\cup K)$ & 定義\ref{def:wc} \\
 $\kappa_i$ & 信用ポジション & 式\eqref{eq:kappa} \\
-$\tau_i$ & 履行から決済までの平均的な遅れ & 第\ref{sec:tau}節 \\
+$r_i$ & 主体 $i$ との符号付き履行価値速度 & 第\ref{sec:tau}節 \\
+$\tau_i,\ \tilde{\tau}_i$ & 履行から決済までの平均的な遅れ、売上換算の遅れ $(r_i/r)\tau_i$ & 第\ref{sec:tau}節、命題\ref{prop:ccc-structure} \\
+$\tau_{\mathrm{pay}}$ & 締め後の支払サイト & 命題\ref{prop:peak} \\
 $\tau_{\mathrm{inv}}$ & 在庫の滞留時間 $\mathrm{Inv}/r$ & 式\eqref{eq:ccc-tau} \\
-$W$ & 運転資本 $\sum_i\kappa_i+\mathrm{Inv}$ & 定義\ref{def:wc} \\
-$M(t)$ & 現金残高。$M=E-W-A$ & 式\eqref{eq:cash}、命題\ref{prop:cash-net} \\
+$W$ & 営業運転資本 $\sum_{i\in N_{\mathrm{op}}}\kappa_i+\mathrm{Inv}$ & 定義\ref{def:wc} \\
+$M(t),\ M_{\mathrm{free}},\ M_{\mathrm{locked}}$ & 現金残高（$M=E+K_{\mathrm{debt}}-W-A$）、自由現金、拘束現金 & 式\eqref{eq:cash}、命題\ref{prop:cash-net}、注\ref{rem:escrow-cash} \\
+$K_{\mathrm{debt}}$ & 有利子負債（借入・社債） & 命題\ref{prop:cash} \\
 $A,\ \mathrm{Inv}$ & 固定資産、棚卸資産 & 命題\ref{prop:cash} \\
 $\Phi$ & ビジネスモデル & 式\eqref{eq:phi} \\
 $C(\delta),\ c(\delta)$ & 総費用、限界費用。$c$ はつねに引数を伴う & 定義\ref{def:cost} \\
@@ -386,23 +390,27 @@ $\mathcal{F},\ \mathcal{F}_t$ & 事象の$\sigma$加法族とフィルトレー�
 \endfoot
 \bottomrule
 \endlastfoot
-$\mathcal{G}$ & 検証可能な共有情報 & 第\ref{sec:info}章 \\
-$H$ & 時間の上限（計画期間） & 同上、基本集合 \\
+$\mathcal{G}$ & 検証可能な共有情報 & 第\ref{sec:verifiable}節 \\
+$H$ & 時間の上限（計画期間） & 第\ref{sec:phi}章、基本集合 \\
 $\Tins$ & 倒産時刻。$\tau_i$ と区別する & 命題\ref{prop:pathwise}、式\eqref{eq:depletion} \\
-$\beta_i$ & 主体 $i$ の割引因子 & 第\ref{sec:objective}節 \\
-$r,\ m$ & 売上速度、粗利率・営業利益率 & 第\ref{sec:growth}章 \\
+$\beta_i$ & 主体 $i$ の割引因子 & 第\ref{sec:objective}節、命題\ref{prop:discount} \\
+$r,\ m$ & 売上速度、営業利益率 & 第\ref{sec:growth}章 \\
 $\CCC$ & キャッシュコンバージョンサイクル & 式\eqref{eq:ccc} \\
-$r^{\max}$ & 規模の上限 $(E-A)/\CCC$ & 式\eqref{eq:rmax} \\
+$r^{\max}$ & 規模の上限 $(E+K_{\mathrm{debt}}-A)/\CCC$ & 式\eqref{eq:rmax} \\
 $g^\star$ & 自己金融可能成長率 & 式\eqref{eq:gstar} \\
 $\phi_{\mathrm{prod}},\phi_{\mathrm{barg}},\phi_{\mathrm{cog}}$ & 余剰の三分解 & 式\eqref{eq:surplus} \\
 $\phi_{\mathrm{risk}}$ & 移転と集約の対価。$\phi_{\mathrm{prod}}$ と $\phi_{\mathrm{barg}}$ の未分離な和 & 注\ref{rem:phi-risk} \\
-$\nu,\ \lambda(\nu)$ & 取引頻度、減衰率 & 式\eqref{eq:decay} \\
+$\nu,\ \lambda(\nu)$ & 取引頻度、認知余剰の減衰率 & 式\eqref{eq:decay} \\
 $\varepsilon$ & 外生的衝撃 & 第\ref{sec:survivorship}節 \\
 $S$ & 生存・開示の指示変数 & 第\ref{sec:survivorship}節 \\
 $a,p,c$ & 年齢、時点、コホート。本節に限る & 式\eqref{eq:apc-main} \\
 $\mathrm{Cap}$ & 容量上限 & 式\eqref{eq:solo-capacity} \\
 $\Ccl$ & 容量のうち受託に充てる分 & 式\eqref{eq:leakage} \\
+$\alpha_{\rm pub},\ \theta$ & 公開・受託から公開型信用への変換効率 & 式\eqref{eq:leakage} \\
+$B_{\rm bud},\ \lambda_{\rm res}$ & 事業予算、変換原資の減衰率 & 第\ref{ch:solo}章 \\
 $c_{\rm liv}$ & 生活費の速度 & 式\eqref{eq:E-required-2} \\
+$q(t)$ & 離職日数 $t$ における返戻率 & 式\eqref{eq:henreikin-strength} \\
+$B_i,\ B_i'$ & 自己資本から供される担保、相手方の担保 & 式\eqref{eq:protocol-collateral} \\
 $\mathcal{A}$ & 応答の集合。固定資産 $A$ と区別する & 定義\ref{def:availability} \\
 $T_{\rm resp},\ u$ & 応答期限、応答できない区間の長さ & 式\eqref{eq:availability} \\
 $T_{\rm dev},T_{\rm acq},T_{\rm credit},T_{\rm inst}$ & 立ち上げ費用の各項 & 式\eqref{eq:E-required-2} \\
@@ -476,7 +484,7 @@ $\phi$ の三分解 & 式\eqref{eq:surplus}。源泉別の耐久性 \\
 \endfoot
 \bottomrule
 \endlastfoot
-契約の可測性条件（第\ref{sec:info}章） & 契約理論、情報性原理 \cite{holmstrom1979} \\
+契約の可測性条件（第\ref{sec:verifiable}節） & 契約理論、情報性原理 \cite{holmstrom1979} \\
 リスク・インセンティブ・トレードオフの実証的困難（第\ref{sec:predB-illposed}節） & \cite{prendergast1999,prendergast2002} \\
 $\phi_{\rm cog}$ の測定（第\ref{sec:phicog-measurable}節） & \cite{dellavigna2006,einav2025} \\
 $\Phi$ の切り替え費用と待機の価値（注\ref{rem:switching-cost}） & 不可逆投資とリアルオプション \cite{dixit1994} \\
@@ -484,7 +492,7 @@ $\Phi$ の切り替え費用と待機の価値（注\ref{rem:switching-cost}） 
 時間展望による目標の変化（第\ref{sec:r2-sst}節） & 社会情動的選択性理論 \cite{carstensen1999} \\
 成果連動の最適強度（例\ref{ex:bstar}） & 線形契約とマルチタスク \cite{holmstrom1991} \\
 式\eqref{eq:gstar} の $g^\star$ & 自己金融可能成長率 \cite{churchill2001}。配当性向と負債比率を固定する Higgins 系の持続可能成長率とは別系統 \\
-式\eqref{eq:cash-net}（$M=E-W-A$） & 財務分析の標準的な恒等式。現金 ＝ 自己資本 $-$ 正味営業資産 \\
+式\eqref{eq:cash-net}（$M=E+K_{\mathrm{debt}}-W-A$） & 財務分析の標準的な恒等式。現金 ＝ 投下資本 $-$ 正味営業資産 \\
 命題\ref{prop:fundamental}、系\ref{cor:rmax}（規模の上限） & 過大取引（overtrading）の形式化。運転資本が純資産で抑えられる構造は \cite{kiyotaki1997} と同型 \\
 命題\ref{prop:cog-cash-neutral}（認知余剰の現金中立性） & 収益認識における契約負債からの振替。会計上の標準的な扱い \\
 命題\ref{prop:peak}（尖頭と平均の差） & 実務でいう資金需要のピーク。運転資本管理の標準的な論点 \\
@@ -557,7 +565,7 @@ $\Phi$ の類型カタログ（第\ref{part:catalog}部） & 本稿の整理 \\
 起業年齢 & 中小企業白書2014、帝国データバンク新設法人動向調査 & 第\ref{sec:retiree}節 \\
 個人企業との比較 & 中小企業庁「中小企業実態基本調査」令和2--7年確報 & 第\ref{sec:individual-firms}節 \\
 支払期日規制 & 特定受託事業者に係る取引の適正化等に関する法律（2024年11月施行） & 第\ref{sec:not-tabulated}節 \\
-脆弱性 & CVE 公開件数、CISA KEV カタログ & 第\ref{part:unmanned}章 \\
+手続き記録 & Ethereum 公開 JSON-RPC、DefiLlama、Blockscout、Sourcify & 第\ref{ch:protocol-emp}章 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{実証に用いたデータ源の一覧。}

@@ -7,7 +7,7 @@
 
 Among the types enumerated in Part~\ref{part:catalog}, families 2 (continuing access) and 5
 (outcome- or state-contingent) are taken as subjects, and Remark~\ref{prop:breakage} (conditions
-for divergence) together with the measurability condition of Chapter~\ref{sec:info} is tested.
+for divergence) together with the measurability condition of Section~\ref{sec:verifiable} is tested.
 \textbf{The reason for choosing these two families is given in Section~\ref{ch:next}}: each
 contains, singly, one of the two terms of the three-way decomposition of surplus that depend on
 the shape of $\Phi$, and they sit on the diagonal of Figure~\ref{fig:quadrant}. Following the
@@ -26,8 +26,12 @@ an occupation, the stronger the refund scheme (a higher refund rate, or a longer
 \end{quote}
 
 The conclusions first. The family-2 implication was supported as to level, but what could be
-measured was $\kappa$, not $\phi_{\mathrm{cog}}$. The family-5 implication could not be tested:
-the necessary variable does not exist in the aggregate statistics.
+measured was $\kappa$, not $\phi_{\mathrm{cog}}$. For family 5, testing from aggregate statistics
+is impossible because the refund variable is absent, but using public establishment-level data
+three stages of tests were conducted: fee rate against turnover (307 firms), size against turnover
+(1{,}130 firms nationwide), and refund strength (907 filings). Both the price--turnover
+correlation and the correlation between refund strength and B1 were rejected, and only the
+qualitative occupational division for size and turnover was partly supported.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}llX@{}}
@@ -35,11 +39,11 @@ the necessary variable does not exist in the aggregate statistics.
 \multicolumn{3}{@{}l}{\textbf{Theoretical quantities treated in this chapter}}\\
 \midrule
 $D,\ P,\ \kappa_C$ & equation~\eqref{eq:kappa} & directly observed as issuance, redemption and unused balance \\
-$\CCC = W/r$ & equation~\eqref{eq:ccc} & computed by medium and by industry; 15--1{,}904 days \\
+$\CCC = W/r$ & equation~\eqref{eq:ccc} & computed by medium and by industry; \textminus 15--\textminus 1{,}904 days (residence days $|\CCC|$) \\
 $\dbar-\delta$ & Section~\ref{sec:breakage} & the portion reaching expiry; an upper bound only \\
 $\nu$ & equation~\eqref{eq:decay} & proxied by the reason for purchase (share bought as gifts) \\
-$\mathcal{G}$ & Chapter~\ref{sec:info} & observed in family 5 as the set of published items \\
-$y$ & Chapter~\ref{sec:info} & number separating within six months \\
+$\mathcal{G}$ & Section~\ref{sec:verifiable} & observed in family 5 as the set of published items \\
+$y$ & Section~\ref{sec:verifiable} & number separating within six months \\
 $b$ & Example~\ref{ex:bstar} & presence of a refund scheme; rates and periods are not standardized \\
 Realized fee rate & Section~\ref{sec:predX-result} & a proxy on the price side; continuous \\
 \bottomrule
@@ -81,11 +85,13 @@ P = 28{,}150{,}350,\quad D = 28{,}241{,}983,\quad \kappa_C = -2{,}895{,}327
 \qquad\text{(millions of yen)}
 \end{equation}
 so $\kappa_C<0$: the customer extends credit to the issuer. Taking working capital as
-$W=-\kappa_C$ and sales velocity as $r=P$, equation~\eqref{eq:ccc} gives
+$W=\kappa_C=-2{,}895{,}327$ million yen in accordance with Definition~\ref{def:wc} and sales
+velocity as $r=P$, equation~\eqref{eq:ccc} gives
 \[
-\CCC = \frac{W}{r} = \frac{2{,}895{,}327}{28{,}150{,}350}\times 365 = 37.5\ \text{days},
+\CCC = \frac{W}{r} = \frac{-2{,}895{,}327}{28{,}150{,}350}\times 365 = -37.5\ \text{days}
 \]
-which converted to days is called the residence period. The results by industry are given in
+(the negative sign signifies credit extended by customers to issuers). Its absolute value
+$|\CCC|=37.5$ days is called the residence period. The results by industry are given in
 Table~\ref{tab:family2-industry-durations}.
 
 \begin{center}
@@ -255,6 +261,97 @@ Principal obstacle for family 2 & (iv) access constraint; individual records and
 \label{tab:family2-obstacle}
 \end{center}
 
+\subsection{Observation of the capacity constraint in flat-rate memberships (family 2-1) and senior plans}
+\label{sec:cap-observation}
+
+Remark~\ref{rem:cap-simplification} introduced the simplification of treating $\mathrm{Cap}$ as a
+constant. This section records a case in family 2-1 (flat-rate access) in which it does not fit
+reality. It is a record of a limitation, not a revision of the theory.
+
+\subsubsection{The observation}
+
+The price schedule of one major full-service fitness club chain was checked as of 2026. The
+company offers a weekday-daytime-only plan for those aged 60 and over alongside its ordinary
+plan. The two have identical structures --- once a week (up to four visits a month), twice a week
+(up to eight), and unlimited --- and differ only in price.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Facility category & Once/wk & Twice/wk & Unlimited \\
+\midrule
+I & 4.0\% & 10.3\% & 22.1\% \\
+II & 4.8\% & 9.9\% & 21.5\% \\
+III & 4.1\% & 9.6\% & 21.7\% \\
+IV & 4.6\% & 10.0\% & 21.5\% \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Discount rate of the 60-and-over plan, by facility category and usage tier.}
+\label{tab:senior-plan-discount}
+\end{center}
+\begin{center}\footnotesize Discount of the 60-and-over plan relative to the ordinary plan\end{center}
+
+\textbf{In all four categories the discount increases monotonically with usage.} It stays around
+4\% for once a week but reaches about 22\% on the unlimited plan. The price ratio from once a week
+to unlimited is 1.67--1.74 on the ordinary plan and 1.36--1.43 on the 60-and-over plan.
+
+\subsubsection{Inconsistency with the simplification}
+
+Under equation~\eqref{eq:cap-simplified}, a large discount on the unlimited plan is hard to
+explain, since it presses on the capacity constraint. Under the general form
+\eqref{eq:cap-general}, however, it is explicable: restricting the plan to weekday daytime places
+$\operatorname{supp}\delta_i$ within the idle part of $\mathrm{Cap}(t)$, so total volume can be
+increased without worsening the constraint at the peak instant.
+
+That is, \textbf{the operator manipulates the distribution over time, not the total}. The
+simplification of this work cannot express this device.
+
+\subsubsection{Why the theory is not revised from this observation}
+
+\begin{remark}[No generalization from a case]
+\label{rem:no-generalization}
+The observation of this section rests on one company's price list.
+Part~\ref{part:theory} is an abstraction intended to cover all $\Phi$, while
+Part~\ref{part:results} is a concrete study confined to particular industries and firms.
+\textbf{The concrete carries no claim of exhaustiveness.}
+
+Rewriting equation~\eqref{eq:cap-simplified} from an $n=1$ observation would propagate a single
+case across all 28 types. This is of the same form as the retrospective narrativization warned
+against in Section~\ref{sec:narrative}: revising the structure of a population from one sample.
+
+A revision of the theory is warranted when a deductive error is found, when the same limitation
+appears in several independent domains, or when it affects the deductions of
+Part~\ref{part:catalog}. None of these applies here. The observation is therefore recorded, and
+no revision is made.
+\end{remark}
+
+\subsubsection{Contract choice among older cohorts}
+
+In connection with Section~\ref{sec:retiree}, the following implication was fixed in advance.
+
+\begin{quote}
+\textbf{Registered implication}: older cohorts choose pay-per-use over flat-rate contracts. This
+follows from the preference predicted by socioemotional selectivity theory --- that under a limited
+time horizon one chooses the certain. A flat-rate contract is a bundle of options; pay-per-use is
+certain.
+
+\textbf{Alternative}: older cohorts have more disposable time and use the facility more often, so
+the flat rate is more advantageous. Under this account the preference for flat rates
+\emph{rises}.
+\end{quote}
+
+The signs are opposite, so the form is identifiable.
+
+However, \textbf{no data on consumer choice could be obtained, and the implication is untested}.
+What is needed is the distribution of contract-form choice by age, which operators hold but do not
+publish.
+
+Only the supply side's price design was obtained. The discount structure above rests on the
+premise that older cohorts use the facility more, which is consistent with the alternative and
+points against the registered implication. But \textbf{this is the operator's belief, not the
+consumer's choice}. It requires the premise that the firm reads demand correctly, and so remains
+indirect evidence.
+
 
 \section{Family 5: fee-charging employment placement}
 
@@ -308,7 +405,7 @@ about 5\% of annual income. The prevailing notified-scheme level of around 30\% 
 is an order of magnitude different. The market did not reject formula-based contracts; the price
 the formula sets is simply too low. This is a phenomenon in which the institutional layer
 prescribed a price and the option consequently fell out of use, and it has nothing to do with the
-measurability of Chapter~\ref{sec:info}. The disappearance of the capped scheme is a consequence
+measurability of Section~\ref{sec:verifiable}. The disappearance of the capped scheme is a consequence
 of the price level and provides no material for the measurability hypothesis.
 \end{remark}
 
@@ -373,9 +470,8 @@ relations shorten, which is exactly where ex post verification of outcomes is ha
 \subsubsection{Data source}
 \label{sec:jinzai-structure}
 
-On checking the office detail pages of the Jinzai Service General Site, the problem of
-unstructured data feared in Part~\ref{part:results} did not arise, except for the content of
-refund schemes.
+On checking the office detail pages of the Jinzai Service General Site, they were confirmed to be
+structured except for the content of refund schemes.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXl@{}}
@@ -403,11 +499,11 @@ however, are limited to nine in medicine, care and childcare.
 The source is favourable in three respects.
 
 First, \textbf{regular and temporary or day work are separated}. The contamination that made the
-aggregates for physicians and nurses unusable in Part~\ref{part:results} does not arise at the
+aggregates for physicians and nurses unusable in the previous section does not arise at the
 level of the individual firm.
 
 Second, \textbf{fees are published as rates (percentages)}. The problem stated in
-Part~\ref{part:results} — that without a denominator of annual income there is no identifying
+the previous section — that without a denominator of annual income there is no identifying
 power — does not arise, since the figures are published already divided, and no external income
 data need be procured. In one office, for instance, the FY2025 realized rates were published by
 occupation as 40.1\% for software development, 37.4\% for designers and 37.7\% for sales.
@@ -415,10 +511,9 @@ occupation as 40.1\% for software development, 37.4\% for designers and 37.7\% f
 Third, \textbf{there is a column for ``separation not ascertained''}. This is a figure showing
 whether the operator can observe what becomes of those placed, and is very nearly a direct
 observation — not a proxy — of the breadth of $\mathcal{G}$ (verifiable shared information) of
-Chapter~\ref{sec:info}. It may answer the problem recorded in Part~\ref{part:results} as ``the
-greatest weakness of the design is the failure to construct a proxy on the B1 side''. It is
-self-reported, however, and the possibility that operators who do not follow up enter zero cannot
-be excluded.
+Section~\ref{sec:verifiable}. It may provide a clue toward observing the informativeness of effort
+(the B1 side), which becomes an issue in the sections that follow, though it is self-reported and
+the possibility that operators who do not follow up enter zero cannot be excluded.
 
 The individual pages of certified operators also carry a field for ``MHLW Jinzai Service General
 Site URL / licence number'', confirming that a join key exists from the list of certifications to
@@ -562,12 +657,12 @@ irrespective of certification, and was in fact measured across 307 firms.
 \subsubsection{The sign is not uniquely determined}
 \label{sec:predB-illposed}
 
-What family 5 sets out to test is the claim that the measurability of Chapter~\ref{sec:info}
+What family 5 sets out to test is the claim that the measurability of Section~\ref{sec:verifiable}
 determines the contractual form. Put naively, it becomes ``the harder the ex post verification of
 the outcome in an occupation, the stronger the refund scheme'', but this form ignores a force
 running the other way.
 
-Two forces follow from the optimal strength $b^\star \propto 1/(1+r\sigma^2 k)$ of
+Two forces follow from the optimal strength $b^\star \propto 1/(1+\gamma\sigma^2 k)$ of
 Example~\ref{ex:bstar}.
 
 \begin{itemize}
@@ -616,7 +711,7 @@ Required quantity & Symbol & State \\
 Strength of outcome contingency & $b$ & the refund rate and period; the format differs by operator \\
 Noise in the outcome & $\sigma^2$ & only uncontrollable variation must be extracted \\
 Informativeness of effort & numerator & no proxy could be constructed \\
-Risk aversion & $r$ & requires experimental methods \\
+Risk aversion & $\gamma$ & requires experimental methods \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Quantities required to test $b^\star$, and their state.}
@@ -704,7 +799,7 @@ where retention is most stable.
 
 \begin{remark}[The adjustment the theory posits is not operating]
 \label{rem:no-adjustment}
-The $b^\star=1/(1+r\sigma^2 k)$ of Example~\ref{ex:bstar} predicts that the strength of outcome
+The $b^\star=1/(1+\gamma\sigma^2 k)$ of Example~\ref{ex:bstar} predicts that the strength of outcome
 contingency is adjusted to the noise in the outcome. The observation of this section shows that
 \textbf{this adjustment does not appear in prices}.
 
@@ -827,7 +922,7 @@ observation already in hand can serve as a proxy for B1.
 \end{remark}
 
 \paragraph{Registration of the implications.}
-Following the procedure of Section~\ref{ch:next}, the following are fixed before testing.
+Following the procedure of Section~\ref{sec:prereg-procedure}, the following are fixed before testing.
 
 \begin{quote}
 \textbf{Registered implication (1)}: the occupation-level ``correlation of size with turnover''
@@ -1027,10 +1122,10 @@ refund scheme is strong (a higher refund rate, or a longer covered period)'', wi
 laid down. Deciding after reading the documents would be fitting after the fact, so the following
 was fixed before reading them.
 
-Let $t$ be the number of days to separation and $r(t)$ the refund rate at that point, and take as
-strength
+Let $t$ be the number of days to separation and $q(t)$ the refund rate at that point (written $q$
+to avoid confusion with the sales rate $r(t)$), and take as strength
 \begin{equation}
-\text{strength} \;=\; \frac{1}{180}\int_{0}^{180} r(t)\,\mathrm{d}t .
+\text{strength} \;=\; \frac{1}{180}\int_{0}^{180} q(t)\,\mathrm{d}t .
 \label{eq:henreikin-strength}
 \end{equation}
 The window is 180 days because \textbf{the site's turnover rate is defined over six months from
@@ -1093,9 +1188,12 @@ Nurses & 367 & 25.8 & 28.0 & +0.067 \\
 \label{tab:predZ-result}
 \end{center}
 
-\textbf{Implication (2) is rejected.} The ordering by B1 is institutional care, childcare
+\textbf{Implication (2) is rejected.} The B1 ordering as registered is institutional care, childcare
 workers, physicians, nurses; the ordering by strength is physicians, institutional care, nurses,
-childcare workers. The rank correlation is $\rho=0.000$.
+childcare workers. The rank correlation is $\rho=0.000$ (using the nationwide B1 ordering, which
+is the best estimate, gives $\rho=-0.400$ and leaves the verdict unchanged; note also that with
+$n=4$ occupations, even the maximum rank correlation $\rho=1.0$ has two-sided $p=0.083$, so
+statistical power itself is low).
 
 \textbf{The alternative is not supported either.} The correlation of strength with turnover is
 $r=-0.037$ (1{,}080 observations) and with size (the log of open-ended placements) $r=-0.079$
@@ -1159,21 +1257,21 @@ labour produces progress; where it is (i), (ii) or (vi), the same labour produce
 \toprule
  & Family 2 & Family 5 \\
 \midrule
-Implication & supported as to level & untested \\
-What the aggregate layer shows & a two-order-of-magnitude difference in $\kappa$ & almost nothing \\
-Alternative & partly separable & not begun \\
-Per-firm data & unavailable (confidentiality) & available (Jinzai Service General Site) \\
-Remaining task & measuring $\phi_{\mathrm{cog}}$ & sampling design and retrieval of per-firm data \\
+Verdict on implications & partly supported as to level ($\kappa$ only) & price side and refund strength rejected; only the size--turnover occupational division partly supported \\
+What the aggregate layer shows & a two-order-of-magnitude difference in $|\kappa|$ & almost nothing (contamination and lack of an income denominator) \\
+Alternative & partly separated via panel by medium & alternatives (turnover level, usage) also unsupported \\
+Per-firm data & unavailable (confidentiality) & available (retrieved and tested via Jinzai Service General Site) \\
+Remaining task & direct measurement of $\phi_{\mathrm{cog}}$ (individual records and exogenous shock) & extension to other occupations (outside medicine, care, childcare); structural identification of $b^\star$ \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Families 2 and 5 compared: state of verification, availability of per-firm data, remaining tasks.}
 \label{tab:family2-5-comparison}
 \end{center}
 
-Family 5 is in a good position if per-firm data can be reached, but at present, with only the
-aggregate layer examined, it yields a weaker conclusion than family 2. \textbf{The completeness of
-a frame and the richness of its variables are independent, and the prospects of an investigation
-cannot be assessed without checking both.}
+Because family 5 reached per-firm data, it could proceed to multiple tests (fee rates, size and
+turnover, and refund strength) that were unattainable from the aggregate layer alone. \textbf{The
+completeness of a frame and the richness of its variables are independent, and the prospects of
+an investigation cannot be assessed without checking both.}
 
 One further structure common to both families was observed.
 
@@ -1209,27 +1307,26 @@ The detail page of each office carries more than the listing: placements and sep
 year, all occupations the office has filed, and a reference to the refund-scheme filing. The
 refund data of Section~\ref{sec:predZ-result} came from there.
 
-\subsection{Outcomes of the three routes}
+\subsection{Outcomes of per-firm data retrieval}
 
-The outcomes of the three routes listed in the investigation plan (Part~\ref{part:method}) are
-recorded.
+Three points confirmed through retrieval from the Jinzai Service General Site are summarized.
 
-\paragraph{Measuring the publication rate.}
+\paragraph{Publication rate.}
 In the search results for the four occupations, about three quarters of operators display fees as
 rates and about a quarter as amounts. Publication itself is carried out by nearly all operators —
 good progress for the first year of the requirement.
 
 \paragraph{Describing turnover by field.}
-\textbf{Achieved.} As in Section~\ref{sec:predX-result}, turnover rates for the four occupations
-were obtained at the level of the operator. The occupation means are 2.3\% for physicians, 5.8\%
-for childcare workers, 6.4\% for institutional care and 12.8\% for nurses — \textbf{a spread of a
-factor of 5.5}.
+As in Section~\ref{sec:predX-result}, turnover rates for the four occupations were obtained at
+the level of the operator. The occupation means are 2.3\% for physicians, 5.8\% for childcare
+workers, 6.4\% for institutional care and 12.8\% for nurses — \textbf{a spread of a factor of
+5.5}.
 
-\paragraph{Measuring how binding the regulation is.}
-\textbf{Achieved.} The strength of refunds was measured for 907 documents and implication (2)
-tested in Section~\ref{sec:predZ-result}. As to fee rates, the standard deviation among certified
-operators is 2.2, smaller than the 7.0 of the uncertified (Section~\ref{sec:predX-result}). Since
-the certification conditions say nothing about fee rates, this is an indirect effect.
+\paragraph{Quantifying refund strength.}
+Reading 907 refund-scheme filings yielded strength as a continuous variable in
+Section~\ref{sec:predZ-result}. Presence alone (binary) shows no occupational difference
+(Remark~\ref{rem:henreikin-binary}), whereas measuring strength revealed that physicians alone
+stand about 30\% higher than the other occupations.
 
 \subsection{The mismatch of recording granularity}
 
@@ -1251,30 +1348,28 @@ data carrying individual usage records and an exogenous shock. Quantities of the
 been measured by others (Section~\ref{sec:phicog-measurable}); what is abandoned is
 \emph{measurement from published statistics}, not measurement as such.
 
-\item Testing the formula for $b^\star$ in family 5. Obtaining $b$ as a continuous quantity, and
-extracting from $\sigma^2$ only the uncontrollable part, are both impossible ((ii) ill-posedness
+\item Testing the formula for $b^\star$ in family 5. Extracting from $\sigma^2$ only the
+uncontrollable part is impossible, and the sign is not uniquely determined ((ii) ill-posedness
 of the hypothesis).
 
-\item Continuing the test from the price side. Section~\ref{sec:predX-result} established the
-absence of correlation. Since the regressor concentrates on customary values and does not vary,
-enlarging the sample will not change the result ((vi) non-operation of the adjustment).
-
+\item Continuing the test from the price side in the four occupations of medicine, care and
+childcare. Section~\ref{sec:predX-result} established the absence of correlation. Since the
+regressor concentrates on customary values and does not vary, enlarging the sample will not
+change the result ((vi) non-operation of the adjustment).
 \end{enumerate}
 
 \subsection{Subjects possible under conditions}
 
-\begin{enumerate}[label=(\arabic*)]
-\setcounter{enumi}{4}
-\item Extension to other prefectures. The sample of Section~\ref{sec:predX-result} is confined to
-Tokyo (Remark~\ref{rem:predX-scope}). Since the detailed search takes a prefecture, reproduction
-elsewhere is possible by the same procedure.
+\begin{enumerate}[label=(\arabic*),start=4]
+\item Extending the fee-rate test (Section~\ref{sec:predX-result}) to other prefectures. While
+the size--turnover correlation of Section~\ref{sec:predY-result} and the refund strength of
+Section~\ref{sec:predZ-result} have been carried out on nationwide samples, the correlation
+between realized fee rates and turnover is confined to Tokyo (Remark~\ref{rem:predX-scope}).
+Since the detailed search allows a prefecture to be specified, reproduction elsewhere is
+possible by the same procedure.
 
-\item Testing the relation between size and turnover. Two implications were registered in
-Section~\ref{sec:b1-proxy}; the test requires samples from other prefectures.
-
-\item Collecting refund rates and periods. Since the published format differs by operator, this is
-a matter of a person reading them one at a time. Restricted to the 60--70 certified operators it
-is of workable scale.
+\item Extension to occupations outside medicine, care and childcare. Because these cannot be
+specified in the detailed search, individual collection from office detail pages is required.
 \end{enumerate}
 
 \subsection{What families 2 and 5 reached}
@@ -1284,12 +1379,12 @@ is of workable scale.
 \toprule
  & Family 2 & Family 5 \\
 \midrule
-Verified & a two-order-of-magnitude difference in $\kappa$; the alternative partly separated
- & fee rate and turnover uncorrelated; concentration on customary values \\
-Not verified & $\phi_{\mathrm{cog}}$ (with the data of this work) & the formula for $b^\star$ \\
+Verified & a two-order-of-magnitude difference in $|\kappa|$; the alternative partly separated; time-of-day discounts in family 2-1 observed
+ & fee rate and turnover uncorrelated (concentration on customary values); occupational division of size and turnover partly confirmed nationwide; 907 refund-strength filings quantified and shown uncorrelated with B1 \\
+Not verified & $\phi_{\mathrm{cog}}$ (with the data of this work), contract choice among older cohorts & the structural formula for $b^\star$ \\
 Principal obstacle & (iv) access constraint & (ii) ill-posedness and (vi) non-operation of the adjustment \\
 Secondary obstacles & confidentiality of per-firm data & recording granularity, small population, failure of identification \\
-Condition for resuming & reaching individual-record data & none; (vi) is not solved by labour \\
+Condition for resuming & reaching individual-record data & collecting occupations outside medicine, care and childcare; (vi) itself is not solved by labour \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of what families 2 and 5 reached.}
@@ -1298,54 +1393,13 @@ Condition for resuming & reaching individual-record data & none; (vi) is not sol
 
 For family 2, the part of the registered implication concerning levels was supported.
 
-For family 5, the formula for $b^\star$ was not reached, but \textbf{the test on the price side
-yielded a descriptive result}. In placement for medicine, care and childcare, although occupation
-means of turnover differ by a factor of 5.5, fee rates differ by only 1.16 and concentrate on the
-customary values of 20--30\%.
+For family 5, the formula for $b^\star$ was not reached, but \textbf{descriptive results were
+obtained on both the price side and refund strength}. In placement for medicine, care and
+childcare, although occupation means of turnover differ by a factor of 5.5, fee rates differ by
+only 1.16 and concentrate on the customary values of 20--30\%. Refund strength is likewise
+uncorrelated with both B1 and the level of turnover.
 
 Beyond identifying the structural defect of the hypothesis in
 Section~\ref{sec:predB-illposed}, showing in Section~\ref{sec:predX-result} that \textbf{the
 adjustment the theory posits does not operate in reality} is a result that could not have been
 reached by adding data.
-
-
-\section{A quantity that is not tabulated: the credit position of sole proprietors}
-\label{sec:not-tabulated}
-
-In attempting to measure $\kappa$ for sole proprietors, two statistics were consulted.
-
-\begin{center}
-\begin{tabularx}{\textwidth}{@{}lXl@{}}
-\toprule
-Statistic & State & Verdict \\
-\midrule
-Survey of the Economy of Individual Enterprises & surveyed assets and liabilities, but discontinued in FY2019 & \emph{loss} of measurement \\
-Basic Survey of Small and Medium Enterprises & a questionnaire for sole proprietors exists, but the tables of assets and liabilities cover corporations only & surveyed but \emph{not tabulated} \\
-\bottomrule
-\end{tabularx}
-\captionof{table}{The state of the two statistics bearing on $\kappa$ for sole proprietors.}
-\label{tab:individual-kappa-stats}
-\end{center}
-
-The first is (i) absence of measurement, but differs from the usual case in that \textbf{it was
-measured in the past}. Data through FY2018 exist, so the past can be analysed.
-
-The second is more peculiar. Since a questionnaire exists, responses are very likely collected;
-but they do not appear in the published tables. This is neither (i) nor (iv) but a fifth
-obstacle: \textbf{the choice of what to tabulate}.
-
-\begin{remark}[The choice of tabulation determines what is observed]
-\label{rem:tabulation-choice}
-The selection bias treated in Part~\ref{part:method} concerned the selection of the sample and the
-measurement of variables. What this section shows is \textbf{selection at the stage of
-tabulation}.
-
-Which cross-sections are published is decided by the compiler of the statistic. The judgement to
-tabulate assets and liabilities for corporations and not for individual enterprises is presumably
-grounded in the needs of SME policy, but the result is that \textbf{the credit position of sole
-proprietors is not observed}.
-
-To ``the completeness of a frame does not guarantee the size of a sample'' of
-Section~\ref{sec:frame} must be added: \textbf{being in the sample does not guarantee being
-tabulated}.
-\end{remark}

@@ -39,12 +39,13 @@ e-Stat 統計表 ID `0003060791`。項目を選んで CSV でダウンロード�
 
 | ファイル | 内容 | 用途 |
 |---|---|---|
-| `A_gyoshu_jikeiretsu.csv` | 全62業種・全規模・2000〜2024年度。売掛金、買掛金、受取手形、支払手形、製品又は商品、売上高 | $\CCC$ の時系列、シフト・シェア分解 |
-| `B_kibo_dammen.csv` | 主要業種・全16規模階層・2015〜2024年度。同上 | 規模階層別の $\kappa$ |
-| `C_jinkenhi.csv` | 役員給与、役員賞与、従業員給与、従業員賞与 | 命題18.8（役員報酬） |
-| `E_genka_setsubi.csv` | 減価償却費、有形固定資産、無形固定資産、土地、建設仮勘定、資産合計、棚卸資産 | $g^\star$ の分子（$d$ と $I$） |
-| `A_old_predE.csv` | 予測E検証時の初期取得。`A_gyoshu` の部分集合 | 参考 |
-| `B_old_predF.csv` | 予測F検証時の初期取得 | 参考 |
+| `A_old_predE.csv` | 全62業種・全規模・2000〜2024年度。受取手形・売掛金・製品又は商品・支払手形・買掛金・売上高（`A.json` の元） | $\CCC$ の時系列、シフト・シェア分解 |
+| `B_old_predF.csv` | 主要10業種・全規模階層・2015〜2024年度。同上（`B.json` の元） | 規模階層別の $\kappa$ |
+| `A_gyoshu_jikeiretsu.csv` | 全62業種・全規模。売上高・売上原価・販管費・営業利益（`Am.json` の元） | $m/\CCC$ の推移 |
+| `B_kibo_dammen.csv` | 主要10業種・規模階層別。同上（`Bm.json` の元） | 規模別 $m$・費用構造 |
+| `C_jinkenhi.csv` | 役員給与、役員賞与、従業員給与、従業員賞与（`C.json` の元） | 命題14.8（役員報酬） |
+| `E_genka_setsubi.csv` | 減価償却費、有形固定資産、無形固定資産、土地、建設仮勘定、資産合計、棚卸資産（`E.json` の元） | $g^\star$ の分子（$d$ と $I$） |
+| `F_tanaoroshi.csv` | 全62業種・全規模。棚卸資産（当期末）（`F.json` の元） | 第16.9節（棚卸資産の範囲） |
 
 **注意。** 業種分類は2008年度に改定されており、2000年度時点は33業種、
 2024年度は45業種。時系列を扱うときは共通業種に限定すること
@@ -64,7 +65,7 @@ e-Stat 統計表 ID `0003060791`。項目を選んで CSV でダウンロード�
 | `timeseries_r02-r07.zip` | 上記3表の令和2〜7年確報（18ファイル） |
 
 **個人事業主の資産・負債は集計されない。** 調査票甲には個人事業者用が
-存在するが、公表される集計表は法人企業のみ。これが未解決問題(10)の障害である。
+存在するが、公表される集計表は法人企業のみ。これが未解決問題(11)の障害である。
 
 令和6年確報までは設備投資の表が `04_1`、令和7年から `06_1` に変わっている。
 
@@ -106,8 +107,7 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 全国・四職種を2026年9月3日に取得した生のテキスト。**扱いの注意は同ディレクトリの README。**
 上の `*.py` と違い整形していないため、次の二点に注意する。
 
-- **行は事業所単位だが、値は企業単位**が全事業所に複製されている。名寄せが要る
-- **複写時に行が脱落している**（1.7〜11.2%）
+- **行は事業所単位だが、値は企業単位**が全事業所に複製されている。名寄せが要る（なお抽出行数と検索結果件数は一致しており、複写による行脱落はない）
 
 `scripts/parse_jinzai.py` が名寄せして `derived/jinzai_firms.json` を作る。
 
@@ -149,11 +149,13 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 
 | ファイル | 対応 |
 |---|---|
-| `A.json` | `A_gyoshu_jikeiretsu.csv` |
-| `B.json` | `B_kibo_dammen.csv` |
-| `C.json` | `C_jinkenhi.csv` |
-| `Am.json`, `Bm.json` | 売上原価・販管費・営業利益（別途取得分） |
-| `E.json` | `E_genka_setsubi.csv` |
+| `A.json` | `A_old_predE.csv`（62業種×全規模、売掛・買掛・製品・売上高） |
+| `B.json` | `B_old_predF.csv`（10業種×規模、同上） |
+| `Am.json` | `A_gyoshu_jikeiretsu.csv`（62業種×全規模、売上高・原価・販管費・営業利益） |
+| `Bm.json` | `B_kibo_dammen.csv`（10業種×規模、同上） |
+| `C.json` | `C_jinkenhi.csv`（人件費内訳） |
+| `E.json` | `E_genka_setsubi.csv`（減価償却・固定資産・棚卸資産） |
+| `F.json` | `F_tanaoroshi.csv`（62業種×全規模、棚卸資産当期末） |
 
 各要素は `{"ind": 業種名, "size": 規模, "year": 年度, ...}` の辞書。
 
@@ -163,23 +165,23 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 
 | スクリプト | 内容 | 対応する箇所 |
 |---|---|---|
-| `parse.py` | raw/hojin の CSV → derived/*.json（A・B・Am・Bm・C・E） | ― |
-| `ccc.py` | $\CCC$ の算出 | 第20章 |
-| `e1.py` | $\CCC$ と売上高のラグ相関 | 予測E |
-| `f2.py` | 規模別 $\mathrm{DSO}-\mathrm{DPO}$ | 予測F |
-| `gstar.py`〜`gstar4.py` | $g^\star$ の算出（段階的に精密化） | 系7.3、第18.5節 |
-| `decomp.py`, `decomp2.py` | 粗利率と販管費率の分解 | 命題18.8 |
-| `adj.py` | 人件費を原価に戻した比較 | 同上 |
-| `shift.py` | シフト・シェア分解 | 予測M |
-| `comp.py` | DSO/DIO/DPO の成分分解 | 第20.8節 |
+| `parse.py` | raw/hojin の CSV → derived/*.json（A・B・Am・Bm・C・E・F） | ― |
+| `ccc.py` | $\CCC$ の算出 | 第15章 |
+| `e1.py` | $\CCC$ と売上高のラグ相関 | 予測E（第15章） |
+| `f2.py` | 規模別 $\mathrm{DSO}-\mathrm{DPO}$ | 予測F（第15章） |
+| `gstar.py`〜`gstar4.py` | $g^\star$ の算出（段階的に精密化） | 第4章・第13章 |
+| `decomp.py`, `decomp2.py` | 粗利率と販管費率の分解 | 第13章 |
+| `adj.py` | 人件費を原価に振り替えた上限感度比較 | 同上 |
+| `shift.py` | シフト・シェア分解 | 予測M（第15章） |
+| `comp.py` | DSO/DIO/DPO の成分分解 | 第15章 |
 | `dso.py` | DSO の業種別分解 | 同上 |
-| `elast.py` | 運転資本の売上弾力性 | 予測N |
-| `lag.py` | 分布ラグ推定 | 予測O、P |
-| `migration.py`, `ind_stab.py` | 推定の安定性 | 注18.5 |
-| `sme.py`, `sme2.py`, `panel2.py` | 中小企業実態基本調査 | 予測U |
-| `jinzai_test.py` | 手数料率と離職率の相関 | 予測X |
-| `inv.py` | 棚卸資産の範囲が $\CCC$ と $\beta$ に与える影響 | 第20.10節 |
-| `parse_jinzai.py` | 詳細検索の結果一覧を名寄せして読む | 第17.5節 |
+| `elast.py` | 運転資本の売上弾力性（OLS・クラスタ標準誤差付き） | 予測N（第15章） |
+| `lag.py` | 分布ラグ推定 | 予測O、P（第15章） |
+| `migration.py`, `ind_stab.py` | 推定の安定性 | 第13章 |
+| `sme.py`, `sme2.py`, `panel2.py` | 中小企業実態基本調査 | 予測U（第13章） |
+| `jinzai_test.py` | 手数料率と離職率の相関（看護師単体） | 予測X（第14章） |
+| `inv.py` | 棚卸資産の範囲が $\CCC$ と $\beta$ に与える影響 | 第15章 |
+| `parse_jinzai.py` | 詳細検索の結果一覧を名寄せして読む | 第14章 |
 | `predY.py` | 予測Y の検定 | 同上 |
 | `fetch_jinzai_detail.py` | 事業所詳細ページを許可番号から取得 | 同上 |
 | `parse_jinzai_detail.py` | 詳細ページ → `derived/jinzai_detail.json` | 同上 |
@@ -189,7 +191,8 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `ocr_henreikin.py` | 文字を持たない PDF を OCR する | 同上 |
 | `henreikin_windows.py` | 判読すべき箇所を切り出す | 同上 |
 | `henreikin_strength.py` | 判読結果 → 強度（6ヶ月窓の積分） | 同上 |
-| `predZ.py` | 予測Z の検定 | 第17.6節 |
+| `predZ.py` | 予測Z の検定 | 第14章 |
+| `phi/*.py` | 公開台帳（Ethereum / DefiLlama）の取得・検定 | 予測$\Phi$1--$\Phi$4（第17章） |
 
 実行例。
 
@@ -210,9 +213,7 @@ python3 gstar4.py      # g* を算出
 python3 jinzai_test.py # 予測X の検定
 ```
 
-**パスは実行時のディレクトリに依存する。** 元は `/home/claude/ccc/` で
-動かしていたため、`json.load(open("A.json"))` のように相対で書かれている。
-移行先で `derived/` を参照するよう直す必要がある。
+各スクリプトは `os.path.dirname(os.path.abspath(__file__))` から相対的に `../derived/` を参照するため、どのディレクトリから実行しても動作する。
 
 ---
 
@@ -253,6 +254,6 @@ zero        4  制度ありと申告、率は 0%（強度 0）
 unread      0
 ```
 
-`henreikin_strength.py` が式(17.x)の強度を算出し、
+`henreikin_strength.py` が式(15.2)の強度を算出し、
 `predZ.py` が予測Zを検定する。欠測を除外した場合と 0 と置いた場合の
 両方を出力する（判定は変わらない）。

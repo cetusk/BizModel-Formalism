@@ -77,8 +77,8 @@ $\kappa_C$ & Eq.~\eqref{eq:kappa} & DSO; 35--71 days by size \\
 $\kappa_S$ & Eq.~\eqref{eq:kappa} & \textminus DPO; DPO is 21--44 days by size \\
 $W,\ r$ & Chapter~\ref{sec:growth} & working capital, sales \\
 $\CCC$ & Eq.~\eqref{eq:ccc} & 37 days for all industries; 5--210 days by industry \\
-$g^\star$ & Eq.~\eqref{eq:gstar} & illustrated with assumed values, $m$ not obtained here \\
-$m$ & Chapter~\ref{sec:growth} & \textbf{not obtained} \\
+$g^\star$ & Eq.~\eqref{eq:gstar} & 9-year mean 37.7\% for all industries (computed in Section~\ref{sec:gstar-measured}) \\
+$m$ & Chapter~\ref{sec:growth} & all industries 2.62\% $\to$ 5.01\% (FY2000--FY2024) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Theoretical quantities in this chapter.}
@@ -172,15 +172,17 @@ the 44 of firms of 1bn and over.
 A lack of bargaining power acts on both sides: collection is slow but payment is fast. On
 balance, \textbf{weak bargaining power does not appear in the net credit position}.
 
-\begin{proposition}[Extending credit requires capital]
+\begin{proposition}[Extending credit requires long-term capital]
 \label{prop:credit-needs-equity}
-A net provider of credit, that is a party with $\sum_i\kappa_i>0$, satisfies $E > A$.
+A net provider of credit, that is a party with $\sum_{i\in N_{\mathrm{op}}}\kappa_i>0$,
+satisfies $E + K_{\mathrm{debt}} > A$ (or $E > A$ when debt-free, $K_{\mathrm{debt}}=0$).
 \end{proposition}
 
 \begin{proof}
-By the fundamental inequality of Proposition~\ref{prop:fundamental}, $W\leq E-A$. Since
-$W=\sum_i\kappa_i+\mathrm{Inv}$ with $\mathrm{Inv}\geq 0$, $\sum_i\kappa_i>0$ implies $W>0$
-and hence $E-A>0$.
+By the fundamental inequality of Proposition~\ref{prop:fundamental},
+$W\leq E+K_{\mathrm{debt}}-A$. Since $W=\sum_{i\in N_{\mathrm{op}}}\kappa_i+\mathrm{Inv}$ with
+$\mathrm{Inv}\geq 0$, $\sum_{i\in N_{\mathrm{op}}}\kappa_i>0$ implies $W>0$ and hence
+$E+K_{\mathrm{debt}}-A>0$.
 \end{proof}
 
 Under the $E\approx 0$ of Chapter~\ref{part:solo}, the requirement was the reverse,
@@ -222,7 +224,7 @@ industry}. The lesson recorded in Part~\ref{part:results} --- that levels of $\k
 structurally across industries so cross-sectional comparison is meaningless --- holds on the
 size axis too.
 
-\subsection{Implication for Chapter~\texorpdfstring{\ref{part:solo}}{VII}}
+\subsection{Implication for Chapter~\texorpdfstring{\ref{ch:solo}}{7}}
 
 Chapter~\ref{part:solo} deduced that a solo business without assets requires $\kappa_C<0$.
 The data show that requirement is not met: the under-10m class has DSO of 35 days and DPO of
@@ -323,10 +325,11 @@ What matters is that positive industries exist.
 industries have a structure in which $\CCC$ grows as sales grow --- they build working capital
 in order to grow --- which is the region where the $g^\star$ of~\eqref{eq:gstar} binds.
 
-Change in $\CCC$ therefore contains components other than the denominator effect. They cannot
-be separated in these data.
+Change in $\CCC$ therefore contains components other than the denominator effect. This separation
+is carried out in Section~\ref{sec:denominator-effect}.
 
 \section{An observation not anticipated: the long-run rise in \texorpdfstring{$\CCC$}{CCC}}
+\label{sec:ccc-long-trend}
 
 Separately from the tests, a fact not envisaged in advance was observed.
 
@@ -347,9 +350,11 @@ capital.}
 By Corollary~\ref{cor:kappa-nets-out}, credit positions closed within the corporate sector
 cancel on aggregation. The $\CCC$ here is therefore not an indicator of inter-firm credit but
 the sum of the position against the non-corporate sector and inventory, divided by sales.
-Indeed, DSO $-$ DPO for all industries in Table~\ref{tab:dso-dpo-by-size} is 13 days, and
-most of the gap to $\CCC=37.2$ days is inventory.
-\textbf{The dominant component of the aggregate $\CCC$ is inventory.}
+Indeed, for all industries in FY2024 the net credit position (DSO $-$ DPO) is 18.5 days against
+18.7 days for finished-goods and merchandise inventory (DIO) --- an almost even split --- while
+on total inventories including work in process and raw materials, inventory accounts for 35.0
+days (about 65\% of $\CCC=53.5$ days; Table~\ref{tab:inventory-scope}).
+\textbf{Inventory carries very heavy weight in the aggregate $\CCC$.}
 The same reason explains why negative $\CCC$ in individual firms does not appear in
 aggregate.
 \end{remark}
@@ -390,10 +395,10 @@ The difference is that the latter is an interpretation added after the fact, whe
 filling a shortfall in measurement with inference.
 \end{remark}
 
-The cause of the rise in $\CCC$ itself remains untested. Which of industrial composition,
-regulation of payment terms, the decline of trade bills, or the level of interest rates
-contributes is not separated here. The importance of the question is limited, however, since
-$g^\star$ has not worsened.
+The decomposition of the rise in $\CCC$ itself is carried out in
+Section~\ref{sec:ccc-decomposition}. From the standpoint of the growth constraint, however,
+since $m/\CCC$ has not worsened, a rise in $\CCC$ alone cannot be read as a tightening of the
+constraint.
 
 \section{Levels by industry (for reference)}
 \label{sec:ccc-extremes-by-industry}
@@ -421,14 +426,14 @@ Production machinery & 64 & Electricity & 10 \\
 
 The ordering agrees with the types of Part~\ref{part:catalog}. Leasing (family 3-1) and real
 estate acquire an asset first and recover it over time; food services (family 1-1, immediate
-exchange) sits at $\kappa\approx 0$. The structure of the differences by industry described
-earlier appears directly.
+exchange) sits at $\kappa\approx 0$. The structure of industry differences organized in
+Part~\ref{part:catalog} appears directly.
 
 \section{Decomposing the rise in \texorpdfstring{$\CCC$}{CCC}}
 \label{sec:ccc-decomposition}
 
-The rise in $\CCC$ is decomposed into its causes. The following implication was fixed in
-advance.
+The rise in $\CCC$ of Section~\ref{sec:ccc-long-trend} is decomposed into its causes. The
+following implication was fixed in advance.
 
 \begin{quote}
 \textbf{Registered implication}: the rise in $\CCC$ owes more to the composition effect than
@@ -494,19 +499,19 @@ Period & DSO & DIO & DPO & Main cause \\
 \end{center}
 \begin{center}\footnotesize In days of contribution to $\CCC$\end{center}
 
-Against Corollary~\ref{cor:ccc-change}, DSO and DPO correspond to $\tau_C$ and $\tau_S$ and
-DIO to $\tau_{\mathrm{inv}}$. Hence:
+Against Corollary~\ref{cor:ccc-change}, DSO and $-$DPO correspond to the sales-scaled lags
+$\tilde{\tau}_C$ and $\tilde{\tau}_S$, and DIO to $\tau_{\mathrm{inv}}$. Hence:
 
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Period & Change in contracts $\sum\Delta\tau_i$ & Change in operations $\Delta\tau_{\mathrm{inv}}$ \\
+Period & Change in contracts and cost structure $\sum\Delta\tilde{\tau}_i$ & Change in operations $\Delta\tau_{\mathrm{inv}}$ \\
 \midrule
 2000$\to$2024 & +5.97 days & +3.49 days \\
 2010$\to$2024 & +5.88 days & +4.02 days \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The split into change in contracts and change in operations, by Corollary~\ref{cor:ccc-change}.}
+\captionof{table}{The split into change in contracts and cost structure and change in operations, by Corollary~\ref{cor:ccc-change}.}
 \label{tab:contract-vs-operation-change}
 \end{center}
 
@@ -550,30 +555,34 @@ survey items of the Financial Statements Statistics. Under the classification of
 Section~\ref{sec:obstacle-taxonomy} this belongs to (iii) non-identification.
 \end{remark}
 
-\section[Separating the contemporaneous negative correlation]{Separating the contemporaneous negative correlation: the contribution of the denominator effect}
+\section[Separating the contemporaneous negative correlation]{Separating the contemporaneous negative correlation: the sales elasticity of working capital}
 \label{sec:denominator-effect}
 
-For the contemporaneous negative correlation observed in Section~\ref{sec:e-verification}, we
-separate information about demand from the denominator effect inherent in the definition
-$\CCC=W/r$.
+We examine the structure of the contemporaneous negative correlation observed in
+Section~\ref{sec:e-verification} through the relation between working capital and sales.
 
-In log differences, $\Delta\ln\CCC = \Delta\ln W - \Delta\ln r$. Under a pure denominator effect
-$W$ would not move. Estimating the elasticity
+In log differences, $\Delta\ln\CCC = \Delta\ln W - \Delta\ln r$. Specifying the regression model
+$\Delta\ln W = \alpha + \beta\,\Delta\ln r + u$, the OLS residual $u$ is orthogonal to
+$\Delta\ln r$, so for
 \begin{equation}
-\beta = \frac{\Delta \ln W}{\Delta \ln r}
+\beta = \frac{\operatorname{Cov}(\Delta\ln W,\ \Delta\ln r)}{\operatorname{Var}(\Delta\ln r)}
 \label{eq:wc-elasticity}
 \end{equation}
-therefore makes $1-\beta$ the contribution of the denominator effect.
-
-\textbf{The theoretical value of $\beta$ is $1$.} By \eqref{eq:ccc}, $W=\CCC\cdot r$, so if
-$\CCC$ is constant then $\Delta\ln W=\Delta\ln r$. Hence
+the response of $\CCC$ to changes in sales can be written
 \begin{equation}
-\Delta\ln\CCC = (\beta-1)\,\Delta\ln r
+\Delta\ln\CCC = \alpha + (\beta-1)\,\Delta\ln r + u .
 \label{eq:beta-ccc}
 \end{equation}
-and the departure of $\beta$ from $1$ is exactly the sales elasticity of $\CCC$.
+
+\textbf{The theoretical value of $\beta$ is $1$.} By \eqref{eq:ccc}, $W=\CCC\cdot r$, so if
+$\CCC$ is constant then $\Delta\ln W=\Delta\ln r$ ($\beta=1$), and the contemporaneous
+correlation between $\Delta\ln\CCC$ and $\Delta\ln r$ is zero. Conversely, if $W$ does not move
+at all (a pure denominator effect, $\beta=0$), then $\Delta\ln\CCC=-\Delta\ln r$. Thus
+$1-\beta$ is the unadjusted share of $W$ with respect to sales changes (the sign-reversed sales
+elasticity of $\CCC$), and it is precisely the $\beta<1$ component that generates the
+contemporaneous negative correlation of Section~\ref{sec:e-verification}.
 Equation~\eqref{eq:ccc-change} of Corollary~\ref{cor:ccc-change} decomposes this movement into
-change in contracts and change in operations.
+change in contracts and cost structure and change in operations.
 
 \begin{quote}
 \textbf{Registered implication}: $\Delta\ln W$ and $\Delta\ln r$ are positively correlated; that
@@ -586,27 +595,32 @@ is, working capital falls when sales fall.
 \begin{tabularx}{\textwidth}{@{}Xr@{}}
 \toprule
 Pooled estimate (44 industries, 946 observations) & $\beta = 0.830$ \\
+Standard error (OLS / industry-cluster robust) & $0.094$ / $0.125$ \\
+Test statistic $t(\beta=0)$ (OLS / cluster) & $+8.81$ / $+6.65$ \\
+Test statistic $t(\beta=1)$ (OLS / cluster) & $-1.80$ / $-1.36$ \\
 Coefficient of determination & $R^2 = 0.076$ \\
 Median of industry-level $\beta$ & 0.625 \\
 Standard deviation of industry-level $\beta$ & 1.161 \\
 \midrule
-Contribution of the denominator effect $1-\beta$ & 0.170 \\
+Sales elasticity of $\CCC$, $\beta-1$ (unadjusted share $1-\beta$) & $-0.170$ ($0.170$) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Elasticity of $\Delta\ln W$ with respect to $\Delta\ln r$ (equation~\eqref{eq:wc-elasticity}).}
 \label{tab:wc-elasticity-result}
 \end{center}
 
-\textbf{The implication is supported.} Working capital moves almost proportionally with sales,
-and only about 17\% is attributable to the denominator effect. The contemporaneous negative
-correlation of Section~\ref{sec:e-verification} carries, for the most part, information from the
-demand side.
+\textbf{The registered implication ($\beta>0$) is strongly supported} ($t=8.81$; industry-cluster
+robust $t=6.65$). Working capital moves broadly in proportion with sales, rejecting the extreme
+denominator effect in which $W$ stays fixed and only the denominator moves ($\beta=0$).
 
-Substituting $\beta=0.830$ into \eqref{eq:beta-ccc} gives a sales elasticity of $\CCC$ of
-$-0.170$: \textbf{$\CCC$ rises in phases where sales fall}. The amplification factor of
-Remark~\ref{rem:ccc-amplifier} is then larger, so the degree to which a downturn in demand is
-transmitted to cash strengthens in recessions. Calling $1-\beta$ the ``denominator effect'' is a
-computational label, not a claim that $\CCC$ has not moved.
+On the other hand, as \eqref{eq:beta-ccc} shows, the contemporaneous negative correlation of
+$\Delta\ln\CCC$ arises from the unadjusted (sticky) share $1-\beta=0.170$; the remaining 83\%
+is where numerator and denominator move in the same direction and cancel out, not a source of
+contemporaneous negative correlation. Moreover, the null hypothesis $H_0:\beta=1$ (zero sales
+elasticity of $\CCC$) is not rejected at the 5\% level (OLS $t=-1.80$, industry-cluster
+$t=-1.36$). While the point estimate points in the direction of $\CCC$ rising in downturns and
+strengthening the amplification of Remark~\ref{rem:ccc-amplifier} ($\hat\beta-1=-0.170$), its
+statistical precision is limited.
 
 \subsection{Lag structure}
 \label{sec:lag-test}
@@ -698,7 +712,7 @@ Industry cut & 62 industries $\times$ all sizes $\times$ FY2000--2024. $\beta$ i
 \end{center}
 
 The estimate of this chapter (Section~\ref{sec:denominator-effect}) uses 946 observations across
-45 industries, \textbf{the same design as the industry cut}. The figures that correct this chapter
+44 industries, \textbf{the same design as the industry cut}. The figures that correct this chapter
 are therefore those of the industry cut; the size cut answers a different question. Unless stated
 otherwise, the figures below are from the industry cut.
 
@@ -824,103 +838,54 @@ The denominator effect is not dominant & Supported. But correction raises it sli
 All three are supported, but none strongly. That $1-\beta$ is 0.172 means 17\% of the increase in
 working capital is not proportional to sales: not dominant, but not negligible either.
 
-\section{An observation the simplified capacity constraint does not fit}
-\label{sec:cap-observation}
+\section{A quantity that is not tabulated: the credit position of sole proprietors}
+\label{sec:not-tabulated}
 
-Remark~\ref{rem:cap-simplification} introduced the simplification of treating $\mathrm{Cap}$ as a
-constant. This section records a case in which it does not fit reality. It is a record of a
-limitation, not a revision of the theory.
-
-\subsection{The observation}
-
-The price schedule of one major full-service fitness club chain was checked as of 2026. The
-company offers a weekday-daytime-only plan for those aged 60 and over alongside its ordinary
-plan. The two have identical structures — once a week (up to four visits a month), twice a week
-(up to eight), and unlimited — and differ only in price.
+The Financial Statements Statistics of Corporations cover profit-making corporations. In
+attempting to measure $\kappa$ for sole proprietors, two statistics were consulted.
 
 \begin{center}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
 \toprule
-Facility category & Once/wk & Twice/wk & Unlimited \\
+Statistic & State & Verdict \\
 \midrule
-I & 4.0\% & 10.3\% & 22.1\% \\
-II & 4.8\% & 9.9\% & 21.5\% \\
-III & 4.1\% & 9.6\% & 21.7\% \\
-IV & 4.6\% & 10.0\% & 21.5\% \\
+Survey of the Economy of Individual Enterprises & surveyed assets and liabilities, but discontinued in FY2019 & \emph{loss} of measurement \\
+Basic Survey of Small and Medium Enterprises & a questionnaire for sole proprietors exists, but the tables of assets and liabilities cover corporations only & surveyed but \emph{not tabulated} \\
 \bottomrule
-\end{tabular}
-\captionof{table}{Discount rate of the 60-and-over plan, by facility category and usage tier.}
-\label{tab:senior-plan-discount}
+\end{tabularx}
+\captionof{table}{The state of the two statistics bearing on $\kappa$ for sole proprietors.}
+\label{tab:individual-kappa-stats}
 \end{center}
-\begin{center}\footnotesize Discount of the 60-and-over plan relative to the ordinary plan\end{center}
 
-\textbf{In all four categories the discount increases monotonically with usage.} It stays around
-4\% for once a week but reaches about 22\% on the unlimited plan. The price ratio from once a week
-to unlimited is 1.67--1.74 on the ordinary plan and 1.36--1.43 on the 60-and-over plan.
+The first is (i) absence of measurement, but differs from the usual case in that \textbf{it was
+measured in the past}. Data through FY2018 exist, so the past can be analysed.
 
-\subsection{Inconsistency with the simplification}
+The second is more peculiar. Since a questionnaire exists, responses are very likely collected;
+but they do not appear in the published tables. This is neither (i) nor (iv) but a fifth
+obstacle: \textbf{the choice of what to tabulate}.
 
-Under equation~\eqref{eq:cap-simplified}, a large discount on the unlimited plan is hard to
-explain, since it presses on the capacity constraint. Under the general form
-\eqref{eq:cap-general}, however, it is explicable: restricting the plan to weekday daytime places
-$\operatorname{supp}\delta_i$ within the idle part of $\mathrm{Cap}(t)$, so total volume can be
-increased without worsening the constraint at the peak instant.
+\begin{remark}[The choice of tabulation determines what is observed]
+\label{rem:tabulation-choice}
+The selection bias treated in Part~\ref{part:method} concerned the selection of the sample and the
+measurement of variables. What this section shows is \textbf{selection at the stage of
+tabulation}.
 
-That is, \textbf{the operator manipulates the distribution over time, not the total}. The
-simplification of this work cannot express this device.
+Which cross-sections are published is decided by the compiler of the statistic. The judgement to
+tabulate assets and liabilities for corporations and not for individual enterprises is presumably
+grounded in the needs of SME policy, but the result is that \textbf{the credit position of sole
+proprietors is not observed}.
 
-\subsection{Why the theory is not revised from this observation}
-
-\begin{remark}[No generalization from a case]
-\label{rem:no-generalization}
-The observation of this section rests on one company's price list.
-Part~\ref{part:theory} is an abstraction intended to cover all $\Phi$, while
-Part~\ref{part:results} is a concrete study confined to particular industries and firms.
-\textbf{The concrete carries no claim of exhaustiveness.}
-
-Rewriting equation~\eqref{eq:cap-simplified} from an $n=1$ observation would propagate a single
-case across all 28 types. This is of the same form as the retrospective narrativization warned
-against in Section~\ref{sec:narrative}: revising the structure of a population from one sample.
-
-A revision of the theory is warranted when a deductive error is found, when the same limitation
-appears in several independent domains, or when it affects the deductions of
-Part~\ref{part:catalog}. None of these applies here. The observation is therefore recorded, and
-no revision is made.
+To ``the completeness of a frame does not guarantee the size of a sample'' of
+Section~\ref{sec:frame} must be added: \textbf{being in the sample does not guarantee being
+tabulated}.
 \end{remark}
-
-\subsection{The simplified capacity constraint}
-
-In connection with Section~\ref{sec:retiree}, the following implication was fixed in advance.
-
-\begin{quote}
-\textbf{Registered implication}: older cohorts choose pay-per-use over flat-rate contracts. This
-follows from the preference predicted by socioemotional selectivity theory — that under a limited
-time horizon one chooses the certain. A flat-rate contract is a bundle of options; pay-per-use is
-certain.
-
-\textbf{Alternative}: older cohorts have more disposable time and use the facility more often, so
-the flat rate is more advantageous. Under this account the preference for flat rates
-\emph{rises}.
-\end{quote}
-
-The signs are opposite, so the form is identifiable.
-
-However, \textbf{no data on consumer choice could be obtained, and the implication is untested}.
-What is needed is the distribution of contract-form choice by age, which operators hold but do not
-publish.
-
-Only the supply side's price design was obtained. The discount structure above rests on the
-premise that older cohorts use the facility more, which is consistent with the alternative and
-points against the registered implication. But \textbf{this is the operator's belief, not the
-consumer's choice}. It requires the premise that the firm reads demand correctly, and so remains
-indirect evidence.
 
 \section{Limitations of this chapter}
 
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{The separation of the denominator effect is of low confidence.} The elasticity
-estimate puts the contribution at about 17\%, but $R^2=0.076$, and most of the variation in
-$\Delta\ln W$ is unexplained.
+\item \textbf{The precision of the elasticity estimate is limited.} While $\beta=0.830$ strongly
+supports $\beta>0$, $R^2=0.076$ and most of the variation in $\Delta\ln W$ is unexplained.
+Moreover, $H_0:\beta=1$ is not rejected at the 5\% level (cluster $t=-1.36$).
 
 \item \textbf{The horizontal axis of the four quadrants is not measured.} No cross-industry
 indicator exists for the ease of capturing surplus, so the classification remains one-dimensional,
@@ -931,16 +896,16 @@ Section~\ref{sec:ccc-decomposition} excludes industrial composition and explains
 disappearance of bills, but whether the growth of accounts receivable in the 2010s is a genuine
 lengthening or a shift between accounts cannot be separated (Remark~\ref{rem:densai}).
 
-\item \textbf{The contract choice of older cohorts is untested.} As in
-Section~\ref{sec:cap-observation}, no consumer-side choice data could be obtained. The supply
-side's price design is consistent with the alternative but remains indirect evidence.
+\item \textbf{The cross-section of inventory scope and size strata is not obtained.}
+Section~\ref{sec:inventory-scope} reconciled total inventories for both 62 industries (all sizes)
+and 10 industries (by size stratum), confirming that the conclusions on differences and
+elasticity stand. The remaining full cross-section of 62 industries $\times$ size strata exceeds
+e-Stat's cell limit and has not been obtained.
 
-\item \textbf{Inventories are ``finished goods or merchandise'' only.} Work in process and raw
-materials are excluded, so $\mathrm{DIO}$ is understated and the level of $\CCC$ comes out shorter
-than it is. Section~\ref{sec:inventory-scope} measures the difference for ten industries and
-confirms that the effect on analyses of differences and correlations is small, but
-\textbf{correcting the 45-industry estimate would require obtaining that item for all
-industries}.
+\item \textbf{The $\kappa$ of sole proprietors is not tabulated.} As
+Section~\ref{sec:not-tabulated} records, the credit position of unincorporated enterprises
+outside the Financial Statements Statistics of Corporations cannot be observed from published
+tabulations.
 \end{enumerate}
 
 \section{On both implications being rejected}

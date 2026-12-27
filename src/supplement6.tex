@@ -6,7 +6,7 @@
 \section{本章で課す前提}
 
 第\ref{ch:solo}章は資源に制約を課し、第\ref{part:unmanned}章はその極限をとった。
-いずれも第\ref{sec:info}章の情報構造 $\mathcal{G}$ を所与としている。
+いずれも第\ref{sec:verifiable}節の情報構造 $\mathcal{G}$ を所与としている。
 本章は $\mathcal{G}$ 自体を動かす。すなわち\textbf{誰が $\mathcal{G}$ を供給するかを差し替えたとき、
 実現可能な $\Phi$ の集合がどう変わるか}を問う。
 
@@ -19,7 +19,7 @@
 本章の目的は、第\ref{part:theory}部で構成した理論が
 具体的な条件の下でどう機能するかを示すことにある。
 
-本章が差し替えるのは第\ref{sec:info}章の $\mathcal{G}$ であり、
+本章が差し替えるのは第\ref{sec:verifiable}節の $\mathcal{G}$ であり、
 命題\ref{prop:implementable}の可測性条件を誰が担保するかを問う。
 
 \begin{definition}[手続き]
@@ -43,7 +43,7 @@ $\mathcal{P}$ と書く。$\mathcal{P}$ が保持する変数の組を $\mathcal
 検証者が限定される場合、および状態を特定の事業者が保持する場合は(2)を満たさず、
 本章の演繹は適用できない。
 
-(1)と(2)は緩和である。第\ref{sec:info}章の $\mathcal{G}=\bigcap_i\mathcal{G}_i$ を供給するのは
+(1)と(2)は緩和である。第\ref{sec:verifiable}節の $\mathcal{G}=\bigcap_i\mathcal{G}_i$ を供給するのは
 通常は当事者の外にある第三者であり、$\pi$ の検証と執行はそこに依存していた。
 前提(1)(2)はこれを不要にする。
 
@@ -54,7 +54,7 @@ $\mathcal{P}$ と書く。$\mathcal{P}$ が保持する変数の組を $\mathcal
 \toprule
 \multicolumn{3}{@{}l}{\textbf{本章で扱う理論量}}\\
 \midrule
-$\mathcal{G}$ & 第\ref{sec:info}章 & 供給者を差し替える対象 \\
+$\mathcal{G}$ & 第\ref{sec:verifiable}節 & 供給者を差し替える対象 \\
 $\kappa_i$ の添字 $i$ & 式\eqref{eq:kappa} & 手続き上では識別子になる。\textbf{加法性が失われる} \\
 $\dbar-\delta$ & 定義\ref{def:breakage-def} & 区分「内」では手続き上の状態として観測できる \\
 $E$ & 式\eqref{eq:cash} & 担保として現れる \\
@@ -111,14 +111,15 @@ $\mathcal{G}$ の供給者が契約において果たしている役割を三つ
 
 \begin{proposition}[同時性]
 \label{prop:simultaneity}
-区分「内」では、任意の $\Phi$ に対し $\kappa_i=0$ となる実装が存在する。
-区分「外」では、$\delta$ を伴う $\Phi$ について $\kappa_i=0$ を実現できない。
+区分「内」では、手続き上の任意の履行 $\delta$ に対し $\kappa_i\equiv 0$ となる決済写像 $\Phi$（即時同時交換）の実装が存在する。
+区分「外」では、$\delta$ を伴う $\Phi$ について手続きのみによって $\kappa_i\equiv 0$ を実現できない。
 \end{proposition}
 
 \begin{proof}
 区分「内」では $\delta$ と $\pi$ がともに $\mathcal{P}$ の状態遷移である。
-定義\ref{def:protocol}の不可分性より両者を単一の遷移として構成でき、
-このとき $D_i$ と $P_i$ が同時に動くから式\eqref{eq:kappa}の $\kappa_i$ は恒等的に $0$ となる。
+定義\ref{def:protocol}の不可分性より両者を単一の遷移として構成する $\Phi$ が存在し、
+このとき $D_i$ と $P_i$ が同時に動くから式\eqref{eq:kappa}の $\kappa_i$ は恒等的に $0$ となる
+（もちろん、意図的に時間差を置く別の $\Phi$ を選べば $\kappa_i\neq 0$ にもできる）。
 
 区分「外」では $\delta$ が $\mathcal{P}$ の状態でないため、
 $\mathcal{P}$ は $\delta$ の時刻を持たない。
@@ -205,22 +206,24 @@ $N$ を固定し添字を主体に固定した設定が、識別子が可変な�
 
 注\ref{rem:additivity}は族7に直接効く。
 
-\begin{proposition}[受益者の同定を要する $\Phi$ は実装できない]
+\begin{proposition}[受益者の本人同定を要する $\Phi$ は実装できない]
 \label{prop:beneficiary}
-$\iota$ が観測できないとき、受益者と支払者が異なることを条件とする $\pi$ は
-$\mathcal{G}$ 可測でない。
+$\iota$ が観測できないとき、受益者と支払者が異なる実主体であること
+（$\iota(j_1)\neq\iota(j_2)$）を支払条件に含める $\pi$ は $\mathcal{G}$ 可測でない。
 \end{proposition}
 
 \begin{proof}
-族7の定義的性質は、$\delta$ を受ける主体と $\pi$ を出す主体が異なることである。
 $\mathcal{P}$ が同定するのは識別子 $j$ であり $\iota(j)$ は観測できないから、
 $\iota(j_1)\neq\iota(j_2)$ は $\mathcal{G}$ 上で判定できない。
 命題\ref{prop:implementable}より、この条件に依存する $\pi$ は書けない。
 \end{proof}
 
 命題\ref{prop:beneficiary}は区分に依存しない。
-$\delta$ が $\mathcal{P}$ の状態にあっても、それを受ける\emph{主体}は同定できないためである。
-族7のうち 7-1 と 7-2 が両区分で脱落する理由はここにある。
+$\delta$ が $\mathcal{P}$ の状態にあっても、それを受ける\emph{実主体}は同定できないためである。
+族7のうち 7-1（広告・紹介報酬など、同一主体が複数識別子を作って自己取引する利得がある形式）が
+両区分で脱落する理由はここにある。
+一方、7-2（クロスサブシディ）は、実主体の相異ではなく手続き上の役割（呼び出す機能）のみで
+課金を分岐できる場合、あるいは対象者の選定を署名により手続きの外へ出す場合には実装しうる。
 7-4 が残るのは、対価関係を明示せず受益者の同定を要しないためである。
 
 識別子の生成が自由であるとき、主体の相異を前提とする仕組みが機能しないことは、
@@ -265,7 +268,7 @@ $\delta$ が $\mathcal{P}$ の状態にあっても、それを受ける\emph{�
 \multicolumn{5}{@{}l}{\textbf{族4：補完財による回収}}\\
 4-1 & ロックイン消耗品 & 条件付 & --- & 本体が手続きの外にあるという族の前提が内では崩れる \\
 4-2 & フリーミアム & ○ & ○ & $\kappa>0$ だが自ら発行した信用であり、執行を手続きに求めていない \\
-4-3 & 本体補填＋金融 & ○ & --- & 外では本体が手続きの外にある \\
+4-3 & 本体補填＋金融 & 条件付 & --- & 本体自体が手続き上の状態である場合に限る。外では本体が手続きの外にある \\
 }
 \newcommand{\protocolfilterrowsB}{%
 \multicolumn{5}{@{}l}{\textbf{族5：成果・状態連動}}\\
@@ -283,7 +286,7 @@ $\delta$ が $\mathcal{P}$ の状態にあっても、それを受ける\emph{�
 \midrule
 \multicolumn{5}{@{}l}{\textbf{族7：受益者と支払者の分離}}\\
 7-1 & 広告 & --- & --- & 受益者と支払者が異なることを検証できない（第\ref{sec:identifier}節） \\
-7-2 & クロスサブシディ & --- & --- & 同上 \\
+7-2 & クロスサブシディ & 条件付 & --- & 役割のみで分岐するか、対象選定を手続き外の署名に委ねる場合に限る（命題\ref{prop:beneficiary}） \\
 7-3 & 公的支払 & --- & --- & 支払者が価格を規定し、設計自由度が制度層にある \\
 7-4 & 寄付・支援 & ○ & ○ & 対価関係を明示しないため受益者の同定を要しない \\
 }
@@ -328,7 +331,7 @@ $\delta$ が $\mathcal{P}$ の状態にあっても、それを受ける\emph{�
 \end{center}
 \fi
 
-区分「内」で寄与を受けるのは20類型、区分「外」では5類型である。
+区分「内」で無条件に寄与を受けるのは19類型（条件付を含め24類型）、区分「外」では5類型である。
 第\ref{ch:solo}章の篩が28類型を10前後に減らしたのに対し、
 区分「内」の篩はほとんど減らさない。
 \textbf{本章の前提は制約ではなく緩和だからである。}
@@ -375,50 +378,58 @@ $\pi$ が不履行となったとき執行するには、執行の対象が $\ma
 \textbf{相手方の弁済能力も過去の履行実績も $\mathcal{G}$ に含まれない}。
 
 したがって与信は事前に拘束された状態、すなわち担保によってのみ手当てできる。
-自己が相手方 $i$ のために拘束した担保を $B_i$、
-相手方 $i$ が自己のために拘束した担保を $B_i'$ と書くと、
-式\eqref{eq:kappa}の $\kappa_i$ について
+ただし注\ref{rem:escrow-cash}の区別がここで決定的に効く。
+受け取った前受金や預り金そのものを手続き上に拘束し続ける場合（エスクロー6-2、
+拘束型プリペイド2-4、自動マーケットメイカーの流動性プールなど）は、
+拘束現金 $M_{\mathrm{locked}}$ 自体が履行の担保となるため自己資本を要しない。
+これに対し、\textbf{受け取った与信を自由現金として引き出し運転資金や成長に充てる場合}には、
+相手方を保護するために自己資本から別個の担保 $B_i$ を拘束する必要がある。
 
+自己資本から相手方 $i$ のために拘束した担保を $B_i$、
+相手方 $i$ が自己のために拘束した担保を $B_i'$ と書くと、
+拘束現金 $M_{\mathrm{locked}}$ を差し引いた自由利用分の与信について
 \begin{equation}
 \max\{\kappa_i,0\} \;\leq\; B_i',
 \qquad
-\max\{-\kappa_i,0\} \;\leq\; B_i
+\sum_{i\in N_{\mathrm{op}}}\max\{-\kappa_i,0\} - M_{\mathrm{locked}} \;\leq\; \sum_{i\in N_{\mathrm{op}}} B_i
 \label{eq:protocol-collateral}
 \end{equation}
-
-が成立する。担保は自己の資産から重複なく供されるから $\sum_i B_i\leq E$ であり、
-式\eqref{eq:protocol-collateral}を $i$ について足し合わせて次を得る。
+が成立する。自己資本からの担保は重複なく供されるから $\sum_i B_i\leq E$ であり、次を得る。
 
 \begin{proposition}[担保制約]
 \label{prop:collateral}
-区分「内」において、受けられる与信の総額は自己資本を超えない。
+区分「内」において、受けた与信のうち拘束現金 $M_{\mathrm{locked}}$ を超えて
+自由に利用できる総額（無担保の前受・借入相当分）は自己資本を超えない。
 \begin{equation}
-\sum_i \max\{-\kappa_i,0\} \;\leq\; E
+\sum_{i\in N_{\mathrm{op}}} \max\{-\kappa_i,0\} - M_{\mathrm{locked}} \;\leq\; E
 \label{eq:protocol-finance}
 \end{equation}
+特に、受け取った資金をすべて運転資金として自由に用いる場合（$M_{\mathrm{locked}}=0$）は
+$\sum_{i\in N_{\mathrm{op}}}\max\{-\kappa_i,0\}\leq E$ である。
 \end{proposition}
 
 \begin{proof}
-式\eqref{eq:protocol-collateral}の第二式について全ての $i$ の和をとると
-$\sum_i\max\{-\kappa_i,0\}\leq\sum_i B_i$ を得る。
-同一の資産を複数の相手方に対して同時に拘束することはできないから
-$\sum_i B_i\leq E$ であり、両者を合わせる。
+式\eqref{eq:protocol-collateral}の第二式において、同一の自己資本を複数の相手方に
+同時に拘束することはできないから $\sum_i B_i\leq E$ であり、両者を合わせる。
 \end{proof}
 
 式\eqref{eq:protocol-finance}を第\ref{ch:solo}章の式\eqref{eq:solo-finance}と比較する。
 そこでは $E\approx 0$ の下で $\sum\max\{-\kappa_i,0\}\geq\sum\max\{\kappa_i,0\}$、
-すなわち引き出した与信が与えた与信を上回ることが要求された。
-本章では引き出せる与信そのものが $E$ で抑えられる。
+すなわち引き出した与信を自由に運転資金として使うことが要求された。
+本章では、自由に使える与信そのものが $E$ で抑えられる。
+預り金を手続き上に残す限り（$M_{\mathrm{locked}}>0$）、自己資本ゼロの手続きでも
+巨額の預り残高（TVL）を保持できるが、それを運転資金として引き出すことはできない。
 
 \begin{corollary}[代替が片方向に退化する]
 \label{cor:one-way-substitution}
-区分「内」において、命題\ref{prop:substitution}の代替関係は片方向になる。
+区分「内」において、自由に使える運転資金（$M_{\mathrm{locked}}=0$）に関する限り、
+命題\ref{prop:substitution}の代替関係は片方向になる。
 資本は信用を代替するが、信用は資本を代替しない。
 \end{corollary}
 
 \begin{proof}
-命題\ref{prop:collateral}より $\kappa<0$ の項は $E$ を上限とする。
-式\eqref{eq:cash}において $\kappa<0$ の項が $E$ を超えて調達を増やすことはない。
+命題\ref{prop:collateral}（$M_{\mathrm{locked}}=0$）より、自由利用可能な $\kappa<0$ の項は $E$ を上限とする。
+式\eqref{eq:cash}において $\kappa<0$ の項が $E$ を超えて自由現金を増やすことはない。
 逆向きの代替、すなわち $E$ が $\kappa<0$ を代替することは
 命題\ref{prop:substitution}のとおり成立する。
 \end{proof}
@@ -433,7 +444,7 @@ $\sum_i B_i\leq E$ であり、両者を合わせる。
 \midrule
 第\ref{ch:solo}章 一人事業 & 0 & 唯一の調達手段 & 信用のブートストラップ問題 \\
 第\ref{sec:retiree}節 資産を持つ層 & 正 & ゼロから積む & 資本が信用を積む期間を買う \\
-本章 区分「内」 & 唯一の調達手段 & 0 & 積む期間が存在しない \\
+本章 区分「内」（自由資金） & 唯一の調達手段 & 0 & 積む期間が存在しない \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{命題\ref{prop:substitution}が現れる三つの箇所。両端が揃う。}
@@ -447,26 +458,30 @@ $\mathcal{P}$ が識別子しか同定できず（第\ref{sec:identifier}節）�
 
 \begin{corollary}[資産を持たない主体の排除]
 \label{cor:exclusion}
-$A=\mathrm{Inv}=0$ かつ $E=0$ のとき、実現可能なのは
-全ての $i$ について $\kappa_i=0$ である $\Phi$ に限られる。
+$A=\mathrm{Inv}=K_{\mathrm{debt}}=0$、$E=0$、かつ預り金を拘束せずに運用する（$M_{\mathrm{locked}}=0$）とき、
+実現可能なのは全ての $i\in N_{\mathrm{op}}$ について $\kappa_i=0$ である $\Phi$ に限られる。
+$M_{\mathrm{locked}}>0$ を許す場合でも、受け取った預り金は全額拘束され、
+運転資金として自由に使える正味与信は $0$ である。
 \end{corollary}
 
 \begin{proof}
 式\eqref{eq:protocol-finance}に $E=0$ を代入すると
-全ての $i$ について $\kappa_i\geq 0$ となる。
-一方、命題\ref{prop:substitution}より $A=\mathrm{Inv}=E=0$ のとき
+$\sum_i\max\{-\kappa_i,0\}\leq M_{\mathrm{locked}}$ を得る。
+$M_{\mathrm{locked}}=0$ ならば全ての $i$ について $\kappa_i\geq 0$ である。
+一方、命題\ref{prop:substitution}より $A=\mathrm{Inv}=K_{\mathrm{debt}}=E=0$ のとき
 $\sum_i\max\{-\kappa_i,0\}\geq\sum_i\max\{\kappa_i,0\}$ が要求され、
-左辺は $0$ であるから $\kappa_i\leq 0$ を得る。
+左辺は $0$ であるから $\kappa_i\leq 0$、すなわち全ての $i$ で $\kappa_i=0$ を得る。
 \end{proof}
 
-\begin{corollary}[前受による成長は資本を要する]
+\begin{corollary}[自由現金を生む前受成長は資本を要する]
 \label{cor:growth-needs-capital}
-区分「内」において $\CCC<0$ を実現するには $E>0$ を要する。
+区分「内」において、預り金を拘束せず（$M_{\mathrm{locked}}=0$）に $\CCC<0$ を実現するには
+$E>0$ を要する。
 \end{corollary}
 
 \begin{proof}
-式\eqref{eq:ccc}より $\CCC=W/r$、$W=\sum_i\kappa_i+\mathrm{Inv}$ である。
-命題\ref{prop:collateral}に $E=0$ を代入すると全ての $i$ について $\kappa_i\geq 0$ となり、
+式\eqref{eq:ccc}より $\CCC=W/r$、$W=\sum_{i\in N_{\mathrm{op}}}\kappa_i+\mathrm{Inv}$ である。
+命題\ref{prop:collateral}に $E=M_{\mathrm{locked}}=0$ を代入すると全ての $i$ について $\kappa_i\geq 0$ となり、
 $\mathrm{Inv}\geq 0$ と併せて $W\geq 0$、したがって $\CCC\geq 0$ を得る。
 \end{proof}
 

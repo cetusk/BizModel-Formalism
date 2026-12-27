@@ -4,7 +4,7 @@
 
 🌐 **English** ・ [日本語](README.md)
 
-> **v0.28.9** (7 September 2026) — **This text is under construction.**
+> **v0.29.1** (28 December 2026) — **This text is under construction.**
 > The structure of the theory, the propositions, and the empirical conclusions may all change.
 > Please cite the version.
 
@@ -13,23 +13,23 @@ settlements, from which the credit position κ, the self-financeable growth rate
 three-way decomposition of surplus are derived.
 
 📖 **[Read in HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (241 pages)
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (251 pages)
 
 > The English edition is a complete translation of the Japanese one and is kept in step with
 > it. The Japanese edition:
 > [HTML](https://cetusk.github.io/BizModel-Formalism/book/book.html) ・
-> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (205 pages).
+> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (211 pages).
 
 ## Structure
 
 | | |
 |---|---|
 | Part I | Theory — definitions, propositions, proofs |
-| Part II | The space of maps and its constraints — 28 types, subspaces under constraints, unmanned operation |
-| Part III | Method — a taxonomy of verification obstacles, selection bias, pre-registration |
-| Part IV | Empirics — measuring the theoretical quantities; families 2 and 5, corporate statistics, platform fees |
+| Part II | The space of maps — 28 types, subspaces under constraints, unmanned operation, protocol settlement |
+| Part III | Method — survey design, selection bias, taxonomy of verification obstacles |
+| Part IV | Empirics — measuring theoretical quantities; families 2 and 5, corporate statistics, platform fees, protocol records |
 | Part V | Conclusion — what was established and what remains open |
-| Appendices | Supplementary proofs, notation, correspondences with existing theory, data sources, revision history |
+| Appendices | Supplementary proofs, notation, correspondences with existing theory, pre-registered implications, revision history, data sources |
 
 ## What this text does not claim
 
@@ -52,15 +52,21 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex        # Japanese PD
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # English PDF
 ./build-figures.sh                                                 # figures to SVG
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.28.9 ja
+python3 inject-sidebar.py ../docs/book v0.29.1 ja
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.28.9 en
+python3 inject-sidebar.py ../docs/book-en v0.29.1 en
 ```
 
 Requirements: TeX Live (luatexja, unicode-math), Noto CJK, Latin Modern, make4ht, dvisvgm,
 mutool.
 
 A push to `main` triggers a GitHub Actions build that publishes to Pages.
+Locally, the same TeX Live + Noto CJK container can be built and run with Docker:
+
+```powershell
+.\scripts\build-docker.ps1              # build JP & EN PDFs + run full scripts/check.py
+.\scripts\build-docker.ps1 -Mode all-en # full build including figures and JP/EN HTML
+```
 
 Because tex4ht goes through a DVI route it cannot resolve CJK OpenType fonts, so Japanese
 inside TikZ is dropped. Figures are therefore kept in `src/figures/` (and `src/figures-en/`
@@ -107,7 +113,7 @@ Version numbers correspond to the stages in Appendix E.
 | Second digit | structural change, a proposition added or withdrawn, new empirical work |
 | Third digit | typographical corrections, formatting, consistency of references |
 
-Currently v0.28.9 (stage 28 of Appendix E).
+Currently v0.29.1 (stage 30 of Appendix E).
 
 ## Licence
 

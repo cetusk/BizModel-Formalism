@@ -6,8 +6,14 @@ def corr(x,y):
     return sum((a-mx)*(b-my) for a,b in zip(x,y))/(sx*sy) if sx*sy>0 else None
 def spearman(x,y):
     def rank(v):
-        s=sorted(range(len(v)), key=lambda i:v[i]); r=[0]*len(v)
-        for k,i in enumerate(s): r[i]=k+1
+        s=sorted(range(len(v)), key=lambda i:v[i]); r=[0.0]*len(v)
+        k=0
+        while k<len(s):
+            j=k
+            while j+1<len(s) and v[s[j+1]]==v[s[k]]: j+=1
+            avg=(k+j)/2.0+1.0
+            for t in range(k,j+1): r[s[t]]=avg
+            k=j+1
         return r
     return corr(rank(x),rank(y))
 def tstat(r,n): return r*math.sqrt((n-2)/(1-r*r)) if abs(r)<1 else float('inf')

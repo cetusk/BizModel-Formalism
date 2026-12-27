@@ -4,7 +4,7 @@
 
 🌐 **日本語** ・ [English](README.en.md)
 
-> **v0.28.9**（2026年9月7日）— **本稿は建設中です。**
+> **v0.29.1**（2026年12月28日）— **本稿は建設中です。**
 > 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 > 引用される場合は版を明記してください。
 
@@ -12,22 +12,22 @@
 信用ポジション κ、自己金融可能成長率 g*、余剰の三分解を導く。
 
 📖 **[HTML で読む](https://cetusk.github.io/BizModel-Formalism/book/book.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（205ページ）
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（211ページ）
 
 English edition（全訳）:
 [HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html) ・
-[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（241 pages）
+[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（251 pages）
 
 ## 構成
 
 | | |
 |---|---|
 | 第I部 | 理論 — 定義、命題、証明 |
-| 第II部 | 写像の空間と制約 — 28類型、制約下の部分空間、無人化 |
-| 第III部 | 方法論 — 検証障害の分類、選択バイアス、事前登録 |
-| 第IV部 | 実証 — 理論量の測定対応、族2・族5、法人企業統計、手数料 |
+| 第II部 | 写像の空間 — 28類型、制約下の部分空間、無人化、手続きによる決済 |
+| 第III部 | 方法論 — 調査設計、選択バイアス、検証障害の分類 |
+| 第IV部 | 実証 — 理論量の測定対応、族2・族5、法人企業統計、手数料、手続き記録 |
 | 第V部 | 総括 — 到達点と未解決問題 |
-| 付録 | 証明の補遺、記号一覧、既存理論との対応、データ源、改訂履歴 |
+| 付録 | 証明の補遺、記号一覧、既存理論との対応、事前登録一覧、改訂履歴、データ源 |
 
 ## この文書が主張しないこと
 
@@ -53,9 +53,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex   # 日本語 PDF
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # 英語 PDF
 ./build-figures.sh                                            # 図を SVG 化
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.28.9 ja              # 目次サイドバー
+python3 inject-sidebar.py ../docs/book v0.29.1 ja              # 目次サイドバー
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.28.9 en
+python3 inject-sidebar.py ../docs/book-en v0.29.1 en
 ```
 
 必要なもの: TeX Live（luatexja, unicode-math）、Noto CJK、Latin Modern、
@@ -63,6 +63,12 @@ make4ht、dvisvgm、mutool。
 
 `main` への push で GitHub Actions がビルドし Pages に反映する。
 ワークフローは `texlive/texlive` コンテナ上で走るため、TeX Live の導入時間がかからない。
+ローカルでも Docker Desktop があれば `Dockerfile` を使って同一環境でビルドできる：
+
+```powershell
+.\scripts\build-docker.ps1              # 日英 PDF 組版 + scripts/check.py 完全検査
+.\scripts\build-docker.ps1 -Mode all-en # 図・HTML（日英）を含むフルビルド
+```
 
 tex4ht は DVI 経路を通るため和文 OpenType フォントを解決できず、
 TikZ 内の日本語が脱落する。そのため図は `src/figures/` に切り出し、
@@ -108,7 +114,7 @@ python3 gstar4.py     # g* の算出
 | 第二桁 | 構成の変更、命題の追加・撤回、新たな実証 |
 | 第三桁 | 誤記の修正、体裁の調整、参照の整合 |
 
-現在は v0.28.9（付録Eの第28段階）。
+現在は v0.29.1（付録Eの第30段階）。
 
 ## ライセンス
 

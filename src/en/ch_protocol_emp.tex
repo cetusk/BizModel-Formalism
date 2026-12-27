@@ -14,7 +14,7 @@ after the fact.
 \section{The implications tested}
 \label{sec:protocol-predictions}
 
-Following the procedure of Chapter~\ref{ch:next}, four implications were fixed before
+Following the procedure of Section~\ref{sec:prereg-procedure}, four implications were fixed before
 acquisition. They are numbered with $\Phi$ to distinguish them.
 
 \begin{quote}
@@ -28,7 +28,7 @@ dependencies. Few dependencies but heavy use still leads to modification.
 
 \begin{quote}
 \textbf{Implication $\Phi$2}: for a $\Phi$ whose transactions cease, $M(t)$ declines
-monotonically before the cessation. This follows from $\tau=\inf\{t:M(t)<0\}$ of
+monotonically before the cessation. This follows from $\Tins=\inf\{t:M(t)<0\}$ of
 Section~\ref{sec:objective} being absorbing.
 
 \textbf{Alternative}: cessation occurs independently of $M(t)$, which does not change until
@@ -150,9 +150,10 @@ missed, it is not treated as supporting evidence.
 \begin{remark}[A step is needed before the assignment order]
 \label{rem:is-it-phi}
 Table~\ref{tab:family-assignment-order} takes $\Phi$ as given. Applied to ledger identifiers,
-131 of a sample of 200 were not $\Phi$ at all: 74 were token ledgers (a medium of settlement
-with no pair of $\delta$ and $\pi$), 27 were infrastructure with no consideration, and
-\textbf{30 were identifiers imitating the name of a settlement medium}.
+141 of a sample of 200 were not $\Phi$ at all (the remaining 7 could not be classified because
+they were unverified, leaving 52 classified as $\Phi$): 84 were token and receipt ledgers (a
+medium of settlement with no pair of $\delta$ and $\pi$), 27 were infrastructure with no
+consideration, and \textbf{30 were identifiers imitating the name of a settlement medium}.
 
 The last satisfy Definition~\ref{def:protocol} but have no delivery. The unobservability of
 $\iota$ in Section~\ref{sec:identifier} appears here as misrepresentation of a name.
@@ -192,9 +193,9 @@ Arrivals that required no response appear in neither. Hence
 \lambda_{\rm novel}\ \geq\ \lambda_{\rm fix}+\lambda_{\rm stop}
 \]
 and what was measured is a lower bound. The two are not additive because their populations
-differ, but an upper bound follows:
-\textbf{the $1/\lambda_{\rm novel}$ of Proposition~\ref{prop:unmanned-period} is shorter than
-20 years}.
+differ, yet the modification rate alone gives an upper bound:
+\textbf{the $1/\lambda_{\rm novel}$ of Proposition~\ref{prop:unmanned-period} is at most
+20.6 years} (and shorter still on a common population where the cessation rate can be added).
 
 The distribution of time to modification is extremely skewed. The median of the 20{,}732 that
 were modified is 42 days; the median of the 1.9 million that ended the observation without
@@ -211,8 +212,10 @@ disappears in the ``inside'' partition.
 Of all 1{,}718 that operated, 143 (8.3\%) ceased and 1{,}575 continue. Among those that
 ceased, the median duration was 1.62 years, the quartiles 0.64--2.82 years, and the maximum
 6.0 years. Those continuing have a median of 2.75 years. Because the ceased were counted from
-the full population rather than collected after the fact, no conditioning on survival
-(Section~\ref{sec:survivorship}) arises.
+the full registered population rather than collected after the fact, conditioning on survival
+through ex-post sampling is contained (however, the earliest registration date in DefiLlama is
+October 2021, so procedures that ceased before registration do not appear and conditioning on
+survival prior to registration is not eliminated altogether).
 
 Cessation rates are ordered by kind: services $1/\lambda=11.1$ years, high-leverage operation
 11.5, issuance support 15.3, indices 18.1, bridging 20.1, insurance 22.3, lending 22.6, and
@@ -220,20 +223,22 @@ yield 22.7. \textbf{The direction --- kinds with lighter dependence on other pro
 longer} --- can be read off, but since implication $\Phi$1 was rejected, this ordering is not
 explained by the number of dependencies.
 
-\subsection{Locked state $B$}
-Table~\ref{tab:protocol-quantities} recorded that this text has no quantity corresponding to
-$B$. In the ``inside'' partition it is directly observable as assets placed on the protocol,
-and daily series for 1{,}718 records are available. This is what served as the proxy for
-$M(t)$ in implication $\Phi$2.
+\subsection{Assets locked on the protocol (TVL)}
+Table~\ref{tab:protocol-observability} recorded that this text has no quantity corresponding to
+the locked state $B$. In the ``inside'' partition, total assets deposited and locked on the
+protocol (TVL) are directly observable as daily series for 1{,}718 records. Whereas $B_i$ of
+Section~\ref{sec:collateral} is collateral posted from the operator's own capital, the observed
+TVL is total locked assets including user deposits (a quantity close to $E+M_{\mathrm{locked}}$
+of Remark~\ref{rem:escrow-cash}), and implication $\Phi$2 uses it as a proxy for $M(t)$.
 
 \subsection{Rates}
-Once $B$ is measurable, a rate can be defined as annual fees divided by $B$. But
-\textbf{the denominator differs by family}. For family 3 (renting assets) $B$ is the right
-denominator, whereas for family 6 (intermediation) the denominator is transaction value and
-$B$ is merely inventory. Mixing them makes the ratio diverge.
+Once total locked assets are measurable, a rate can be defined as annual fees divided by the
+balance. But \textbf{the denominator differs by family}. For family 3 (renting assets) the
+balance is the right denominator, whereas for family 6 (intermediation) the denominator is
+transaction value and the balance is merely inventory. Mixing them makes the ratio diverge.
 
-Restricting to family 3 types with $B$ of at least one million dollars, 144 records give the
-following.
+Restricting to family 3 types with balances of at least one million dollars, the eight main
+kinds (141 of 144 records) give the following.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}

@@ -13,11 +13,11 @@
 \label{sec:survivorship}
 
 観測可能な企業とは、制約\eqref{eq:constraint}を破らなかった経路の実現値である。
-倒産時刻を $\tau=\inf\{t:M(t)<0\}$ とすると、我々が観測するのは
+倒産時刻を $\Tins=\inf\{t:M(t)<0\}$ とすると、我々が観測するのは
 \begin{equation}
-\Prob(X \mid \tau > t)
+\Prob(X \mid \Tins > t)
 \end{equation}
-であって $\Prob(X)$ ではない。そして $\tau$ を決めているのは、まさに推定対象である $\Phi$ である。
+であって $\Prob(X)$ ではない。そして $\Tins$ を決めているのは、まさに推定対象である $\Phi$ である。
 構造は図\ref{fig:dag}のとおりである。
 
 \begin{figure}[htbp]
@@ -222,7 +222,7 @@ $\Phi$ という説明変数の\emph{測定}にバイアスが入る。
 \begin{itemize}
 \item 容量制約の有無（第\ref{sec:breakage}節）
 \item 取引頻度 $\nu$（式\eqref{eq:decay}）
-\item 努力の観測可能性（第\ref{sec:info}章）
+\item 努力の観測可能性（第\ref{sec:verifiable}節）
 \item 資本集約度（式\eqref{eq:cash}の $A$ の比重）
 \end{itemize}
 でグルーピングすれば、業種と時代をまたいだ比較が意味を持つ。

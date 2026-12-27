@@ -23,12 +23,12 @@
 $\Phi$ による記述 & 履行と決済の写像として書ける & 有効に機能した \\
 $\kappa$ の統合性 & 売掛金・前受金・買掛金が単一の量になる & 有効 \\
 $\kappa_i$ による統合 & 四分野の理論が同一の和に入る & 本稿の中心的な寄与（注\ref{rem:disjoint-literatures}） \\
-$\CCC\cdot r\leq E-A$ & 現金制約は運転資本の制約である & 基本不等式（命題\ref{prop:fundamental}） \\
-$r^{\max}=(E-A)/\CCC$ & 規模の上限。$g^\star$ とは別の制約 & 導出済（系\ref{cor:rmax}） \\
+$\CCC\cdot r\leq E+K_{\mathrm{debt}}-A$ & 現金制約は運転資本の制約である & 基本不等式（命題\ref{prop:fundamental}） \\
+$r^{\max}=(E+K_{\mathrm{debt}}-A)/\CCC$ & 規模の上限。$g^\star$ とは別の制約 & 導出済（系\ref{cor:rmax}） \\
 $g^\star = (m+d-I/r)/\CCC$ & 自己金融可能成長率。$\dot M\geq 0$ の境界 & 導出済（系\ref{cor:gstar}） \\
 現金の枯渇時刻 & $g>g^\star$ が効くまでの時間 & 閉形式（命題\ref{prop:depletion}、例\ref{ex:depletion}） \\
-$\CCC=\sum\tau_i+\tau_{\mathrm{inv}}$ & $\CCC$ は遅れ時間の和 & 導出済（命題\ref{prop:ccc-structure}） \\
-$\tau_i$ の完全代替 & 回収の短縮と支払の延長は等価 & 導出済（命題\ref{prop:tau-substitution}） \\
+$\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$ & $\CCC$ は流量加重の遅れ時間の和 & 導出済（命題\ref{prop:ccc-structure}） \\
+$\tau_i$ の限界代替率 & 回収短縮と支払延長の比は流量比 $r_i/r$ で決まる & 導出済（命題\ref{prop:tau-substitution}） \\
 $\kappa$ の反対称性 & 企業間信用は集計で消える & 導出済（命題\ref{prop:kappa-antisym}） \\
 尖頭と平均の差 & 必要資本は $\CCC+T_b/2$ で決まる & 導出済（命題\ref{prop:peak}） \\
 認知余剰の現金中立性 & 認識時点では現金が動かない & 導出済（命題\ref{prop:cog-cash-neutral}） \\
@@ -64,7 +64,7 @@ $g^\star$ の分子 & $m$ のみか投資も要るか & $I$ を含めると水�
 小規模層の $m$ & 規模別の利益率格差 & 役員報酬で説明される（命題\ref{prop:officer}） \\
 個人企業との比較 & 会計区分か経済実態か & 別統計で命題\ref{prop:officer}を支持（第\ref{sec:individual-firms}節） \\
 $\CCC$ 上昇の要因 & 構成変化か業種内変化か & 業種内が83\%。手形の消滅が主因 \\
-分母効果の寄与 & $\CCC=W/r$ の機械的変動 & 17\%程度。$\CCC$ の売上弾力性は $-0.17$ \\
+運転資本の売上弾力性 & $\Delta\ln W/\Delta\ln r$ と未調整率 $1-\beta$ & $\hat\beta=0.830$（$\mathrm{SE}_{\rm CL}=0.125$）。$\beta>0$ は支持、$\beta=1$ は未棄却 \\
 外部化の対価 & 手数料は吸収した機能に対応 & 部分的に支持（第\ref{sec:platform-fee}章） \\
 制度層の作用形態 & 上限賦課か競争条件の操作か & 後者が近年の主流（注\ref{rem:institution-shift}） \\
 \midrule
@@ -77,7 +77,7 @@ $\phi_{\rm cog}$ の測定 & 認知余剰の実測 & 本稿では\textbf{未達}
 依存と無人継続期間 & 依存が少ないほど改修が遅いか & \textbf{棄却}。複製の集中が結果を作る \\
 族7の実装可能性 & 残るのは 7-4 か & \textbf{棄却}。稀である点のみ当たる \\
 \midrule
-無人継続期間 & $1/\lambda_{\rm novel}$ の水準 & 20 年より短い（注\ref{rem:lambda-upper}） \\
+無人継続期間 & $1/\lambda_{\rm novel}$ の水準 & 20.6 年以下（注\ref{rem:lambda-upper}） \\
 手続きの継続期間 & 全数での測定 & 停止 8.3\%、中央値 1.62 年（第\ref{sec:protocol-byproducts}節） \\
 \end{longtable}
 
@@ -89,7 +89,9 @@ $\phi_{\rm cog}$ の測定 & 認知余剰の実測 & 本稿では\textbf{未達}
 
 本稿は理論から導いた含意を、観測にあたる前に文章として固定した。
 支持・棄却の別を後から選べないようにするためである。
-登録は22件で、支持6件、棄却11件、検証不能5件であった。
+登録は22件で、支持6件、棄却11件、検証不能5件であった
+（うち D と $\Phi$1 は同一含意の重複登録であり、相異なる含意は21件・棄却10件。
+また未着手の3件 Q・R・S は別枠で付録\ref{app:prereg}に記した）。
 登録の文言と判定の一覧は付録\ref{app:prereg}にある。
 
 \textbf{棄却の多さは方法の失敗ではない。}
@@ -169,7 +171,7 @@ $\CCC$ の長期上昇について、第\ref{sec:ccc-decomposition}節で要因�
 分母効果の寄与は17\%程度と得た。分母効果が支配的でないことは示せた。
 
 遅れ構造を考慮した推定も試みたが、年次データでは検出できなかった（注\ref{rem:lag-undetectable}）。
-弾力性推定の $R^2$ は 0.081 にとどまり、
+弾力性推定の $R^2$ は 0.076（ラグ模型でも 0.081）にとどまり、
 運転資本の年次変動の大半が売上以外の要因で駆動されている。
 決算期の在庫調整、大口取引の期ずれ、会計方針の変更が混入すると考えられるが、分離していない。
 \end{enumerate}
@@ -291,34 +293,32 @@ $\tau$ の上限を規定したことの効果を検証できない。
 実在する仕組みの多くは中間にある。
 \end{enumerate}
 
-\subsection{障害を持たないもの}
+\subsection{部分実施済み・残余課題が特定されているもの}
 
-以下は第\ref{sec:obstacle-taxonomy}節のいずれの障害にも該当しない。
-取得経路が確立しているか、既に取得したデータで実施できる。
-着手していないだけである。
+以下は主要部分の測定を終えており、残る課題（内訳分解や規模交差）の障害と作業量が特定されている。
 
 \begin{enumerate}[label=(\arabic*),start=17]
 \item \textbf{$\lambda_{\rm novel}$ の成分分解。}
 第\ref{sec:protocol-byproducts}節で応答の率を測った。
 改修が毎年 0.048、停止が 0.030 であり、
-命題\ref{prop:unmanned-period}の $1/\lambda_{\rm novel}$ は 20 年より短い。
+命題\ref{prop:unmanned-period}の $1/\lambda_{\rm novel}$ は 20.6 年以下である。
 
 \textbf{残るのは成分への分解である。}
 測れたのは応答の合計であって、脆弱性・依存・制度・需要のいずれに由来するかを分けていない。
 分けるには改修の内容を読む必要があり、
-検証済みソースを持つものに限られるため標本が偏る。
+検証済みソースを持つものに限られるため標本が偏る（開示選択）。
 
 \item \textbf{棚卸資産の範囲の是正。}
 第\ref{part:industry}章は「製品又は商品」のみを用いており、
 仕掛品と原材料を含めていないため $\mathrm{DIO}$ が過小である。
 
-\textbf{これは62業種について実施した}（第\ref{sec:inventory-scope}節）。
+\textbf{これは62業種（全規模）および10業種（規模別）について実施した}（第\ref{sec:inventory-scope}節）。
 $\CCC$ の中央値は 28.0 日から 43.9 日に動くが、
-$\Delta\CCC$ の相関は 0.882、分母効果は 0.160 から 0.172 に留まる。
+$\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 に留まる。
 本章の結論は維持される。
 
-残るのは規模階層との交差である。
-「棚卸資産（当期末）」は62業種では全規模でしか取得できず、
+残るのは62業種と規模階層の全面交差である。
+「棚卸資産（当期末）」は62業種では全規模でしか一括取得できず、
 10業種でしか規模階層別に取得できない。
 \textbf{業種と規模の両方で分けた断面は、e-Stat の10万セル制限を超える。}
 分割して取得すれば可能だが、得られるのは注\ref{rem:inventory-cut}の
@@ -337,11 +337,11 @@ $\Delta\CCC$ の相関は 0.882、分母効果は 0.160 から 0.172 に留ま�
  & 項目 & 分類 & 実行可能性 & 波及 \\
 \midrule
 1 & (17) $\lambda_{\rm novel}$ の成分分解（残りは内訳のみ） & 開示選択 & 低 & 中 \\
-2 & (3) R2 の $H$ と $\beta$ & (ii) & 中 & 中 \\
+2 & (3) R2 の $H$ と $\beta$ & (ii)+(iv) & 中 & 中 \\
 3 & (5) $\Delta\ln W$ の変動要因 & (iii) & 中 & 中 \\
 4 & (11) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
 5 & (13) 主体単位の $\kappa_i$ & 集計の不能 & 低 & 大 \\
-6 & (18) 棚卸資産の範囲（規模との交差） & 集計の選択 & 低 & 小 \\
+6 & (18) 棚卸資産の範囲（規模との全面交差） & 集計の選択 & 低 & 小 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{着手できる項目の優先順位。}
@@ -371,7 +371,9 @@ $\Delta\CCC$ の相関は 0.882、分母効果は 0.160 から 0.172 に留ま�
 \label{tab:unresolved-blocked}
 \end{center}
 
-（i）と（ii）に属する項目は労力の投入では前進しない。
+（i）と純粋な（ii）に属する項目は労力の投入だけでは前進しない
+（ただし(3)は仮説の精密化に加え消費者側の契約選択データの取得を伴うため、
+調査設計次第で着手可能として表\ref{tab:unresolved-priority}に含めている）。
 
 このうち(11)個人事業主の $\kappa$ は性質が異なる。
 障害は測定の不在でも識別不能でもなく\textbf{集計の選択}であり、
@@ -385,11 +387,9 @@ $\Delta\CCC$ の相関は 0.882、分母効果は 0.160 から 0.172 に留ま�
 ただし注\ref{rem:additivity}により主体単位への集計ができないため、
 測れるのは識別子単位の分布にとどまる。
 
-\textbf{障害を持たない項目は二件あり、いずれも公表データまたは
-既に確立した取得手続きで着手できる。}
-(18)は62業種について実施済みで、残るのは規模階層との交差である
-（第\ref{sec:inventory-scope}節）。
-表\ref{tab:unresolved-blocked}の項目とは、要する作業の種類が異なる。
+(17)と(18)はいずれも主要部分を公表データで既に実施しており、
+残余の内訳分解（開示選択）や規模交差（分割取得による集計の選択）のみが残る点で、
+表\ref{tab:unresolved-blocked}の項目とは要する作業の種類が異なる。
 
 \section{枠組みの既知の弱点}
 
@@ -404,17 +404,17 @@ $\Delta\CCC$ の相関は 0.882、分母効果は 0.160 から 0.172 に留ま�
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
 \toprule
-命題 & 独立と扱った組 & 実際の関係 \\
+命題・注 & 独立と扱った組 & 実際の関係 \\
 \midrule
-\ref{prop:pooling} 集約 & $n$ と $\rho$ & 規模拡大は相関の低い対象を枯渇させる（注\ref{rem:rho-endogenous}） \\
-\ref{prop:breakage} 乖離 & $\bar\delta$ と $\delta$ & メニュー選択を通じた同時決定 \\
-\ref{prop:capacity} 会員制 & $m$ と $\E[\delta]$ & 会費が両方を動かす \\
-\ref{prop:implementable} 実装可能性 & $\mathcal{G}$ と $\pi$ & $\mathcal{G}$ は投資対象（注\ref{rem:G-endogenous}） \\
-\ref{prop:fcf} FCF & $m$ と $\CCC$ & 実測で同方向に上昇（注\ref{rem:m-ccc-independence}） \\
-\ref{prop:substitution} 代替性 & $E$ と $\kappa$ & 資本があれば与信を出せる（命題\ref{prop:officer}の系） \\
+命題\ref{prop:pooling} 集約 & $n$ と $\rho$ & 集約行為そのものが集約者間の相関を生む（注\ref{rem:rho-endogenous}） \\
+注\ref{prop:breakage} 乖離 & $\bar\delta$ と $\delta$ & メニュー選択を通じた同時決定 \\
+命題\ref{prop:capacity} 会員制 & $n$ と $\E[\delta]$ & 会費が両方を動かす \\
+命題\ref{prop:implementable} 実装可能性 & $\mathcal{G}$ と $\pi$ & $\mathcal{G}$ は投資対象（注\ref{rem:G-endogenous}） \\
+命題\ref{prop:fcf} FCF & $m$ と $\CCC$ & 実測で同方向に上昇（注\ref{rem:m-ccc-independence}） \\
+命題\ref{prop:substitution} 代替性 & $E$ と $\kappa$ & 資本があれば与信を出せる（命題\ref{prop:credit-needs-equity}） \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{独立性を仮定した命題と、実際には同時に決まる量との対応。}
+\captionof{table}{独立性を仮定した命題・注と、実際には同時に決まる量との対応。}
 \label{tab:independence-assumptions}
 \end{center}
 
@@ -498,14 +498,14 @@ $\Phi$ をいつ確定させるかというタイミングの問題が現れる�
 \textbf{理論部が水準しか持たないのに、実証は変化でしか語れない。}
 
 この不整合の一部は、第\ref{sec:tau}節で遅れ時間 $\tau_i$ を導入することで解消した。
-命題\ref{prop:ccc-structure}により $\CCC=\sum_i\tau_i+\tau_{\mathrm{inv}}$ となり、
-$\CCC$ の水準が $\Phi$ に決まること（系\ref{cor:ccc-level}）と、
+命題\ref{prop:ccc-structure}により $\CCC=\sum(r_i/r)\tau_i+\tau_{\mathrm{inv}}$ となり、
+原価構造を所与として $\CCC$ の水準が $\Phi$ に決まること（系\ref{cor:ccc-level}）と、
 横断比較が無意味であること（系\ref{cor:no-cross-comparison}）が演繹される。
-$\Delta\CCC$ を契約の変化と運用の変化に分ける道具も得られた（系\ref{cor:ccc-change}）。
+$\Delta\CCC$ を契約・原価構造の変化と運用の変化に分ける道具も得られた（系\ref{cor:ccc-change}）。
 
 水準と変化が別の制約であることも、命題\ref{prop:fundamental}の基本不等式を境に整理された。
 $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:level-and-change}）。
-両者は独立だが、$\tau_i$ に対する感度は同一の係数 $-1/\CCC$ を持つ
+両者は独立だが、$\tau_i$ に対する感度は同一の係数 $-(r_i/r)/\CCC$ を持つ
 （命題\ref{prop:tau-substitution}、表\ref{tab:comparative-statics}）。
 
 \textbf{残るのは比較可能な量の構成である。}
@@ -533,7 +533,7 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 \end{center}
 
 \textbf{本稿はこれらを参照したが、体系的に接続していない。}
-第\ref{sec:info}章で情報性原理を借りながら、
+第\ref{sec:verifiable}節で情報性原理を借りながら、
 第\ref{sec:predB-illposed}節で含意を立てる際にその論争状況を確認しなかったのは、
 同じ理論を参照するときと含意を立てるときで異なる深さで扱っていたためである。
 

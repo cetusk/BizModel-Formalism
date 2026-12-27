@@ -24,11 +24,13 @@ Symbol & Domain & The set realized, and its cardinality \\
 $N$ & family 2 & $\{$issuers, purchasers, merchants$\}$. 2{,}034 issuers (829 third-party, 1{,}205 own-use) \\
 $N$ & family 5 & $\{$agencies, job seekers, employers$\}$. 30{,}561 establishments, 13{,}946 with placements \\
 $N$ & industry & the population of the corporate statistics: 62 industries $\times$ 16 capital classes \\
+$N$ & protocol records & public ledger identifiers (1.93m modifiable, 1{,}718 protocols; cannot be aggregated to parties) \\
 $T$ & family 2 & $\{$FY2020--FY2024$\}$, $|T|=5$ \\
 $T$ & family 5 & FY2024 alone; the panel covers FY2020--FY2025, $|T|=6$ \\
 $T$ & industry & FY2000--FY2024, $|T|=25$ \\
+$T$ & protocol records & 2018--2026 (blocks 4m--25.9m; daily series 2021--2026) \\
 $\mathcal{D}$ & family 2 & four media of prepaid instruments (paper, magnetic, IC, server) \\
-$\Omega$ & all domains & \textbf{not observed}. Only the arrival rate is proxied in Chapter~\ref{part:unmanned} \\
+$\Omega$ & all domains & \textbf{not observed}. Only a lower bound on the response rate to unforeseen states is measured in Chapter~\ref{ch:protocol-emp} \\
 $\mathcal{F}_t$ & all domains & \textbf{not observed} \\
 \bottomrule
 \end{tabularx}
@@ -39,9 +41,9 @@ $\mathcal{F}_t$ & all domains & \textbf{not observed} \\
 \begin{remark}[Consequence of $\Omega$ being unmeasurable]
 The state space itself cannot be observed. The dependence of $\pi$ or $\delta$ on $\omega$
 therefore cannot be verified directly, and every empirical result here concerns quantities
-marginalized over $\omega$. The one exception is Chapter~\ref{part:unmanned}, where the
-arrival rate $\lambda_{\rm novel}$ of unforeseen states is proxied by counts of
-vulnerabilities.
+marginalized over $\omega$. The arrival rate $\lambda_{\rm novel}$ of unforeseen states cannot be
+observed directly either; Chapter~\ref{ch:protocol-emp} only measures response rates
+(modification and cessation) as a lower bound.
 \end{remark}
 
 \section{The observed range of the map \texorpdfstring{$\Phi$}{Phi}}
@@ -54,19 +56,23 @@ limited to the following (Table~\ref{tab:phi-observed-types}).
 \toprule
 Type & Instance & Quantities observed \\
 \midrule
+1-3 one-off arrears & trade credit in the corporate statistics & $\kappa_C>0$, $\CCC$ \\
+2-1 flat-rate access & fitness club price schedules & $\delta^\ast=F/p$, time-of-day discount structure \\
 2-4 prepaid & prepaid payment instruments & $D$, $P$, $\kappa$, an upper bound on $\dbar-\delta$ \\
-5-1 success fee & fee-charging employment placement & $\pi$ per placement, $y$, the extent of $\mathcal{G}$ \\
-6-1 transaction fee & payment and distribution platforms & the price of $\phi_{\rm barg}$ \\
+3-2 shared assets & lending and yield protocols on public ledgers & annual fee rates against locked assets $B$ (Chapter~\ref{ch:protocol-emp}) \\
+5-1 success fee & fee-charging employment placement & $\pi$ per placement, $y$, the extent of $\mathcal{G}$, fee rates, refund strength \\
+6-1 transaction fee & payment and distribution platforms, decentralized exchanges & rate differentials, active counts and durations \\
 6-4 charging for opportunity & marketplace customer acquisition & the price of $T_{\rm acq}$ \\
-1-3 one-off arrears & trade credit in the corporate statistics & $\kappa_C>0$ \\
+7-2 cross-subsidy & gas-sponsorship procedures on public ledgers & occurrence count (1 of 52, Chapter~\ref{ch:protocol-emp}) \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{The five of the 28 types that could be connected to real data, and the quantities observed.}
+\captionof{table}{The eight of the 28 types that could be connected to real data, and the quantities observed.}
 \label{tab:phi-observed-types}
 \end{center}
 
-That is \textbf{five of the 28 types}. Family 3 (renting assets), family 4 (complement
-recovery) and family 7 (payer separation) were not measured at all.
+That is \textbf{eight of the 28 types} (six from corporate and official statistics, plus family 3
+and family 7 observed in public-ledger records). Family 4 (complement recovery) was not measured
+at all.
 
 \section{Cumulants and the credit position}
 
@@ -81,11 +87,14 @@ D(\text{FY2024}) &= 28{,}241{,}983 \qquad \text{(redeemed: delivery by the firm)
 \end{align}
 
 Against~\eqref{eq:kappa}, $\kappa_C = -2.90$ trillion yen. Being negative, customers extend
-credit to the issuer. Applying~\eqref{eq:ccc},
+credit to the issuer. By Definition~\ref{def:wc}, working capital is
+$W=\kappa_C=-2{,}895{,}327$ million yen, and applying~\eqref{eq:ccc} gives
 
 \[
-\CCC = \frac{W}{r} = \frac{2{,}895{,}327}{28{,}150{,}350}\times 365 = 37.5\ \text{days}.
+\CCC = \frac{W}{r} = \frac{-2{,}895{,}327}{28{,}150{,}350}\times 365 = -37.5\ \text{days}
 \]
+
+(its absolute value $|\CCC|=37.5$ days is called the residence period).
 
 \subsection{\texorpdfstring{$\CCC$}{CCC} by medium}
 
@@ -96,13 +105,13 @@ The same calculation by medium shows a difference of two orders of magnitude.
 \toprule
 Medium & $-\kappa_C$ (million yen) & $r$ (million yen) & $\CCC$ (days) \\
 \midrule
-Magnetic & 562{,}980 & 107{,}925 & 1{,}904 \\
-Paper & 1{,}127{,}149 & 486{,}732 & 845 \\
-Server & 670{,}552 & 14{,}331{,}607 & 17 \\
-IC card & 534{,}645 & 13{,}224{,}087 & 15 \\
+Magnetic & 562{,}980 & 107{,}925 & \textminus 1{,}904 \\
+Paper & 1{,}127{,}149 & 486{,}732 & \textminus 845 \\
+Server & 670{,}552 & 14{,}331{,}607 & \textminus 17 \\
+IC card & 534{,}645 & 13{,}224{,}087 & \textminus 15 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{$-\kappa_C$, $r$ and $\CCC$ by medium.}
+\captionof{table}{$-\kappa_C$, $r$ and $\CCC$ by medium (negative signs denote credit extended by customers to issuers).}
 \label{tab:media-ccc}
 \end{center}
 
@@ -344,9 +353,11 @@ are done by hand, the operating cost of contracts is booked in SG\&A. This text 
 separate it. The low $m$ is therefore not due to a lack of pricing power; the drop occurs at
 the SG\&A stage.
 
-Moving personnel costs back into cost of sales narrows the gap in gross margin from 22.7
-points to 7.7 (15.9\% against 23.6\%). Two-thirds of the gap was a difference of accounting
-classification. Even after the adjustment, however, the small classes remain higher.
+As an upper-bound sensitivity check, shifting all personnel costs into cost of sales narrows the
+gap in gross margin from 22.7 points to 7.7 (15.9\% against 23.6\%). However, because personnel
+costs in the corporate statistics already include labour costs booked in cost of sales, this
+calculation provides only an upper bound on the classification difference. Even after the
+adjustment, the small classes remain higher.
 
 Decomposing personnel costs into directors and employees identifies the cause.
 
@@ -399,8 +410,8 @@ Chapter~\ref{sec:growth} defined $m$ as what funds increases in working capital.
 directors' remuneration is discretionary, what a small operator can actually use is not
 operating profit but \textbf{operating profit plus directors' remuneration}. On that basis
 the numerator for the under-10m class is not the 2.4\% of $m+d-I/r$ but 10.4\% once
-remuneration of 8.04\% is added. Dividing by $\CCC=26$ days gives 146\%, far above the 51.7\%
-of large firms (Section~\ref{sec:gstar-measured}; nine-year mean 49.3\%).
+remuneration of 8.04\% is added. Dividing by $\CCC=26$ days gives 146\%, far above the 52.0\%
+of large firms (Table~\ref{tab:gstar-by-size}; nine-year mean 49.3\%).
 
 That is, Proposition~\ref{prop:small-margin}'s claim that small firms are constrained by $m$
 is correct only so long as reported operating profit is taken to be $m$;
@@ -514,12 +525,12 @@ confined to employees. This belongs to category (i), no measurement exists, of
 Section~\ref{sec:obstacle-taxonomy}.
 \end{remark}
 
-\subsection{By industry (FY2024)}
+\subsection{\texorpdfstring{$m/\CCC$}{m/CCC} by industry (FY2024)}
 
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Industry & $\CCC$ (days) & $m$ & $g^\star$ \\
+Industry & $\CCC$ (days) & $m$ & $m/\CCC$ \\
 \midrule
 Pure holding companies & 12 & 57.7\% & 1710\% \\
 Water transport & 7 & 4.8\% & 261\% \\
@@ -533,19 +544,20 @@ Fisheries & 40 & \textminus 1.5\% & negative \\
 Agriculture and forestry & 22 & \textminus 4.0\% & negative \\
 \bottomrule
 \end{tabular}
-\captionof{table}{$\CCC$, $m$ and $g^\star$ by industry (FY2024; the extremes).}
+\captionof{table}{$\CCC$, $m$ and $m/\CCC$ by industry (FY2024; the extremes, excluding $d$ and $I$).}
 \label{tab:gstar-industry-extremes}
 \end{center}
 
-Where the numerator $m+d-I/r$ is negative, $g^\star<0$, and by
-Proposition~\ref{prop:fcf} \textbf{free cash flow is negative even at zero growth}.
+Where the operating margin $m$ is negative, $m/\CCC<0$, and unless the difference between
+depreciation and investment offsets it, \textbf{free cash flow is negative even at zero growth}.
 
-A long $\CCC$ and a small $g^\star$ do not coincide
+A long $\CCC$ and a small $m/\CCC$ do not coincide
 (Table~\ref{tab:gstar-industry-extremes}). Leasing has the longest $\CCC$ at 210 days but a
 high $m=6.6\%$, so on $m$ alone it sits at the same level as petroleum and coal products
 ($\CCC=20$ days, $m=0.6\%$).
 \textbf{$\CCC$ alone cannot decide the growth constraint.}
-The $g^\star$ including $d$ and $I$ is given in Section~\ref{sec:gstar-measured}.
+The $g^\star$ including $d$ and $I$ for the ten major industries is given in
+Table~\ref{tab:gstar-by-industry}.
 
 \section{Right and exercise, and cognitive surplus}
 
@@ -675,7 +687,7 @@ IV & 19{,}080 & 3{,}630 & 5.26 & \textminus 2.16 \\
 (Table~\ref{tab:predk-breakeven}): for the average member the flat contract is rational.
 
 The effective unit price --- total dues divided by total visits --- points the same way,
-falling 29\% over 25 years from 1{,}147 yen in 2000 to 815 yen in 2023. Against a per-visit
+falling 29\% over 23 years from 1{,}147 yen in 2000 to 815 yen in 2023. Against a per-visit
 market rate of 2{,}530--3{,}630 yen, \textbf{members are using the facility more cheaply than
 paying per visit}.
 
@@ -699,11 +711,12 @@ break-even. Mean and distribution are different claims.
 \end{remark}
 
 \begin{remark}[What remains unmeasured within this framework]
-The prior work concentrates on subscriptions and memberships, that is, family 2-1 of
-Part~\ref{part:catalog}. No comparable estimates were found for family 2-4 (prepaid, gift
-cards) or family 2-5 (options and warranties). Nor was any study found estimating the
-\emph{share} of $\phi_{\rm cog}$ within total $\phi$ across industries. What
-\cite{einav2025} measures is the increment to revenue, not a composition of profit.
+The prior work extends to subscriptions and memberships (family 2-1:
+\cite{dellavigna2006,einav2025}) and to breakage on prepaid balances (family 2-4:
+\cite{nber2026pnbl}). By contrast, no comparable estimates were found for family 2-5 (options and
+warranties). Nor was any study found estimating the \emph{share} of $\phi_{\rm cog}$ within total
+$\phi$ across industries. What \cite{einav2025} measures is the increment to revenue, not a
+composition of profit.
 \end{remark}
 
 The reason for purchase by medium serves as a proxy for the transaction frequency $\nu$.
@@ -713,9 +726,9 @@ The reason for purchase by medium serves as a proxy for the transaction frequenc
 \toprule
 Medium & For own use & As a gift & $\CCC$ (days) \\
 \midrule
-IC card & 95.5\% & 0.0\% & 15 \\
-Server (online) & 78.1\% & 14.0\% & 17 \\
-Paper & 41.5\% & 30.1\% & 845 \\
+IC card & 95.5\% & 0.0\% & \textminus 15 \\
+Server (online) & 78.1\% & 14.0\% & \textminus 17 \\
+Paper & 41.5\% & 30.1\% & \textminus 845 \\
 \bottomrule
 \end{tabular}
 \captionof{table}{Reason for purchase by medium (own use versus gift) and $\CCC$.}
@@ -727,7 +740,7 @@ of~\eqref{eq:decay} itself was not measured.
 
 \section{The information structure \texorpdfstring{$\mathcal{G}$}{G} made concrete}
 
-The $\mathcal{G}$ of Chapter~\ref{sec:info} --- verifiable shared information --- is
+The $\mathcal{G}$ of Section~\ref{sec:verifiable} --- verifiable shared information --- is
 observable in family 5 as a concrete set of fields. The items published on the Employment
 Service Information Site are what $\mathcal{G}$ consists of.
 
@@ -782,9 +795,11 @@ $\phi_{\rm cog}$ & --- & not measured in this domain \\
 \label{tab:surplus-decomposition-measured}
 \end{center}
 
-This is \textbf{the only case in which two of the three components could be separated
-numerically for a single transaction}. No procedure for separating the components exists in
-the other domains.
+This is \textbf{the case in which two of the three components of the price of externalization
+could be separated numerically} (though the 20.0 points is the differential with and without
+acquisition on Gumroad and the 15.0 points is the size differential on the App Store --- separate
+identifications across two firms rather than a simultaneous decomposition of a single
+transaction). No procedure for separating the components exists in the other domains.
 
 The two firms are intermediaries operating at uniform rates published in a price list, so the
 risk component $\phi_{\rm risk}$ was negligible and separation was possible. Where an
@@ -813,22 +828,22 @@ $T_{\rm credit}$ & self-funded through a free period & the cost of $\kappa>0$ \\
 \end{center}
 
 \textbf{$T_{\rm acq}$ exceeds the sum of all the other items.}
-$T_{\rm dev}$ itself (the development period) and the enumeration of $\hat\Omega$ cannot be
-externalized and therefore have no price.
+Choosing $\Phi$ and enumerating $\hat\Omega$ cannot be externalized while preserving design
+autonomy and therefore have no price (Remark~\ref{rem:irreducible-residual}).
 
 \section{Quantities relating to selection and identification}
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}llX@{}}
+\begin{tabularx}{\textwidth}{@{}P{4.2cm}Xl@{}}
 \toprule
 Symbol & Measured & Source \\
 \midrule
 $\Prob(S=1)$ (listed) & $3{,}975 / 3{,}600{,}000 = 0.11\%$ & Section~\ref{sec:frame} \\
 $\Prob(S=1)$ (mentioned) & of order $10^{-4}$ & as above \\
-$\tau$ (insolvency time) & \textbf{not observed} & outside the sample through conditioning on survival \\
+$\Tins$ (insolvency / cessation time) & not observed in corporate statistics; 143/1{,}718 ceased on public ledgers (median 1.62 yr) & Section~\ref{sec:protocol-byproducts} \\
 $(a,p,c)$ & \textbf{not identified} & Proposition~\ref{prop:apc} \\
-Upper bound on $\lambda_{\rm novel}$ & 48{,}185 a year (published CVEs) & Chapter~\ref{part:unmanned} \\
-Effective $\lambda_{\rm novel}$ & 245 a year (confirmed exploitation) $=0.51\%$ & as above \\
+Lower bound on $\lambda_{\rm novel}$ (modification) & 0.048 /yr ($1/\lambda_{\rm fix}=20.6$ yr) & Section~\ref{sec:protocol-byproducts} \\
+Lower bound on $\lambda_{\rm novel}$ (cessation) & 0.030 /yr ($1/\lambda_{\rm stop}=33.8$ yr) & as above \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Measured quantities relating to selection and identification, and their sources.}
@@ -837,15 +852,15 @@ Effective $\lambda_{\rm novel}$ & 245 a year (confirmed exploitation) $=0.51\%$ 
 
 \section{Quantities that could not be measured}
 
-The following are defined by the framework but could not be connected to real data
-(Table~\ref{tab:unmeasured-quantities}).
+The following are defined by the framework but could not be connected to real data on the
+corporate-statistics and published-materials side (Table~\ref{tab:unmeasured-quantities}).
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}llX@{}}
 \toprule
 Symbol & Name & Why it cannot be connected \\
 \midrule
-$M(t)$ & cash balance & needs per-firm data; meaningless in aggregate \\
+$M(t)$ & cash balance & needs per-firm data; meaningless in aggregate (proxied by TVL on public ledgers) \\
 $\Omega,\ \mathcal{F}_t$ & state space, filtration & not observable in principle \\
 $v$ & valuation map & subjective; the definition cannot be fixed \\
 $\beta_i$ & discount factor by party & requires experimental methods \\
@@ -854,8 +869,7 @@ $\sigma^2$ & noise in the outcome & variance by occupation is not tabulated (Sec
 $\lambda(\nu)$ & decay rate of cognitive surplus & the numerator $\phi_{\rm cog}$ is itself unmeasured \\
 $\phi_{\rm cog}$ & cognitive surplus & only an upper bound here; the method is established (Section~\ref{sec:phicog-measurable}) \\
 $\hat\Omega$ & envisaged state space & exists only inside the designer \\
-$\tau$ & insolvency time & outside the sample through conditioning on survival (Proposition~\ref{prop:pathwise}) \\
-& & \\
+$\Tins$ & insolvency time & outside the sample in corporate statistics through conditioning on survival (partially observed as cessation on public ledgers) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Quantities defined by the framework that could not be connected to real data.}

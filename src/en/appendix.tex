@@ -1,5 +1,5 @@
 \appendix
-\part{Appendices}
+\part{Appendices}\label{part:appendix}
 
 \chapter{Supplement: proofs concerning method}
 \label{app:proofs}
@@ -139,7 +139,7 @@ the identity $a=p-c$ and cannot be evaded by contrivances of functional form.
 \label{prop:apc}
 This proposition follows the notation of the age--period--cohort literature. Within this section
 $a,p,c,\pi,y$ denote age, period, cohort, the period effect and the observation, and bear no
-relation to their use elsewhere in this work (allocation received, unit price, marginal cost,
+relation to their use elsewhere in this work (response or effort, unit price, marginal cost,
 settlement, outcome).
 
 Consider the model explaining an observation $y$ as a linear sum of age $a$, period $p$ and
@@ -238,7 +238,7 @@ The two diverge because \textbf{the loss from exceeding the deadline does not de
 much it is exceeded}. Missing $T_{\max}$ by a day and by a year give the same result, so the
 objective is binary. This discontinuity reverses the attitude to variance.
 
-The insolvency time $\tau$ of Section~\ref{sec:objective} is likewise an absorbing state with the
+The insolvency time $\Tins$ of Section~\ref{sec:objective} is likewise an absorbing state with the
 same property. That is, \textbf{the framework of this work contains regions in which the
 objective is not smooth}. The pathwise constraint of Proposition~\ref{prop:pathwise} is a
 manifestation of this.
@@ -258,15 +258,15 @@ not usually knowable in advance. This work does not treat that estimation proble
 
 \begin{proposition}[The substitution relation]
 \label{prop:substitution}
-When $A=\mathrm{Inv}=0$, the constraint $M\geq 0$ is equivalent to
+When $A=\mathrm{Inv}=K_{\mathrm{debt}}=0$, the constraint $M\geq 0$ is equivalent to
 \begin{equation}
-E \;+\; \sum_i \max\{-\kappa_i,0\} \;\geq\; \sum_i \max\{\kappa_i,0\} .
+E \;+\; \sum_{i\in N_{\mathrm{op}}} \max\{-\kappa_i,0\} \;\geq\; \sum_{i\in N_{\mathrm{op}}} \max\{\kappa_i,0\} .
 \end{equation}
-That is, $E$ and negative $\kappa$ are perfect substitutes in the constraint.
+That is, with no debt, $E$ and negative $\kappa$ are perfect substitutes in the constraint.
 \end{proposition}
 
 \begin{proof}
-Substitute $A=\mathrm{Inv}=0$ into equation~\eqref{eq:cash} of Proposition~\ref{prop:cash} and
+Substitute $A=\mathrm{Inv}=K_{\mathrm{debt}}=0$ into equation~\eqref{eq:cash} of Proposition~\ref{prop:cash} and
 rearrange $M\geq 0$; the claim follows immediately. The two terms on the left enter with the same
 coefficient $1$, so a decrease in one is exactly compensated by an equal increase in the other.
 \end{proof}
@@ -335,12 +335,16 @@ Symbol & Name & Definition or first appearance \\
 $X(i,t,\omega)$ & cash flow & equation~\eqref{eq:X} \\
 $\delta_i,\ \pi_i$ & delivery, settlement & Chapter~\ref{sec:phi} \\
 $\dbar$ & contractual entitlement & Section~\ref{sec:breakage} \\
-$D_i,\ P_i$ & cumulative delivery, cumulative settlement & Chapter~\ref{sec:phi} \\
+$D_i,\ P_i$ & cumulative delivery, cumulative settlement & equation~\eqref{eq:cum} \\
+$N_{\mathrm{op}}$ & operating counterparties, $N\setminus(\{0\}\cup K)$ & Definition~\ref{def:wc} \\
 $\kappa_i$ & credit position & equation~\eqref{eq:kappa} \\
-$\tau_i$ & average lag from delivery to settlement & Section~\ref{sec:tau} \\
+$r_i$ & signed delivery-value rate with party $i$ & Section~\ref{sec:tau} \\
+$\tau_i,\ \tilde{\tau}_i$ & average lag from delivery to settlement; sales-scaled lag $(r_i/r)\tau_i$ & Section~\ref{sec:tau}, Proposition~\ref{prop:ccc-structure} \\
+$\tau_{\mathrm{pay}}$ & post-billing payment term & Proposition~\ref{prop:peak} \\
 $\tau_{\mathrm{inv}}$ & residence time of inventory, $\mathrm{Inv}/r$ & equation~\eqref{eq:ccc-tau} \\
-$W$ & working capital, $\sum_i\kappa_i+\mathrm{Inv}$ & Definition~\ref{def:wc} \\
-$M(t)$ & cash balance; $M=E-W-A$ & equation~\eqref{eq:cash}, Proposition~\ref{prop:cash-net} \\
+$W$ & operating working capital, $\sum_{i\in N_{\mathrm{op}}}\kappa_i+\mathrm{Inv}$ & Definition~\ref{def:wc} \\
+$M(t),\ M_{\mathrm{free}},\ M_{\mathrm{locked}}$ & cash balance ($M=E+K_{\mathrm{debt}}-W-A$), free cash, locked cash & equation~\eqref{eq:cash}, Proposition~\ref{prop:cash-net}, Remark~\ref{rem:escrow-cash} \\
+$K_{\mathrm{debt}}$ & interest-bearing debt (borrowings, bonds) & Proposition~\ref{prop:cash} \\
 $A,\ \mathrm{Inv}$ & fixed assets, inventories & Proposition~\ref{prop:cash} \\
 $\Phi$ & business model & equation~\eqref{eq:phi} \\
 $C(\delta),\ c(\delta)$ & total cost, marginal cost; $c$ always carries its argument & Definition~\ref{def:cost} \\
@@ -371,23 +375,27 @@ Symbol & Name & Definition or first appearance \\
 \endfoot
 \bottomrule
 \endlastfoot
-$\mathcal{G}$ & verifiable shared information & Chapter~\ref{sec:info} \\
-$H$ & horizon (planning period) & ibid., primitives \\
+$\mathcal{G}$ & verifiable shared information & Section~\ref{sec:verifiable} \\
+$H$ & horizon (planning period) & Chapter~\ref{sec:phi}, primitives \\
 $\Tins$ & time of insolvency; distinguish from $\tau_i$ & Proposition~\ref{prop:pathwise}, equation~\eqref{eq:depletion} \\
-$\beta_i$ & discount factor of agent $i$ & Section~\ref{sec:objective} \\
-$r,\ m$ & sales velocity, gross or operating margin & Chapter~\ref{sec:growth} \\
+$\beta_i$ & discount factor of agent $i$ & Section~\ref{sec:objective}, Proposition~\ref{prop:discount} \\
+$r,\ m$ & sales velocity, operating margin & Chapter~\ref{sec:growth} \\
 $\CCC$ & cash conversion cycle & equation~\eqref{eq:ccc} \\
-$r^{\max}$ & upper bound on scale, $(E-A)/\CCC$ & equation~\eqref{eq:rmax} \\
+$r^{\max}$ & upper bound on scale, $(E+K_{\mathrm{debt}}-A)/\CCC$ & equation~\eqref{eq:rmax} \\
 $g^\star$ & self-financeable growth rate & equation~\eqref{eq:gstar} \\
 $\phi_{\mathrm{prod}},\phi_{\mathrm{barg}},\phi_{\mathrm{cog}}$ & three-way decomposition of surplus & equation~\eqref{eq:surplus} \\
 $\phi_{\mathrm{risk}}$ & payment for transfer and pooling; an unseparated sum of $\phi_{\mathrm{prod}}$ and $\phi_{\mathrm{barg}}$ & Remark~\ref{rem:phi-risk} \\
-$\nu,\ \lambda(\nu)$ & transaction frequency, decay rate & equation~\eqref{eq:decay} \\
+$\nu,\ \lambda(\nu)$ & transaction frequency, decay rate of cognitive surplus & equation~\eqref{eq:decay} \\
 $\varepsilon$ & exogenous shock & Section~\ref{sec:survivorship} \\
 $S$ & indicator of survival or disclosure & Section~\ref{sec:survivorship} \\
 $a,p,c$ & age, period, cohort; within that section only & equation~\eqref{eq:apc-main} \\
 $\mathrm{Cap}$ & capacity limit & equation~\eqref{eq:solo-capacity} \\
 $\Ccl$ & the part of capacity allocated to commissioned work & equation~\eqref{eq:leakage} \\
+$\alpha_{\rm pub},\ \theta$ & conversion efficiency from publishing / contract work to public credit & equation~\eqref{eq:leakage} \\
+$B_{\rm bud},\ \lambda_{\rm res}$ & business budget, decay rate of convertible stock & Chapter~\ref{ch:solo} \\
 $c_{\rm liv}$ & rate of living expenses & equation~\eqref{eq:E-required-2} \\
+$q(t)$ & refund rate at separation day $t$ & equation~\eqref{eq:henreikin-strength} \\
+$B_i,\ B_i'$ & collateral posted from own equity, counterparty's collateral & equation~\eqref{eq:protocol-collateral} \\
 $\mathcal{A}$ & the set of responses; distinguish from fixed assets $A$ & Definition~\ref{def:availability} \\
 $T_{\rm resp},\ u$ & response deadline, length of an interval of unavailability & equation~\eqref{eq:availability} \\
 $T_{\rm dev},T_{\rm acq},T_{\rm credit},T_{\rm inst}$ & the terms of the start-up cost & equation~\eqref{eq:E-required-2} \\
@@ -461,7 +469,7 @@ Content of this work & Corresponding existing theory \\
 \endfoot
 \bottomrule
 \endlastfoot
-The measurability condition for contracts (Chapter~\ref{sec:info}) & contract theory, the informativeness principle \cite{holmstrom1979} \\
+The measurability condition for contracts (Section~\ref{sec:verifiable}) & contract theory, the informativeness principle \cite{holmstrom1979} \\
 The empirical difficulty of the risk--incentive trade-off (Section~\ref{sec:predB-illposed}) & \cite{prendergast1999,prendergast2002} \\
 Measurement of $\phi_{\rm cog}$ (Section~\ref{sec:phicog-measurable}) & \cite{dellavigna2006,einav2025} \\
 Switching costs of $\Phi$ and the value of waiting (Remark~\ref{rem:switching-cost}) & irreversible investment and real options \cite{dixit1994} \\
@@ -469,7 +477,7 @@ The mechanism by which pooling creates correlation (Remark~\ref{rem:rho-endogeno
 Change of goals with the time horizon (Section~\ref{sec:r2-sst}) & socioemotional selectivity theory \cite{carstensen1999} \\
 The optimal strength of outcome contingency (Example~\ref{ex:bstar}) & linear contracts and multitasking \cite{holmstrom1991} \\
 The $g^\star$ of equation~\eqref{eq:gstar} & the self-financeable growth rate \cite{churchill2001}; distinct from the Higgins-type sustainable growth rate, which fixes the payout ratio and leverage \\
-Equation~\eqref{eq:cash-net} ($M=E-W-A$) & a standard identity of financial analysis: cash $=$ equity $-$ net operating assets \\
+Equation~\eqref{eq:cash-net} ($M=E+K_{\mathrm{debt}}-W-A$) & a standard identity of financial analysis: cash $=$ invested capital $-$ net operating assets \\
 Proposition~\ref{prop:fundamental} and Corollary~\ref{cor:rmax} (the bound on scale) & a formalization of overtrading; the structure in which working capital is bounded by net worth is isomorphic to \cite{kiyotaki1997} \\
 Proposition~\ref{prop:cog-cash-neutral} (cash neutrality of cognitive surplus) & transfer from contract liabilities in revenue recognition; standard accounting treatment \\
 Proposition~\ref{prop:peak} (the gap between peak and average) & the peak funding requirement of practice; a standard topic of working-capital management \\
@@ -542,7 +550,7 @@ Industry classification & MOF, Financial Statements Statistics of Corporations b
 Age at founding & White Paper on Small and Medium Enterprises 2014; Teikoku Databank survey of newly established corporations & Section~\ref{sec:retiree} \\
 Comparison with sole proprietorships & SME Agency, Basic Survey of Small and Medium Enterprises, FY2020--2025 final reports & Section~\ref{sec:individual-firms} \\
 Regulation of payment dates & Act on Ensuring Proper Transactions Involving Specified Entrusted Business Operators (in force November 2024) & Section~\ref{sec:not-tabulated} \\
-Vulnerabilities & published CVE counts, CISA KEV catalogue & Chapter~\ref{part:unmanned} \\
+Protocol records & Ethereum public JSON-RPC, DefiLlama, Blockscout, Sourcify & Chapter~\ref{ch:protocol-emp} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Data sources used in the empirical work.}

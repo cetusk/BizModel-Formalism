@@ -3,7 +3,7 @@
 \label{sec:platform-fee}
 \section{The implication tested}
 
-The claim of the previous section --- that the price of externalization is a transfer of
+The view of Chapter~\ref{part:unmanned} --- that the price of externalization is a transfer of
 $\phi_{\rm barg}$ --- can be tested directly. Following the discipline of
 Part~\ref{part:method}, the implication was fixed before the survey.
 
@@ -37,7 +37,7 @@ price lists are public, and neither per-firm data nor confidentiality is involve
 $\phi_{\rm prod}$ & Eq.~\eqref{eq:surplus} & the price of function; 20.0 points \\
 $\phi_{\rm barg}$ & Eq.~\eqref{eq:surplus} & rent from market power; 15.0 points \\
 $T_{\rm inst},T_{\rm dev},T_{\rm acq}$ & Eq.~\eqref{eq:E-required-2} & measured as prices of externalization \\
-$\lambda_{\rm novel}$ & Chapter~\ref{part:unmanned} & 48{,}185 CVEs a year, 245 a year effective \\
+$\lambda_{\rm novel}$ & Chapter~\ref{part:unmanned} & decomposed into four components (Table~\ref{tab:lambda-novel-decomposition}); response rates measured in Chapter~\ref{ch:protocol-emp} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Theoretical quantities in this chapter.}
@@ -167,16 +167,18 @@ Rates are fully explained by function & \textbf{rejected} (the App Store's 15-po
 \label{tab:predC-verdict}
 \end{center}
 
-In the decomposition of~\eqref{eq:surplus}, the level of platform fees can therefore be
-written
+Platform fees thus contain both the price of function and market-power rent from the
+decomposition of~\eqref{eq:surplus}. The function differential of $20.0\ \text{pt}$ from the
+within-platform comparison on Gumroad and the market-power differential of $15.0\ \text{pt}$
+from the App Store's two size tiers were each identified independently:
 \begin{equation}
-\phi_{\text{fee}} = \underbrace{\phi_{\rm prod}}_{20.0\ \text{pt}} + \underbrace{\phi_{\rm barg}}_{15.0\ \text{pt}}
+\phi_{\text{fee}} = \underbrace{\phi_{\rm prod}}_{\text{function diff. } 20.0\ \text{pt (Gumroad)}} + \underbrace{\phi_{\rm barg}}_{\text{power diff. } 15.0\ \text{pt (App Store)}}
 \label{eq:fee-decomp}
 \end{equation}
-the first from the within-platform comparison on Gumroad and the second from the App Store's
-two size tiers.
-\textbf{This is the only case in this text where two of the three components were separated
-numerically for a single transaction.}
+Note that the two terms are differentials identified from two separate firms, not figures
+summed simultaneously for a single transaction.
+\textbf{This is the only domain in this text where two of the three components of the price of
+externalization were identified numerically.}
 
 \begin{remark}[\eqref{eq:fee-decomp} is incomplete]
 \label{rem:fee-incomplete}
@@ -281,7 +283,7 @@ Each term of~\eqref{eq:E-required-2} now carries a price. Only acquisition is an
 magnitude more expensive: $T_{\rm acq}$ alone at 20 points exceeds the sum of all other items
 (about 11 points). The guidance follows that
 \textbf{$T_{\rm acq}$ is often better done in-house}. Placing the ``publish and build credit''
-stage first in the transition across families in the previous chapter was an investment of
+stage first in the transition across families in Chapter~\ref{part:unmanned} was an investment of
 time in doing $T_{\rm credit}$ and $T_{\rm acq}$ oneself. Against a price of 20 points, that
 investment of time is readily justified.
 
@@ -411,22 +413,24 @@ Transitions between families are similar. Cases that transitioned can be collect
 that did not and cases that failed cannot be observed, so nothing can be said about the
 effectiveness of the route.
 
-The rate of unmannedness itself is an ill-posed proposition. Defining what fraction of
-$\delta$ is automated requires a unit for $\delta$, and none exists. The defect has the same
-form as that of the measurability hypothesis in Section~\ref{sec:predB-illposed}.
+The rate of unmannedness itself has an ill-posed definition. Measured on the delivery side,
+$v$ measures value rather than effort; measured on the response side, no measure is defined on
+$\Omega\setminus\hat\Omega$ (Remark~\ref{rem:automation-rate-illposed}). The obstacle is not
+the absence of a unit but the absence of a measure.
 
 \section{Limits of this chapter}
 
 \begin{enumerate}[label=(\arabic*)]
-\item $\lambda_{\rm novel}$ was not measured. Estimating the unmanned operating period
-depends on that value, and there is no basis for it.
+\item $\lambda_{\rm novel}$ was not measured for the objects of this chapter (solo-developed
+services and the like). Response rates on public ledgers in the ``inside'' partition are
+measured in Section~\ref{sec:protocol-byproducts}.
 
 \item Chapter~\ref{sec:platform-fee} is a comparison of cases with no declared population.
 Apart from the within-platform identification, it must not be treated as an estimate.
 
-\item The implication registered in this chapter states the same relation as one registered
-in Chapter~\ref{ch:protocol}. This was not noticed at the time of registration. The test of
-$\Phi$1 \textbf{rejected} it (Section~\ref{sec:protocol-results}). It was not tested on this
+\item The implication registered in this chapter states the same relation as $\Phi$1
+registered in Chapter~\ref{ch:protocol-emp}, and was \textbf{rejected} by the test of $\Phi$1
+(Section~\ref{sec:protocol-results}, Appendix~\ref{app:prereg}). It was not tested on this
 chapter's objects.
 
 \item $\lambda_{\rm novel}$ was not decomposed into its four components. What

@@ -20,7 +20,9 @@ pdf_en() { for _ in 1 2 3; do timeout 500 lualatex -interaction=nonstopmode book
 html_env() {
   export TEXMFHOME="$HOME/texmf"
   MK="$HOME/texmf/scripts/lua/make4ht"
-  export LUAINPUTS="$MK//:" TEXINPUTS="$MK//:"
+  if [ -d "$MK" ]; then
+    export LUAINPUTS="$MK//:" TEXINPUTS="$MK//:"
+  fi
 }
 
 case "$MODE" in
@@ -59,9 +61,15 @@ if [ "$MODE" = "all" ] || [ "$MODE" = "all-en" ]; then
 fi
 
 P=$(grep -o 'on book.pdf ([0-9]* pages' book.log | grep -o '[0-9]*' | head -1)
-echo "ページ数: $P"
+P_EN=$(grep -o 'on book-en.pdf ([0-9]* pages' book-en.log 2>/dev/null | grep -o '[0-9]*' | head -1)
+echo "ページ数: 日本語=$P / 英語=${P_EN:-未更新}"
 sed -i "s/[0-9]\{3\}ページ/${P}ページ/g" "$ROOT/README.md" "$ROOT/.github/assets/index.html"
-sed -i "s/([0-9]\{3\} pages)/(${P} pages)/g" "$ROOT/README.en.md"
+sed -i "s|(https://cetusk.github.io/BizModel-Formalism/book.pdf) ([0-9]* pages)|(https://cetusk.github.io/BizModel-Formalism/book.pdf) (${P} pages)|g" "$ROOT/README.en.md"
+if [ -n "${P_EN:-}" ]; then
+  sed -i "s|(https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（[0-9]* pages）|(https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（${P_EN} pages）|g" "$ROOT/README.md"
+  sed -i "s|(https://cetusk.github.io/BizModel-Formalism/book-en.pdf) ([0-9]* pages)|(https://cetusk.github.io/BizModel-Formalism/book-en.pdf) (${P_EN} pages)|g" "$ROOT/README.en.md"
+  sed -i "s|English (PDF, [0-9]* pages)|English (PDF, ${P_EN} pages)|g" "$ROOT/.github/assets/index.html"
+fi
 
 cd "$ROOT" || exit 1
 python3 scripts/check.py

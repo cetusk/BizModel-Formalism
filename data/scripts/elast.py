@@ -1,4 +1,4 @@
-import os
+import os, collections
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "derived") + "/"
 import json, math, statistics as st
 A=json.load(open(D+"A.json", encoding="utf-8"))
@@ -23,7 +23,7 @@ def ols(x,y):
     r2=(sxy**2/(sxx*syy)) if syy>0 else 0
     return b,a,r2
 rows=[]
-allx=[];ally=[]
+obs=[]
 for ind,d in ser.items():
     ys=sorted(d)
     x=[];y=[]
@@ -35,15 +35,27 @@ for ind,d in ser.items():
     if len(x)>=10:
         b,a,r2=ols(x,y)
         if b is not None:
-            rows.append((ind,b,r2,len(x))); allx+=x; ally+=y
-b_all,_,r2_all=ols(allx,ally)
+            rows.append((ind,b,r2,len(x)))
+            for xi,yi in zip(x,y): obs.append((ind,xi,yi))
+allx=[o[1] for o in obs]; ally=[o[2] for o in obs]
+b_all,a_all,r2_all=ols(allx,ally)
+n_all=len(obs); mx=sum(allx)/n_all
+sxx=sum((xi-mx)**2 for xi in allx)
+res=[(o[0], o[1]-mx, o[2]-(a_all+b_all*o[1])) for o in obs]
+se_ols=math.sqrt((sum(e*e for _,_,e in res)/(n_all-2))/sxx)
+cl=collections.defaultdict(float)
+for ind,dx,e in res: cl[ind]+=dx*e
+G=len(cl)
+se_cl=math.sqrt((G/(G-1))*((n_all-1)/(n_all-2))*sum(v*v for v in cl.values())/(sxx*sxx))
 print(f"=== 運転資本の売上弾力性 β = Δln W / Δln r ===")
-print(f"プール推定（{len(rows)}業種、{len(allx)}観測）: β = {b_all:.3f}  R² = {r2_all:.3f}")
+print(f"プール推定（{len(rows)}業種、{n_all}観測）: β = {b_all:.3f}  R² = {r2_all:.3f}")
+print(f"  SE(OLS) = {se_ols:.3f}  t(β=0) = {b_all/se_ols:+.2f}  t(β=1) = {(b_all-1)/se_ols:+.2f}")
+print(f"  SE(業種クラスタ) = {se_cl:.3f}  t(β=0) = {b_all/se_cl:+.2f}  t(β=1) = {(b_all-1)/se_cl:+.2f}")
 bs=[b for _,b,_,_ in rows]
 print(f"業種別 β: 平均 {st.mean(bs):.3f}  中央値 {st.median(bs):.3f}  標準偏差 {st.stdev(bs):.3f}")
 print(f"         β<0.5 の業種 {sum(1 for b in bs if b<0.5)}/{len(bs)}")
 print(f"         β>1.0 の業種 {sum(1 for b in bs if b>1.0)}/{len(bs)}")
-print(f"\n分母効果の寄与 = 1 − β = {1-b_all:.3f}")
+print(f"\nCCC の売上弾力性 = β − 1 = {b_all-1:+.3f}（未調整率 1 − β = {1-b_all:.3f}）")
 rows.sort(key=lambda z:z[1])
 print(f"\n{'業種':<30}{'β':>8}{'R²':>8}")
 print("-"*48)
