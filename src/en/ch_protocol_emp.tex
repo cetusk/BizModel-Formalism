@@ -162,8 +162,8 @@ $\iota$ in Section~\ref{sec:identifier} appears here as misrepresentation of a n
 \section{Quantities measurable from the same records}
 \label{sec:protocol-byproducts}
 
-Three quantities that other chapters could not measure can be measured from the records used
-for these tests.
+Four quantities that other chapters could not measure (response rates and their components,
+duration, locked assets, and rates) can be measured from the records used for these tests.
 
 \subsection{The rate of response to unforeseen states}
 Proposition~\ref{prop:unmanned-period} put the unmanned operating period at
@@ -175,7 +175,7 @@ $1/\lambda_{\rm novel}$. Two rates can be measured in the ``inside'' partition.
 Quantity & Content & $\lambda$ (per year) & $1/\lambda$ \\
 \midrule
 Modification rate $\lambda_{\rm fix}$ & rate at which the implementation was replaced; 1.93m records, excluding the clone concentration & 0.048 & 20.6 years \\
-Cessation rate $\lambda_{\rm stop}$ & rate at which operation ceased; all 1{,}718 & 0.030 & 33.8 years \\
+Cessation rate $\lambda_{\rm stop}$ & rate at which operation ceased; all 1{,}718 (143 / 4{,}822.25 protocol-years) & 0.030 & 33.7 years \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Response rates measured in the ``inside'' partition.}
@@ -210,58 +210,59 @@ A mean $1/\lambda$ conceals this bimodality.
 Matching the full 1{,}718-protocol frame of Table~\ref{tab:lambda-measured}
 (4{,}822.25 protocol-years, 143 cessations) against DefiLlama's public hacks database
 (\texttt{api.llama.fi/hacks}, archived in \texttt{data/raw/phi/llama\_hacks.json}) by
-protocol ID and name yields a component decomposition on a single population frame without
-requiring source-code verification or inducing disclosure selection
-(Table~\ref{tab:lambda-decomp}).
+protocol ID and name, and restricting strictly to events occurring within each protocol's
+active exposure window $[t_{\mathrm{start}},\ t_{\mathrm{end}}]$, yields a component
+decomposition on a single population frame without requiring source-code verification or
+inducing disclosure selection (Table~\ref{tab:lambda-decomp}).
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
 \toprule
 Component & Events & Share of hacks & $\lambda$ (/yr) & Share of bound \\
 \midrule
-Code \& implementation flaws (logic, accounting, access, reentrancy, input) & 150 & 53.0\% & 0.0311 & 37.1\% \\
-Human, ops \& infrastructure boundary (keys, UI, governance, social eng.) & 71 & 25.1\% & 0.0147 & 17.6\% \\
-External dependence \& oracle $\mathcal{G}$ (oracle manipulation, bridges) & 57 & 20.1\% & 0.0118 & 14.1\% \\
-Rugpull \& market manipulation & 5 & 1.8\% & 0.0010 & 1.2\% \\
+Code \& implementation flaws (logic, accounting, access, reentrancy, input) & 131 & 56.2\% & 0.0272 & 36.6\% \\
+Human, ops \& infrastructure boundary (keys, UI, governance, social eng.) & 49 & 21.0\% & 0.0102 & 13.7\% \\
+External dependence \& oracle $\mathcal{G}$ (oracle manipulation, bridges) & 49 & 21.0\% & 0.0102 & 13.7\% \\
+Rugpull \& market manipulation & 4 & 1.7\% & 0.0008 & 1.1\% \\
 \midrule
-Attack subtotal ($\lambda_{\mathrm{hack}}$, across 219 protocols) & 283 & 100.0\% & 0.0587 & 70.0\% \\
-Non-hack economic/demand cessation ($\lambda_{\mathrm{stop,econ}}$, 121 of 143) & 121 & --- & 0.0251 & 30.0\% \\
+Attack subtotal ($\lambda_{\mathrm{hack}}$, across 185 protocols) & 233 & 100.0\% & 0.0483 & 65.1\% \\
+Non-hack economic/demand cessation ($\lambda_{\mathrm{stop,econ}}$, 125 of 143) & 125 & --- & 0.0259 & 34.9\% \\
 \midrule
-Mutually exclusive lower bound ($\lambda_{\mathrm{hack}}+\lambda_{\mathrm{stop,econ}}$) & 404 & --- & \textbf{0.0838} & 100.0\% \\
+Mutually exclusive lower bound ($\lambda_{\mathrm{hack}}+\lambda_{\mathrm{stop,econ}}$) & 358 & --- & \textbf{0.0742} & 100.0\% \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Component decomposition of $\lambda_{\mathrm{novel}}$ on the full 1{,}718-protocol frame (4{,}822.25 protocol-years).}
+\captionof{table}{Component decomposition of $\lambda_{\mathrm{novel}}$ on the full 1{,}718-protocol frame (4{,}822.25 protocol-years, events strictly within active exposure windows).}
 \label{tab:lambda-decomp}
 \end{center}
 
-Three empirical findings emerge. First, because attack events (283) and cessations with no
-recorded hack (121) are mutually exclusive on the same population frame (excluding the 22
-hack-associated cessations, 15.4\% of all cessations, to avoid double-counting), their rates
-add directly:
+Three empirical findings emerge. First, because attack events within exposure windows (233)
+and cessations with no recorded in-window hack (125) are mutually exclusive on the same
+population frame (excluding the 18 hack-associated cessations, 12.6\% of all cessations, to
+avoid double-counting), their rates add directly:
 \[
-\lambda_{\mathrm{novel}} \;\geq\; \lambda_{\mathrm{hack}} + \lambda_{\mathrm{stop,econ}} \;=\; 0.0838\,/\text{yr}
+\lambda_{\mathrm{novel}} \;\geq\; \lambda_{\mathrm{hack}} + \lambda_{\mathrm{stop,econ}} \;=\; 0.0742\,/\text{yr}
 \quad \Longrightarrow \quad
-\frac{1}{\lambda_{\mathrm{novel}}} \;\leq\; 11.9\text{ years} .
+\frac{1}{\lambda_{\mathrm{novel}}} \;\leq\; 13.5\text{ years} .
 \]
 This sharpens the upper bound on unmanned duration from 20.6 years (modification rate alone,
 Remark~\ref{rem:lambda-upper})
-to \textbf{at most 11.9 years} on a single population frame. Second, 25.1\% (71) of attacks
-strike the \textbf{human and operational boundary} (private keys, frontends, governance) and
-20.1\% (57) strike \textbf{external dependencies} (oracles, bridges): even when settlement
-execution is moved on-chain, human touchpoints and external information structures $\mathcal{G}$
-still account for 45.2\% of the attack surface. Third, only 22 of 219 hacked protocols
-(10.0\%) subsequently ceased, barely above the 8.1\% cessation rate of unhacked protocols
-(121/1{,}499): 90.0\% of exploited protocols survive via human emergency intervention and
-patching, confirming that cessation rates alone severely understate unforeseen-state arrivals
-(Remark~\ref{rem:lambda-decomp-limit}).
+to \textbf{at most 13.5 years} on a single population frame. Second, 21.0\% (49) of in-window
+attacks strike the \textbf{human and operational boundary} (private keys, frontends,
+governance) and 21.0\% (49) strike \textbf{external dependencies} (oracles, bridges): even
+when settlement execution is moved on-chain, human touchpoints and external information
+structures $\mathcal{G}$ still account for 42.1\% (98 events) of the attack surface. Third,
+only 18 of 185 hacked protocols (9.7\%) subsequently ceased, barely above the 8.2\% cessation
+rate of unhacked protocols (125/1{,}533): 90.3\% of exploited protocols survive via human
+emergency intervention and patching, confirming that cessation rates alone severely understate
+unforeseen-state arrivals (Remark~\ref{rem:lambda-decomp-limit}).
 
 \begin{remark}[Remaining gap in the decomposition]
 \label{rem:lambda-decomp-limit}
-Table~\ref{tab:lambda-decomp} decomposes recorded attacks and non-hack economic exits, but
-does not include non-attack routine upgrades (dependency updates, feature changes, regulatory
-adjustments inside $\lambda_{\mathrm{fix}}$). Classifying those routine upgrades still
-requires reading verified source diffs (disclosure selection), so $0.0838/\text{yr}$ remains
-a strict lower bound on $\lambda_{\mathrm{novel}}$.
+Table~\ref{tab:lambda-decomp} decomposes in-window recorded attacks and non-hack economic
+exits, but does not include non-attack routine upgrades (dependency updates, feature changes,
+regulatory adjustments inside $\lambda_{\mathrm{fix}}$). Classifying those routine upgrades
+still requires reading verified source diffs (disclosure selection), so $0.0742/\text{yr}$
+remains a strict lower bound on $\lambda_{\mathrm{novel}}$.
 \end{remark}
 
 \subsection{Duration of the procedures}

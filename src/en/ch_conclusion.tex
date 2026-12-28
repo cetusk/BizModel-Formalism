@@ -83,7 +83,7 @@ Predictive power of $\CCC$ & as a leading indicator of the cycle & \textbf{rejec
 Size and the direction of credit & smaller firms as providers of credit & \textbf{rejected, sign reversed} (Proposition~\ref{prop:credit-needs-equity}) \\
 Measuring $\phi_{\rm cog}$ & cognitive surplus measured & \textbf{not reached} here (Section~\ref{sec:phicog-measurable}) \\
 Measurability and contract form & observability fixes $\Phi$ & \textbf{untested} (Section~\ref{sec:predB-illposed}) \\
-Fee rate and separation rate & is outcome risk reflected in price & \textbf{rejected}; uncorrelated across 307 firms (Section~\ref{sec:predX-result}) \\
+Fee rate and separation rate & is outcome risk reflected in price & \textbf{rejected}; uncorrelated across 307 pairs (Section~\ref{sec:predX-result}) \\
 Absorbency of the path constraint & does $M(t)$ fall before cessation & \textbf{supported} (Section~\ref{sec:protocol-results}) \\
 Dependencies and unmanned duration & do fewer dependencies mean later modification & \textbf{rejected}; the concentration of clones drives the result \\
 Implementability of family 7 & is 7-4 what remains & \textbf{rejected}; only the rarity was right \\
@@ -92,9 +92,9 @@ Stochastic growth penalty (E2) & does $\CCC\cdot\sigma_{\mathrm{rel}}^2$ depress
 Negative-$\CCC$ unwinding (E3) & locked-balance outflow and asymmetric acceleration & \textbf{partly supported}; outflow confirmed, asymmetry not detected (Section~\ref{sec:ext-emp-e3}) \\
 Critical factoring rate (E4) & distribution of $g^\star(0)$ and small-firm disadvantage & \textbf{rejected}; industry medians exceed 24\% (Section~\ref{sec:ext-emp-e4}) \\
 $\mathcal{G}$--$b^\star$ complementarity (E5) & positive link between tracking rate and refund strength & \textbf{supported}; $\rho=+0.0889$ ($p=0.0180$), binary $p=0.0098$ (Section~\ref{sec:ext-emp-e5}) \\
-AI tariff design (E6) & Layer~B cap convergence and Layer~C oracle outcome billing & \textbf{supported}; Layer~B $18/18$ ($p=3.8\times 10^{-6}$), Layer~C $6/6$ vs.\ $0/6$ ($p=0.0022$, Section~\ref{sec:ext-emp-e6}) \\
+AI tariff design (E6) & Layer~B cap convergence and Layer~C oracle outcome billing & \textbf{supported (conv.)}; Layer~B $18/18$ ($p=3.8\times 10^{-6}$), Layer~C $6/6$ vs.\ $0/6$ ($p=0.0022$, Section~\ref{sec:ext-emp-e6}) \\
 \midrule
-Unmanned duration & level and decomposition of $1/\lambda_{\rm novel}$ & at most 11.9 years (283 attacks + 121 economic exits decomposed, Section~\ref{sec:lambda-decomp}) \\
+Unmanned duration & level and decomposition of $1/\lambda_{\rm novel}$ & at most 13.5 years (233 in-window attacks + 125 economic exits decomposed, Section~\ref{sec:lambda-decomp}) \\
 Duration of procedures & measured on the full population & 8.3\% ceased, median 1.62 years (Section~\ref{sec:protocol-byproducts}) \\
 \end{longtable}
 
@@ -119,7 +119,7 @@ records five places where a post-hoc interpretation was nearly adopted.
 \section{Open problems}
 
 The open problems are organized by the six categories of
-Section~\ref{sec:obstacle-taxonomy} (Section~\ref{sec:sixth-obstacle}). Because the remedy
+Section~\ref{sec:obstacle-taxonomy}. Because the remedy
 differs by category, the allocation of effort depends on the distinction.
 
 \subsection{(i) No measurement exists}
@@ -155,10 +155,12 @@ The theory does not fix the sign. More data does not help; the theory must be re
 The formula for $b^\star$ itself cannot be tested because the required quantities are not
 available (Section~\ref{sec:what-to-measure}).
 
-A test on the price side was carried out. Across 307 firms, fee rates achieved and separation
+A test on the price side was carried out. Across 307 firm--occupation pairs (about 251 distinct firms), fee rates achieved and separation
 rates were uncorrelated (Section~\ref{sec:predX-result}). Separation rates differ 5.5-fold
 across occupational averages while fee rates differ only 1.16-fold, and prices cluster on the
-customary 20--30\%.
+customary 20--30\% (on the information-structure side, Implication~E5 in Section~\ref{sec:ext-emp-e5}
+confirmed a positive association between tracking rate $p_{\mathrm{obs}}$ and refund strength
+across $n=708$ offices, though only cross-sectionally).
 
 The obstacle is therefore not only (ii). It belongs to (vi) of
 Section~\ref{sec:sixth-obstacle} --- \textbf{the explanatory variable does not vary over the
@@ -243,14 +245,14 @@ Items that do not fit the taxonomy of obstacles and concern the setting of the o
 
 \begin{enumerate}[label=(\arabic*),start=8]
 \item \textbf{The credit position of sole proprietors.}
-No published statistic measures the $\kappa$ of sole proprietors. The Survey of Unincorporated
+No published statistic measures the $\kappa$ of sole proprietors (category (v), choice in aggregation, of Section~\ref{sec:sixth-obstacle}). The Survey of Unincorporated
 Enterprises dropped its assets and liabilities items in FY2019, and the Basic Survey on Small
 and Medium Enterprises has a questionnaire for sole proprietors but does not tabulate assets
 and liabilities (Section~\ref{sec:not-tabulated}).
 
 As a result, the effect of the Freelance Act (in force November 2024) setting an upper bound
 on $\tau$ cannot be tested. Against the three forms of the institutional layer organized in
-Section~\ref{sec:institution-mode}, this is \textbf{a fourth form that regulates time
+Remark~\ref{rem:institution-modes} (and Section~\ref{sec:institution-mode}), this is \textbf{a fourth form that regulates time
 directly}, and it is of high theoretical interest as a case in which law imposes a ceiling on
 the $\tau_i$ of Section~\ref{sec:tau}.
 
@@ -311,11 +313,12 @@ identified.
 \item \textbf{Decomposing $\lambda_{\rm novel}$ into components.}
 Section~\ref{sec:protocol-byproducts} measured response rates (0.048/yr for modification,
 0.030/yr for cessation), and Section~\ref{sec:lambda-decomp} matched the full 1{,}718-protocol
-frame against the public hacks database to decompose 283 attack events
-($\lambda_{\mathrm{hack}}=0.0587/\text{yr}$: 53.0\% code flaws, 25.1\% human/ops boundary,
-20.1\% external oracle/bridge dependence, 1.8\% rugpull/other) and 121 non-hack economic exits
-($\lambda_{\mathrm{stop,econ}}=0.0251/\text{yr}$), tightening the single-frame upper bound to
-$1/\lambda_{\mathrm{novel}}\leq 11.9$ years.
+frame against the public hacks database within each protocol's exposure window to decompose
+233 attack events ($\lambda_{\mathrm{hack}}=0.0483/\text{yr}$: 56.2\% code flaws, 21.0\%
+human/ops boundary, 21.0\% external oracle/bridge dependence, 1.7\% rugpull/other) and 125
+non-hack economic exits ($\lambda_{\mathrm{stop,econ}}=0.0259/\text{yr}$), tightening the
+single-frame lower bound to $\lambda_{\mathrm{novel}}\geq 0.0742/\text{yr}$, i.e.,
+$1/\lambda_{\mathrm{novel}}\leq 13.5$ years.
 
 \textbf{What remains is the breakdown of non-attack routine upgrades inside $\lambda_{\mathrm{fix}}$.}
 Separating feature upgrades, dependency patches, and regulatory changes still requires reading
@@ -350,9 +353,9 @@ what effort will not advance.
 \toprule
  & Item & Category & Feasibility & Consequence \\
 \midrule
-1 & (14) components of $\lambda_{\rm novel}$ (attacks/exits done; routine upgrades remain) & disclosure & low & medium \\
+1 & (8) $\kappa$ of sole proprietors & choice in aggregation & medium & large \\
 2 & (3) $H$ and $\beta$ under R2 & (ii)+(iv) & medium & medium \\
-3 & (8) $\kappa$ of sole proprietors & choice in aggregation & medium & large \\
+3 & (14) components of $\lambda_{\rm novel}$ (attacks/exits done; routine upgrades remain) & disclosure & low & medium \\
 4 & (10) per-party $\kappa_i$ & impossibility of aggregation & low & large \\
 5 & (15) scope of inventory (full cross-section with size) & choice in aggregation & low & small \\
 \bottomrule
@@ -434,23 +437,26 @@ Proposition~\ref{prop:substitution} substitution & $E$ and $\kappa$ & with capit
 All six independence assumptions imposed in the baseline system
 (Chapters~\ref{sec:phi}--\ref{sec:surplus}) now have explicit deductive extensions in
 Chapter~\ref{ch:extensions} (Sections~\ref{sec:ext-bilateral}--\ref{sec:ext-indep-cap}).
-The three propositions added in Section~\ref{sec:ext-indep-cap}, however, remain at the
-deductive stage and await empirical testing.
+The three propositions added in Section~\ref{sec:ext-indep-cap}
+(Propositions~\ref{prop:pooling-endogenous}, \ref{prop:menu-selection-breakage},
+and~\ref{prop:cap-time-varying}), however, have not yet undergone direct empirical testing and
+remain open for future work.
 
-Four of the implications fixed in advance failed because of this weakness.
+Four of the implications fixed in advance were constrained by this weakness (F and K were
+rejected, B proved untestable, and A reached only partial support).
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
 \toprule
-Implication & Pair treated as independent & Form of the error \\
+Implication & Pair treated as independent & Form of the limitation / error \\
 \midrule
-A & $\kappa$ and $\phi_{\rm cog}$ & identified dwell time with non-exercise \\
-B & $b$ and $\sigma^2$ & looked only at the numerator of the relation \\
-F & DSO and DPO & overlooked that bargaining power acts on both sides \\
-K & $\bar\delta$ and $\delta$ & did not anticipate the stepped structure of the menu \\
+A (partial) & $\kappa$ and $\phi_{\rm cog}$ & identified dwell time with non-exercise \\
+B (untestable) & $b$ and $\sigma^2$ & looked only at the numerator of the relation \\
+F (rejected) & DSO and DPO & overlooked that bargaining power acts on both sides \\
+K (rejected) & $\bar\delta$ and $\delta$ & did not anticipate the stepped structure of the menu \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Four implications that failed because of excessive assumptions of independence.}
+\captionof{table}{Four implications constrained by excessive assumptions of independence.}
 \label{tab:independence-failed-predictions}
 \end{center}
 
@@ -494,7 +500,7 @@ reductions in Chapter~\ref{sec:platform-fee} is an example.
 is hard to notice as an absence.
 
 As Remark~\ref{rem:level-vs-change} states, every quantity here is defined as a level. Yet in
-the empirical work, four times over, cross-sectional comparison of levels could not be
+the empirical work, five times over, cross-sectional comparison of levels could not be
 interpreted and only change could be discussed.
 
 \begin{center}
@@ -506,6 +512,7 @@ Family 2, panel by medium & levels differ by two orders of magnitude; time effec
 Chapter~\ref{part:industry}, $\CCC$ by industry & 5--210 days; stated explicitly that cross-sectional comparison is uninterpretable \\
 Shift-share decomposition & change in levels split into within-industry and composition effects \\
 Elasticity estimation & $\beta$ estimated as a relation between changes \\
+E1 ($m$--$\CCC$ co-movement) & positive cross-sectional correlation ($+0.376$) diverges from null within-industry two-way FE (Remark~\ref{rem:e1-cross-vs-within}) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Situations where level and change were not separated, and the response in each.}
@@ -538,7 +545,7 @@ and the measurement problem has taken its place.
 
 \subsection{The three types, and mid-level theory}
 
-For (A) and (C), the existing theory that ought to be connected can be identified.
+For (A), the existing theory that ought to be connected can be identified.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
@@ -546,7 +553,7 @@ For (A) and (C), the existing theory that ought to be connected can be identifie
 Weakness & Where it appears & Theory that could be connected \\
 \midrule
 (A) $\bar\delta$ and $\delta$ & Remark~\ref{prop:breakage}, family 2, gyms & mechanism design, self-selection and quantity discounts (binary selection and load elasticity connected in Section~\ref{sec:ext-indep-cap}) \\
-(A) $b$ and $\sigma^2$ & Proposition~\ref{prop:implementable}, family 5 & the screening effect of contracts \\
+(A) $b$ and $\sigma^2$ & Proposition~\ref{prop:implementable}, family 5 & the screening effect of contracts (still unconnected) \\
 (A) DSO and DPO & Proposition~\ref{prop:substitution}, Chapter~\ref{part:industry} & the theory of trade credit (connected bilaterally to \cite{petersen1997} in Section~\ref{sec:ext-bilateral}) \\
 (C) level and change & all empirical chapters & --- \\
 \bottomrule
@@ -555,9 +562,11 @@ Weakness & Where it appears & Theory that could be connected \\
 \label{tab:weakness-mid-level-theory}
 \end{center}
 
-\textbf{These were referred to but not connected systematically.} Borrowing the informativeness
+\textbf{In the baseline system these were cited without being connected systematically.}
+Chapter~\ref{ch:extensions} now connects the first and third rows deductively, leaving the
+second row (contract screening effects) open. Borrowing the informativeness
 principle in Section~\ref{sec:verifiable} while failing to check its contested status when framing
 an implication in Section~\ref{sec:predB-illposed} happened because the same theory was
 handled at different depths when citing it and when framing an implication.
 
-For (C), no theory to connect to has been identified.
+For (C), no existing mid-level theory to connect to has been identified.

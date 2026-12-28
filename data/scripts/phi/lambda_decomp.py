@@ -122,7 +122,8 @@ def main():
         if not slug:
             continue
         hdate = int(h.get("date") or 0)
-        if hdate > global_max + 86400:
+        info = active[slug]
+        if not (info["t_start"] <= hdate <= info["t_end"]):
             continue
         matched.append((slug, h))
         hacked_slugs.add(slug)

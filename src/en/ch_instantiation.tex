@@ -23,12 +23,13 @@ Symbol & Domain & The set realized, and its cardinality \\
 \midrule
 $N$ & family 2 & $\{$issuers, purchasers, merchants$\}$. 2{,}034 issuers (829 third-party, 1{,}205 own-use) \\
 $N$ & family 5 & $\{$agencies, job seekers, employers$\}$. 30{,}561 establishments, 13{,}946 with placements \\
-$N$ & industry & the population of the corporate statistics: 62 industries $\times$ 16 capital classes \\
-$N$ & protocol records & public ledger identifiers (1.93m modifiable, 1{,}718 protocols; cannot be aggregated to parties) \\
-$T$ & family 2 & $\{$FY2020--FY2024$\}$, $|T|=5$ \\
+$N$ & industry & corporate statistics (62 industries $\times$ 16 capital classes); Basic Survey on SMEs ($\approx$110k firms) \\
+$N$ & fees / AI tariffs & major platform rate cards; 30 commercial AI services (convenience sample, Section~\ref{sec:ext-emp-e6}) \\
+$N$ & protocol records & public ledger identifiers (1.93m modifiable, 1{,}718 protocols matched to hacks DB; cannot aggregate to parties) \\
+$T$ & family 2 / services & family 2: FY2020--FY2024 ($|T|=5$); fitness survey: FY2000--FY2023 (rate cards 2026) \\
 $T$ & family 5 & FY2024 alone; the panel covers FY2020--FY2025, $|T|=6$ \\
-$T$ & industry & FY2000--FY2024, $|T|=25$ \\
-$T$ & protocol records & 2018--2026 (blocks 4m--25.9m; daily series 2021--2026) \\
+$T$ & industry & corporate stats: FY2000--FY2024 ($|T|=25$); SME survey: FY2019--FY2024 ($|T|=6$) \\
+$T$ & protocol records & 2018--2026 (blocks 4m--25.9m; daily and monthly series 2021--2026) \\
 $\mathcal{D}$ & family 2 & four media of prepaid instruments (paper, magnetic, IC, server) \\
 $\Omega$ & all domains & \textbf{not observed}. Only a lower bound on the response rate to unforeseen states is measured in Chapter~\ref{ch:protocol-emp} \\
 $\mathcal{F}_t$ & all domains & \textbf{not observed} \\
@@ -58,19 +59,20 @@ Type & Instance & Quantities observed \\
 \midrule
 1-3 one-off arrears & trade credit in the corporate statistics & $\kappa_C>0$, $\CCC$ \\
 2-1 flat-rate access & fitness club price schedules & $\delta^\ast=F/p$, time-of-day discount structure \\
-2-4 prepaid & prepaid payment instruments & $D$, $P$, $\kappa$, an upper bound on $\dbar-\delta$ \\
+2-2 metered access & commercial AI usage and overage tiers & Layer~B overage-billing adoption ($8/18$, Section~\ref{sec:ext-emp-e6}) \\
+2-4 prepaid & prepaid payment instruments; AI credit pools & $D$, $P$, $\kappa$, upper bound on $\dbar-\delta$, cap adoption (E6a) \\
 3-2 shared assets & lending and yield protocols on public ledgers & annual fee rates against locked assets $B$ (Chapter~\ref{ch:protocol-emp}) \\
-5-1 success fee & fee-charging employment placement & $\pi$ per placement, $y$, the extent of $\mathcal{G}$, fee rates, refund strength \\
+5-1 success fee & employment placement; AI support resolution & $\pi$/placement, $y$, breadth of $\mathcal{G}$, fee/refund strength, automated-oracle billing (E6b) \\
 6-1 transaction fee & payment and distribution platforms, decentralized exchanges & rate differentials, active counts and durations \\
 6-4 charging for opportunity & marketplace customer acquisition & the price of $T_{\rm acq}$ \\
 7-2 cross-subsidy & gas-sponsorship procedures on public ledgers & occurrence count (1 of 52, Chapter~\ref{ch:protocol-emp}) \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{The eight of the 28 types that could be connected to real data, and the quantities observed.}
+\captionof{table}{The nine of the 28 types that could be connected to real data, and the quantities observed.}
 \label{tab:phi-observed-types}
 \end{center}
 
-That is \textbf{eight of the 28 types} (six from corporate and official statistics, plus family 3
+That is \textbf{nine of the 28 types} (seven from corporate/official statistics and commercial tariffs, plus family 3
 and family 7 observed in public-ledger records). Family 4 (complement recovery) was not measured
 at all.
 
@@ -202,7 +204,7 @@ Proposition~\ref{prop:gstar-flat} concerns only $m/\CCC$, which excludes $d$ and
 
 The reason for using $m/\CCC$ in the long time series is given in
 Table~\ref{tab:gstar-measurement-stages}. The $g^\star$ including $d$ and $I$ is computed for
-FY2016--FY2024 in Section~\ref{sec:gstar-measured}.
+FY2016--FY2024 in the following subsections (Tables~\ref{tab:gstar-by-size} and~\ref{tab:gstar-by-industry}).
 
 The proposition is therefore \textbf{a claim about the trend of a ratio}, not about the level
 of the self-financeable growth rate. If $I$ has trended, the path of $g^\star$ can differ
@@ -271,13 +273,16 @@ Following Remark~\ref{rem:gstar-reliability}, judgments use the nine-year means.
 
 \begin{proposition}[The constraint on small firms is not $\CCC$]
 \label{prop:small-margin}
-On nine-year means, $g^\star$ for firms under 10m yen of capital is 3.1\%, more than an order
+On nine-year means (FY2016--FY2024), $g^\star$ for firms under 10m yen of capital is 3.1\%, more than an order
 of magnitude below the 49.3\% of firms of 1bn and over. The difference does not come from
-$\CCC$: the $\CCC$ of the small classes (26--37 days) is in fact shorter than that of large
-firms (47 days).
+$\CCC$: the nine-year mean $\CCC$ of the under-10m class (28.0 days) is in fact shorter than
+that of large firms (41.2 days; in FY2024 alone, 26 versus 47 days).
 
-The cause is the numerator. $m+d-I/r$ is 6.7\% for firms of 1bn and over and 2.4\% for those
-under 10m; besides a low $m$ of 1.5\%, an investment burden exceeding $d$ contributes.
+The cause is the numerator. Over the nine-year window, $m+d-I/r$ averages 5.54\% for firms of
+1bn and over ($m=6.30\%$, $d=3.23\%$, $I/r=4.00\%$) against only 0.28\% for those under 10m
+($m=0.82\%$, $d=3.36\%$, $I/r=3.90\%$): besides a low $m$, an investment burden exceeding $d$
+nearly cancels the numerator (in the FY2024 columns of Table~\ref{tab:gstar-by-size}, 6.7\%
+versus 2.4\%).
 \end{proposition}
 
 In the single year, the under-10m class shows a high $34.7\%$, but with a standard deviation
@@ -408,10 +413,10 @@ back.
 \begin{remark}[A discrepancy with the definition of $m$]
 Chapter~\ref{sec:growth} defined $m$ as what funds increases in working capital. If
 directors' remuneration is discretionary, what a small operator can actually use is not
-operating profit but \textbf{operating profit plus directors' remuneration}. On that basis
+operating profit but \textbf{operating profit plus directors' remuneration}. On that basis, using the FY2024 single-year figures in Table~\ref{tab:gstar-by-size},
 the numerator for the under-10m class is not the 2.4\% of $m+d-I/r$ but 10.4\% once
 remuneration of 8.04\% is added. Dividing by $\CCC=26$ days gives 146\%, far above the 52.0\%
-of large firms (Table~\ref{tab:gstar-by-size}; nine-year mean 49.3\%).
+of large firms (nine-year mean 49.3\%).
 
 That is, Proposition~\ref{prop:small-margin}'s claim that small firms are constrained by $m$
 is correct only so long as reported operating profit is taken to be $m$;
@@ -454,7 +459,7 @@ Unincorporated & 17.0 & 18.5 & 18.2 & 15.8 & 15.4 & 16.3 & \textbf{16.9} & 1.3 \
 \begin{center}\footnotesize Operating margin (\%), all industries, by fiscal year\end{center}
 
 \textbf{The implication is supported.} The operating margin of unincorporated businesses is
-about five times the corporate figure in all six years, with a standard deviation of 1.3.
+about five to seven times the corporate figure across all six years (widening further in FY2020), with a standard deviation of 1.3.
 This is not a single-year peculiarity. The corporate figure after adding remuneration back in
 Section~\ref{sec:officer-comp} was 9.5\%. The 16.9\% of unincorporated businesses exceeds
 that, but is far closer to it than to the 1.5--3.0\% before adding back.
@@ -684,7 +689,8 @@ IV & 19{,}080 & 3{,}630 & 5.26 & \textminus 2.16 \\
 \end{center}
 
 \textbf{The implication is rejected.} The sign is negative in all four categories
-(Table~\ref{tab:predk-breakeven}): for the average member the flat contract is rational.
+(Table~\ref{tab:predk-breakeven}): for the average member the flat contract is rational
+(note that $\delta^{*}$ comes from a single major chain while $\delta$ is the national survey mean across all facilities, so the two do not share an identical frame).
 
 The effective unit price --- total dues divided by total visits --- points the same way,
 falling 29\% over 23 years from 1{,}147 yen in 2000 to 815 yen in 2023. Against a per-visit
@@ -745,14 +751,14 @@ observable in family 5 as a concrete set of fields. The items published on the E
 Service Information Site are what $\mathcal{G}$ consists of.
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}P{0.22\textwidth}XP{0.26\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}P{0.22\textwidth}XP{0.30\textwidth}@{}}
 \toprule
 Symbol & Instance & Status \\
 \midrule
 $y$ & separations within six months among those placed on open-ended contracts & numeric, six years \\
-Breadth of $\mathcal{G}$ & the count of ``separation not ascertained'' (the smaller, the wider $\mathcal{G}$) & numeric; zero in all years for both observations \\
-$b$ (outcome-contingency) & refund schemes & presence is binary; rates and periods are not in a uniform format \\
-Proxy on the price side & fee rates achieved by occupation & continuous; 307 firms (Section~\ref{sec:predX-result}) \\
+Breadth of $\mathcal{G}$ & post-placement tracking rate $p_{\mathrm{obs}}$ derived from ``separation not ascertained'' & measured for 708 offices nationwide (mean 96.6\%, incomplete 12.3\%; Section~\ref{sec:ext-emp-e5}) \\
+$b$ (outcome-contingency) & refund schemes & presence is binary; 907 PDFs read to compute continuous refund strength (Section~\ref{sec:predZ-result}) \\
+Proxy on the price side & fee rates achieved by occupation & continuous; 307 pairs ($\approx$251 distinct firms; Section~\ref{sec:predX-result}) \\
 $\sigma^2$ (noise in the outcome) & baseline separation rates by occupation & \textbf{not measured} \\
 \bottomrule
 \end{tabularx}
@@ -760,7 +766,7 @@ $\sigma^2$ (noise in the outcome) & baseline separation rates by occupation & \t
 \label{tab:info-structure-observed}
 \end{center}
 
-Measured values of $y$ at the two establishments that could be confirmed:
+As an illustration from individual office detail pages, the two establishments initially inspected gave:
 
 \[
 \frac{y}{\text{open-ended placements}} = \frac{124}{4{,}348} = 2.85\%, \qquad
@@ -768,12 +774,15 @@ Measured values of $y$ at the two establishments that could be confirmed:
 \]
 
 Testing the $b^\star=1/(1+\gamma\sigma^2 k)$ of Example~\ref{ex:bstar} requires both $b$ and
-$\sigma^2$ as continuous quantities, but refund rates and periods are not in a uniform format
-and the uncontrollable part cannot be extracted from $\sigma^2$.
+$\sigma^2$ as continuous quantities. For refund schemes, 907 filed documents were read to
+construct a continuous six-month integral area (Section~\ref{sec:predZ-result}), and its
+complementarity with the tracking rate $p_{\mathrm{obs}}$ was tested across $n=708$ offices
+(Implication~E5, Section~\ref{sec:ext-emp-e5}), yet the uncontrollable component of $\sigma^2$
+still cannot be isolated.
 
-A test on the price side was possible, however. Fee rates achieved by occupation were
-obtained as a continuous quantity for 307 firms and correlated with separation rates
-(Section~\ref{sec:predX-result}).
+A test on the price side was also conducted: fee rates achieved by occupation were obtained as a
+continuous quantity for 307 firm--occupation pairs (about 251 distinct firms) and correlated
+with separation rates (Section~\ref{sec:predX-result}).
 
 \section{The three-way decomposition of surplus}
 
@@ -843,7 +852,8 @@ $\Prob(S=1)$ (mentioned) & of order $10^{-4}$ & as above \\
 $\Tins$ (insolvency / cessation time) & not observed in corporate statistics; 143/1{,}718 ceased on public ledgers (median 1.62 yr) & Section~\ref{sec:protocol-byproducts} \\
 $(a,p,c)$ & \textbf{not identified} & Proposition~\ref{prop:apc} \\
 Lower bound on $\lambda_{\rm novel}$ (modification) & 0.048 /yr ($1/\lambda_{\rm fix}=20.6$ yr) & Section~\ref{sec:protocol-byproducts} \\
-Lower bound on $\lambda_{\rm novel}$ (cessation) & 0.030 /yr ($1/\lambda_{\rm stop}=33.8$ yr) & as above \\
+Lower bound on $\lambda_{\rm novel}$ (cessation) & 0.030 /yr ($1/\lambda_{\rm stop}=33.7$ yr) & as above \\
+Combined lower bound on $\lambda_{\rm novel}$ & 0.0742 /yr ($1/\lambda_{\rm novel}\leq 13.5$ yr; 233 attacks + 125 economic exits) & Section~\ref{sec:lambda-decomp} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Measured quantities relating to selection and identification, and their sources.}
@@ -870,6 +880,7 @@ $\lambda(\nu)$ & decay rate of cognitive surplus & the numerator $\phi_{\rm cog}
 $\phi_{\rm cog}$ & cognitive surplus & only an upper bound here; the method is established (Section~\ref{sec:phicog-measurable}) \\
 $\hat\Omega$ & envisaged state space & exists only inside the designer \\
 $\Tins$ & insolvency time & outside the sample in corporate statistics through conditioning on survival (partially observed as cessation on public ledgers) \\
+$C_{\mathrm{sw}},\ \alpha,\ c_{\mathrm{qa}},\ r_K$ & extension / application parameters & switching cost, firm-level tail exponent, expert QA cost, and project debt yield are absent from public statistics \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Quantities defined by the framework that could not be connected to real data.}

@@ -13,7 +13,7 @@ implications and 13 rejections).
 
 \section{The list}
 
-\begin{longtable}{@{}ll>{\raggedright\arraybackslash}p{0.44\textwidth}l@{}}
+\begin{longtable}{@{}ll>{\raggedright\arraybackslash}p{0.38\textwidth}l@{}}
 \caption{Implications fixed in advance, and their verdicts.}\label{tab:prereg-list}\\
 \toprule
 Symbol & Subject & Registered implication and result & Verdict \\
@@ -32,7 +32,7 @@ A & Family 2 & Divergence and transaction frequency. The level is supported, but
 B & Family 5 & Refunds and measurability. The sign is not uniquely determined & Untestable \\
 C & Fees & Payment for externalization. A counterexample not explained by function was also found & Partial \\
 D & Unattended operation & Number of dependencies and length of unattended period. The same implication as $\Phi$1, rejected with it & Rejected \\
-E & Corporate statistics & The leading property of $\CCC$ ($p=0.72$) & Rejected \\
+E & Corporate statistics & The leading property of $\CCC$ ($k=+1$ lead: 31\% negative, one-sided $p=0.997$, opposite sign; $k=-1$ lag $p=0.72$) & Rejected \\
 F & Corporate statistics & Size and the direction of credit. The sign is reversed & Rejected \\
 J & Fees & Rate differences correspond to the correlation $\rho$. $\rho$ is not observable & Untestable \\
 K & $\phi_{\rm cog}$ & $\delta^\ast>\delta$. The sign is negative in all four categories & Rejected \\
@@ -43,7 +43,7 @@ O & Corporate statistics & Lag structure. Not detectable in annual data & Reject
 P & Corporate statistics & Total elasticity including the lag. $0.830\to0.821$ & Rejected \\
 T & Labour side & Movement of $\kappa$ under the new statute. No statistics exist & Untestable \\
 U & Sole proprietorships & The operating margin is close to the value with officers' remuneration added back & Supported \\
-X & Family 5 & Negative correlation of fee rate and turnover rate. No correlation across 307 firms & Rejected \\
+X & Family 5 & Negative correlation of fee rate and turnover rate. No correlation across 307 pairs & Rejected \\
 Y & Family 5 & Ordering by occupation of the correlation between size and turnover. Not reproduced nationally; only the qualitative division holds & Partial \\
 Z & Family 5 & Occupations with larger B1 have stronger refunds. Rank correlation $\rho=0.000$ & Rejected \\
 $\Phi$1 & Procedure & Number of dependencies and time to repair. Concentration of replicates was producing the result & Rejected \\
@@ -55,7 +55,7 @@ E2 & Extension (corp.\ stats) & Stochastic growth penalty. $\mathrm{Spearman}(\C
 E3 & Extension (public ledger) & Unwinding outflow of locked balances. Down-month outflow confirmed ($p=2.9\times 10^{-54}$); asymmetry not detected ($p=0.378$) & Partial \\
 E4 & Extension (corp.\ stats) & Critical factoring threshold $\eta^\star=g^\star(0)$. Share $>24\%$ is 75\% exact / 60\% proxy; no size gap ($p=0.499$) & Rejected \\
 E5 & Extension (family 5) & Complementarity of $\mathcal{G}$ (tracking rate) and refund strength. $\rho=+0.0889$ ($p=0.0180$), binary $z=+2.58$ ($p=0.0098$) & Supported \\
-E6 & AI deduction (tariffs) & Layer~B cap/usage convergence $18/18$ ($p=3.8\times 10^{-6}$); Layer~C oracle $6/6$ vs.\ expert $0/6$ (two-sided Fisher $p=0.0022$) & Supported \\
+E6 & AI deduction (tariffs) & Layer~B cap/usage convergence $18/18$ ($p=3.8\times 10^{-6}$); Layer~C oracle $6/6$ vs.\ expert $0/6$ (two-sided Fisher $p=0.0022$) & Supported (conv.) \\
 \end{longtable}
 
 \section{Withdrawn and out-of-scope registrations (G--I, Q--S)}

@@ -68,6 +68,7 @@ Stage 36 & \texttt{v0.29.7} & AI business deduction (Chapter~\ref{ch:ai}) and Le
 Stage 37 & \texttt{v0.29.8} & AI Jevons dynamics and pre-registered test E6 & added Section~\ref{sec:ai-dynamics} to Chapter~\ref{ch:ai}, deriving the dynamic tug-of-war between falling inference cost $c_{\mathrm{inf}}(t)$ and Jevons tail thickening $\alpha(t)$ together with tail-invariant dynamic credit buckets (Proposition~\ref{prop:ai-jevons-dynamics}), verified 3 additional Lean~4 theorems (73 total), and tested pre-registered Implication~E6 on public tariffs of 30 commercial AI services (Section~\ref{sec:ext-emp-e6}: Layer~B cap/usage $18/18$, Layer~C oracle $6/6$ vs.\ expert $0/6$, supported); fixed \texttt{make4ht} section-heading math expansion \\
 Stage 38 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ decomposition and three modern use cases (Chapter~\ref{ch:modern-cases}) & added Section~\ref{sec:lambda-decomp} to Chapter~\ref{ch:protocol-emp}, matching the full 1{,}718-protocol frame with DefiLlama Hacks to decompose 283 attacks (53.0\% code flaws, 25.1\% human/ops boundary, 20.1\% external dependencies) and 121 non-hack economic exits, tightening $1/\lambda_{\mathrm{novel}}$ from $\leq 20.6$ to $\leq 11.9$ years; added Chapter~\ref{ch:modern-cases} (BNPL, data centres, creator economy) and machine-checked 7 theorems in \texttt{Ch12\_ModernCases.lean} (8 modules, 80 theorems total) \\
 Stage 39 & \texttt{v0.29.10} & full mathematical audit of Parts~I--II and Lean 4 sync & following a chapter-by-chapter audit of Chapters~1--12, refined Part~I (disjoint primitive sets, $\mathcal{G}$-measurability of $v(\delta)$, boundary cases of Corollary~\ref{cor:gstar} and Proposition~\ref{prop:depletion}, domains and strict inequalities in Propositions~\ref{prop:factoring-threshold}, \ref{prop:bilateral-sign}, \ref{prop:pooling-endogenous} and~\ref{prop:cap-time-varying}, 360-day unification of Example~\ref{ex:factoring-threshold} and Figure~\ref{fig:factoring-threshold}) and Part~II (proofs of Proposition~\ref{prop:binding-switch} and Corollary~\ref{cor:exclusion}, usage billing reclassified from family~1 to family~2-2 in Chapter~\ref{ch:ai} and Figure~\ref{fig:ai-feasibility-map}, BNPL funding-cost double-counting removed, data-centre maintenance capex $dr$ cancellation yielding $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$, creator second derivative), and re-verified \texttt{Ch12\_ModernCases.lean} \\
+Stage 40 & \texttt{v0.29.11} & empirical audit and cross-chapter alignment of Parts~III--V & as the second phase of the book-wide audit: (1)~filtered \texttt{lambda\_decomp.py} strictly to each protocol's exposure window, revising the decomposition to 233 attacks, 125 economic exits, and $1/\lambda_{\mathrm{novel}}\leq 13.5$ yr; (2)~fixed the lead ($k=+1$) vs.\ lag ($k=-1$) inversion in Implication~E, removed aggregate rows from Table~\ref{tab:sync-corr-extremes}, completed the six-term $\mathrm{Var}(W)$ decomposition, and fixed table arithmetic in Chapter~\ref{part:industry}; (3)~unified Proposition~\ref{prop:small-margin} on 9-year means and synced E5/E6/$\lambda$ into Chapter~\ref{ch:instantiation}; (4)~clarified firm--occupation pair units in Chapter~\ref{ch:family2-5}, aligned E6 usage billing to family~2-2 and flagged convenience-sample status in Chapter~\ref{ch:ext-emp}, separated the duplicate label in Chapter~\ref{part:obstacles}, and reconciled priorities and weaknesses in Chapter~\ref{ch:conclusion} \\
 \end{longtable}
 
 
@@ -1127,6 +1128,36 @@ explicitly accounted for maintenance capex $dr$ in data centres so depreciation 
 give $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$ (ROIC), added the second derivative proving
 convexity in Proposition~\ref{prop:creator-bifurcation}, and re-verified
 \texttt{Ch12\_ModernCases.lean}.
+\end{enumerate}
+
+\section{Empirical audit and alignment of Parts III--V at stage 40}
+
+As the second phase of the book-wide audit, empirical scripts, tables, and cross-references across
+Parts~III--V (Chapters~13--22) and Appendix~\ref{app:prereg} were audited and corrected:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Exposure-window filtering of $\lambda_{\mathrm{novel}}$ (\texttt{lambda\_decomp.py}).}
+Restricted public hack matching to each protocol's active TVL observation window
+$[t_{\mathrm{start}}, t_{\mathrm{end}}]$, updating the decomposition to 233 attacks
+($\lambda_{\mathrm{hack}}=0.0483/\text{yr}$: 56.2\% code flaws, 21.0\% human/ops, 21.0\%
+external dependence, 1.7\% rugpull) plus 125 non-hack economic exits
+($\lambda_{\mathrm{stop,econ}}=0.0259/\text{yr}$), yielding the mutually exclusive lower bound
+$\lambda_{\mathrm{novel}}\geq 0.0742/\text{yr}$ ($1/\lambda_{\mathrm{novel}}\leq 13.5$ yr)
+across Chapters~\ref{part:unmanned}, \ref{ch:instantiation}, \ref{ch:protocol-emp},
+and~\ref{ch:conclusion}.
+\item \textbf{Corporate-statistics corrections (Chapter~\ref{part:industry}).}
+Corrected the inverted lead ($k=+1$: 31\% negative, opposite-sign $p=0.997$) versus lag
+($k=-1$: $p=0.72$) labels in Implication~E, replaced aggregate rows in
+Table~\ref{tab:sync-corr-extremes} with exact leaf-industry extremes, completed the six-term
+$\mathrm{Var}(W)$ decomposition summing to $100.0\%$ in Section~\ref{sec:w-variance-decomp},
+and fixed table arithmetic in DSO--DPO and construction.
+\item \textbf{Alignment across Chapters~\ref{ch:design}--\ref{ch:conclusion}.}
+Unified Proposition~\ref{prop:small-margin} on nine-year means and synced E5, E6, and
+$\lambda$ results into Chapter~\ref{ch:instantiation}; distinguished 307 firm--occupation
+pairs ($\approx$251 firms) and 854 firms $\to$ 1{,}080 pairs in Chapter~\ref{ch:family2-5};
+reclassified E6 overage billing to family~2-2 and flagged convenience-sample status in
+Chapter~\ref{ch:ext-emp}; separated the duplicate label in Chapter~\ref{part:obstacles}; and
+reconciled priority rankings, weaknesses, and mid-level theory connections in
+Chapter~\ref{ch:conclusion}.
 \end{enumerate}
 
 \section{Changes of structure}

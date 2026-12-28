@@ -1,5 +1,6 @@
 %============================================================
 \chapter{Empirics of families 2 and 5: prepayment and outcome-contingent forms}
+\label{ch:family2-5}
 
 %============================================================
 
@@ -28,7 +29,7 @@ an occupation, the stronger the refund scheme (a higher refund rate, or a longer
 The conclusions first. The family-2 implication was supported as to level, but what could be
 measured was $\kappa$, not $\phi_{\mathrm{cog}}$. For family 5, testing from aggregate statistics
 is impossible because the refund variable is absent, but using public establishment-level data
-three stages of tests were conducted: fee rate against turnover (307 firms), size against turnover
+three stages of tests were conducted: fee rate against turnover (307 firm--occupation pairs, about 251 distinct firms), size against turnover
 (1{,}130 firms nationwide), and refund strength (907 filings). Both the price--turnover
 correlation and the correlation between refund strength and B1 were rejected, and only the
 qualitative occupational division for size and turnover was partly supported.
@@ -114,7 +115,7 @@ Supermarkets & 2,198,404 & 17 \\
 Total & 28,150,350 & 38 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Issuance and residence days by industry (family 2, FY2024).}
+\captionof{table}{Issuance and residence days by industry (family 2, FY2024; excerpt of major industries, so rows do not sum to Total).}
 \label{tab:family2-industry-durations}
 \end{center}
 
@@ -492,7 +493,7 @@ Refund rate and period & a PDF attached by the operator in a free format & unstr
 
 Moreover \textbf{the detailed search allows occupation, realized fee rate and turnover rate to be
 specified as conditions, and displays all three together in the results}. This removes the need to
-open offices one at a time and made the retrieval of the 307 firms of
+open offices one at a time and made the retrieval of the 307 firm--occupation pairs (about 251 distinct firms) of
 Section~\ref{sec:predX-result} possible. The occupations that can be specified as conditions,
 however, are limited to nine in medicine, care and childcare.
 
@@ -646,13 +647,13 @@ $\times$ field and one firm may appear in several fields, the number of actual f
 at 60 to 70.
 
 \textbf{An analysis using certification as a regressor cannot be carried out at this scale.} Only
-part of the 307-firm sample of Section~\ref{sec:predX-result} is certified, and no power for a
+part of the 307-pair sample of Section~\ref{sec:predX-result} is certified, and no power for a
 between-group test is obtained. As stated in Section~\ref{sec:frame}, the completeness of a frame
 does not guarantee the size of a sample.
 
 This is, however, \textbf{a constraint only on analyses using certification as a variable}. The
 relation between the realized fee rate and the turnover rate can be measured for all operators
-irrespective of certification, and was in fact measured across 307 firms.
+irrespective of certification, and was in fact measured across 307 firm--occupation pairs (about 251 distinct firms).
 
 \subsubsection{The sign is not uniquely determined}
 \label{sec:predB-illposed}
@@ -755,10 +756,10 @@ Childcare workers & 57 & 25.6\% & 25.0 & 5.3 & 5.8\% & +0.025 & 54\% \\
 Total & 307 & 23.3\% & 22.2 & 6.1 & 6.7\% & \textminus 0.095 & --- \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Realized fee rates and turnover rates by occupation, and the result of the test (307 firms).}
+\captionof{table}{Realized fee rates and turnover rates by occupation, and the result of the test (307 firm--occupation pairs, about 251 distinct firms).}
 \label{tab:predX-result}
 \end{center}
-\begin{center}\footnotesize The last column is the share of operators whose fee rate is exactly 20/25/30\%.\end{center}
+\begin{center}\footnotesize The last column is the share of operators whose fee rate is exactly 20/25/30\%. $n$ counts firm--occupation pairs (about 251 distinct firms).\end{center}
 
 The coverage of the sample is recorded in Remark~\ref{rem:predX-scope}, and a secondary
 observation in Remark~\ref{rem:scale-turnover}.
@@ -766,11 +767,12 @@ observation in Remark~\ref{rem:scale-turnover}.
 \textbf{The implication is not supported.} \textbf{The regressor does not move.} This is case (vi)
 of Section~\ref{sec:obstacle-taxonomy} (Remark~\ref{rem:vi-is-observation}). In all four
 occupations the correlation is insignificant ($|t|\leq 1.55$) and the sign is not consistent.
-Pooling the 307 firms gives $r=-0.095$, $t=-1.67$.
+Pooling the 307 pairs gives $r=-0.095$, $t=-1.67$.
 
-Controlling for size does not change this. The partial correlation controlling for the log of
-open-ended placements is $-0.084$ ($t=-1.19$), and on residuals after removing occupation means,
-$-0.055$ ($t=-0.78$).
+Controlling for size does not change this. On the subsample with positive open-ended placements
+($n=202$; roughly 105 zero-placement rows are excluded because the logarithm is undefined),
+the partial correlation controlling for the log of open-ended placements is $-0.084$ ($t=-1.19$),
+and on residuals after removing occupation means, $-0.055$ ($t=-0.78$).
 
 \subsubsection{The asymmetry across occupations}
 \label{sec:fee-rigidity}
@@ -808,7 +810,7 @@ This differs from every one of (i)--(iv) in Section~\ref{sec:obstacle-taxonomy};
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
-(i) absence of measurement & does not apply; figures for 307 firms are published \\
+(i) absence of measurement & does not apply; figures for 307 pairs are published \\
 (ii) ill-posedness of the hypothesis & applies separately, but the observation here is independent of it \\
 (iii) non-identification & does not apply; confounders are controlled \\
 (iv) access constraint & does not apply; the data were reached \\
@@ -843,7 +845,7 @@ childcare}. The same test cannot be constructed for other fields such as informa
 communications or sales.
 
 Fourth, operators that display fees as amounts rather than rates are excluded; across the four
-occupations this is about a quarter of the 307 firms.
+occupations this accounts for roughly a quarter (about 92 pairs) of the roughly 400 pre-exclusion pairs.
 
 That the sample is Tokyo, however, is unlikely to weaken the conclusion. It is the region with the
 highest density of operators in the country, so \textbf{concentration on customary values is
@@ -971,7 +973,7 @@ Identification & records are consolidated by licence number, taking the firm rat
 \begin{remark}[The test must not use the same sample]
 \label{rem:no-same-sample-test}
 The correlations of Table~\ref{tab:b1-proxy-order} were observed \emph{after the fact} in the
-307-firm sample. Testing (1) on the same sample would be an error of the same form as the
+307-pair sample. Testing (1) on the same sample would be an error of the same form as the
 retrospective narrativization of Chapter~\ref{ch:method}. What (1) demands is reproduction out of
 sample; until that is met, the correlation remains a comparison
 (Section~\ref{sec:comparison-vs-test}).
@@ -1013,7 +1015,7 @@ Each row of the search results denotes an office, but \textbf{placements, turnov
 are values at the level of the licence number, that is the firm, replicated across all of that
 firm's offices}.
 
-Among physicians, a single company accounts for 134 of the 479 rows. Taking correlations without
+Among physicians, Pasona Inc.\ alone accounts for 134 of the 479 rows. Taking correlations without
 consolidating gives that company 134 times the weight: the median of open-ended placements moves
 from 14 to 6,430 and the sign of the correlation turns from positive to negative.
 \textbf{Consolidation by licence number is not preprocessing but a procedure that determines the
@@ -1122,7 +1124,7 @@ refund scheme is strong (a higher refund rate, or a longer covered period)'', wi
 laid down. Deciding after reading the documents would be fitting after the fact, so the following
 was fixed before reading them.
 
-Let $t$ be the number of days to separation and $q(t)$ the refund rate at that point (written $q$
+Let $t$ be the number of days to separation and $q(t)$ the refund rate in percent ($0$--$100$) at that point (written $q$
 to avoid confusion with the sales rate $r(t)$), and take as strength
 \begin{equation}
 \text{strength} \;=\; \frac{1}{180}\int_{0}^{180} q(t)\,\mathrm{d}t .
@@ -1130,8 +1132,8 @@ to avoid confusion with the sales rate $r(t)$), and take as strength
 \end{equation}
 The window is 180 days because \textbf{the site's turnover rate is defined over six months from
 placement}, aligning the observation windows of regressor and regressand. Where a rate is written
-as a range the lower bound is taken, and where intervals overlap the higher rate is taken. The
-details are recorded in \texttt{data/raw/jinzai/henreikin/README.md}.
+as a range the lower bound is taken, and where intervals overlap the higher rate is taken
+(coding details are documented in Appendix~\ref{app:data}).
 
 \paragraph{Reading the documents.}
 
@@ -1170,7 +1172,8 @@ did not change.
 
 \paragraph{Results.}
 
-The 854 with a computable strength are tabulated by occupation. The treatment of the 53 missing
+Expanding the 854 firms with computable strength across the four occupations yields 1{,}080
+firm--occupation pairs (including multi-occupation firms). The treatment of the 53 missing
 values is as in Remark~\ref{rem:undisclosed-not-zero}.
 
 \begin{center}
@@ -1196,8 +1199,11 @@ $n=4$ occupations, even the maximum rank correlation $\rho=1.0$ has two-sided $p
 statistical power itself is low).
 
 \textbf{The alternative is not supported either.} The correlation of strength with turnover is
-$r=-0.037$ (1{,}080 observations) and with size (the log of open-ended placements) $r=-0.079$
-(571 observations), both near zero. Neither B1 (thinning of input) nor B2 (the risk side).
+$r=-0.037$ (1{,}080 pairs) and with size (the log of open-ended placements across the 571 pairs
+with positive placements) $r=-0.079$, both near zero. Neither B1 (thinning of input) nor B2
+(the risk side). (The complementarity between refund strength and the post-placement tracking
+rate $p_{\mathrm{obs}}$ as a proxy for $\mathcal{G}$ is tested separately under Implication~E5
+in Section~\ref{sec:ext-emp-e5}, subject to the self-reporting caveat.)
 
 The difference across occupations appears only for physicians, and is not explained here
 (Remark~\ref{rem:doctor-outlier}).
@@ -1241,7 +1247,7 @@ for $b^\star$, and (vi) non-operation of the adjustment as regards the test on t
 
 For family 5 the data source proved favourable once the route was checked
 (Section~\ref{sec:jinzai-structure}). Indeed the test from the price side was carried out on 307
-firms (Section~\ref{sec:predX-result}). Verification nevertheless fails to advance because, for
+pairs (Section~\ref{sec:predX-result}). Verification nevertheless fails to advance because, for
 the formula for $b^\star$, the proposition does not determine the sign uniquely, and on the price
 side the regressor does not vary within the range the theory posits.
 

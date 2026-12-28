@@ -83,7 +83,7 @@ $\CCC$ の予測力 & 景気先行指標としての機能 & \textbf{棄却}（�
 規模と与信の向き & 小規模ほど与信の出し手 & \textbf{棄却、符号が逆}（命題\ref{prop:credit-needs-equity}） \\
 $\phi_{\rm cog}$ の測定 & 認知余剰の実測 & 本稿では\textbf{未達}（第\ref{sec:phicog-measurable}節） \\
 可測性と契約形態 & 観測可能性が $\Phi$ を決める & \textbf{未検証}（第\ref{sec:predB-illposed}節） \\
-手数料率と離職率 & 成果のリスクが価格に反映されるか & \textbf{棄却}。307社で無相関（第\ref{sec:predX-result}節） \\
+手数料率と離職率 & 成果のリスクが価格に反映されるか & \textbf{棄却}。307組で無相関（第\ref{sec:predX-result}節） \\
 経路制約の吸収性 & $M(t)$ は途絶に先行して減るか & \textbf{支持}（第\ref{sec:protocol-results}節） \\
 依存と無人継続期間 & 依存が少ないほど改修が遅いか & \textbf{棄却}。複製の集中が結果を作る \\
 族7の実装可能性 & 残るのは 7-4 か & \textbf{棄却}。稀である点のみ当たる \\
@@ -92,9 +92,9 @@ $m$--$\CCC$ 共変（E1） & 業種内の与信延長が $m$ を押し上げる�
 負の $\CCC$・逆回転（E3） & 手数料低下時の拘束残高流出と非対称加速 & \textbf{部分的支持}。流出は有意、非対称性は未検出（第\ref{sec:ext-emp-e3}節） \\
 流動化の臨界率（E4） & $g^\star(0)$ の分布と小規模層の劣位 & \textbf{棄却}。業種集計の中央値は 24\% 超（第\ref{sec:ext-emp-e4}節） \\
 $\mathcal{G}$ と $b^\star$ の補完性（E5） & 離職把握率と返戻金強度の正相関 & \textbf{支持}。$\rho=+0.0889$（$p=0.0180$）、二値 $p=0.0098$（第\ref{sec:ext-emp-e5}節） \\
-AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課金 & \textbf{支持}。層B $18/18$（$p=3.8\times 10^{-6}$）、層C $6/6$ vs $0/6$（$p=0.0022$、第\ref{sec:ext-emp-e6}節） \\
+AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課金 & \textbf{支持（便宜標本）}。層B $18/18$（$p=3.8\times 10^{-6}$）、層C $6/6$ vs $0/6$（$p=0.0022$、第\ref{sec:ext-emp-e6}節） \\
 \midrule
-無人継続期間 & $1/\lambda_{\rm novel}$ の水準と成分分解 & 11.9 年以下（攻撃 283 件・非攻撃停止 121 件を成分分解、第\ref{sec:lambda-decomp}節） \\
+無人継続期間 & $1/\lambda_{\rm novel}$ の水準と成分分解 & 13.5 年以下（観測窓内の攻撃 233 件・非攻撃停止 125 件を成分分解、第\ref{sec:lambda-decomp}節） \\
 手続きの継続期間 & 全数での測定 & 停止 8.3\%、中央値 1.62 年（第\ref{sec:protocol-byproducts}節） \\
 \end{longtable}
 
@@ -117,8 +117,7 @@ AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課�
 
 \section{未解決の問題}
 
-未解決の問題を、第\ref{sec:obstacle-taxonomy}節の六分類に従って整理する
-（第\ref{sec:sixth-obstacle}節）。
+未解決の問題を、第\ref{sec:obstacle-taxonomy}節の六分類に従って整理する。
 分類が異なれば必要な対処も異なるため、労力の配分はこの区別に依存する。
 
 \subsection{（i）測定の不在に属するもの}
@@ -151,10 +150,11 @@ AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課�
 $b^\star$ の式そのものは、必要な量が揃わないため検定できない
 （第\ref{sec:what-to-measure}節）。
 
-価格側からの検定は実施した。307社について
+価格側からの検定は実施した。307組（実企業約251社）について
 手数料実績率と離職率の相関を測ったが、無相関であった（第\ref{sec:predX-result}節）。
 職種平均で離職率が5.5倍異なるのに手数料率は1.16倍しか異ならず、
-価格は 20--30\% の慣行値に集中している。
+価格は 20--30\% の慣行値に集中している
+（なお情報構造 $\mathcal{G}$ の拡張側については、第\ref{sec:ext-emp-e5}節の含意 E5 で離職把握率 $p_{\mathrm{obs}}$ と返戻金強度の正相関を $n=708$ 事業所で確認したが、横断面相関にとどまる）。
 
 したがって障害は（ii）仮説の不良設定だけではない。
 \textbf{説明変数が理論の想定する範囲で変動していない}という
@@ -233,14 +233,14 @@ $\rho$ の推定に要するデータが仲介者の内部にあり、
 
 \begin{enumerate}[label=(\arabic*),start=8]
 \item \textbf{個人事業主の信用ポジション。}
-個人事業主の $\kappa$ を測る公表統計が存在しない。
+個人事業主の $\kappa$ を測る公表統計が存在しない（第\ref{sec:sixth-obstacle}節の（v）集計の選択）。
 個人企業経済調査は2019年度に資産・負債の調査を廃止し、
 中小企業実態基本調査は個人事業者用の調査票を持つが資産・負債は集計されない
 （第\ref{sec:not-tabulated}節）。
 
 これにより、フリーランス新法（2024年11月施行）が
 $\tau$ の上限を規定したことの効果を検証できない。
-第\ref{sec:institution-mode}節で整理した制度層の三形式に対し、
+注\ref{rem:institution-modes}（および第\ref{sec:institution-mode}節）で整理した制度層の三形式に対し、
 これは\textbf{時間を直接規定する第四の形式}であり、
 第\ref{sec:tau}節の $\tau_i$ に法が上限を課す事例として理論的な関心が高い。
 
@@ -297,10 +297,10 @@ $\tau$ の上限を規定したことの効果を検証できない。
 \begin{enumerate}[label=(\arabic*),start=14]
 \item \textbf{$\lambda_{\rm novel}$ の成分分解。}
 第\ref{sec:protocol-byproducts}節で応答の率（改修 0.048/年、停止 0.030/年）を測ったうえ、
-第\ref{sec:lambda-decomp}節で 1,718 件の全数フレームと公開攻撃データベースを突合し、
-攻撃事象 283 件（$\lambda_{\mathrm{hack}}=0.0587/\text{年}$：コード脆弱性 53.0\%・人間運用境界 25.1\%・外部依存 20.1\%・不正退出 1.8\%）と
-非攻撃の経済撤退 121 件（$\lambda_{\mathrm{stop,econ}}=0.0251/\text{年}$）へ排反分解した。
-これにより同一母集団上の上限は $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年へ精密化された。
+第\ref{sec:lambda-decomp}節で 1,718 件の全数フレームと公開攻撃データベースを観測窓内で突合し、
+攻撃事象 233 件（$\lambda_{\mathrm{hack}}=0.0483/\text{年}$：コード脆弱性 56.2\%・人間運用境界 21.0\%・外部依存 21.0\%・不正退出 1.7\%）と
+非攻撃の経済撤退 125 件（$\lambda_{\mathrm{stop,econ}}=0.0259/\text{年}$）へ排反分解した。
+これにより同一母集団上の上限は $\lambda_{\mathrm{novel}}\geq 0.0742/\text{年}$、すなわち $1/\lambda_{\mathrm{novel}}\leq 13.5$ 年へ精密化された。
 
 \textbf{残るのは攻撃を伴わない通常改修 $\lambda_{\mathrm{fix}}$ の内訳である。}
 機能追加・依存先追随・制度対応を分けるには検証済みソースコードの差分読解を要し、
@@ -334,9 +334,9 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 \toprule
  & 項目 & 分類 & 実行可能性 & 波及 \\
 \midrule
-1 & (14) $\lambda_{\rm novel}$ の成分分解（攻撃・停止は済；通常改修のみ残） & 開示選択 & 低 & 中 \\
+1 & (8) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
 2 & (3) R2 の $H$ と $\beta$ & (ii)+(iv) & 中 & 中 \\
-3 & (8) 個人事業主の $\kappa$ & 集計の選択 & 中 & 大 \\
+3 & (14) $\lambda_{\rm novel}$ の成分分解（攻撃・停止は済；通常改修のみ残） & 開示選択 & 低 & 中 \\
 4 & (10) 主体単位の $\kappa_i$ & 集計の不能 & 低 & 大 \\
 5 & (15) 棚卸資産の範囲（規模との全面交差） & 集計の選択 & 低 & 小 \\
 \bottomrule
@@ -415,23 +415,23 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 
 基礎体系（第\ref{sec:phi}章〜第\ref{sec:surplus}章）の各命題に置いた六組の独立性仮定は、
 第\ref{ch:extensions}章（第\ref{sec:ext-bilateral}節〜第\ref{sec:ext-indep-cap}節）ですべて演繹上の拡張を得た。
-ただしこのうち第\ref{sec:ext-indep-cap}節の三命題は理論導出の段階にとどまり、
-実証による検証は今後の課題として残る。
+ただしこのうち第\ref{sec:ext-indep-cap}節の三命題（命題\ref{prop:pooling-endogenous}・\ref{prop:menu-selection-breakage}・\ref{prop:cap-time-varying}）は
+直接の実証検定を経ておらず、今後の課題として残る。
 
-事前に固定した含意のうち四件が、この弱点に由来して外れた。
+事前に固定した含意のうち四件が、この弱点に由来して棄却・検証不能・部分的支持にとどまった（F・K は棄却、B は検証不能、A は部分的支持）。
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
 \toprule
-含意 & 独立と扱った組 & 誤りの形 \\
+含意 & 独立と扱った組 & 制約・誤りの形 \\
 \midrule
-A & $\kappa$ と $\phi_{\rm cog}$ & 滞留と非行使を同一視した \\
-B & $b$ と $\sigma^2$ & 関係式の分子側のみを見た \\
-F & DSO と DPO & 交渉力が両側に効くことを見落とした \\
-K & $\bar\delta$ と $\delta$ & メニューの階段構造を想定しなかった \\
+A（部分的支持） & $\kappa$ と $\phi_{\rm cog}$ & 滞留と非行使を同一視した \\
+B（検証不能） & $b$ と $\sigma^2$ & 関係式の分子側のみを見た \\
+F（棄却） & DSO と DPO & 交渉力が両側に効くことを見落とした \\
+K（棄却） & $\bar\delta$ と $\delta$ & メニューの階段構造を想定しなかった \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{独立性の過剰仮定に由来して外れた4件の含意。}
+\captionof{table}{独立性の過剰仮定に由来して制約を受けた4件の含意。}
 \label{tab:independence-failed-predictions}
 \end{center}
 
@@ -470,7 +470,7 @@ $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 (C) は理論部に対応する概念が存在しないため、欠落として気づきにくい。
 
 注\ref{rem:level-vs-change}のとおり、本稿の量はすべて水準として定義されている。
-ところが実証では、水準の横断比較が解釈できず、変化でしか語れない事態に四度直面した。
+ところが実証では、水準の横断比較が解釈できず、変化でしか語れない事態に五度直面した。
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lX@{}}
@@ -481,6 +481,7 @@ $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 第\ref{part:industry}章 業種別 $\CCC$ & 5--210日。横断比較は解釈不能と明記 \\
 シフト・シェア分解 & 水準変化を業種内効果と構成効果に分解 \\
 弾力性推定 & 変化同士の関係として $\beta$ を推定 \\
+E1（$m$--$\CCC$ 共変） & 業種横断の正相関（$+0.376$）と業種内二元FE（無相関）が乖離（注\ref{rem:e1-cross-vs-within}） \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{水準と変化の未分離が現れた局面と、それぞれの対処。}
@@ -509,7 +510,7 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 
 \subsection{三類型と中粒度理論}
 
-(A) と (C) は、接続すべき既存理論が特定できる。
+(A) については、接続すべき既存理論が特定できる。
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXX@{}}
@@ -517,7 +518,7 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 弱点 & 該当箇所 & 接続しうる理論 \\
 \midrule
 (A) $\bar\delta$ と $\delta$ & 注\ref{prop:breakage}、族2、フィットネス & メカニズムデザイン、自己選択と数量割引（第\ref{sec:ext-indep-cap}節で二択自己選択と負荷弾力性を接続済） \\
-(A) $b$ と $\sigma^2$ & 命題\ref{prop:implementable}、族5 & 契約の選別効果 \\
+(A) $b$ と $\sigma^2$ & 命題\ref{prop:implementable}、族5 & 契約の選別効果（未接続） \\
 (A) DSO と DPO & 命題\ref{prop:substitution}、第\ref{part:industry}章 & 取引信用（trade credit）の理論（第\ref{sec:ext-bilateral}節で \cite{petersen1997} と二面均衡接続済） \\
 (C) 水準と変化 & 全実証章 & --- \\
 \bottomrule
@@ -526,10 +527,11 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 \label{tab:weakness-mid-level-theory}
 \end{center}
 
-\textbf{本稿はこれらを参照したが、体系的に接続していない。}
+\textbf{基礎体系ではこれらを参照するにとどまっていた。}
+第\ref{ch:extensions}章で 1 行目・3 行目を演繹的に接続したが、2 行目（契約の選別効果）は未接続のまま残る。
 第\ref{sec:verifiable}節で情報性原理を借りながら、
 第\ref{sec:predB-illposed}節で含意を立てる際にその論争状況を確認しなかったのは、
 同じ理論を参照するときと含意を立てるときで異なる深さで扱っていたためである。
 
-(C) については、接続先を特定できていない。
+(C) については、接続先となる既存の中粒度理論を特定できていない。
 

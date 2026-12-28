@@ -66,6 +66,7 @@
 第37段階 & \texttt{v0.29.8} & AI 動学拡張（ジェボンズ競争則）と事前登録実証 E6 & 第\ref{ch:ai}章に推論単価低下 $c_{\mathrm{inf}}(t)$ とジェボンズの逆説 $\alpha(t)$ の競争動学および動的クレジット枠の粗利保存則（命題\ref{prop:ai-jevons-dynamics}）を追加して Lean 4 で 3 定理を機械検証（計 73 定理）し、さらに商用 AI 30 サービスの公開料金表を収集して事前登録検定 E6（第\ref{sec:ext-emp-e6}節：層B 上限・従量収斂 $18/18$、層C 自動オラクル $6/6$ vs 専門家 $0/6$、支持）を実施した。また HTML 変換（\texttt{make4ht}）の節見出し数式展開エラーを修正した \\
 第38段階 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ 成分分解と現代的3ユースケース（第\ref{ch:modern-cases}章） & 第\ref{ch:protocol-emp}章に第\ref{sec:lambda-decomp}節を追加し、1,718 件全数フレームと DefiLlama Hacks 公開記録の突合により攻撃 283 件（コード脆弱性 53.0\%・人間運用境界 25.1\%・外部依存 20.1\%）と非攻撃経済撤退 121 件へ排反分解し、$1/\lambda_{\mathrm{novel}}$ 上限を 20.6 年以下から 11.9 年以下へ精密化した。あわせて第\ref{part:catalog}部に第\ref{ch:modern-cases}章（BNPL・データセンター・クリエイター経済の統一演繹）を新設し、7 定理を \texttt{Ch12\_ModernCases.lean} で機械検証した（合計 8 モジュール・80 定理） \\
 第39段階 & \texttt{v0.29.10} & 第I部・第II部の全数理精査と Lean 4 同期修正 & 第1--12章の全面監査に基づき、第I部（公理の排反性・$v(\delta)$ の可測性・系\ref{cor:gstar}および命題\ref{prop:depletion}の端点条件・命題\ref{prop:factoring-threshold}/\ref{prop:bilateral-sign}/\ref{prop:pooling-endogenous}/\ref{prop:cap-time-varying}の定義域と厳密不等号・例\ref{ex:factoring-threshold}と図\ref{fig:factoring-threshold}の 360 日基準統一）および第II部（命題\ref{prop:binding-switch}と系\ref{cor:exclusion}の証明補完・第\ref{ch:ai}章の従量課金分類を族2-2へ修正・第\ref{ch:modern-cases}章の BNPL 二重控除解消とデータセンター維持更新投資 $dr$ 相殺による $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$ への修正・クリエイター凸性二階微分）を修正し、\texttt{Ch12\_ModernCases.lean} を同期再検証した \\
+第40段階 & \texttt{v0.29.11} & 第III部〜第V部の実証データ修正と章間整合 & 全章監査の第2フェーズとして、(1) \texttt{lambda\_decomp.py} にプロトコル稼働観測窓フィルタを導入し攻撃 233 件・非攻撃停止 125 件・$1/\lambda_{\mathrm{novel}}\leq 13.5$ 年へ再算出、(2) 第\ref{part:industry}章の含意Eにおける先行（$k=+1$）と遅行（$k=-1$）の反転誤記、上位・下位4業種の集約行混入、$\mathrm{Var}(W)$ の 6 項完全分解、表の算術誤差を修正、(3) 第\ref{ch:instantiation}章の 9 年平均統一（命題\ref{prop:small-margin}）と E5/E6/$\lambda$ 反映、(4) 族5の307組・実企業約251社の単位明示、第\ref{ch:ext-emp}章 E6 の族2-2統一と便宜標本明記、第\ref{part:obstacles}章の重複ラベル分離、および第\ref{ch:conclusion}章の優先順位・弱点記述の整合化を実施した \\
 \end{longtable}
 
 
@@ -1057,6 +1058,18 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 基本集合 $C,S,K,L,R$ の排反性と $N\setminus\{0\}$、累積量のルベーグ--スティルチェス積分解釈、評価写像 $v(\delta)$ の $\mathcal{G}$ 可測性と私的評価の分離、系\ref{cor:gstar}（$\CCC=0$・$\CCC<0$ の場合分け）と命題\ref{prop:depletion}（$d=0$ または $I=dr$ の漸近条件）、および第\ref{ch:extensions}章の債権流動化域（命題\ref{prop:factoring-threshold}(1)）・二面参加条件（命題\ref{prop:bilateral-sign}）・内生相関定義域（命題\ref{prop:pooling-endogenous}(1)）・時間依存容量の等号条件（命題\ref{prop:cap-time-varying}(2)）を補完し、例\ref{ex:factoring-threshold}と図\ref{fig:factoring-threshold}を 360 日換算へ統一した。
 \item \textbf{第II部の分類整合と第\ref{ch:modern-cases}章のモデル修正・Lean 4 同期。}
 命題\ref{prop:binding-switch}の $\CCC\leq 0$ 証明と系\ref{cor:exclusion}の $M_{\mathrm{locked}}>0$ 証明を補完し、第\ref{ch:protocol}章の区分「内」件数を 25 類型へ訂正した。第\ref{ch:ai}章と図\ref{fig:ai-feasibility-map}の従量・超過課金分類を族1から族2-2へ正し、$\pi_{\mathrm{flat}}\to\phi_{\mathrm{flat}}$ および $c_{\mathrm{qa}}$ の総費用控除後余剰定義を明確化した。第\ref{ch:modern-cases}章では BNPL の無借金マージン $m_0$ と借入後マージン $m_{\mathrm{lev}}$ を分離して金利二重控除を解消し（定義\ref{def:transfer-op}の $\CCC(\alpha)=\CCC_{\mathrm{bnpl}}-\alpha\tau_C$ へ統一）、データセンターの維持更新投資 $dr$ を明示して減価償却 $dr$ との相殺から $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$（ROIC）へ訂正し、クリエイター存続売上の二階微分を含めて \texttt{Ch12\_ModernCases.lean} を同期再検証した。
+\end{enumerate}
+
+\section{第40段階の第III〜V部実証精査とデータ整合修正}
+
+全章精査の第2フェーズとして、実証スクリプトの算出整合および第III部〜第V部（第13--22章）・付録\ref{app:prereg}の記述不備を一斉修正した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{未想定状態応答の観測窓整合（\texttt{lambda\_decomp.py}）。}
+公開攻撃記録を各プロトコルの TVL 観測窓 $[t_{\mathrm{start}}, t_{\mathrm{end}}]$ に厳密制限して再算出し、攻撃事象 233 件（$\lambda_{\mathrm{hack}}=0.0483/\text{年}$：コード 56.2\%・人間運用 21.0\%・外部依存 21.0\%・不正退出 1.7\%）と非攻撃経済撤退 125 件（$\lambda_{\mathrm{stop,econ}}=0.0259/\text{年}$）による排反合算下界 $\lambda_{\mathrm{novel}}\geq 0.0742/\text{年}$（$1/\lambda_{\mathrm{novel}}\leq 13.5$ 年）へ統一した（第\ref{ch:protocol-emp}章・第\ref{part:unmanned}章・第\ref{ch:instantiation}章・第\ref{ch:conclusion}章）。
+\item \textbf{法人企業統計の実証修正（第\ref{part:industry}章）。}
+含意E の先行（$k=+1$：負 31\%、逆符号 $p=0.997$）と遅行（$k=-1$：$p=0.72$）のラベル反転を正し、表\ref{tab:sync-corr-extremes}から集約行を除いて葉45業種の上位・下位4業種へ統一、第\ref{sec:w-variance-decomp}節の $\mathrm{Var}(W)$ を 6 項完全分解（合計 $100.0\%$）へ改め、規模別 DSO--DPO 差および建設業の算術誤差を修正した。
+\item \textbf{測定一覧・方法論・族2/5・E1--E6・総括の整合。}
+第\ref{ch:instantiation}章の命題\ref{prop:small-margin}を 9 年平均値で統一し、E5・E6・$\lambda$ 分解を反映した。第\ref{ch:family2-5}章では 307 組（実企業約 251 社）および 854 社 $\to$ 1,080 組の単位を明示し、第\ref{ch:ext-emp}章では E6 の従量課金を族2-2へ統一し便宜標本の旨を明記した。さらに第\ref{part:obstacles}章の重複ラベルを分離し、第\ref{ch:conclusion}章の未解決優先順位・既知の弱点・中粒度理論との接続記述の矛盾を解消した。
 \end{enumerate}
 
 \section{構成の変更}

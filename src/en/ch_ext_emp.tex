@@ -77,7 +77,7 @@ to increases and decreases.
 \textbf{Implication E4 (distribution of the critical factoring rate $\eta^\star=g^\star(0)$)}:
 Comparing $\eta^\star=g^\star(0)$ from Proposition~\ref{prop:factoring-threshold} against
 typical commercial factoring rates (6\% bank factoring vs.\ 24\% high-fee factoring),
-(a)~fewer than 50\% of industries lie above 24\% in exact $g^\star(0)$ (and in the
+(a)~a majority lie in the intermediate band $6\% < g^\star(0) < 24\%$ (strictly fewer than 50\% of industries lie above 24\%) in exact $g^\star(0)$ (and in the
 55-industry $m/\CCC$ proxy), and (b)~small capital-size strata have lower $g^\star(0)$
 than large strata, making high-fee factoring more likely to erode their growth ceiling.
 
@@ -102,7 +102,7 @@ By Propositions~\ref{prop:ai-flat-rate-collapse}, \ref{prop:ai-jevons-dynamics},
 \ref{prop:ai-hitl-verification}, across commercial AI services with public pricing:
 (a)~among heavy-inference Layer~B services (agents, reasoning, media generation), strictly
 more than 50\% abandon pure unlimited flat pricing (family~2-1) in favor of prepaid credit
-caps / usage limits (family~2-4) or usage-based billing (family~1) (one-sided exact binomial
+caps / usage limits (family~2-4) or metered usage / overage billing (family~2-2) (one-sided exact binomial
 test against $H_0:\pi_{\mathrm{cap}}\leq 0.5$, $p<0.05$); and
 (b)~among Layer~C business-automation services, domains possessing low-cost automated
 verification oracles $\mathcal{G}$ (automated support resolution) adopt outcome-contingent
@@ -117,16 +117,16 @@ Table~\ref{tab:ext-emp-results} summarizes all six tests. Two implications were 
 (E5, E6), one was partially supported (E3), and three were rejected (E1, E2, E4).
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}llXl@{}}
+\begin{tabularx}{\textwidth}{@{}lP{0.24\textwidth}XP{0.14\textwidth}@{}}
 \toprule
 Impl. & Sample & Summary of result & Verdict \\
 \midrule
 E1 & Corporate stats, 59 ind.\ $\times$ 25 yrs ($n=1{,}289$) & Two-way FE: DSO $\hat\beta=-0.0562$ ($p=0.245$); $\CCC$ $+0.0067$ ($p=0.760$) & Rejected \\
 E2 & Corporate stats, 59 ind.\ ($\CCC>0$) & $\mathrm{Spearman}(\CCC\cdot\hat\sigma_{\mathrm{rel}}^2, g_{\mathrm{med}})=-0.026$ ($p=0.847$) & Rejected \\
 E3 & Public ledger, 392 protocols ($n=8{,}561$ mo.) & Down months $\overline{\Delta\ln\mathrm{TVL}}=-0.1232$ ($p=2.9\times 10^{-54}$); asymmetry $z=-0.88$ ($p=0.378$) & Partial \\
-E4 & 10-ind.\ exact (8 valid); 55-ind.\ proxy & Exact $>24\%$: 75\% (proxy 60\%); size gap $z=+0.68$ ($p=0.499$) & Rejected \\
+E4 & 10-row file (8 leaf ind.\ + 2 agg.); 55-ind.\ proxy & Exact $>24\%$: 75\% (proxy 60\%); size gap $z=+0.68$ ($p=0.499$) & Rejected \\
 E5 & Staffing agencies ($n=708$) & $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{area})=+0.0889$ ($p=0.0180$); binary $z=+2.58$ ($p=0.0098$) & Supported \\
-E6 & Commercial AI tariffs ($n=30$: 18 Layer~B, 12 Layer~C) & E6a: cap/usage $18/18$ ($p=3.8\times 10^{-6}$); E6b: oracle $6/6$ vs.\ expert $0/6$ (two-sided Fisher $p=0.0022$) & Supported \\
+E6 & Commercial AI tariffs ($n=30$: 18 Layer~B, 12 Layer~C) & E6a: cap/usage $18/18$ ($p=3.8\times 10^{-6}$); E6b: oracle $6/6$ vs.\ expert $0/6$ (two-sided Fisher $p=0.0022$) & Supported (conv.) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Results of the six pre-registered tests (E1--E6) of the extensions and AI deductions.}
@@ -216,7 +216,7 @@ deposit balances $M_0$, preventing direct measurement of the leverage factor $W_
 \label{sec:ext-emp-e3}
 %------------------------------------------------------------
 
-Using the public-ledger dataset of Chapter~\ref{ch:protocol-emp} (daily DeFiLlama fee
+Using the public-ledger dataset of Chapter~\ref{ch:protocol-emp} (daily DefiLlama fee
 flows and total value locked, TVL), we aggregated to a protocol-month panel covering all
 392 protocols with positive fee and TVL observations ($n = 8{,}561$ protocol-months).
 Relating monthly log changes $\Delta\ln\mathrm{TVL}_{i,t}$ to $\Delta\ln\mathrm{fee}_{i,t}$
@@ -254,10 +254,11 @@ runs from valuation co-movement remains beyond this monthly panel.
 %------------------------------------------------------------
 
 We evaluated the critical discount rate $\eta^\star=g^\star(0)=(m+d-I/r)/\CCC$ of
-Proposition~\ref{prop:factoring-threshold} using both the 10-industry exact dataset
-(2015--2024 medians including $d$ and $I$) and the 55-industry $m/\CCC$ proxy (2016--2024
-medians). Table~\ref{tab:e4-gstar} lists the eight industries with strictly positive
-exact $g^\star(0)$.
+Proposition~\ref{prop:factoring-threshold} using both the 10-row exact dataset
+(8 individual industries after excluding the 2 aggregate rows ``All industries'' and
+``Manufacturing'', 2015--2024 medians including $d$ and $I$) and the 55-industry $m/\CCC$
+proxy (2016--2024 medians). All eight individual industries have strictly positive exact
+$g^\star(0)$ (Table~\ref{tab:e4-gstar}).
 
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
@@ -285,7 +286,7 @@ In the broader 55-industry $m/\CCC$ proxy, the median is $29.2\%$, with $52/55$ 
 above 6\% and $33/55$ ($60.0\%$) above 24\%, violating the pre-registered threshold
 ($<50\%$ above 24\%).
 
-Comparing exact $g^\star(0)$ across industry $\times$ capital-size cells, the four small
+Comparing exact $g^\star(0)$ across the 8 individual industries $\times$ capital-size cells, the four small
 strata ($<100$ million yen, $n=32$ valid cells) have a median of $101.8\%$ ($\leq 24\%$ in
 $2/32=6.2\%$), whereas the large stratum ($\geq 1$ billion yen, $n=8$ valid cells) has a
 median of $107.4\%$ ($\leq 24\%$ in $2/8=25.0\%$), with Mann--Whitney $z=+0.68$
@@ -320,8 +321,8 @@ p_{\mathrm{obs}} = 1 - \frac{\text{separations unknown}}{\text{permanent placeme
 and outcome contingency $b^\star$ by the refund-schedule strength area.
 
 Across the 708 offices, $p_{\mathrm{obs}}$ has mean $96.6\%$ and median $100.0\%$:
-complete tracking ($p_{\mathrm{obs}}=1$) occurs in $621/708$ ($87.7\%$) and incomplete
-tracking ($p_{\mathrm{obs}}<1$) in $87/708$ ($12.3\%$). The test statistics are:
+near-complete tracking ($p_{\mathrm{obs}}\geq 0.999$, of which $619$ are exact $p_{\mathrm{obs}}=1$) occurs in $621/708$ ($87.7\%$) and incomplete
+tracking ($p_{\mathrm{obs}}<0.999$) in $87/708$ ($12.3\%$). The test statistics are:
 \begin{itemize}
 \item \textbf{Primary test (all $n=708$)}: $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{refund strength}) = +0.0889$, $p = 0.0180$ (two-sided).
 \item \textbf{Robustness ($\mathrm{emp}\geq 10$, $n=556$)}: $\mathrm{Spearman}(p_{\mathrm{obs}}, \text{refund strength}) = +0.0885$, $p = 0.0369$.
@@ -361,12 +362,12 @@ Table~\ref{tab:e6-results} summarizes the breakdown.
 \toprule
 Part & Domain & $n$ & Count & Predominant tariff structure observed \\
 \midrule
-E6a (Layer~B) & Coding agents & 9 & 9/9 & Credit pool (2-4) + overage (1) in 7/9; 3 documented migrations from flat/request caps \\
+E6a (Layer~B) & Coding agents & 9 & 9/9 & Credit pool (2-4) + overage (2-2) in 7/9; 3 documented migrations from flat/request caps \\
 E6a (Layer~B) & General chat / research / agents & 4 & 4/4 & Rolling 5-hour and weekly/monthly caps on heavy reasoning (only lightweight chat unlimited) \\
 E6a (Layer~B) & Video, audio, image, music gen & 5 & 5/5 & Monthly generation credits or Fast GPU hours (only low-priority Relax queue unlimited) \\
 \midrule
-E6b (Layer~C) & Automated oracle (support resolution) & 6 & 6/6 & Outcome billing (\$0.99--\$3.50/resolution, family~5); reopen refunds or secondary LLM check \\
-E6b (Layer~C) & Expert re-verification (legal/med/fin) & 6 & 0/6 & All 6 use per-seat enterprise licenses (\$100--\$1{,}500+/seat/mo); zero outcome billing \\
+E6b (Layer~C) & Automated oracle (support resolution) & 6 & 6/6 & Outcome billing (\$0.99--\$3.50/resolution, family~5; including hybrid base-fee plans); reopen refunds or secondary LLM check \\
+E6b (Layer~C) & Expert re-verification (legal/med/fin) & 6 & 0/6 & All 6 use per-seat enterprise licenses (\$75--\$1{,}500+/seat/mo); zero outcome billing \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Tariff breakdown across 30 commercial AI services (E6a: heavy-inference cap/usage share; E6b: outcome-billing share).}
@@ -376,11 +377,11 @@ E6b (Layer~C) & Expert re-verification (legal/med/fin) & 6 & 0/6 & All 6 use per
 The exact test statistics are:
 \begin{itemize}
 \item \textbf{E6a (Layer~B convergence to caps and overage)}: All 18 of 18 Layer~B services
-(100.0\%) impose prepaid credit pools, rolling token/time caps (family~2-4), or usage
-billing (family~1) on heavy inference and agentic workflows rather than pure unlimited flat
+(100.0\%) impose prepaid credit pools, rolling token/time caps (family~2-4), or metered usage
+billing (family~2-2) on heavy inference and agentic workflows rather than pure unlimited flat
 rates (one-sided exact binomial test against $H_0:\pi_{\mathrm{cap}}\leq 0.5$:
 $p = 3.81\times 10^{-6}$). Eight of 18 (44.4\%, including 7/9 coding agents) combine caps
-with pay-as-you-go overages (family~1), and three services---Cursor (request limits to
+with pay-as-you-go overages (family~2-2), and three services---Cursor (request limits to
 dollar credit pools), GitHub Copilot (Premium Requests to token-metered AI Credits in June
 2026), and Replit Agent (fixed checkpoints to effort-based billing)---documented explicit
 tariff migrations after launching autonomous agent modes. Several vendors keep only

@@ -136,7 +136,7 @@ payment.
 Size (capital) & DSO & DIO & DPO & DSO\textminus DPO \\
 \midrule
 1bn yen and over & 71 & 20 & 44 & \textbf{27} \\
-100m -- 1bn & 61 & 20 & 47 & 15 \\
+100m -- 1bn & 61 & 20 & 47 & 14 \\
 50m -- 100m & 47 & 20 & 37 & 10 \\
 20m -- 50m & 49 & 15 & 39 & 10 \\
 10m -- 20m & 53 & 18 & 35 & 18 \\
@@ -214,7 +214,7 @@ credit position described in Part~\ref{part:theory}: cash collected immediately 
 paid in arrears. Here large firms are the recipients of credit and small retailers the
 providers.
 
-The $+49$ days of information and communications and construction shows large firms bearing
+The $+49$ days of information and communications and $+48$ days of construction show large firms bearing
 long advances in the position of contractor --- the territory of families 1-3 (one-off
 arrears) and 5-3 (cost plus) of Part~\ref{part:catalog}.
 
@@ -255,23 +255,27 @@ short series.
 \begin{center}
 \begin{tabular}{@{}lrrrl@{}}
 \toprule
-Lag & Mean correlation & Median & Share negative & Sign test \\
+Lag & Mean corr. & Median & Share negative & One-sided sign test (neg.) \\
 \midrule
-Leading $k=-1$ & 0.036 & 0.058 & 47\% & $p=0.72$ \\
-Synchronous $k=0$ & \textminus 0.159 & \textminus 0.228 & 69\% & $p=0.008$ \\
-Lagging $k=+1$ & 0.072 & 0.118 & 31\% & --- \\
-Lagging $k=+2$ & 0.085 & 0.035 & 44\% & --- \\
+Lagging $k=-1$ ($g(t-1)$) & +0.036 & +0.058 & 47\% (21/45) & $p=0.72$ \\
+Synchronous $k=0$ ($g(t)$) & \textminus 0.159 & \textminus 0.228 & 69\% (31/45) & $p=0.008$ (two-sided $0.016$) \\
+Leading $k=+1$ ($g(t+1)$) & +0.072 & +0.118 & 31\% (14/45) & $p=0.997$ (two-sided $0.016$, opp.\ sign) \\
+Leading $k=+2$ ($g(t+2)$) & +0.085 & +0.035 & 44\% (20/45) & $p=0.81$ \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Correlation between $\Delta\CCC(t)$ and sales growth $g(t+k)$ by lag, over 45 industries.}
+\captionof{table}{Correlation between $\Delta\CCC(t)$ and sales growth $g(t+k)$ by lag, over 45 leaf industries ($k>0$ denotes $\Delta\CCC(t)$ leading future growth).}
 \label{tab:ccc-sales-lag-corr}
 \end{center}
 
 \textbf{Synchrony is supported.} A worsening $\CCC$ and a slowdown in sales occur in the same
-fiscal year: 31 of 45 industries show a negative correlation, with $p=0.008$ on a sign test.
+fiscal year: 31 of 45 industries (69\%) show a negative correlation, with $p=0.008$ on a
+one-sided sign test (two-sided $p=0.016$).
 
-\textbf{Leading is rejected outright.} 47\% negative is no information at all ($p=0.72$).
-Change in $\CCC$ carries nothing about the following year's sales.
+\textbf{Leading is rejected outright.} At $k=+1$, where $\Delta\CCC(t)$ leads next-year sales
+growth $g(t+1)$, only 14 of 45 industries (31\%) are negative (one-sided $p=0.997$). In fact
+69\% (31/45, two-sided $p=0.016$) are \emph{positive} (rebound in $g(t+1)$ following a
+synchronous slump), opposite to the registered sign; at $k=+2$, 44\% are negative ($p=0.81$).
+Changes in $\CCC$ do not predict a subsequent slowdown in sales.
 
 \subsection{The synchronous negative correlation may be a denominator effect}
 
@@ -282,15 +286,16 @@ $\CCC$ worsens \emph{by definition}.
 When the panel by medium for family 2 was treated in Part~\ref{part:results}, this was stated
 explicitly as the alternative: issuance shrinks and the ratio rises mechanically.
 Section~\ref{sec:denominator-effect} separates it here and shows that
-\textbf{the denominator effect contributes about 17\%}.
+\textbf{the point estimate of the denominator effect is about 17\% ($\hat\beta=0.830$,
+$\mathrm{SE}_{\mathrm{CL}}=0.125$, so the confidence interval includes $0$)}.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}Xl@{}}
 \toprule
 Claim & Verdict \\
 \midrule
-Change in $\CCC$ is synchronous with change in sales & supported; the denominator effect contributes 17\% (Section~\ref{sec:denominator-effect}) \\
-Change in $\CCC$ leads change in sales & \textbf{rejected} ($p=0.72$) \\
+Change in $\CCC$ is synchronous with change in sales & supported; denominator-effect point estimate 17\% (CI includes 0, Section~\ref{sec:denominator-effect}) \\
+Change in $\CCC$ leads change in sales & \textbf{rejected} ($k=+1$: 31\% neg., one-sided $p=0.997$, opposite sign) \\
 $\CCC$ is a leading indicator of the cycle & \textbf{rejected} \\
 \bottomrule
 \end{tabularx}
@@ -300,7 +305,9 @@ $\CCC$ is a leading indicator of the cycle & \textbf{rejected} \\
 
 \subsection{That the sign splits by industry is a finding}
 
-Thirteen of the 45 industries have $|r|>0.4$ in the synchronous correlation.
+Thirteen of the 45 leaf industries have $|r|>0.4$ in the synchronous correlation (10 negative
+and 3 positive). Table~\ref{tab:sync-corr-extremes} lists the top four negative and top four
+positive leaf industries (excluding aggregate categories).
 
 \begin{center}
 \begin{tabular}{@{}lrlr@{}}
@@ -309,11 +316,11 @@ Strongly negative & $r$ & Strongly positive & $r$ \\
 \midrule
 Pulp, paper and paper products & \textminus 0.78 & Agriculture and forestry & +0.80 \\
 Fabricated metal products & \textminus 0.67 & Other transport equipment & +0.69 \\
-Information and communications & \textminus 0.58 & Accommodation and food services & +0.54 \\
-Production machinery & \textminus 0.53 & Agriculture, forestry and fisheries & +0.52 \\
+Information and communications & \textminus 0.58 & Food services & +0.45 \\
+Other transport & \textminus 0.56 & Advertising & +0.39 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Industries with $|r|>0.4$ in the synchronous correlation (four strongly negative, four strongly positive).}
+\captionof{table}{Top synchronous correlations across the 45 leaf industries (top four negative and top four positive; three positive industries exceed $+0.4$).}
 \label{tab:sync-corr-extremes}
 \end{center}
 
@@ -718,10 +725,14 @@ As Table~\ref{tab:w-component-r2} shows, at the gross component level both recei
 ($R^2=0.403$, $\hat\beta=0.781$) and payables ($R^2=0.327$, $\hat\beta=0.822$) track sales
 closely and roughly proportionately. Yet in the exact decomposition of sales-scaled net changes
 $\Delta W/r_{t-1}$ (in days, $\mathrm{Var}=285.29\ \text{days}^2$),
-$\mathrm{Var}(\Delta\mathrm{AR}/r)=590.75$ ($+207.1\%$),
+the three variance terms $\mathrm{Var}(\Delta\mathrm{AR}/r)=590.75$ ($+207.1\%$),
 $\mathrm{Var}(\Delta\mathrm{Inv}/r)=75.23$ ($+26.4\%$), and
-$\mathrm{Var}(\Delta\mathrm{AP}/r)=189.71$ ($+66.5\%$) are offset by a massive covariance term
-$-2\mathrm{Cov}(\Delta\mathrm{AR}/r,\ \Delta\mathrm{AP}/r) = -607.11$ ($-212.8\%$), with
+$\mathrm{Var}(\Delta\mathrm{AP}/r)=189.71$ ($+66.5\%$) together with the two inventory
+covariance terms $+2\mathrm{Cov}(\Delta\mathrm{AR}/r,\ \Delta\mathrm{Inv}/r)=+88.05$ ($+30.9\%$)
+and $-2\mathrm{Cov}(\Delta\mathrm{Inv}/r,\ \Delta\mathrm{AP}/r)=-51.34$ ($-18.0\%$, net $+36.71$
+or $+12.9\%$) are offset by a massive receivables--payables covariance term
+$-2\mathrm{Cov}(\Delta\mathrm{AR}/r,\ \Delta\mathrm{AP}/r) = -607.11$ ($-212.8\%$; all six
+terms sum identically to $285.29$, $100.0\%$), with
 $\mathrm{Corr}(\Delta\mathrm{AR}/r,\ \Delta\mathrm{AP}/r) = +0.907$. Because receivables and
 payables move together with sales, taking the net difference $\mathrm{AR}-\mathrm{AP}$ cancels
 most of the common sales signal and leaves residual timing and inventory noise.
@@ -853,10 +864,10 @@ $n=955$ & inventories (total) & \textbf{0.828} & \textbf{0.166} & \textbf{0.172}
 Size cut & finished goods or merchandise only & 0.900 & 0.092 & 0.100 \\
 $n=733$ & inventories (total) & 0.960 & 0.213 & 0.040 \\
 \midrule
-Estimate in the text & finished goods or merchandise only & 0.830 & --- & 0.170 \\
+Estimate in the text ($n=946$) & finished goods or merchandise only & 0.830 & 0.076 & 0.170 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Difference in the elasticity $\beta$ by the scope of inventories, on a common sample.}
+\captionof{table}{Difference in the elasticity $\beta$ by the scope of inventories, on a common sample ($n=955$ includes all common industry-cut observations; the text's $n=946$ applies the $\geq 10$ obs./industry filter).}
 \label{tab:inventory-elasticity}
 \end{center}
 
