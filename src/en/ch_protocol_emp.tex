@@ -19,7 +19,7 @@ acquisition. They are numbered with $\Phi$ to distinguish them.
 
 \begin{quote}
 \textbf{Implication $\Phi$1}: the fewer other procedures a procedure calls, the longer until
-it is modified. This is the $\lambda_{\rm dep}$ side of
+it is modified. This is the $\lambda_{\mathrm{dep}}$ side of
 Proposition~\ref{prop:unmanned-period}.
 
 \textbf{Alternative}: the frequency of modification is fixed by usage, not by the number of
@@ -71,7 +71,7 @@ Assignment of types & the order of Section~\ref{sec:type-assignment}, unchanged 
 \label{tab:protocol-registration}
 \end{center}
 
-\begin{remark}[$\lambda_{\rm dep}$ and usage can be correlated]
+\begin{remark}[$\lambda_{\mathrm{dep}}$ and usage can be correlated]
 \label{rem:dep-usage-confound}
 The alternative to implication $\Phi$1 is hard to reject, because procedures with many
 dependencies tend to be feature-rich and also heavily used. The test must control for usage,
@@ -167,22 +167,22 @@ duration, locked assets, and rates) can be measured from the records used for th
 
 \subsection{The rate of response to unforeseen states}
 Proposition~\ref{prop:unmanned-period} put the unmanned operating period at
-$1/\lambda_{\rm novel}$. Two rates can be measured in the ``inside'' partition.
+$1/\lambda_{\mathrm{novel}}$. Two rates can be measured in the ``inside'' partition.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXll@{}}
 \toprule
 Quantity & Content & $\lambda$ (per year) & $1/\lambda$ \\
 \midrule
-Modification rate $\lambda_{\rm fix}$ & rate at which the implementation was replaced; 1.93m records, excluding the clone concentration & 0.048 & 20.6 years \\
-Cessation rate $\lambda_{\rm stop}$ & rate at which operation ceased; all 1{,}718 (143 / 4{,}822.25 protocol-years) & 0.030 & 33.7 years \\
+Modification rate $\lambda_{\mathrm{fix}}$ & rate at which the implementation was replaced; 1.93m records, excluding the clone concentration & 0.048 & 20.6 years \\
+Cessation rate $\lambda_{\mathrm{stop}}$ & rate at which operation ceased; all 1{,}718 (143 / 4{,}822.25 protocol-years) & 0.030 & 33.7 years \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Response rates measured in the ``inside'' partition.}
 \label{tab:lambda-measured}
 \end{center}
 
-\begin{remark}[What is measured is not $\lambda_{\rm novel}$]
+\begin{remark}[What is measured is not $\lambda_{\mathrm{novel}}$]
 \label{rem:lambda-is-response}
 Both entries in Table~\ref{tab:lambda-measured} count \textbf{responses to arrivals}, not
 \textbf{arrivals of unforeseen states}. A modification is a case where the operator
@@ -190,11 +190,11 @@ responded; a cessation is a case where they did not, or could not.
 
 Arrivals that required no response appear in neither. Hence
 \[
-\lambda_{\rm novel}\ \geq\ \lambda_{\rm fix}+\lambda_{\rm stop}
+\lambda_{\mathrm{novel}}\ \geq\ \lambda_{\mathrm{fix}}+\lambda_{\mathrm{stop}}
 \]
 and what was measured is a lower bound. The two are not additive because their populations
 differ, yet the modification rate alone gives an upper bound:
-\textbf{the $1/\lambda_{\rm novel}$ of Proposition~\ref{prop:unmanned-period} is at most
+\textbf{the $1/\lambda_{\mathrm{novel}}$ of Proposition~\ref{prop:unmanned-period} is at most
 20.6 years} (and shorter still on a common population where the cessation rate can be added).
 
 The distribution of time to modification is extremely skewed. The median of the 20{,}732 that

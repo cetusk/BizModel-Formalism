@@ -17,7 +17,7 @@ launch cost itself is examined to see how far it can be reduced.
 \multicolumn{3}{@{}l}{\textbf{Theoretical quantities in this chapter}}\\
 \midrule
 $\Omega,\ \hat\Omega$ & Section~\ref{sec:verifiable} & the state space, and the subset envisaged at design time \\
-$\lambda_{\rm novel}$ & this chapter & the arrival rate of $\Omega\setminus\hat\Omega$ \\
+$\lambda_{\mathrm{novel}}$ & this chapter & the arrival rate of $\Omega\setminus\hat\Omega$ \\
 $\mathcal{G}$ & Section~\ref{sec:verifiable} & automation demands a stronger condition than this \\
 $\kappa_C>0$ & Eq.~\eqref{eq:kappa} & credit issued by the operator as a free period \\
 \bottomrule
@@ -61,30 +61,30 @@ payment provider's change of terms, and unforeseen use are such cases.
 \begin{proposition}[Unmanned operation is a function of duration]
 \label{prop:unmanned-period}
 When the arrival of unforeseen states $\omega\in\Omega\setminus\hat\Omega$ follows a
-homogeneous Poisson process with rate $\lambda_{\rm novel}>0$, the expected time until the
+homogeneous Poisson process with rate $\lambda_{\mathrm{novel}}>0$, the expected time until the
 first unforeseen state arrives --- that is, the expected duration of unmanned operation ---
-is $1/\lambda_{\rm novel}$. Fully unmanned operation holds over any finite duration with
+is $1/\lambda_{\mathrm{novel}}$. Fully unmanned operation holds over any finite duration with
 positive probability, but indefinitely with probability $0$.
 \end{proposition}
 
 \begin{proof}
-In a Poisson process of rate $\lambda_{\rm novel}>0$, the first arrival time $T_{\rm novel}$
-follows the exponential distribution $\mathrm{Exp}(\lambda_{\rm novel})$. Hence
-$\E[T_{\rm novel}]=1/\lambda_{\rm novel}$; for any $t<\infty$ we have
-$\Prob(T_{\rm novel}>t)=e^{-\lambda_{\rm novel}t}>0$, while $\Prob(T_{\rm novel}>t)\to 0$
+In a Poisson process of rate $\lambda_{\mathrm{novel}}>0$, the first arrival time $T_{\mathrm{novel}}$
+follows the exponential distribution $\mathrm{Exp}(\lambda_{\mathrm{novel}})$. Hence
+$\E[T_{\mathrm{novel}}]=1/\lambda_{\mathrm{novel}}$; for any $t<\infty$ we have
+$\Prob(T_{\mathrm{novel}}>t)=e^{-\lambda_{\mathrm{novel}}t}>0$, while $\Prob(T_{\mathrm{novel}}>t)\to 0$
 as $t\to\infty$.
 \end{proof}
 
-\begin{remark}[A lower bound on $\lambda_{\rm novel}$ (and an upper bound on the unmanned period) can be measured]
+\begin{remark}[A lower bound on $\lambda_{\mathrm{novel}}$ (and an upper bound on the unmanned period) can be measured]
 \label{rem:lambda-upper}
 In the ``inside'' partition of Chapter~\ref{ch:protocol}, \emph{responses} to unforeseen
 states leave a record. Modification runs at 0.048 and cessation at 0.030 a year, and
 arrivals requiring no response cannot be counted, so these are a lower bound on
-$\lambda_{\rm novel}$ (Section~\ref{sec:protocol-byproducts},
-Remark~\ref{rem:lambda-is-response}). From the modification rate alone, $1/\lambda_{\rm novel}$
+$\lambda_{\mathrm{novel}}$ (Section~\ref{sec:protocol-byproducts},
+Remark~\ref{rem:lambda-is-response}). From the modification rate alone, $1/\lambda_{\mathrm{novel}}$
 is at most 20.6 years; combining mutually exclusive attack events and non-hack economic exits
 on the single 1{,}718-protocol frame further tightens the bound to
-$\lambda_{\rm novel}\geq 0.0742/\text{yr}$, or \textbf{at most 13.5 years}
+$\lambda_{\mathrm{novel}}\geq 0.0742/\text{yr}$, or \textbf{at most 13.5 years}
 (Section~\ref{sec:lambda-decomp}).
 
 The distribution is bimodal. Those that are touched are touched with a median of 42 days;
@@ -113,12 +113,12 @@ respond}.
 
 \begin{definition}[Response deadline and the availability constraint]
 \label{def:availability}
-Write $T_{\rm resp}$ for the time allowed between the arrival of
+Write $T_{\mathrm{resp}}$ for the time allowed between the arrival of
 $\omega\in\Omega\setminus\hat\Omega$ and the response, and call it the \emph{response
 deadline}. Writing $u$ for the length of an interval over which the operator cannot respond,
 the availability constraint is
 \begin{equation}
-\sup u \;\leq\; T_{\rm resp}
+\sup u \;\leq\; T_{\mathrm{resp}}
 \label{eq:availability}
 \end{equation}
 \end{definition}
@@ -135,21 +135,21 @@ Imposing both together makes the content of that burden more concrete.
 \label{prop:granularity}
 When delivery cannot be interrupted mid-way (is non-preemptive), under~\eqref{eq:availability}
 the contiguous intervals available for delivery are fragmented into lengths of at most
-$T_{\rm resp}$. A non-preemptive delivery requiring an uninterrupted stretch longer than
-$T_{\rm resp}$ therefore cannot be performed even when the $\mathrm{Cap}$
+$T_{\mathrm{resp}}$. A non-preemptive delivery requiring an uninterrupted stretch longer than
+$T_{\mathrm{resp}}$ therefore cannot be performed even when the $\mathrm{Cap}$
 of~\eqref{eq:solo-capacity} has room to spare.
 \end{proposition}
 
 \begin{proof}
-$\sup u\leq T_{\rm resp}$ requires that no interval without response exceed $T_{\rm resp}$.
+$\sup u\leq T_{\mathrm{resp}}$ requires that no interval without response exceed $T_{\mathrm{resp}}$.
 An interval devoted to non-preemptive delivery is an interval during which no response can be
-made, so its length is also at most $T_{\rm resp}$. A delivery requiring an uninterrupted
-stretch longer than $T_{\rm resp}$ does not fit into such an interval (if work can be
+made, so its length is also at most $T_{\mathrm{resp}}$. A delivery requiring an uninterrupted
+stretch longer than $T_{\mathrm{resp}}$ does not fit into such an interval (if work can be
 interrupted and resumed at will, this restriction is weakened, though switching costs remain).
 \end{proof}
 
 \textbf{The availability constraint does not reduce capacity; it restricts its granularity.}
-The $T_{\rm dev}$ of Chapter~\ref{ch:solo} requires long uninterrupted stretches, whereas
+The $T_{\mathrm{dev}}$ of Chapter~\ref{ch:solo} requires long uninterrupted stretches, whereas
 operation is a repetition of short responses. Proposition~\ref{prop:granularity} derives the
 difficulty of combining development with operation in a solo business as the intersection of
 two constraints.
@@ -157,16 +157,16 @@ two constraints.
 \begin{remark}[They loosen in different directions]
 Equation~\eqref{eq:solo-capacity} loosens by adding people.
 Equation~\eqref{eq:availability} does not loosen without a relief operator, and so long as
-one is alone the only route is to lengthen $T_{\rm resp}$ itself. A longer response deadline
+one is alone the only route is to lengthen $T_{\mathrm{resp}}$ itself. A longer response deadline
 is obtained by contractual agreement or by shrinking $\Omega\setminus\hat\Omega$.
 \end{remark}
 
-\begin{remark}[The level of $T_{\rm resp}$ differs by component]
+\begin{remark}[The level of $T_{\mathrm{resp}}$ differs by component]
 \label{rem:tresp-components}
-$T_{\rm resp}$ depends on the content of $\Omega\setminus\hat\Omega$.
-Chapter~\ref{ch:platformfee} decomposes $\lambda_{\rm novel}$ into four components, and the
+$T_{\mathrm{resp}}$ depends on the content of $\Omega\setminus\hat\Omega$.
+Chapter~\ref{ch:platformfee} decomposes $\lambda_{\mathrm{novel}}$ into four components, and the
 grace allowed for a published vulnerability differs by orders of magnitude from that for a
-change in the law. Evaluating~\eqref{eq:availability} in practice requires $T_{\rm resp}$ by
+change in the law. Evaluating~\eqref{eq:availability} in practice requires $T_{\mathrm{resp}}$ by
 component, which is not measured here.
 \end{remark}
 
@@ -197,7 +197,7 @@ function of duration, not of degree (Proposition~\ref{prop:unmanned-period}).
 
 \begin{remark}[Unmanned operation and profit]
 If $\Phi$ and $C_{\mathrm{prod}}$ can be fully specified in advance, they are fully
-replicable. Competition therefore presses $\phi_{\rm prod}\to 0$. The closer to fully
+replicable. Competition therefore presses $\phi_{\mathrm{prod}}\to 0$. The closer to fully
 unmanned, the thinner the source of profit.
 
 One may read profit as the return to the residual that cannot be automated. Network effects
@@ -219,24 +219,24 @@ infrastructure.
 
 Section~\ref{sec:bootstrap} listed three solutions to the credit bootstrap problem, and
 this is a fourth: \textbf{extend the credit oneself in place of having credit}.
-$T_{\rm credit}$ is being purchased at the cost of $\kappa>0$.
+$T_{\mathrm{credit}}$ is being purchased at the cost of $\kappa>0$.
 
 \section{Decomposing the bootstrap}
 
 \subsection{Each term and where it can be externalized}
 
 For each term of~\eqref{eq:E-required-2}, who can absorb it. The period required for
-registration with the institutional layer is added as $T_{\rm inst}$.
+registration with the institutional layer is added as $T_{\mathrm{inst}}$.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXXl@{}}
 \toprule
 Term & Content & Externalized to & Price \\
 \midrule
-$T_{\rm dev}$ & building the delivery system & off-the-shelf platforms, payment SDKs, hosting & usage fees \\
-$T_{\rm inst}$ & registration with the institutional layer & merchant screening by a payment processor, merchant of record & fees \\
-$T_{\rm credit}$ & accumulating credit & a platform's refund guarantee; or self-funded through a free period & fees, $\kappa>0$ \\
-$T_{\rm acq}$ & acquiring customers & distribution through stores and marketplaces & sales commission \\
+$T_{\mathrm{dev}}$ & building the delivery system & off-the-shelf platforms, payment SDKs, hosting & usage fees \\
+$T_{\mathrm{inst}}$ & registration with the institutional layer & merchant screening by a payment processor, merchant of record & fees \\
+$T_{\mathrm{credit}}$ & accumulating credit & a platform's refund guarantee; or self-funded through a free period & fees, $\kappa>0$ \\
+$T_{\mathrm{acq}}$ & acquiring customers & distribution through stores and marketplaces & sales commission \\
 Enumerating $\hat\Omega$ & designing the envisaged states & \textbf{not possible} & --- \\
 Choosing $\Phi$ & deciding the contract form & \textbf{not possible} & --- \\
 \bottomrule
@@ -254,7 +254,7 @@ enumeration of $\hat\Omega$ to a third party, but in that case the operator give
 design variables of $\Phi$ themselves.
 \end{remark}
 
-Externalization has a consistent price: \textbf{permanently giving up $\phi_{\rm barg}$}.
+Externalization has a consistent price: \textbf{permanently giving up $\phi_{\mathrm{barg}}$}.
 A one-off launch cost is converted into a perpetual cost in the form of fees.
 
 \subsection{The dominant term by family}
@@ -265,13 +265,13 @@ launch cost differs.
 \begin{center}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-Type & $T_{\rm dev}$ & $T_{\rm credit}$ & $T_{\rm acq}$ & Dominant \\
+Type & $T_{\mathrm{dev}}$ & $T_{\mathrm{credit}}$ & $T_{\mathrm{acq}}$ & Dominant \\
 \midrule
-1-1 one-off digital goods & high & low & low & $T_{\rm dev}$ \\
+1-1 one-off digital goods & high & low & low & $T_{\mathrm{dev}}$ \\
 2-1 flat access & high & medium & medium & spread \\
-6-4 charging for opportunity & medium & low & high & $T_{\rm acq}$ (two-sided) \\
-7-4 donation and support & low & high & medium & $T_{\rm credit}$ \\
-5-5 IP licensing & medium & high & medium & $T_{\rm credit}$ \\
+6-4 charging for opportunity & medium & low & high & $T_{\mathrm{acq}}$ (two-sided) \\
+7-4 donation and support & low & high & medium & $T_{\mathrm{credit}}$ \\
+5-5 IP licensing & medium & high & medium & $T_{\mathrm{credit}}$ \\
 \bottomrule
 \end{tabular}
 \captionof{table}{The dominant component of launch cost for each surviving type.}
@@ -286,9 +286,9 @@ splits the launch cost as a transition across families.
 \toprule
 Stage & Content \\
 \midrule
-Publishing & accumulate $T_{\rm credit}$. No revenue. $T_{\rm dev}$ advances as a by-product \\
-7-4 support & the first $\pi$ stands on accumulated credit alone; demands almost no $T_{\rm dev}$ \\
-1-1 one-off sale & the launch is light because $T_{\rm credit}$ is done. $\kappa\approx 0$ \\
+Publishing & accumulate $T_{\mathrm{credit}}$. No revenue. $T_{\mathrm{dev}}$ advances as a by-product \\
+7-4 support & the first $\pi$ stands on accumulated credit alone; demands almost no $T_{\mathrm{dev}}$ \\
+1-1 one-off sale & the launch is light because $T_{\mathrm{credit}}$ is done. $\kappa\approx 0$ \\
 2-1 flat access & $\kappa<0$, and growth generates cash in the sense of Chapter~\ref{sec:growth} \\
 \bottomrule
 \end{tabularx}
@@ -297,7 +297,7 @@ Publishing & accumulate $T_{\rm credit}$. No revenue. $T_{\rm dev}$ advances as 
 \end{center}
 
 The leakage term $\theta$ of Chapter~\ref{part:solo} (\eqref{eq:leakage}) here works in the
-opposite direction, as a contribution from publishing to $T_{\rm dev}$.
+opposite direction, as a contribution from publishing to $T_{\mathrm{dev}}$.
 \textbf{The launch cost need not be paid all at once; it can be split by moving across
 families.}
 
@@ -310,7 +310,7 @@ As Remark~\ref{rem:automation-rate-illposed} states, the obstacle is the absence
 not of a unit, and sharpening the definition does not remove it. This chapter states only
 what concerns duration.
 
-\item \textbf{No level is given for $T_{\rm resp}$.}
+\item \textbf{No level is given for $T_{\mathrm{resp}}$.}
 Equation~\eqref{eq:availability} can be written, but its right-hand side differs by component
 of $\Omega\setminus\hat\Omega$ and no value is identified
 (Remark~\ref{rem:tresp-components}).

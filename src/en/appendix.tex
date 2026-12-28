@@ -224,7 +224,7 @@ probability of $q>0$. The increase in variance thus improves the probability of 
 \begin{remark}[Contrast with the floor constraint]
 This proposition does not contradict the conclusion of Section~\ref{sec:bootstrap}, ``lower the
 variance with many small amounts''. The latter holds under the floor constraint $M\geq 0$, the
-former under the deadline constraint $\Tins \leq E(0)/c_{\rm liv}$. \textbf{Change the type of
+former under the deadline constraint $\Tins \leq E(0)/c_{\mathrm{liv}}$. \textbf{Change the type of
 constraint and the optimal attitude to variance changes.}
 \end{remark}
 
@@ -428,18 +428,18 @@ $\phi_{\mathrm{risk}}$ & payment for transfer and pooling; an unseparated sum of
 $\nu,\ \lambda(\nu)$ & transaction frequency, decay rate of cognitive surplus & equation~\eqref{eq:decay} \\
 $\varepsilon$ & exogenous shock & Section~\ref{sec:survivorship} \\
 $S$ & indicator of survival or disclosure & Section~\ref{sec:survivorship} \\
-$a,p,c$ & age, period, cohort; within that section only & equation~\eqref{eq:apc-main} \\
+$a,p,c$ & age, period, cohort; within Section~\ref{sec:apc} and Appendix~\ref{app:proofs} only & equation~\eqref{eq:apc-main} \\
 $\mathrm{Cap}$ & capacity limit & equation~\eqref{eq:solo-capacity} \\
 $\Ccl$ & the part of capacity allocated to commissioned work & equation~\eqref{eq:leakage} \\
-$\alpha_{\rm pub},\ \theta$ & conversion efficiency from publishing / contract work to public credit & equation~\eqref{eq:leakage} \\
-$B_{\rm bud},\ \lambda_{\rm res}$ & business budget, decay rate of convertible stock & Chapter~\ref{ch:solo} \\
-$c_{\rm liv}$ & rate of living expenses & equation~\eqref{eq:E-required-2} \\
+$\alpha_{\mathrm{pub}},\ \theta$ & conversion efficiency from publishing / contract work to public credit & equation~\eqref{eq:leakage} \\
+$B_{\mathrm{bud}},\ \lambda_{\mathrm{res}}$ & business budget, decay rate of convertible stock & Chapter~\ref{ch:solo} \\
+$c_{\mathrm{liv}}$ & rate of living expenses & equation~\eqref{eq:E-required-2} \\
 $q(t)$ & refund rate at separation day $t$ & equation~\eqref{eq:henreikin-strength} \\
 $B_i,\ B_i'$ & collateral posted from own equity, counterparty's collateral & equation~\eqref{eq:protocol-collateral} \\
 $\mathcal{A}$ & the set of responses; distinguish from fixed assets $A$ & Definition~\ref{def:availability} \\
-$T_{\rm resp},\ u$ & response deadline, length of an interval of unavailability & equation~\eqref{eq:availability} \\
-$T_{\rm dev},T_{\rm acq},T_{\rm credit},T_{\rm inst}$ & the terms of the start-up cost & equation~\eqref{eq:E-required-2} \\
-$\lambda_{\rm novel}$ & arrival rate of unanticipated states & Chapter~\ref{part:unmanned} \\
+$T_{\mathrm{resp}},\ u$ & response deadline, length of an interval of unavailability & equation~\eqref{eq:availability} \\
+$T_{\mathrm{dev}},T_{\mathrm{acq}},T_{\mathrm{credit}},T_{\mathrm{inst}}$ & the terms of the start-up cost & equation~\eqref{eq:E-required-2} \\
+$\lambda_{\mathrm{novel}}$ & arrival rate of unanticipated states & Chapter~\ref{part:unmanned} \\
 $\hat\Omega$ & the state space anticipated at design time & Chapter~\ref{part:unmanned} \\
 $\mathrm{DSO},\mathrm{DIO},\mathrm{DPO}$ & days sales outstanding, days inventory outstanding, days payable outstanding & Chapter~\ref{part:industry} \\
 $\sigma_r,\ \sigma_{\mathrm{rel}}$ & demand diffusion coefficient, relative demand volatility $\sigma_r/\bar{r}$ & equation~\eqref{eq:sde-cash}, Corollary~\ref{cor:buffer-min} \\
@@ -450,6 +450,62 @@ $\alpha,\ \eta$ & transferred receivables fraction, annualized discount rate & D
 $k_0,\ k_1,\ \theta_0$ & effective funding costs of seller and buyer, seller bargaining power & Definition~\ref{def:bilateral}, equation~\eqref{eq:nash-price} \\
 $c_{\mathrm{admin}},\ I_{\mathcal{G}}$ & administration cost ratio on sales, verification investment in $\mathcal{G}$ & Propositions~\ref{prop:cadmin-optimal-tau} and~\ref{prop:G-investment} \\
 \end{longtable}
+
+\subsection*{Extension, application, and empirical symbols (Chapters 6, 11, 12, 20, and 21)}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\caption{Notation: symbols introduced in extensions, applications, and empirics.}\label{tab:notation-ext}\\
+\toprule
+Symbol & Name & Definition or first appearance \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Name & Definition or first appearance \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize (continued on the next page)}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$\rho(n),\ n_{\mathrm{priv}}^\star,\ n_{\mathrm{soc}}^\star$ & endogenous correlation, private and social optimal pooling scales & Proposition~\ref{prop:pooling-endogenous} \\
+$\bar\mu(F),\ \delta^\ast$ & conditional mean usage after self-selection, break-even usage $F/p$ & Proposition~\ref{prop:menu-selection-breakage}, equation~\eqref{eq:delta-star} \\
+$\mathrm{Cap}_k,\ q_k,\ \mathrm{Cap}_{\mathrm{eff}}$ & slot capacity, demand share, effective capacity $\min_k(\mathrm{Cap}_k/q_k)$ & Proposition~\ref{prop:cap-time-varying} \\
+$c_{\mathrm{inf}},\ c_{\mathrm{qa}},\ c_{\mathrm{hum}}$ & marginal AI inference cost, QA re-verification cost, direct human cost & Chapter~\ref{ch:ai} \\
+$\dbar_{\mathrm{cap}},\ \phi_{\mathrm{flat}}$ & prepaid credit cap, expected single-period flat-rate surplus & Proposition~\ref{prop:ai-flat-rate-collapse} \\
+$g^{\min},\ I_{\mathrm{train}}$ & minimum survival growth floor under capex excess, training/infra capex & Proposition~\ref{prop:ai-capex-growth-trap} \\
+$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ V(t)$ & API-wrapper $\CCC$, gross margin, expected inference cost in dynamic bucket & Propositions~\ref{prop:ai-wrapper-ccc} and~\ref{prop:ai-jevons-dynamics} \\
+$f_{\mathrm{mdr}},\ q,\ c_{\mathrm{ops}},\ r_{\mathrm{fund}}$ & BNPL merchant discount rate, default rate, ops cost ratio, funding rate & Proposition~\ref{prop:bnpl-viability} \\
+$m_0,\ m_{\mathrm{lev}},\ \CCC_{\mathrm{bnpl}}$ & BNPL unlevered and debt-funded operating margins, BNPL $\CCC$ & Proposition~\ref{prop:bnpl-viability} \\
+$k_A,\ \lambda_L,\ r_K,\ \sigma_{\mathrm{ppa}}$ & capital intensity $A/r$, leverage ratio, debt yield, post-PPA volatility & Proposition~\ref{prop:dc-ppa-conversion} \\
+$f_{\mathrm{pf}},\ \tau_{\mathrm{pf}},\ r^{\min}_{\mathrm{cr}}$ & platform fee rate, payout hold lag, creator minimum survival revenue & Proposition~\ref{prop:creator-bifurcation} \\
+$p_{\mathrm{obs}}$ & post-placement separation tracking rate of staffing agencies & Section~\ref{sec:ext-emp-e5} \\
+$\lambda_{\mathrm{fix}},\ \lambda_{\mathrm{stop}}$ & modification and cessation rates (lower bounds on novel-state responses) & Section~\ref{sec:protocol-byproducts} \\
+$\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & hack arrival and non-hack economic exit rates & Section~\ref{sec:lambda-decomp} \\
+\end{longtable}
+
+\subsection*{Chapter-scoped reused symbols}
+
+Following domain conventions, a small set of letters is reused locally in distinct chapters. Table~\ref{tab:notation-scoped} specifies the exact scope of each to prevent ambiguity.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Symbol & Scope by chapter \\
+\midrule
+$\alpha$ & Sections~\ref{sec:ext-transfer} and~\ref{sec:modern-bnpl}: transferred receivables fraction / Chapters~\ref{ch:ai} and~\ref{sec:modern-creator}: Pareto tail exponent \\
+$\eta$ & Section~\ref{sec:ext-transfer}: annualized factoring discount rate / Section~\ref{sec:ai-dynamics}: inference cost decline rate \\
+$\theta$ & Section~\ref{sec:ext-stochastic}: exponential martingale root / Section~\ref{sec:ext-bilateral} ($\theta_0$): seller bargaining power / Chapter~\ref{ch:solo}: contract-to-public-credit efficiency \\
+$q$ & Section~\ref{sec:ext-indep-cap} ($q_k$): time-slot demand share / Section~\ref{sec:modern-bnpl}: BNPL default rate / Section~\ref{sec:predZ-result} ($q(t)$): refund rate \\
+$S$ & Chapter~\ref{sec:phi}: set of suppliers / Chapter~\ref{ch:method}: survival/disclosure indicator \\
+$K,\ L$ & Chapter~\ref{sec:phi}: sets of capital providers and workers (interest-bearing debt is distinguished as $K_{\mathrm{debt}}$) \\
+$V$ & Definition~\ref{def:kappa-K} ($V_i$): residual-claim value / Section~\ref{sec:ai-dynamics} ($V(t)$): expected inference cost \\
+$g,\ \Pi,\ B_t$ & $g$: sales growth rate (distinct from demand density in Section~\ref{sec:ext-indep-cap}) / $\Pi$: set of settlement schedules / $B_t$: Brownian motion (collateral is $B_i$) \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Exact scopes of symbols reused locally across chapters.}
+\label{tab:notation-scoped}
+\end{center}
 
 \chapter{Correspondences with existing theory}
 \label{app:priorwork}
@@ -518,7 +574,7 @@ Content of this work & Corresponding existing theory \\
 \endlastfoot
 The measurability condition for contracts (Section~\ref{sec:verifiable}) & contract theory, the informativeness principle \cite{holmstrom1979} \\
 The empirical difficulty of the risk--incentive trade-off (Section~\ref{sec:predB-illposed}) & \cite{prendergast1999,prendergast2002} \\
-Measurement of $\phi_{\rm cog}$ (Section~\ref{sec:phicog-measurable}) & \cite{dellavigna2006,einav2025} \\
+Measurement of $\phi_{\mathrm{cog}}$ (Section~\ref{sec:phicog-measurable}) & \cite{dellavigna2006,einav2025} \\
 Switching costs of $\Phi$ and the value of waiting (Remark~\ref{rem:switching-cost}) & irreversible investment and real options \cite{dixit1994} \\
 The mechanism by which pooling creates correlation (Remark~\ref{rem:rho-endogenous}) & diversification and systemic risk \cite{wagner2010,ibragimov2011} \\
 Change of goals with the time horizon (Section~\ref{sec:r2-sst}) & socioemotional selectivity theory \cite{carstensen1999} \\
@@ -545,20 +601,22 @@ Remark~\ref{rem:oracle} (intermediation ``outside'' the partition) & importing e
 Proposition~\ref{prop:beneficiary} (identifying the beneficiary) & free generation of identifiers and false-name-proofness \cite{yokoo2004} \\
 Proposition~\ref{prop:ruin-prob} (Brownian ruin probability) & actuarial ruin theory (Cram\'er--Lundberg diffusion limit) and optimal stopping \\
 Proposition~\ref{prop:bilateral-sign}, Corollary~\ref{cor:m-ccc-comovement} (bilateral equilibrium) & financing-advantage hypothesis of trade credit \cite{petersen1997} and Nash bargaining \\
+Proposition~\ref{prop:pooling-endogenous} (endogenous correlation and excessive pooling) & limits of diversification and systemic risk \cite{wagner2010,ibragimov2011} \\
+Proposition~\ref{prop:menu-selection-breakage} (binary self-selection and load elasticity) & mechanism design, self-selection, and price discrimination \cite{dellavigna2006} \\
 \end{longtable}
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}XX@{}}
 \toprule
-Theory that should be connected but is not & Corresponding existing theory \\
+Theory still unconnected or only partly connected & Corresponding existing theory \\
 \midrule
-Joint determination of $\bar\delta$ and $\delta$ (Section~\ref{sec:independence-assumption}) & mechanism design, self-selection and quantity discounts \\
-The screening effect of contracts (ibid.) & the part of contract theory treating adverse selection \\
-Joint determination of DSO and DPO (ibid.) & the theory of trade credit \\
+General multi-tier menu design (binary choice connected in Section~\ref{sec:ext-indep-cap}) & mechanism design, non-linear pricing and quantity discounts \\
+The screening effect of contracts (Section~\ref{sec:independence-assumption}) & the part of contract theory treating adverse selection \\
+Multi-party trade-credit chains (bilateral equilibrium connected in Section~\ref{sec:ext-bilateral}) & trade-credit network theory \\
 The relation of size to the quality of placements (Section~\ref{sec:b1-proxy}) & intermediation and match quality in labour markets \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{Correspondences, layer three (b): theory that should be connected but is not.}
+\captionof{table}{Correspondences, layer three (b): theory still unconnected or only partly connected.}
 \label{tab:priorwork-layer3b}
 \end{center}
 
@@ -593,13 +651,14 @@ Subject & Statistic or source & Where used \\
 Family 2 & Japan Payment Service Association, 27th Survey of Issuing Businesses \cite{jpsa2025} & Part~\ref{part:results} \\
 Family 2 & Payment Services Act; FSA register of issuers of prepaid payment instruments & Part~\ref{part:results} \\
 Family 5 & MHLW, Tabulation of Employment Placement Business Reports, FY2024 \cite{mhlw2025} & Part~\ref{part:results} \\
-Family 5 & Jinzai Service General Site: office details and refund-scheme filings & Section~\ref{sec:predZ-result} \\
+Family 5 & Jinzai Service General Site: office details and refund-scheme filings & Section~\ref{sec:predZ-result}, Chapter~\ref{ch:ext-emp} \\
 Fees & published fee schedules of each platform & Chapter~\ref{sec:platform-fee} \\
-Industry classification & MOF, Financial Statements Statistics of Corporations by Industry, time series \cite{mof2025} & Chapter~\ref{part:industry} \\
+Industry classification & MOF, Financial Statements Statistics of Corporations by Industry, time series \cite{mof2025} & Chapters~\ref{part:industry} and~\ref{ch:ext-emp} \\
 Age at founding & White Paper on Small and Medium Enterprises 2014; Teikoku Databank survey of newly established corporations & Section~\ref{sec:retiree} \\
 Comparison with sole proprietorships & SME Agency, Basic Survey of Small and Medium Enterprises, FY2020--2025 final reports & Section~\ref{sec:individual-firms} \\
 Regulation of payment dates & Act on Ensuring Proper Transactions Involving Specified Entrusted Business Operators (in force November 2024) & Section~\ref{sec:not-tabulated} \\
-Protocol records & Ethereum public JSON-RPC, DefiLlama, Blockscout, Sourcify & Chapter~\ref{ch:protocol-emp} \\
+Protocol records & Ethereum public JSON-RPC, DefiLlama (TVL, fees, Hacks DB), Blockscout, Sourcify & Chapters~\ref{ch:protocol-emp} and~\ref{ch:ext-emp} \\
+Commercial AI tariffs & Public rate cards for 30 commercial AI services (\texttt{data/raw/ai\_pricing/}\allowbreak\texttt{ai\_pricing\_panel.tsv}) & Section~\ref{sec:ext-emp-e6} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Data sources used in the empirical work.}
@@ -612,9 +671,12 @@ inputs as obtained and \texttt{scripts/} the analysis. \texttt{derived/} is inte
 regenerated by \texttt{scripts/parse.py}.
 
 The calculations of Chapter~\ref{part:industry} use \texttt{ccc.py}, \texttt{e1.py},
-\texttt{elast.py} and others; the tests of Section~\ref{sec:predY-result} use
-\texttt{parse\_jinzai.py} and \texttt{predY.py}. The correspondence is listed in
-\texttt{data/README.md}.
+\texttt{elast.py}, \texttt{w\_decomp.py} and others; the tests of Sections~\ref{sec:predY-result}
+and~\ref{sec:predZ-result} use \texttt{parse\_jinzai.py}, \texttt{predY.py} and \texttt{predZ.py}
+(coding rules for refund filings are documented in \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md});
+the hack and exit decomposition of Section~\ref{sec:lambda-decomp} uses \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py};
+and the extension and AI tests (E1--E6) of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}
+and \texttt{ai\_pricing\_test.py}. The full mapping is listed in \texttt{data/README.md}.
 
 \paragraph{On handling.}
 All statistics used are public. The Jinzai Service General Site alone, however, publishes
@@ -665,11 +727,11 @@ R.~H. Coase,
 \newblock \emph{Economica}, 4(16):386--405, 1937.
 \doilink{10.1111/j.1468-0335.1937.tb00002.x}
 
-\biblink{https://doi.org/10.1257/aer.96.3.694}\bibitem{dellavigna2006}
-S.~DellaVigna and U.~Malmendier,
-\newblock Paying not to go to the gym,
-\newblock \emph{American Economic Review}, 96(3):694--719, 2006.
-\doilink{10.1257/aer.96.3.694}
+\biblink{https://doi.org/10.1093/rfs/hhz007}\bibitem{cong2019}
+L.~W. Cong and Z.~He,
+\newblock Blockchain disruption and smart contracts,
+\newblock \emph{The Review of Financial Studies}, 32(5):1754--1797, 2019.
+\doilink{10.1093/rfs/hhz007}
 
 \biblink{https://doi.org/10.1257/mic.3.1.245}\bibitem{daripa2011}
 A.~Daripa and J.~Nilsen,
@@ -677,11 +739,23 @@ A.~Daripa and J.~Nilsen,
 \newblock \emph{American Economic Journal: Microeconomics}, 3(1):245--279, 2011.
 \doilink{10.1257/mic.3.1.245}
 
+\biblink{https://doi.org/10.1257/aer.96.3.694}\bibitem{dellavigna2006}
+S.~DellaVigna and U.~Malmendier,
+\newblock Paying not to go to the gym,
+\newblock \emph{American Economic Review}, 96(3):694--719, 2006.
+\doilink{10.1257/aer.96.3.694}
+
 \biblink{https://doi.org/10.2307/j.ctt7sncv}\bibitem{dixit1994}
 A.~K. Dixit and R.~S. Pindyck,
 \newblock \emph{Investment under Uncertainty},
 \newblock Princeton University Press, 1994.
 \doilink{10.2307/j.ctt7sncv}
+
+\biblink{https://doi.org/10.1007/3-540-45748-8_24}\bibitem{douceur2002}
+J.~R. Douceur,
+\newblock The Sybil attack,
+\newblock in \emph{Peer-to-Peer Systems}, Lecture Notes in Computer Science 2429, pages 251--260, 2002.
+\doilink{10.1007/3-540-45748-8_24}
 
 \biblink{https://doi.org/10.1257/aer.20231612}\bibitem{einav2025}
 L.~Einav, B.~Klopack, and N.~Mahoney,
@@ -701,35 +775,6 @@ M.~A. Hern\'an, S.~Hern\'andez-D\'iaz, and J.~M. Robins,
 \newblock \emph{Epidemiology}, 15(5):615--625, 2004.
 \doilink{10.1097/01.ede.0000135174.63482.43}
 
-\biblink{https://doi.org/10.1016/j.jcorpfin.2014.09.009}\bibitem{mateut2014}
-S.~Mateut,
-\newblock Reverse trade credit or default risk? Explaining the use of prepayments by firms,
-\newblock \emph{Journal of Corporate Finance}, 29:303--326, 2014.
-\doilink{10.1016/j.jcorpfin.2014.09.009}
-
-\biblink{https://www.nber.org/papers/w34918}\bibitem{nber2026pnbl}
-Pay now, buy never: The economics of consumer prepayment schemes,
-\newblock NBER Working Paper No.~34918, 2026.
-\weblink{https://www.nber.org/papers/w34918}{nber.org/papers/w34918}
-
-\biblink{https://doi.org/10.1093/rfs/10.3.661}\bibitem{petersen1997}
-M.~A. Petersen and R.~G. Rajan,
-\newblock Trade credit: Theories and evidence,
-\newblock \emph{Review of Financial Studies}, 10(3):661--691, 1997.
-\doilink{10.1093/rfs/10.3.661}
-
-\biblink{https://doi.org/10.2307/2329765}\bibitem{schwartz1974}
-R.~A. Schwartz,
-\newblock An economic model of trade credit,
-\newblock \emph{Journal of Financial and Quantitative Analysis}, 9(4):643--657, 1974.
-\doilink{10.2307/2329765}
-
-\biblink{https://doi.org/10.2307/1882010}\bibitem{spence1973}
-M.~Spence,
-\newblock Job market signaling,
-\newblock \emph{Quarterly Journal of Economics}, 87(3):355--374, 1973.
-\doilink{10.2307/1882010}
-
 \biblink{https://doi.org/10.2307/3003320}\bibitem{holmstrom1979}
 B.~Holmstr\"om,
 \newblock Moral hazard and observability,
@@ -748,6 +793,12 @@ R.~Ibragimov, D.~Jaffee, and J.~Walden,
 \newblock \emph{Journal of Financial Economics}, 99(2):333--348, 2011.
 \doilink{10.1016/j.jfineco.2010.08.015}
 
+\biblink{https://doi.org/10.1086/262072}\bibitem{kiyotaki1997}
+N.~Kiyotaki and J.~Moore,
+\newblock Credit cycles,
+\newblock \emph{Journal of Political Economy}, 105(2):211--248, 1997.
+\doilink{10.1086/262072}
+
 \biblink{https://archive.org/details/riskuncertaintyp00knig}\bibitem{knight1921}
 F.~H. Knight,
 \newblock \emph{Risk, Uncertainty and Profit},
@@ -760,17 +811,47 @@ D.~Laibson,
 \newblock \emph{Quarterly Journal of Economics}, 112(2):443--477, 1997.
 \doilink{10.1162/003355397555253}
 
+\biblink{https://www.nber.org/papers/w34918}\bibitem{nber2026pnbl}
+Y.~Liu, H.~Zhang, and E.~Zou,
+\newblock Pay now, buy never: The economics of consumer prepayment schemes,
+\newblock NBER Working Paper No.~34918, 2026.
+\weblink{https://www.nber.org/papers/w34918}{nber.org/papers/w34918}
+
 \biblink{https://doi.org/10.1007/978-1-4613-8536-3}\bibitem{mason1985}
 W.~M. Mason and S.~E. Fienberg (eds.),
 \newblock \emph{Cohort Analysis in Social Research: Beyond the Identification Problem},
 \newblock Springer, New York, 1985.
 \doilink{10.1007/978-1-4613-8536-3}
 
+\biblink{https://doi.org/10.1016/j.jcorpfin.2014.09.009}\bibitem{mateut2014}
+S.~Mateut,
+\newblock Reverse trade credit or default risk? Explaining the use of prepayments by firms,
+\newblock \emph{Journal of Corporate Finance}, 29:303--326, 2014.
+\doilink{10.1016/j.jcorpfin.2014.09.009}
+
+\biblink{https://doi.org/10.1787/f00a0c7f-en}\bibitem{oecd2024}
+OECD,
+\newblock The limits of DeFi for financial inclusion,
+\newblock OECD Business and Finance Policy Papers, 2024.
+\doilink{10.1787/f00a0c7f-en}
+
+\biblink{https://doi.org/10.1145/3567582}\bibitem{pasdar2023}
+A.~Pasdar, Y.~C. Lee, and Z.~Dong,
+\newblock Connect API with blockchain: a survey on blockchain oracle implementation,
+\newblock \emph{ACM Computing Surveys}, 55(10):1--39, 2023.
+\doilink{10.1145/3567582}
+
 \biblink{https://doi.org/10.1017/CBO9780511803161}\bibitem{pearl2009}
 J.~Pearl,
 \newblock \emph{Causality: Models, Reasoning, and Inference}, 2nd ed.,
 \newblock Cambridge University Press, 2009.
 \doilink{10.1017/CBO9780511803161}
+
+\biblink{https://doi.org/10.1093/rfs/10.3.661}\bibitem{petersen1997}
+M.~A. Petersen and R.~G. Rajan,
+\newblock Trade credit: Theories and evidence,
+\newblock \emph{Review of Financial Studies}, 10(3):661--691, 1997.
+\doilink{10.1093/rfs/10.3.661}
 
 \biblink{https://doi.org/10.1257/jel.37.1.7}\bibitem{prendergast1999}
 C.~Prendergast,
@@ -784,60 +865,6 @@ C.~Prendergast,
 \newblock \emph{Journal of Political Economy}, 110(5):1071--1102, 2002.
 \doilink{10.1086/341874}
 
-\biblink{https://doi.org/10.1162/154247603322493212}\bibitem{rochet2003}
-J.-C. Rochet and J.~Tirole,
-\newblock Platform competition in two-sided markets,
-\newblock \emph{Journal of the European Economic Association}, 1(4):990--1029, 2003.
-\doilink{10.1162/154247603322493212}
-
-\biblink{https://www.s-kessai.jp/info/document/}\bibitem{jpsa2025}
-Japan Payment Service Association,
-\newblock The 27th Survey of the Actual State of Issuing Businesses (FY2024 edition), 2025.
-
-\biblink{https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/shoukaishukei.html}\bibitem{mhlw2025}
-Ministry of Health, Labour and Welfare,
-\newblock Tabulation of Employment Placement Business Reports, FY2024, 2025.
-
-\biblink{https://www.e-stat.go.jp/dbview?sid=0003060791}\bibitem{mof2025}
-Policy Research Institute, Ministry of Finance,
-\newblock Financial Statements Statistics of Corporations by Industry, time series,
-\newblock e-Stat table ID 0003060791.
-
-\biblink{https://doi.org/10.1016/j.jfi.2009.07.002}\bibitem{wagner2010}
-W.~Wagner,
-\newblock Diversification at financial institutions and systemic crises,
-\newblock \emph{Journal of Financial Intermediation}, 19(3):373--386, 2010.
-\doilink{10.1016/j.jfi.2009.07.002}
-\biblink{https://doi.org/10.1093/rfs/hhz007}\bibitem{cong2019}
-L.~W. Cong and Z.~He,
-\newblock Blockchain disruption and smart contracts,
-\newblock \emph{The Review of Financial Studies}, 32(5):1754--1797, 2019.
-\doilink{10.1093/rfs/hhz007}
-
-\biblink{https://doi.org/10.1007/3-540-45748-8_24}\bibitem{douceur2002}
-J.~R. Douceur,
-\newblock The Sybil attack,
-\newblock in \emph{Peer-to-Peer Systems}, Lecture Notes in Computer Science 2429, pages 251--260, 2002.
-\doilink{10.1007/3-540-45748-8_24}
-
-\biblink{https://doi.org/10.1086/262072}\bibitem{kiyotaki1997}
-N.~Kiyotaki and J.~Moore,
-\newblock Credit cycles,
-\newblock \emph{Journal of Political Economy}, 105(2):211--248, 1997.
-\doilink{10.1086/262072}
-
-\biblink{https://doi.org/10.1787/f00a0c7f-en}\bibitem{oecd2024}
-OECD,
-\newblock The limits of DeFi for financial inclusion,
-\newblock OECD Business and Finance Policy Papers, 2024.
-\doilink{10.1787/f00a0c7f-en}
-
-\biblink{https://doi.org/10.1145/3567582}\bibitem{pasdar2023}
-A.~Pasdar, Y.~C. Lee and Z.~Dong,
-\newblock Connect API with blockchain: a survey on blockchain oracle implementation,
-\newblock \emph{ACM Computing Surveys}, 55(10):1--39, 2023.
-\doilink{10.1145/3567582}
-
 \biblink{https://doi.org/10.1111/j.1540-6261.2010.01616.x}\bibitem{rampini2010}
 A.~A. Rampini and S.~Viswanathan,
 \newblock Collateral, risk management, and the distribution of debt capacity,
@@ -849,9 +876,51 @@ A.~A. Rampini and S.~Viswanathan,
 \newblock Collateral and capital structure,
 \newblock \emph{Journal of Financial Economics}, 109(2):466--492, 2013.
 \doilink{10.1016/j.jfineco.2013.03.002}
+
+\biblink{https://doi.org/10.1162/154247603322493212}\bibitem{rochet2003}
+J.-C. Rochet and J.~Tirole,
+\newblock Platform competition in two-sided markets,
+\newblock \emph{Journal of the European Economic Association}, 1(4):990--1029, 2003.
+\doilink{10.1162/154247603322493212}
+
+\biblink{https://doi.org/10.2307/2329765}\bibitem{schwartz1974}
+R.~A. Schwartz,
+\newblock An economic model of trade credit,
+\newblock \emph{Journal of Financial and Quantitative Analysis}, 9(4):643--657, 1974.
+\doilink{10.2307/2329765}
+
+\biblink{https://doi.org/10.2307/1882010}\bibitem{spence1973}
+M.~Spence,
+\newblock Job market signaling,
+\newblock \emph{Quarterly Journal of Economics}, 87(3):355--374, 1973.
+\doilink{10.2307/1882010}
+
+\biblink{https://doi.org/10.1016/j.jfi.2009.07.002}\bibitem{wagner2010}
+W.~Wagner,
+\newblock Diversification at financial institutions and systemic crises,
+\newblock \emph{Journal of Financial Intermediation}, 19(3):373--386, 2010.
+\doilink{10.1016/j.jfi.2009.07.002}
+
 \biblink{https://doi.org/10.1016/S0899-8256(03)00045-9}\bibitem{yokoo2004}
-M.~Yokoo, Y.~Sakurai and S.~Matsubara,
+M.~Yokoo, Y.~Sakurai, and S.~Matsubara,
 \newblock The effect of false-name bids in combinatorial auctions: new fraud in Internet auctions,
 \newblock \emph{Games and Economic Behavior}, 46(1):174--188, 2004.
 \doilink{10.1016/S0899-8256(03)00045-9}
+
+\biblink{https://www.s-kessai.jp/info/document/}\bibitem{jpsa2025}
+Japan Payment Service Association,
+\newblock The 27th Survey of the Actual State of Issuing Businesses (FY2024 edition), 2025.
+\weblink{https://www.s-kessai.jp/info/document/}{s-kessai.jp/info/document/}
+
+\biblink{https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/shoukaishukei.html}\bibitem{mhlw2025}
+Ministry of Health, Labour and Welfare,
+\newblock Tabulation of Employment Placement Business Reports, FY2024, 2025.
+\weblink{https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/shoukaishukei.html}{mhlw.go.jp/.../shoukaishukei.html}
+
+\biblink{https://www.e-stat.go.jp/dbview?sid=0003060791}\bibitem{mof2025}
+Policy Research Institute, Ministry of Finance,
+\newblock Financial Statements Statistics of Corporations by Industry, time series,
+\newblock e-Stat table ID 0003060791.
+\weblink{https://www.e-stat.go.jp/dbview?sid=0003060791}{e-stat.go.jp/dbview?sid=0003060791}
+
 \end{thebibliography}

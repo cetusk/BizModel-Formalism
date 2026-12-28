@@ -17,7 +17,7 @@
 
 \begin{quote}
 \textbf{含意$\Phi$1}：手続きが呼び出す他の手続きの数が少ないほど、
-改修されるまでの期間が長い。命題\ref{prop:unmanned-period}の $\lambda_{\rm dep}$ 側の含意である。
+改修されるまでの期間が長い。命題\ref{prop:unmanned-period}の $\lambda_{\mathrm{dep}}$ 側の含意である。
 
 \textbf{対抗仮説}：改修の頻度は依存の数ではなく利用量で決まる。
 依存が少なくとも利用が多ければ改修される。
@@ -66,7 +66,7 @@ $M(t)$ は途絶の直前まで変化しない。
 \label{tab:protocol-registration}
 \end{center}
 
-\begin{remark}[$\lambda_{\rm dep}$ と利用量は相関しうる]
+\begin{remark}[$\lambda_{\mathrm{dep}}$ と利用量は相関しうる]
 \label{rem:dep-usage-confound}
 含意$\Phi$1 の対抗仮説は棄却しにくい。
 依存の多い手続きは機能が豊富であり、利用量も大きい傾向があるためである。
@@ -157,7 +157,7 @@ $\CCC<0$ は前受けであり、系\ref{cor:growth-needs-capital}によれば $
 含意の検定に用いた記録から、他の章で測れなかった四つの量（応答率とその成分、継続期間、拘束資産、料率）が測れる。
 
 \subsection{未想定状態への応答の率}
-命題\ref{prop:unmanned-period}は無人で運転できる期間を $1/\lambda_{\rm novel}$ とした。
+命題\ref{prop:unmanned-period}は無人で運転できる期間を $1/\lambda_{\mathrm{novel}}$ とした。
 区分「内」では二つの率が測れる。
 
 \begin{center}
@@ -165,15 +165,15 @@ $\CCC<0$ は前受けであり、系\ref{cor:growth-needs-capital}によれば $
 \toprule
 量 & 内容 & $\lambda$（毎年） & $1/\lambda$ \\
 \midrule
-改修の率 $\lambda_{\rm fix}$ & 実装が差し替えられた率。193 万件、うち複製の集中を除く & 0.048 & 20.6 年 \\
-停止の率 $\lambda_{\rm stop}$ & 稼働が絶えた率。1,718 件の全数（143 件／4,822.25 プロトコル年） & 0.030 & 33.7 年 \\
+改修の率 $\lambda_{\mathrm{fix}}$ & 実装が差し替えられた率。193 万件、うち複製の集中を除く & 0.048 & 20.6 年 \\
+停止の率 $\lambda_{\mathrm{stop}}$ & 稼働が絶えた率。1,718 件の全数（143 件／4,822.25 プロトコル年） & 0.030 & 33.7 年 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{区分「内」で測った応答の率。}
 \label{tab:lambda-measured}
 \end{center}
 
-\begin{remark}[測っているのは $\lambda_{\rm novel}$ ではない]
+\begin{remark}[測っているのは $\lambda_{\mathrm{novel}}$ ではない]
 \label{rem:lambda-is-response}
 表\ref{tab:lambda-measured}の二つは、いずれも\textbf{未想定状態の到来}ではなく
 \textbf{到来に対する応答}を数えている。改修は運営者が応答した場合であり、
@@ -181,10 +181,10 @@ $\CCC<0$ は前受けであり、系\ref{cor:growth-needs-capital}によれば $
 
 到来しても応答を要さなかった場合は、どちらにも現れない。したがって
 \[
-\lambda_{\rm novel}\ \geq\ \lambda_{\rm fix}+\lambda_{\rm stop}
+\lambda_{\mathrm{novel}}\ \geq\ \lambda_{\mathrm{fix}}+\lambda_{\mathrm{stop}}
 \]
 であり、測れたのは下限である。母集団が異なるため二つは加法的でないが、
-改修率単独からも\textbf{命題\ref{prop:unmanned-period}の $1/\lambda_{\rm novel}$ は 20.6 年以下}という上限が得られる
+改修率単独からも\textbf{命題\ref{prop:unmanned-period}の $1/\lambda_{\mathrm{novel}}$ は 20.6 年以下}という上限が得られる
 （停止率を加算しうる同一母集団であればさらに短い）。
 
 改修までの期間の分布は極端に偏る。改修された 20,732 件の中央値は 42 日であるのに対し、

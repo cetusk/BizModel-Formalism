@@ -4,7 +4,7 @@
 
 🌐 **日本語** ・ [English](README.en.md)
 
-> **v0.29.9**（2026年12月28日）— **本稿は建設中です。**
+> **v0.29.12**（2026年12月28日）— **本稿は建設中です。**
 > 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 > 引用される場合は版を明記してください。
 
@@ -12,11 +12,11 @@
 信用ポジション κ、自己金融可能成長率 g*、余剰の三分解を導く。
 
 📖 **[HTML で読む](https://cetusk.github.io/BizModel-Formalism/book/book.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（258ページ）
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（265ページ）
 
 English edition（全訳）:
 [HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html) ・
-[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（306 pages）
+[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（316 pages）
 
 ## 構成
 
@@ -53,9 +53,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex   # 日本語 PDF
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # 英語 PDF
 ./build-figures.sh                                            # 図を SVG 化
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.9 ja              # 目次サイドバー
+python3 inject-sidebar.py ../docs/book v0.29.12 ja             # 目次サイドバー
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.9 en
+python3 inject-sidebar.py ../docs/book-en v0.29.12 en
 ```
 
 必要なもの: TeX Live（luatexja, unicode-math）、Noto CJK、Latin Modern、
@@ -90,7 +90,7 @@ python3 scripts/check.py       # 整合性の検査（内容変更のたびに�
 
 ## 形式検証（Lean 4）
 
-第I部（第2–6章）および第II部（第8–11章）の主要命題・系（7モジュール・68定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
+第I部（第2–6章）および第II部（第8–12章）の主要命題・系（8モジュール・80定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
 
 ```bash
 cd lean
@@ -113,6 +113,8 @@ python3 gstar4.py     # g* の算出
 - 中小企業庁「中小企業実態基本調査」
 - 厚生労働省「人材サービス総合サイト」「職業紹介事業報告書の集計結果」
 - 日本資金決済業協会「発行事業実態調査統計」
+- Ethereum 公開 JSON-RPC・DefiLlama（TVL・手数料・Hacks DB）・Blockscout・Sourcify
+- 主要商用 AI 30 サービスの公開料金表（`data/raw/ai_pricing/ai_pricing_panel.tsv`）
 
 ## 版
 
@@ -123,20 +125,11 @@ python3 gstar4.py     # g* の算出
 | 第二桁 | 構成の変更、命題の追加・撤回、新たな実証 |
 | 第三桁 | 誤記の修正、体裁の調整、参照の整合 |
 
-現在は v0.29.7（付録Eの第36段階）。
+現在は v0.29.12（付録Eの第41段階）。
 
 ## ライセンス
 
 本文 CC BY 4.0 ／ コード MIT
-
-## 形式検証（Lean 4）
-
-第I部（第2–6章）および第II部（第8–11章）の主要命題・系（7モジュール・68定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
-
-```bash
-cd lean
-lake exe cache get && lake build && lake env lean BizModelFormalism/AxiomCheck.lean
-```
 
 ## データの取り扱い
 

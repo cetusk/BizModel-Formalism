@@ -42,7 +42,7 @@ $\mathcal{F}_t$ & all domains & \textbf{not observed} \\
 \begin{remark}[Consequence of $\Omega$ being unmeasurable]
 The state space itself cannot be observed. The dependence of $\pi$ or $\delta$ on $\omega$
 therefore cannot be verified directly, and every empirical result here concerns quantities
-marginalized over $\omega$. The arrival rate $\lambda_{\rm novel}$ of unforeseen states cannot be
+marginalized over $\omega$. The arrival rate $\lambda_{\mathrm{novel}}$ of unforeseen states cannot be
 observed directly either; Chapter~\ref{ch:protocol-emp} only measures response rates
 (modification and cessation) as a lower bound.
 \end{remark}
@@ -64,7 +64,7 @@ Type & Instance & Quantities observed \\
 3-2 shared assets & lending and yield protocols on public ledgers & annual fee rates against locked assets $B$ (Chapter~\ref{ch:protocol-emp}) \\
 5-1 success fee & employment placement; AI support resolution & $\pi$/placement, $y$, breadth of $\mathcal{G}$, fee/refund strength, automated-oracle billing (E6b) \\
 6-1 transaction fee & payment and distribution platforms, decentralized exchanges & rate differentials, active counts and durations \\
-6-4 charging for opportunity & marketplace customer acquisition & the price of $T_{\rm acq}$ \\
+6-4 charging for opportunity & marketplace customer acquisition & the price of $T_{\mathrm{acq}}$ \\
 7-2 cross-subsidy & gas-sponsorship procedures on public ledgers & occurrence count (1 of 52, Chapter~\ref{ch:protocol-emp}) \\
 \bottomrule
 \end{tabularx}
@@ -566,12 +566,12 @@ Table~\ref{tab:gstar-by-industry}.
 
 \section{Right and exercise, and cognitive surplus}
 
-The $\phi_{\rm cog}=p\cdot\E[\dbar-\delta]$ of~\eqref{eq:cog} is a measurable quantity, and
+The $\phi_{\mathrm{cog}}=p\cdot\E[\dbar-\delta]$ of~\eqref{eq:cog} is a measurable quantity, and
 measurements exist. Four are given below.
 \textbf{What this text obtained itself, however, is only an upper bound; the value is
 unknown.}
 
-\subsection{\texorpdfstring{$\phi_{\rm cog}$}{phi-cog} is measurable}
+\subsection{\texorpdfstring{$\phi_{\mathrm{cog}}$}{phi-cog} is measurable}
 \label{sec:phicog-measurable}
 
 \paragraph{This text's measurement: family 2 recoveries on expiry.}
@@ -583,7 +583,7 @@ p\cdot\E[\dbar-\delta] &\leq 20{,}634\ \text{million yen}\\
 \end{align}
 
 The inequality holds because this figure also contains recoveries through refunds.
-\textbf{What was obtained is an upper bound, not $\phi_{\rm cog}$ itself.}
+\textbf{What was obtained is an upper bound, not $\phi_{\mathrm{cog}}$ itself.}
 The three examples below all give the value itself.
 
 \paragraph{Gym memberships.}
@@ -593,7 +593,7 @@ members across three US gyms, measuring the $\dbar-\delta$ of~\eqref{eq:cog} dir
 Members predicted 9.50 visits a month and made 4.17. Members on plans above \$70 a month
 attended on average only 4.3 times, paying more than \$17 a visit where a ten-visit pass
 would cost \$10. The loss over a membership averaged \$600 against total payments of about
-\$1{,}400, so $\phi_{\rm cog}$ is about 43\% of the amount paid.
+\$1{,}400, so $\phi_{\mathrm{cog}}$ is about 43\% of the amount paid.
 
 \paragraph{Subscription renewals.}
 
@@ -611,9 +611,9 @@ that \textbf{about 40\% of prepaid value goes unused}. Operators earn a median o
 breakage profit per dollar of bonus, and the profit from breakage exceeds the revenue from
 increased spending.
 
-\begin{proposition}[Three conditions for measuring $\phi_{\rm cog}$]
+\begin{proposition}[Three conditions for measuring $\phi_{\mathrm{cog}}$]
 \label{prop:phicog-requirements}
-Estimating $\phi_{\rm cog}$ requires all three of the following simultaneously.
+Estimating $\phi_{\mathrm{cog}}$ requires all three of the following simultaneously.
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{The contractual right $\dbar$}: the tariff and any usage ceiling
 \item \textbf{Realized use $\delta$}: individual records for the same party; aggregates will not do
@@ -710,7 +710,7 @@ The detour therefore applies only to binary menus; with a stepped menu the proxy
 is not uniquely determined.
 \end{remark}
 
-\begin{remark}[$\phi_{\rm cog}=0$ does not follow from this section]
+\begin{remark}[$\phi_{\mathrm{cog}}=0$ does not follow from this section]
 The rejection is a result about the mean. The findings of \cite{dellavigna2006} concern the
 distribution, and a structure in which the lower tail loses is not excluded by a mean above
 break-even. Mean and distribution are different claims.
@@ -720,7 +720,7 @@ break-even. Mean and distribution are different claims.
 The prior work extends to subscriptions and memberships (family 2-1:
 \cite{dellavigna2006,einav2025}) and to breakage on prepaid balances (family 2-4:
 \cite{nber2026pnbl}). By contrast, no comparable estimates were found for family 2-5 (options and
-warranties). Nor was any study found estimating the \emph{share} of $\phi_{\rm cog}$ within total
+warranties). Nor was any study found estimating the \emph{share} of $\phi_{\mathrm{cog}}$ within total
 $\phi$ across industries. What \cite{einav2025} measures is the increment to revenue, not a
 composition of profit.
 \end{remark}
@@ -794,10 +794,10 @@ Chapter~\ref{sec:platform-fee}.
 \toprule
 Component & Measured & Grounds \\
 \midrule
-$\phi_{\rm prod}$ (price of function) & 20.0 points & within-platform comparison on Gumroad, differing only in whether customer acquisition is included \\
-$\phi_{\rm barg}$ (rent from market power) & 15.0 points & the App Store's two size tiers; function identical \\
-$\phi_{\rm risk}$ (price of transfer and pooling) & --- & $\approx 0$ for these two firms; positive where cases are screened individually \\
-$\phi_{\rm cog}$ & --- & not measured in this domain \\
+$\phi_{\mathrm{prod}}$ (price of function) & 20.0 points & within-platform comparison on Gumroad, differing only in whether customer acquisition is included \\
+$\phi_{\mathrm{barg}}$ (rent from market power) & 15.0 points & the App Store's two size tiers; function identical \\
+$\phi_{\mathrm{risk}}$ (price of transfer and pooling) & --- & $\approx 0$ for these two firms; positive where cases are screened individually \\
+$\phi_{\mathrm{cog}}$ & --- & not measured in this domain \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Measured values of the three-way decomposition of surplus, and their grounds (platform fees).}
@@ -811,7 +811,7 @@ identifications across two firms rather than a simultaneous decomposition of a s
 transaction). No procedure for separating the components exists in the other domains.
 
 The two firms are intermediaries operating at uniform rates published in a price list, so the
-risk component $\phi_{\rm risk}$ was negligible and separation was possible. Where an
+risk component $\phi_{\mathrm{risk}}$ was negligible and separation was possible. Where an
 intermediary sets rates by individual screening, a third term is added and the separation
 fails (Remark~\ref{rem:fee-incomplete}).
 
@@ -825,18 +825,18 @@ difference in effective rate on a \$50 transaction.
 \toprule
 Term & Means of externalization & Price \\
 \midrule
-$T_{\rm inst}$ & payment processing & 3.6\% \\
-$T_{\rm inst}$ (tax) & merchant of record & +1.4--2.4 points \\
-$T_{\rm dev}$ (delivery) & a sales platform with hosting & +8--9 points \\
-$T_{\rm acq}$ & marketplace customer acquisition & +20 points \\
-$T_{\rm credit}$ & self-funded through a free period & the cost of $\kappa>0$ \\
+$T_{\mathrm{inst}}$ & payment processing & 3.6\% \\
+$T_{\mathrm{inst}}$ (tax) & merchant of record & +1.4--2.4 points \\
+$T_{\mathrm{dev}}$ (delivery) & a sales platform with hosting & +8--9 points \\
+$T_{\mathrm{acq}}$ & marketplace customer acquisition & +20 points \\
+$T_{\mathrm{credit}}$ & self-funded through a free period & the cost of $\kappa>0$ \\
 \bottomrule
 \end{tabular}
 \captionof{table}{The terms of the launch cost, the means of externalization, and the price.}
 \label{tab:launch-cost-externalization}
 \end{center}
 
-\textbf{$T_{\rm acq}$ exceeds the sum of all the other items.}
+\textbf{$T_{\mathrm{acq}}$ exceeds the sum of all the other items.}
 Choosing $\Phi$ and enumerating $\hat\Omega$ cannot be externalized while preserving design
 autonomy and therefore have no price (Remark~\ref{rem:irreducible-residual}).
 
@@ -851,9 +851,9 @@ $\Prob(S=1)$ (listed) & $3{,}975 / 3{,}600{,}000 = 0.11\%$ & Section~\ref{sec:fr
 $\Prob(S=1)$ (mentioned) & of order $10^{-4}$ & as above \\
 $\Tins$ (insolvency / cessation time) & not observed in corporate statistics; 143/1{,}718 ceased on public ledgers (median 1.62 yr) & Section~\ref{sec:protocol-byproducts} \\
 $(a,p,c)$ & \textbf{not identified} & Proposition~\ref{prop:apc} \\
-Lower bound on $\lambda_{\rm novel}$ (modification) & 0.048 /yr ($1/\lambda_{\rm fix}=20.6$ yr) & Section~\ref{sec:protocol-byproducts} \\
-Lower bound on $\lambda_{\rm novel}$ (cessation) & 0.030 /yr ($1/\lambda_{\rm stop}=33.7$ yr) & as above \\
-Combined lower bound on $\lambda_{\rm novel}$ & 0.0742 /yr ($1/\lambda_{\rm novel}\leq 13.5$ yr; 233 attacks + 125 economic exits) & Section~\ref{sec:lambda-decomp} \\
+Lower bound on $\lambda_{\mathrm{novel}}$ (modification) & 0.048 /yr ($1/\lambda_{\mathrm{fix}}=20.6$ yr) & Section~\ref{sec:protocol-byproducts} \\
+Lower bound on $\lambda_{\mathrm{novel}}$ (cessation) & 0.030 /yr ($1/\lambda_{\mathrm{stop}}=33.7$ yr) & as above \\
+Combined lower bound on $\lambda_{\mathrm{novel}}$ & 0.0742 /yr ($1/\lambda_{\mathrm{novel}}\leq 13.5$ yr; 233 attacks + 125 economic exits) & Section~\ref{sec:lambda-decomp} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Measured quantities relating to selection and identification, and their sources.}
@@ -876,8 +876,8 @@ $v$ & valuation map & subjective; the definition cannot be fixed \\
 $\beta_i$ & discount factor by party & requires experimental methods \\
 $\mathrm{Cap}$ & capacity ceiling & differs by operator and is not disclosed \\
 $\sigma^2$ & noise in the outcome & variance by occupation is not tabulated (Section~\ref{sec:what-to-measure}) \\
-$\lambda(\nu)$ & decay rate of cognitive surplus & the numerator $\phi_{\rm cog}$ is itself unmeasured \\
-$\phi_{\rm cog}$ & cognitive surplus & only an upper bound here; the method is established (Section~\ref{sec:phicog-measurable}) \\
+$\lambda(\nu)$ & decay rate of cognitive surplus & the numerator $\phi_{\mathrm{cog}}$ is itself unmeasured \\
+$\phi_{\mathrm{cog}}$ & cognitive surplus & only an upper bound here; the method is established (Section~\ref{sec:phicog-measurable}) \\
 $\hat\Omega$ & envisaged state space & exists only inside the designer \\
 $\Tins$ & insolvency time & outside the sample in corporate statistics through conditioning on survival (partially observed as cessation on public ledgers) \\
 $C_{\mathrm{sw}},\ \alpha,\ c_{\mathrm{qa}},\ r_K$ & extension / application parameters & switching cost, firm-level tail exponent, expert QA cost, and project debt yield are absent from public statistics \\
@@ -887,7 +887,7 @@ $C_{\mathrm{sw}},\ \alpha,\ c_{\mathrm{qa}},\ r_K$ & extension / application par
 \label{tab:unmeasured-quantities}
 \end{center}
 
-$\phi_{\rm cog}$ is measurable in principle (Proposition~\ref{prop:phicog-requirements}); that
+$\phi_{\mathrm{cog}}$ is measurable in principle (Proposition~\ref{prop:phicog-requirements}); that
 this text could not reach it is a matter of data granularity. The rest belong to (i), no
 measurement exists, or are unobservable in principle.
 

@@ -43,7 +43,7 @@ $\mathcal{F}_t$ & 全領域 & \textbf{観測されていない} \\
 状態空間そのものは観測できない。したがって
 $\pi$ や $\delta$ の $\omega$ 依存性を直接検証することはできず、
 本稿の実証はすべて $\omega$ について周辺化した量を扱っている。
-未想定状態の到来率 $\lambda_{\rm novel}$ についても直接の観測はできず、
+未想定状態の到来率 $\lambda_{\mathrm{novel}}$ についても直接の観測はできず、
 第\ref{ch:protocol-emp}章で改修・停止という応答の率を下界として測るにとどまる。
 \end{remark}
 
@@ -63,7 +63,7 @@ $\pi$ や $\delta$ の $\omega$ 依存性を直接検証することはできず
 3-2 共用資産 & 公開台帳の貸付・運用手続き & 拘束資産 $B$ に対する年間料率（第\ref{ch:protocol-emp}章） \\
 5-1 成果報酬 & 有料職業紹介、AI 顧客対応自動解決 & $\pi/$件、$y$、$\mathcal{G}$ の範囲、手数料率、返戻金強度、自動オラクル採用率（E6b） \\
 6-1 取引額手数料 & 決済・配信基盤、分散型取引所 & 料率差、稼働件数・継続期間 \\
-6-4 機会課金 & マーケットプレイス集客 & $T_{\rm acq}$ の価格 \\
+6-4 機会課金 & マーケットプレイス集客 & $T_{\mathrm{acq}}$ の価格 \\
 7-2 クロスサブシディ & 公開台帳のガス代肩代わり手続き & 出現件数（52件中1件、第\ref{ch:protocol-emp}章） \\
 \bottomrule
 \end{tabularx}
@@ -559,11 +559,11 @@ $m$ のみで比較すれば石油製品・石炭製品製造業（$\CCC=20$ 日
 
 \section{権利と行使、認知余剰}
 
-式\eqref{eq:cog}の $\phi_{\rm cog}=p\cdot\E[\dbar-\delta]$ は測定可能な量であり、
+式\eqref{eq:cog}の $\phi_{\mathrm{cog}}=p\cdot\E[\dbar-\delta]$ は測定可能な量であり、
 測定例もある。以下に四つを挙げる。
 \textbf{ただし本稿が自ら得たのは上界のみで、値は未知である。}
 
-\subsection{\texorpdfstring{$\phi_{\rm cog}$}{phi-cog} は測定可能である}
+\subsection{\texorpdfstring{$\phi_{\mathrm{cog}}$}{phi-cog} は測定可能である}
 \label{sec:phicog-measurable}
 
 \paragraph{本稿の測定：族2の有効期限到来等による回収額。}
@@ -575,7 +575,7 @@ p\cdot\E[\dbar-\delta] &\leq 20{,}634\ \text{百万円}\\
 \end{align}
 
 不等号であるのは、この金額に払戻しによる回収が混入しているためである。
-\textbf{得られたのは上界であって $\phi_{\rm cog}$ そのものではない。}
+\textbf{得られたのは上界であって $\phi_{\mathrm{cog}}$ そのものではない。}
 以下の三例は、いずれも値そのものを与えている。
 
 \paragraph{フィットネスクラブの会員契約。}
@@ -586,7 +586,7 @@ p\cdot\E[\dbar-\delta] &\leq 20{,}634\ \text{百万円}\\
 会員の予測来館回数は月 9.50 回、実績は 4.17 回であった。
 月額 \$70 超の会員は平均 4.3 回しか来場せず、1回あたり \$17 以上を支払っている。
 10回券を用いれば \$10 で済む。会員期間を通じた損失は平均 \$600、
-総支払額は約 \$1{,}400 であるから、$\phi_{\rm cog}$ は支払額の約 43\% にあたる。
+総支払額は約 \$1{,}400 であるから、$\phi_{\mathrm{cog}}$ は支払額の約 43\% にあたる。
 
 \paragraph{サブスクリプションの更新。}
 
@@ -606,9 +606,9 @@ p\cdot\E[\dbar-\delta] &\leq 20{,}634\ \text{百万円}\\
 事業者はボーナス1ドルあたり中央値5.5ドルの退蔵利益を得ており、
 支出増による収益よりも退蔵からの利益のほうが大きい。
 
-\begin{proposition}[$\phi_{\rm cog}$ の測定に要する三条件]
+\begin{proposition}[$\phi_{\mathrm{cog}}$ の測定に要する三条件]
 \label{prop:phicog-requirements}
-$\phi_{\rm cog}$ を推定するには次の三つが同時に必要である。
+$\phi_{\mathrm{cog}}$ を推定するには次の三つが同時に必要である。
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{契約上の権利 $\dbar$}：料金体系と利用上限
 \item \textbf{実現利用 $\delta$}：同一主体の個票記録。集計値では不可
@@ -706,7 +706,7 @@ IV & 19,080 & 3,630 & 5.26 & \textminus 2.16 \\
 階段メニューでは $\dbar$ の代理が一意に定まらない。
 \end{remark}
 
-\begin{remark}[本節から $\phi_{\rm cog}=0$ は導けない]
+\begin{remark}[本節から $\phi_{\mathrm{cog}}=0$ は導けない]
 この棄却は平均についての結果である。
 \cite{dellavigna2006} の知見は分布に関するものであり、
 平均が損益分岐を上回っていても下位層が損失を被る構造は排除されない。
@@ -717,7 +717,7 @@ IV & 19,080 & 3,630 & 5.26 & \textminus 2.16 \\
 先行研究の対象はサブスクリプション・会員制（族2-1：\cite{dellavigna2006,einav2025}）と
 プリペイド残高の退蔵（族2-4：\cite{nber2026pnbl}）に及んでいる。
 一方、族2-5（オプション・保証）について同種の推定は見当たらない。
-また $\phi$ 全体に占める $\phi_{\rm cog}$ の\emph{比率}を業種横断で推計した研究も
+また $\phi$ 全体に占める $\phi_{\mathrm{cog}}$ の\emph{比率}を業種横断で推計した研究も
 確認できていない。\cite{einav2025} が測ったのは収益の増分であり、
 利益の構成比ではない。
 \end{remark}
@@ -788,10 +788,10 @@ $\sigma^2$ から事業者の努力で制御不能な部分のみを取り出す
 \toprule
 成分 & 測定値 & 根拠 \\
 \midrule
-$\phi_{\rm prod}$（機能の対価） & 20.0 ポイント & Gumroad の同一プラットフォーム内比較。集客の有無のみが異なる \\
-$\phi_{\rm barg}$（支配力レント） & 15.0 ポイント & App Store の規模別二段階。機能は同一 \\
-$\phi_{\rm risk}$（移転と集約の対価） & --- & この二社では $\approx 0$。個別審査型では正 \\
-$\phi_{\rm cog}$ & --- & 本領域では測定していない \\
+$\phi_{\mathrm{prod}}$（機能の対価） & 20.0 ポイント & Gumroad の同一プラットフォーム内比較。集客の有無のみが異なる \\
+$\phi_{\mathrm{barg}}$（支配力レント） & 15.0 ポイント & App Store の規模別二段階。機能は同一 \\
+$\phi_{\mathrm{risk}}$（移転と集約の対価） & --- & この二社では $\approx 0$。個別審査型では正 \\
+$\phi_{\mathrm{cog}}$ & --- & 本領域では測定していない \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{余剰の三分解の測定値と根拠（プラットフォーム手数料の事例）。}
@@ -804,7 +804,7 @@ $\phi_{\rm cog}$ & --- & 本領域では測定していない \\
 他の領域では成分の分離手続きを持たない。
 
 対象の二社は公表料金表により一律の料率で運用する仲介者であり、
-リスク成分 $\phi_{\rm risk}$ が無視できたために分離が可能であった。
+リスク成分 $\phi_{\mathrm{risk}}$ が無視できたために分離が可能であった。
 料率が個別審査で決まる仲介者では第三項が加わり、分離は成立しない
 （注\ref{rem:fee-incomplete}）。
 
@@ -818,18 +818,18 @@ $\phi_{\rm cog}$ & --- & 本領域では測定していない \\
 \toprule
 項 & 外部化の手段 & 価格 \\
 \midrule
-$T_{\rm inst}$ & 決済代行 & 3.6\% \\
-$T_{\rm inst}$（税務） & Merchant of Record & +1.4〜2.4 ポイント \\
-$T_{\rm dev}$（配信） & ホスティング付き販売基盤 & +8〜9 ポイント \\
-$T_{\rm acq}$ & マーケットプレイス集客 & +20 ポイント \\
-$T_{\rm credit}$ & 無料期間による自弁 & $\kappa>0$ のコスト \\
+$T_{\mathrm{inst}}$ & 決済代行 & 3.6\% \\
+$T_{\mathrm{inst}}$（税務） & Merchant of Record & +1.4〜2.4 ポイント \\
+$T_{\mathrm{dev}}$（配信） & ホスティング付き販売基盤 & +8〜9 ポイント \\
+$T_{\mathrm{acq}}$ & マーケットプレイス集客 & +20 ポイント \\
+$T_{\mathrm{credit}}$ & 無料期間による自弁 & $\kappa>0$ のコスト \\
 \bottomrule
 \end{tabular}
 \captionof{table}{立ち上げ費用の各項と外部化の手段・価格。}
 \label{tab:launch-cost-externalization}
 \end{center}
 
-\textbf{$T_{\rm acq}$ が他の全項目の合計を上回る。}
+\textbf{$T_{\mathrm{acq}}$ が他の全項目の合計を上回る。}
 $\Phi$ の選択と $\hat\Omega$ の列挙は設計の自律性を保ったまま外部化できないため価格を持たない（注\ref{rem:irreducible-residual}）。
 
 \section{選択と識別に関する量}
@@ -843,9 +843,9 @@ $\Prob(S=1)$（上場） & $3{,}975 / 3{,}600{,}000 = 0.11\%$ & 第\ref{sec:fram
 $\Prob(S=1)$（言及される） & $10^{-4}$ の桁 & 同上 \\
 $\Tins$（倒産・途絶時刻） & 企業統計では未観測。公開台帳では停止 143/1,718件（中央値 1.62年） & 第\ref{sec:protocol-byproducts}節 \\
 $(a,p,c)$ & \textbf{識別不能} & 命題\ref{prop:apc} \\
-$\lambda_{\rm novel}$ の下界（改修） & 0.048 /年（$1/\lambda_{\rm fix}=20.6$年） & 第\ref{sec:protocol-byproducts}節 \\
-$\lambda_{\rm novel}$ の下界（停止） & 0.030 /年（$1/\lambda_{\rm stop}=33.7$年） & 同上 \\
-$\lambda_{\rm novel}$ の排反合算下界 & 0.0742 /年（$1/\lambda_{\rm novel}\leq 13.5$年；攻撃233件＋非攻撃停止125件） & 第\ref{sec:lambda-decomp}節 \\
+$\lambda_{\mathrm{novel}}$ の下界（改修） & 0.048 /年（$1/\lambda_{\mathrm{fix}}=20.6$年） & 第\ref{sec:protocol-byproducts}節 \\
+$\lambda_{\mathrm{novel}}$ の下界（停止） & 0.030 /年（$1/\lambda_{\mathrm{stop}}=33.7$年） & 同上 \\
+$\lambda_{\mathrm{novel}}$ の排反合算下界 & 0.0742 /年（$1/\lambda_{\mathrm{novel}}\leq 13.5$年；攻撃233件＋非攻撃停止125件） & 第\ref{sec:lambda-decomp}節 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{選択と識別に関する量の測定値と出所。}
@@ -867,8 +867,8 @@ $v$ & 評価写像 & 主観的。定義が固定できない \\
 $\beta_i$ & 主体別の割引因子 & 実験的手法を要する \\
 $\mathrm{Cap}$ & 容量上限 & 事業者ごとに異なり、開示されない \\
 $\sigma^2$ & 結果のノイズ & 職種別の分散が未集計（第\ref{sec:what-to-measure}節） \\
-$\lambda(\nu)$ & 認知余剰の減衰率 & 分子である $\phi_{\rm cog}$ 自体が未測定 \\
-$\phi_{\rm cog}$ & 認知余剰 & 本稿では上界のみ。測定手法は確立（第\ref{sec:phicog-measurable}節） \\
+$\lambda(\nu)$ & 認知余剰の減衰率 & 分子である $\phi_{\mathrm{cog}}$ 自体が未測定 \\
+$\phi_{\mathrm{cog}}$ & 認知余剰 & 本稿では上界のみ。測定手法は確立（第\ref{sec:phicog-measurable}節） \\
 $\hat\Omega$ & 想定状態空間 & 設計者の内部にのみ存在 \\
 $\Tins$ & 倒産時刻 & 企業統計では生存条件づけにより標本外（公開台帳では途絶として部分観測） \\
 $C_{\mathrm{sw}},\ \alpha,\ c_{\mathrm{qa}},\ r_K$ & 拡張・応用パラメータ & 切替費用、個社別重尾指数、専門家再検算費用、設備融資利回り等は公表統計に欠落 \\
@@ -878,7 +878,7 @@ $C_{\mathrm{sw}},\ \alpha,\ c_{\mathrm{qa}},\ r_K$ & 拡張・応用パラメー
 \label{tab:unmeasured-quantities}
 \end{center}
 
-$\phi_{\rm cog}$ も原理的には測定可能であり（命題\ref{prop:phicog-requirements}）、
+$\phi_{\mathrm{cog}}$ も原理的には測定可能であり（命題\ref{prop:phicog-requirements}）、
 本稿が到達できなかったのはデータの粒度による。
 残りは（i）測定の不在または原理的な観測不能に属する。
 

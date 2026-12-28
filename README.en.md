@@ -4,7 +4,7 @@
 
 🌐 **English** ・ [日本語](README.md)
 
-> **v0.29.9** (28 December 2026) — **This text is under construction.**
+> **v0.29.12** (28 December 2026) — **This text is under construction.**
 > The structure of the theory, the propositions, and the empirical conclusions may all change.
 > Please cite the version.
 
@@ -13,12 +13,12 @@ settlements, from which the credit position κ, the self-financeable growth rate
 three-way decomposition of surplus are derived.
 
 📖 **[Read in HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (306 pages)
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (316 pages)
 
 > The English edition is a complete translation of the Japanese one and is kept in step with
 > it. The Japanese edition:
 > [HTML](https://cetusk.github.io/BizModel-Formalism/book/book.html) ・
-> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (258 pages).
+> [PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf) (265 pages).
 
 ## Structure
 
@@ -52,9 +52,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex        # Japanese PD
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # English PDF
 ./build-figures.sh                                                 # figures to SVG
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.9 ja
+python3 inject-sidebar.py ../docs/book v0.29.12 ja
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.9 en
+python3 inject-sidebar.py ../docs/book-en v0.29.12 en
 ```
 
 Requirements: TeX Live (luatexja, unicode-math), Noto CJK, Latin Modern, make4ht, dvisvgm,
@@ -89,7 +89,7 @@ pages, and over-long tables. Every one of these was missed at some point.
 
 ## Formal Verification (Lean 4)
 
-The principal propositions and corollaries of Part I (Chapters 2–6) and Part II (Chapters 8–11) are machine-checked in Lean 4 (`v4.18.0`) + Mathlib under `lean/` (7 modules, 68 theorems, 0 `sorry`, standard axioms only; verified automatically in GitHub Actions).
+The principal propositions and corollaries of Part I (Chapters 2–6) and Part II (Chapters 8–12) are machine-checked in Lean 4 (`v4.18.0`) + Mathlib under `lean/` (8 modules, 80 theorems, 0 `sorry`, standard axioms only; verified automatically in GitHub Actions).
 
 ```bash
 cd lean
@@ -112,6 +112,8 @@ The inputs are the following public statistics.
 - SME Agency, Basic Survey on Small and Medium Enterprises
 - Ministry of Health, Labour and Welfare, Employment Service Information Site; Reports of Employment Placement Businesses
 - Japan Payment Service Association, Survey of Issuers of Prepaid Payment Instruments
+- Ethereum public JSON-RPC, DefiLlama (TVL, fees, Hacks DB), Blockscout, and Sourcify
+- Public pricing schedules of 30 commercial AI services (`data/raw/ai_pricing/ai_pricing_panel.tsv`)
 
 ## Versions
 
@@ -122,7 +124,7 @@ Version numbers correspond to the stages in Appendix E.
 | Second digit | structural change, a proposition added or withdrawn, new empirical work |
 | Third digit | typographical corrections, formatting, consistency of references |
 
-Currently v0.29.7 (stage 36 of Appendix E).
+Currently v0.29.12 (stage 41 of Appendix E).
 
 ## Licence
 

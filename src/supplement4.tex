@@ -18,7 +18,7 @@
 \multicolumn{3}{@{}l}{\textbf{本章で扱う理論量}}\\
 \midrule
 $\Omega,\ \hat\Omega$ & 第\ref{sec:verifiable}節 & 状態空間と、設計時に想定した部分集合 \\
-$\lambda_{\rm novel}$ & 本章 & $\Omega\setminus\hat\Omega$ の到来率 \\
+$\lambda_{\mathrm{novel}}$ & 本章 & $\Omega\setminus\hat\Omega$ の到来率 \\
 $\mathcal{G}$ & 第\ref{sec:verifiable}節 & 自動化はこれより強い条件を要求する \\
 $\kappa_C>0$ & 式\eqref{eq:kappa} & 無料期間として自ら発行する信用 \\
 \bottomrule
@@ -58,28 +58,28 @@ $\omega\in\Omega\setminus\hat\Omega$ が到来したとき $a$ は定義され�
 
 \begin{proposition}[無人化は期間の関数である]
 \label{prop:unmanned-period}
-未想定状態 $\omega\in\Omega\setminus\hat\Omega$ の到来が率 $\lambda_{\rm novel}>0$ の
+未想定状態 $\omega\in\Omega\setminus\hat\Omega$ の到来が率 $\lambda_{\mathrm{novel}}>0$ の
 定常ポアソン過程に従うとき、最初の未想定状態が到来するまでの期待時間、
-すなわち無人で運転できる期間の期待値は $1/\lambda_{\rm novel}$ である。
+すなわち無人で運転できる期間の期待値は $1/\lambda_{\mathrm{novel}}$ である。
 有限期間の完全無人は正の確率で成立するが、無期限には確率 $0$ である。
 \end{proposition}
 
 \begin{proof}
-率 $\lambda_{\rm novel}>0$ のポアソン過程において最初の到来時刻 $T_{\rm novel}$ は
-指数分布 $\mathrm{Exp}(\lambda_{\rm novel})$ に従う。したがって
-$\E[T_{\rm novel}]=1/\lambda_{\rm novel}$ であり、任意の $t<\infty$ について
-$\Prob(T_{\rm novel}>t)=e^{-\lambda_{\rm novel}t}>0$ だが、
-$t\to\infty$ で $\Prob(T_{\rm novel}>t)\to 0$ となる。
+率 $\lambda_{\mathrm{novel}}>0$ のポアソン過程において最初の到来時刻 $T_{\mathrm{novel}}$ は
+指数分布 $\mathrm{Exp}(\lambda_{\mathrm{novel}})$ に従う。したがって
+$\E[T_{\mathrm{novel}}]=1/\lambda_{\mathrm{novel}}$ であり、任意の $t<\infty$ について
+$\Prob(T_{\mathrm{novel}}>t)=e^{-\lambda_{\mathrm{novel}}t}>0$ だが、
+$t\to\infty$ で $\Prob(T_{\mathrm{novel}}>t)\to 0$ となる。
 \end{proof}
 
-\begin{remark}[$\lambda_{\rm novel}$ の下限（無人期間の上限）が測れる]
+\begin{remark}[$\lambda_{\mathrm{novel}}$ の下限（無人期間の上限）が測れる]
 \label{rem:lambda-upper}
 第\ref{ch:protocol}章の区分「内」では、未想定状態への\emph{応答}が記録に残る。
 改修が 0.048、停止が 0.030（いずれも毎年）であり、
-応答を要さなかった到来は数えられないから、これらは $\lambda_{\rm novel}$ の下限である
+応答を要さなかった到来は数えられないから、これらは $\lambda_{\mathrm{novel}}$ の下限である
 （第\ref{sec:protocol-byproducts}節、注\ref{rem:lambda-is-response}）。
-改修率単独から $1/\lambda_{\rm novel}$ は 20.6 年以下であり、さらに同一の 1,718 プロトコル全数フレーム上で
-攻撃事象と非攻撃停止を排反合算すると $\lambda_{\rm novel}\geq 0.0742/\text{年}$、
+改修率単独から $1/\lambda_{\mathrm{novel}}$ は 20.6 年以下であり、さらに同一の 1,718 プロトコル全数フレーム上で
+攻撃事象と非攻撃停止を排反合算すると $\lambda_{\mathrm{novel}}\geq 0.0742/\text{年}$、
 すなわち\textbf{13.5 年以下}へ精密化される（第\ref{sec:lambda-decomp}節）。
 
 分布は二峰である。手を入れるものは中央値 42 日で入れ、
@@ -109,10 +109,10 @@ $\Omega\setminus\hat\Omega$ への応答は定常的な労働ではない。
 \begin{definition}[応答期限と可用性制約]
 \label{def:availability}
 $\omega\in\Omega\setminus\hat\Omega$ の到来から応答までに許される時間を
-\emph{応答期限}と呼び $T_{\rm resp}$ と書く。
+\emph{応答期限}と呼び $T_{\mathrm{resp}}$ と書く。
 運営者が連続して応答できない区間の長さを $u$ とすると、可用性制約は
 \begin{equation}
-\sup u \;\leq\; T_{\rm resp}
+\sup u \;\leq\; T_{\mathrm{resp}}
 \label{eq:availability}
 \end{equation}
 と書ける。
@@ -128,20 +128,20 @@ $\omega\in\Omega\setminus\hat\Omega$ の到来から応答までに許される�
 \begin{proposition}[可用性は容量の粒度を制限する]
 \label{prop:granularity}
 履行が途中で中断できない（非割込み的である）とき、式\eqref{eq:availability}の下では
-履行に充てられる連続区間は長さ $T_{\rm resp}$ 以下に分断される。
-したがって連続した $T_{\rm resp}$ 超の時間を要する非割込み的履行は、
+履行に充てられる連続区間は長さ $T_{\mathrm{resp}}$ 以下に分断される。
+したがって連続した $T_{\mathrm{resp}}$ 超の時間を要する非割込み的履行は、
 式\eqref{eq:solo-capacity}の $\mathrm{Cap}$ に余裕があっても実行できない。
 \end{proposition}
 
 \begin{proof}
-$\sup u\leq T_{\rm resp}$ は、応答しない区間の長さが $T_{\rm resp}$ を超えないことを要求する。
-非割込み的な履行に専念している区間は応答できない区間であるから、その長さも $T_{\rm resp}$ 以下である。
-連続した $T_{\rm resp}$ 超の時間を要する履行はこの区間に収まらない
+$\sup u\leq T_{\mathrm{resp}}$ は、応答しない区間の長さが $T_{\mathrm{resp}}$ を超えないことを要求する。
+非割込み的な履行に専念している区間は応答できない区間であるから、その長さも $T_{\mathrm{resp}}$ 以下である。
+連続した $T_{\mathrm{resp}}$ 超の時間を要する履行はこの区間に収まらない
 （なお作業を任意に中断・再開できる場合はこの制限は弱まるが、切替費用が残る）。
 \end{proof}
 
 \textbf{可用性制約は容量を減らすのではなく、容量の粒度を制限する。}
-第\ref{ch:solo}章の $T_{\rm dev}$ は長い連続時間を要する一方、
+第\ref{ch:solo}章の $T_{\mathrm{dev}}$ は長い連続時間を要する一方、
 運用は短い応答の反復である。命題\ref{prop:granularity}は、
 一人事業において開発と運用が両立しにくいことを、
 二つの制約の交差として与える。
@@ -149,16 +149,16 @@ $\sup u\leq T_{\rm resp}$ は、応答しない区間の長さが $T_{\rm resp}$
 \begin{remark}[緩和の方向が異なる]
 式\eqref{eq:solo-capacity}は人を増やせば緩む。
 式\eqref{eq:availability}は交代要員を置かない限り緩まず、
-一人である限り $T_{\rm resp}$ そのものを延ばすほかない。
+一人である限り $T_{\mathrm{resp}}$ そのものを延ばすほかない。
 応答期限の延長は、契約上の合意か、$\Omega\setminus\hat\Omega$ の縮小によって得られる。
 \end{remark}
 
-\begin{remark}[$T_{\rm resp}$ の水準は成分ごとに異なる]
+\begin{remark}[$T_{\mathrm{resp}}$ の水準は成分ごとに異なる]
 \label{rem:tresp-components}
-$T_{\rm resp}$ は $\Omega\setminus\hat\Omega$ の内容に依存する。
-第\ref{ch:platformfee}章で $\lambda_{\rm novel}$ を四成分に分解するが、
+$T_{\mathrm{resp}}$ は $\Omega\setminus\hat\Omega$ の内容に依存する。
+第\ref{ch:platformfee}章で $\lambda_{\mathrm{novel}}$ を四成分に分解するが、
 脆弱性の公表と法改正では猶予の桁が異なる。
-式\eqref{eq:availability}を実際に評価するには成分ごとの $T_{\rm resp}$ を要するが、
+式\eqref{eq:availability}を実際に評価するには成分ごとの $T_{\mathrm{resp}}$ を要するが、
 本稿はこれを測定していない。
 \end{remark}
 
@@ -190,7 +190,7 @@ $v$ が測るのは価値であって手間ではない。
 
 \begin{remark}[無人化と利潤の関係]
 $\Phi$ と $C_{\mathrm{prod}}$ が完全に事前指定できるならば、それは完全に複製可能である。
-したがって競争により $\phi_{\rm prod}\to 0$ に向かう圧力が働く。
+したがって競争により $\phi_{\mathrm{prod}}\to 0$ に向かう圧力が働く。
 完全無人に近づくほど利潤の源泉が薄くなる。
 
 利潤とは自動化できない残余への報酬である、という読み方が可能である。
@@ -211,24 +211,24 @@ $\Phi$ と $C_{\mathrm{prod}}$ が完全に事前指定できるならば、そ�
 
 第\ref{sec:bootstrap}節で信用のブートストラップ問題の解を三つ挙げたが、
 これは第四の解である。すなわち\textbf{自ら与信して信用を代替する}。
-$T_{\rm credit}$ を $\kappa>0$ のコストで購入していることになる。
+$T_{\mathrm{credit}}$ を $\kappa>0$ のコストで購入していることになる。
 
 \section{ブートストラップの分解}
 
 \subsection{各項と外部化先}
 
 式\eqref{eq:E-required-2}の各項について、誰が吸収しうるかを整理する。
-制度層への登録に要する期間を $T_{\rm inst}$ として追加する。
+制度層への登録に要する期間を $T_{\mathrm{inst}}$ として追加する。
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lXXl@{}}
 \toprule
 項 & 内容 & 外部化先 & 対価 \\
 \midrule
-$T_{\rm dev}$ & 履行系の構築 & 既製基盤、決済SDK、ホスティング & 利用料 \\
-$T_{\rm inst}$ & 制度層への登録 & 決済代行の加盟店審査、MoR & 手数料 \\
-$T_{\rm credit}$ & 信用の蓄積 & プラットフォームの返金保証、無料期間で自弁 & 手数料、$\kappa>0$ \\
-$T_{\rm acq}$ & 顧客の獲得 & ストア、マーケットプレイスの流通 & 販売手数料 \\
+$T_{\mathrm{dev}}$ & 履行系の構築 & 既製基盤、決済SDK、ホスティング & 利用料 \\
+$T_{\mathrm{inst}}$ & 制度層への登録 & 決済代行の加盟店審査、MoR & 手数料 \\
+$T_{\mathrm{credit}}$ & 信用の蓄積 & プラットフォームの返金保証、無料期間で自弁 & 手数料、$\kappa>0$ \\
+$T_{\mathrm{acq}}$ & 顧客の獲得 & ストア、マーケットプレイスの流通 & 販売手数料 \\
 $\hat\Omega$ の列挙 & 想定状態の設計 & \textbf{不可} & --- \\
 $\Phi$ の選択 & 契約形態の決定 & \textbf{不可} & --- \\
 \bottomrule
@@ -246,7 +246,7 @@ $\Phi$ の選択と $\hat\Omega$ の列挙の二つである。
 \end{remark}
 
 外部化には一貫した代償がある。
-\textbf{$\phi_{\rm barg}$ を恒久的に手放すこと}である。
+\textbf{$\phi_{\mathrm{barg}}$ を恒久的に手放すこと}である。
 一回限りの立ち上げ費用を、手数料という永続的な費用に変換している。
 
 \subsection{族ごとの主成分}
@@ -256,13 +256,13 @@ $\Phi$ の選択と $\hat\Omega$ の列挙の二つである。
 \begin{center}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-類型 & $T_{\rm dev}$ & $T_{\rm credit}$ & $T_{\rm acq}$ & 主成分 \\
+類型 & $T_{\mathrm{dev}}$ & $T_{\mathrm{credit}}$ & $T_{\mathrm{acq}}$ & 主成分 \\
 \midrule
-1-1 デジタル商品の売切り & 高 & 低 & 低 & $T_{\rm dev}$ \\
+1-1 デジタル商品の売切り & 高 & 低 & 低 & $T_{\mathrm{dev}}$ \\
 2-1 定額アクセス & 高 & 中 & 中 & 分散 \\
-6-4 機会課金 & 中 & 低 & 高 & $T_{\rm acq}$（両面市場） \\
-7-4 寄付・支援 & 低 & 高 & 中 & $T_{\rm credit}$ \\
-5-5 IPライセンス & 中 & 高 & 中 & $T_{\rm credit}$ \\
+6-4 機会課金 & 中 & 低 & 高 & $T_{\mathrm{acq}}$（両面市場） \\
+7-4 寄付・支援 & 低 & 高 & 中 & $T_{\mathrm{credit}}$ \\
+5-5 IPライセンス & 中 & 高 & 中 & $T_{\mathrm{credit}}$ \\
 \bottomrule
 \end{tabular}
 \captionof{table}{生存類型ごとの立ち上げ費用の主成分。}
@@ -277,9 +277,9 @@ $\Phi$ の選択と $\hat\Omega$ の列挙の二つである。
 \toprule
 段階 & 内容 \\
 \midrule
-公開 & $T_{\rm credit}$ を積む。収益ゼロ。副産物として $T_{\rm dev}$ が進行する \\
-7-4 支援 & 積んだ信用のみで最初の $\pi$ が立つ。$T_{\rm dev}$ をほぼ要求しない \\
-1-1 売切り & $T_{\rm credit}$ が済んでいるため立ち上げが軽い。$\kappa\approx 0$ \\
+公開 & $T_{\mathrm{credit}}$ を積む。収益ゼロ。副産物として $T_{\mathrm{dev}}$ が進行する \\
+7-4 支援 & 積んだ信用のみで最初の $\pi$ が立つ。$T_{\mathrm{dev}}$ をほぼ要求しない \\
+1-1 売切り & $T_{\mathrm{credit}}$ が済んでいるため立ち上げが軽い。$\kappa\approx 0$ \\
 2-1 定額 & $\kappa<0$ となり、第\ref{sec:growth}章の意味で成長が現金を生む \\
 \bottomrule
 \end{tabularx}
@@ -288,7 +288,7 @@ $\Phi$ の選択と $\hat\Omega$ の列挙の二つである。
 \end{center}
 
 第\ref{part:solo}章の漏れ出し項 $\theta$（式\eqref{eq:leakage}）が、
-ここでは公開から $T_{\rm dev}$ への寄与として逆向きに働く。
+ここでは公開から $T_{\mathrm{dev}}$ への寄与として逆向きに働く。
 \textbf{立ち上げ費用は一括で支払う必要がなく、族を渡り歩くことで分割できる。}
 
 \section{本章の限界}
@@ -299,7 +299,7 @@ $\Phi$ の選択と $\hat\Omega$ の列挙の二つである。
 注\ref{rem:automation-rate-illposed}のとおり、障害は単位の不在ではなく測度の不在であり、
 定義の精密化では解消しない。本章が述べるのは期間についてのみである。
 
-\item \textbf{$T_{\rm resp}$ の水準を与えていない。}
+\item \textbf{$T_{\mathrm{resp}}$ の水準を与えていない。}
 式\eqref{eq:availability}は書けるが、その右辺は
 $\Omega\setminus\hat\Omega$ の成分ごとに異なり、本章は値を特定しない
 （注\ref{rem:tresp-components}）。

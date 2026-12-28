@@ -30,8 +30,8 @@ $E,\ K_{\mathrm{debt}},\ A,\ \mathrm{Inv}$ & 式\eqref{eq:cash} & 前提によ�
 $\kappa_i$ & 式\eqref{eq:kappa} & 符号が設計変数となる \\
 $\mathrm{Cap}$ & 式\eqref{eq:solo-capacity} & 一人分の時間。\textbf{未測定} \\
 $M(t)$ & 式\eqref{eq:cash} & 経路制約の対象。\textbf{未測定} \\
-$\Tins$ & 第\ref{sec:objective}節 & 期限として $E(0)/c_{\rm liv}$ で上から抑えられる \\
-$T_{\rm dev},T_{\rm acq},T_{\rm credit}$ & 式\eqref{eq:E-required-2} & 価格は第\ref{ch:platformfee}章で測定 \\
+$\Tins$ & 第\ref{sec:objective}節 & 期限として $E(0)/c_{\mathrm{liv}}$ で上から抑えられる \\
+$T_{\mathrm{dev}},T_{\mathrm{acq}},T_{\mathrm{credit}}$ & 式\eqref{eq:E-required-2} & 価格は第\ref{ch:platformfee}章で測定 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{本章で扱う理論量。制約下の一人事業に関わる記号と測定状況。}
@@ -208,11 +208,11 @@ $\kappa_S<0$ が生じる。すなわちインフラ事業者からの与信で�
 ただし開発期間中の $M(t)$ を何が支えるかという問題が残る。
 \end{enumerate}
 
-(c)から帰結が出る。開発期間 $T_{\rm dev}$、獲得期間 $T_{\rm acq}$、
-月間の生活費とインフラ費の速度を $c_{\rm liv}$ として、
+(c)から帰結が出る。開発期間 $T_{\mathrm{dev}}$、獲得期間 $T_{\mathrm{acq}}$、
+月間の生活費とインフラ費の速度を $c_{\mathrm{liv}}$ として、
 
 \begin{equation}
-E_{\rm required} = c_{\rm liv}\,(T_{\rm dev} + T_{\rm acq})
+E_{\mathrm{required}} = c_{\mathrm{liv}}\,(T_{\mathrm{dev}} + T_{\mathrm{acq}})
 \label{eq:E-required}
 \end{equation}
 
@@ -264,8 +264,8 @@ $E(0)>0$ の効果は、財務制約の緩和として片付けられない。
 決定的なのは\textbf{$E$ が流量か在庫か}である。
 
 \begin{align}
-\text{給与所得者：}\quad & E(t) = E(0) + (w-c_{\rm liv})\,t \qquad (w>c_{\rm liv} \text{ なら増加}) \\
-\text{退職者：}\quad & E(t) = E(0) - c_{\rm liv}\,t \qquad\qquad\ \ (\text{単調減少})
+\text{給与所得者：}\quad & E(t) = E(0) + (w-c_{\mathrm{liv}})\,t \qquad (w>c_{\mathrm{liv}} \text{ なら増加}) \\
+\text{退職者：}\quad & E(t) = E(0) - c_{\mathrm{liv}}\,t \qquad\qquad\ \ (\text{単調減少})
 \end{align}
 
 給与所得者にとって式\eqref{eq:constraint}の $M\geq 0$ は\textbf{床}である。
@@ -273,7 +273,7 @@ $E(0)>0$ の効果は、財務制約の緩和として片付けられない。
 退職者にとっては\textbf{期限}になる。収益がなければ倒産時刻は
 
 \begin{equation}
-\Tins \;\leq\; \frac{E(0)}{c_{\rm liv}}
+\Tins \;\leq\; \frac{E(0)}{c_{\mathrm{liv}}}
 \label{eq:deadline}
 \end{equation}
 
@@ -283,7 +283,7 @@ $E(0)>0$ の効果は、財務制約の緩和として片付けられない。
 
 \begin{proposition}[期限下での分散選好]
 式\eqref{eq:deadline}の期限制約の下では、分散を下げる戦略が最適とは限らない。
-安全な経路の期待所要時間が $E(0)/c_{\rm liv}$ を超える場合、その経路の成功確率はほぼゼロである。
+安全な経路の期待所要時間が $E(0)/c_{\mathrm{liv}}$ を超える場合、その経路の成功確率はほぼゼロである。
 \end{proposition}
 
 第\ref{sec:bootstrap}節(a)で導いた「少額多数で分散を下げよ」は、
@@ -304,7 +304,7 @@ R2 & 年金と貯蓄で生活が別途成立している \\
 \label{tab:solo-r1-r2}
 \end{center}
 
-R2 では事業が $c_{\rm liv}$ を賄う必要がない。
+R2 では事業が $c_{\mathrm{liv}}$ を賄う必要がない。
 
 この分岐は年齢層としても観測されている。厚生労働省の労働経済の分析によれば、
 55〜64歳層の就業理由として経済上の理由は長期的に低下し、
@@ -429,7 +429,7 @@ $E(0)>0$ を入れれば族3 は復活するはずである。
 装置 & 作用 & 移動先 \\
 \midrule
 クラウド & 固定資産 $A$ を負の $\kappa_S$ に変換 & 物理層 $\to$ 信用層 \\
-年金 & 生活費 $c_{\rm liv}$ を事業の外へ切り出す & 制約 $\to$ 外生 \\
+年金 & 生活費 $c_{\mathrm{liv}}$ を事業の外へ切り出す & 制約 $\to$ 外生 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{制約を外す装置とその作用。クラウドと年金の対応。}
@@ -446,17 +446,17 @@ $E(0)>0$ を入れれば族3 は復活するはずである。
 第\ref{sec:objective}節の制約を $M(t)\geq 0$ と書いてきたが、この層には不適切である。
 
 \begin{equation}
-M(t,\omega) \;\geq\; M_{\rm floor}, \qquad M_{\rm floor} \gg 0
+M(t,\omega) \;\geq\; M_{\mathrm{floor}}, \qquad M_{\mathrm{floor}} \gg 0
 \end{equation}
 
 $E(0)$ は労働により再取得できない。同額の損失であっても、
 効用の非対称性が現役世代とは異なる。実質的には、投入してよい額を
-事業予算 $B_{\rm bud}$ として先に切り出し、$E(0)-B_{\rm bud}$ には手をつけない設計となる。
+事業予算 $B_{\mathrm{bud}}$ として先に切り出し、$E(0)-B_{\mathrm{bud}}$ には手をつけない設計となる。
 図\ref{fig:trajectory}のR2 が下限で止まるのは、この規律が働く場合である。
 
 なおこの層を対象とする起業支援や情報提供には、
-$B_{\rm bud}$ を超えて $E$ に手をつけさせる誘因が働く。
-$M_{\rm floor}$ を事前に確定しておくことは、モデル上の技巧ではなく実務的な防御である。
+$B_{\mathrm{bud}}$ を超えて $E$ に手をつけさせる誘因が働く。
+$M_{\mathrm{floor}}$ を事前に確定しておくことは、モデル上の技巧ではなく実務的な防御である。
 
 \section{信用の形成}
 \label{sec:credit-formation}
@@ -464,7 +464,7 @@ $M_{\rm floor}$ を事前に確定しておくことは、モデル上の技巧�
 \subsection{個人に帰属する信用がゼロである理由}
 
 $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
-結論として $S_{\rm ind}\approx 0$ となるが、これは経験則ではなく
+結論として $S_{\mathrm{ind}}\approx 0$ となるが、これは経験則ではなく
 第\ref{sec:verifiable}節の可測性条件の帰結である。
 
 信用とは、相手が $\kappa_C<0$ を受け入れる根拠、
@@ -505,7 +505,7 @@ $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
 量 & 内容 & 退職時 \\
 \midrule
 利用可能な信用 & 相手が実際に前受に応じる度合い & 下向きに不連続 \\
-保有する信用 $S_{\rm ind}$ & 個人名で $\mathcal{G}$ に載っているもの & 連続、ほぼゼロのまま \\
+保有する信用 $S_{\mathrm{ind}}$ & 個人名で $\mathcal{G}$ に載っているもの & 連続、ほぼゼロのまま \\
 変換原資 & 人的ネットワーク、技術知識 & 連続だが以後減衰 \\
 \bottomrule
 \end{tabularx}
@@ -545,7 +545,7 @@ $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
 最大となるのは\textbf{変換原資}、すなわち人脈と技術知識である。
 これは信用ではないが、公開という操作を通じて信用に変換できる材料である。
 したがって正しくは、最大となるのは信用ではなく変換可能性の原資であり、
-以後 $e^{-\lambda_{\rm res} t}$ で減衰する（$\lambda_{\rm res}$ は変換原資の減衰率であり、
+以後 $e^{-\lambda_{\mathrm{res}} t}$ で減衰する（$\lambda_{\mathrm{res}}$ は変換原資の減衰率であり、
 第\ref{sec:surplus}章の認知余剰の減衰率 $\lambda(\nu)$ とは別の量である）。
 
 結論としての「早期に動くべき」は変わらないが、理由が異なる。
@@ -555,7 +555,7 @@ $E$ とは独立に、退職者が信用を持ち込めるかを検討する。
 
 図\ref{fig:credit-jump}の網掛け部が構造的な問題である。
 競業避止義務の期間は原資が最も速く減衰する時期と重なり、
-その間は変換ができない。減衰率 $\lambda_{\rm res}$ が高い分野ほど損失は大きい。
+その間は変換ができない。減衰率 $\lambda_{\mathrm{res}}$ が高い分野ほど損失は大きい。
 
 この時間差への対処は、在職中に個人名で成果を出しておくこと以外にない。
 退職後の対処では間に合わない構造だからである。
@@ -602,11 +602,11 @@ $E\approx 0$ のとき $\sum\max\{-\kappa_i,0\}$ を稼ぐほかなく、
 式\eqref{eq:E-required}を書き直すと、
 
 \begin{equation}
-E_{\rm required} = c_{\rm liv}\,(T_{\rm dev} + T_{\rm acq} + T_{\rm credit})
+E_{\mathrm{required}} = c_{\mathrm{liv}}\,(T_{\mathrm{dev}} + T_{\mathrm{acq}} + T_{\mathrm{credit}})
 \label{eq:E-required-2}
 \end{equation}
 
-$T_{\rm credit}$ の項が追加される。無資産の場合はこの項を賄えないため、
+$T_{\mathrm{credit}}$ の項が追加される。無資産の場合はこの項を賄えないため、
 第\ref{sec:bootstrap}節(b)のとおりプラットフォームから信用を借りるほかなかった。
 資本があれば借りずに積める。これが代替の具体的内容である。
 
@@ -638,7 +638,7 @@ $T_{\rm credit}$ の項が追加される。無資産の場合はこの項を賄
 \toprule
  & 紹介型信用 & 公開型信用 \\
 \midrule
-載る場所 & $\mathcal{G}_{\rm local}$（顧客の私的情報） & $\mathcal{G}$（検証可能な公開情報） \\
+載る場所 & $\mathcal{G}_{\mathrm{local}}$（顧客の私的情報） & $\mathcal{G}$（検証可能な公開情報） \\
 蓄積コスト & 受託と同時、追加ゼロ & 別途 $\mathrm{Cap}$ を消費 \\
 成長 & 線形、緩慢 & 非線形になりうる \\
 到達範囲 & ネットワーク内のみ & 未知の相手に届く \\
@@ -676,8 +676,8 @@ $\kappa<0$ への効き方はむしろ公開型より直接的である。
 $\Ccl$、公開に充てる分を $\mathrm{Cap}-\Ccl$ とすると、
 
 \begin{equation}
-\text{公開型信用の蓄積} = \alpha_{\rm pub}\,(\mathrm{Cap}-\Ccl) + \theta\,\Ccl,
-\qquad 0<\theta<\alpha_{\rm pub}
+\text{公開型信用の蓄積} = \alpha_{\mathrm{pub}}\,(\mathrm{Cap}-\Ccl) + \theta\,\Ccl,
+\qquad 0<\theta<\alpha_{\mathrm{pub}}
 \label{eq:leakage}
 \end{equation}
 
@@ -686,31 +686,31 @@ $\Ccl$、公開に充てる分を $\mathrm{Cap}-\Ccl$ とすると、
 そこで直面した一般的な技術問題は書ける。しかも思考は既に済んでいるため、
 書く限界費用が低い。
 
-式\eqref{eq:leakage}は $\Ccl$ について線形であり、$0<\theta<\alpha_{\rm pub}$ より狭義単調減少である。
+式\eqref{eq:leakage}は $\Ccl$ について線形であり、$0<\theta<\alpha_{\mathrm{pub}}$ より狭義単調減少である。
 これだけでは最適な配分は $\Ccl=0$、すなわち受託をまったく行わないことになる。
 配分が内点で決まるのは、受託が現金をもたらすからである。
 
 \begin{proposition}[受託は制約が要求する最小限にとどまる]
 \label{prop:allocation}
-受託の時間あたり報酬を $w$、生活費の速度を $c_{\rm liv}$ とし、
-実行可能条件 $c_{\rm liv}/w \leq \mathrm{Cap}$ が満たされるとする。
+受託の時間あたり報酬を $w$、生活費の速度を $c_{\mathrm{liv}}$ とし、
+実行可能条件 $c_{\mathrm{liv}}/w \leq \mathrm{Cap}$ が満たされるとする。
 $E(0)=K_{\mathrm{debt}}=0$ かつ $\CCC=0$ の下で現金を維持するフロー条件 $\dot M\geq 0$ は
-$w\,\Ccl\geq c_{\rm liv}$ であり、この制約のもとで式\eqref{eq:leakage}を最大化する配分は
+$w\,\Ccl\geq c_{\mathrm{liv}}$ であり、この制約のもとで式\eqref{eq:leakage}を最大化する配分は
 \begin{equation}
-\Ccl^{\ast} = \frac{c_{\rm liv}}{w}
+\Ccl^{\ast} = \frac{c_{\mathrm{liv}}}{w}
 \label{eq:allocation}
 \end{equation}
-である。$c_{\rm liv}/w > \mathrm{Cap}$ のとき実行可能解は存在しない。
+である。$c_{\mathrm{liv}}/w > \mathrm{Cap}$ のとき実行可能解は存在しない。
 \end{proposition}
 
 \begin{proof}
-目的は $\Ccl$ の狭義減少関数であり、実行可能集合は $[c_{\rm liv}/w,\ \mathrm{Cap}]$ である。
-$c_{\rm liv}/w\leq\mathrm{Cap}$ のとき最小の実行可能な $\Ccl$ が最適となる。
+目的は $\Ccl$ の狭義減少関数であり、実行可能集合は $[c_{\mathrm{liv}}/w,\ \mathrm{Cap}]$ である。
+$c_{\mathrm{liv}}/w\leq\mathrm{Cap}$ のとき最小の実行可能な $\Ccl$ が最適となる。
 \end{proof}
 
 \textbf{最適解は目的関数の内点ではなく、制約の縁である。}
 計画期間 $H$ にわたり取り崩せる自己資本 $E(0)>0$ があれば、制約は
-$w\,\Ccl\geq \max\{c_{\rm liv} - E(0)/H,\ 0\}$ に緩み、$\Ccl^\ast$ は下がる。
+$w\,\Ccl\geq \max\{c_{\mathrm{liv}} - E(0)/H,\ 0\}$ に緩み、$\Ccl^\ast$ は下がる。
 第\ref{sec:retiree}節の「資本は信用を積む期間を買う」は、
 式\eqref{eq:allocation}の右辺が下がることとして書ける。
 
@@ -745,19 +745,19 @@ $w\,\Ccl\geq \max\{c_{\rm liv} - E(0)/H,\ 0\}$ に緩み、$\Ccl^\ast$ は下が
 族3 の復活と年齢別分布の照合を除き、本章の結論は前提からの演繹である。
 前提が誤っていれば結論も誤る。
 
-\item \textbf{$S_{\rm ind}\approx 0$ は業界に依存する。}
+\item \textbf{$S_{\mathrm{ind}}\approx 0$ は業界に依存する。}
 業界そのものが小さく参加者が互いを個人として把握している領域
 （学術分野、特定の技術コミュニティ、規模の小さい専門職）では、
 組織を経由せず個人の履行が観測される。
 この場合は在職中から借用分と保有分の分離が進んでおり、退職時の不連続が小さい。
-$S_{\rm ind}$ の大きさは個人の努力だけでなく\textbf{業界の可測性構造}に依存する。
+$S_{\mathrm{ind}}$ の大きさは個人の努力だけでなく\textbf{業界の可測性構造}に依存する。
 
 \item \textbf{R2 の目的関数を特定していない。}
 $H$ と $\beta$ の変化として書けることは示したが、
 それで十分かを検証していない。したがってR2 について「最適」を論じることは、
 厳密にはできていない。
 
-\item \textbf{変換原資の減衰率 $\lambda_{\rm res}$ を測定していない。}
-図\ref{fig:credit-jump}の時間差が実務上どれだけ深刻かは $\lambda_{\rm res}$ に依存するが、
+\item \textbf{変換原資の減衰率 $\lambda_{\mathrm{res}}$ を測定していない。}
+図\ref{fig:credit-jump}の時間差が実務上どれだけ深刻かは $\lambda_{\mathrm{res}}$ に依存するが、
 その値についての根拠を持たない。
 \end{enumerate}

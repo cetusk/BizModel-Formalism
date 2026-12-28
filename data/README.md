@@ -43,9 +43,9 @@ e-Stat 統計表 ID `0003060791`。項目を選んで CSV でダウンロード�
 | `B_old_predF.csv` | 主要10業種・全規模階層・2015〜2024年度。同上（`B.json` の元） | 規模階層別の $\kappa$ |
 | `A_gyoshu_jikeiretsu.csv` | 全62業種・全規模。売上高・売上原価・販管費・営業利益（`Am.json` の元） | $m/\CCC$ の推移 |
 | `B_kibo_dammen.csv` | 主要10業種・規模階層別。同上（`Bm.json` の元） | 規模別 $m$・費用構造 |
-| `C_jinkenhi.csv` | 役員給与、役員賞与、従業員給与、従業員賞与（`C.json` の元） | 命題14.8（役員報酬） |
+| `C_jinkenhi.csv` | 役員給与、役員賞与、従業員給与、従業員賞与（`C.json` の元） | 第16章・役員報酬命題（`prop:officer`） |
 | `E_genka_setsubi.csv` | 減価償却費、有形固定資産、無形固定資産、土地、建設仮勘定、資産合計、棚卸資産（`E.json` の元） | $g^\star$ の分子（$d$ と $I$） |
-| `F_tanaoroshi.csv` | 全62業種・全規模。棚卸資産（当期末）（`F.json` の元） | 第16.9節（棚卸資産の範囲） |
+| `F_tanaoroshi.csv` | 全62業種・全規模。棚卸資産（当期末）（`F.json` の元） | 第18章（棚卸資産の範囲） |
 
 **注意。** 業種分類は2008年度に改定されており、2000年度時点は33業種、
 2024年度は45業種。時系列を扱うときは共通業種に限定すること
@@ -142,6 +142,22 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 
 ---
 
+## raw/ai\_pricing — 商用 AI 30 サービスの公開料金表
+
+事前登録含意 E6（第21章 `sec:ext-emp-e6`）に用いた、2025--2026 年時点の主要商用 AI サービス 30 件（層B 18 件・層C 12 件）の構造化料金データ。
+
+| ファイル | 内容 |
+|---|---|
+| `ai_pricing_panel.tsv` | サービス名・層・領域・料金類型（族2-1/2-2/2-4/5）・超過従量有無・料金移行履歴・一次情報 URL |
+
+---
+
+## raw/phi — 公開台帳プロトコル・攻撃記録
+
+第20章（`ch_protocol_emp.tex`）および第21章 E3 の公開台帳データ。`llama_protocols.json` や `llama_hacks.json`（DefiLlama Hacks API `api.llama.fi/hacks`）等の大容量生ファイルは git 管理外とし、集計結果（`derived/lambda_decomp_summary.json` 等）と取得・解析スクリプトを収録している。
+
+---
+
 ## derived/ — 中間データ
 
 `raw/hojin` の CSV をパースして JSON 化したもの。
@@ -166,22 +182,22 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | スクリプト | 内容 | 対応する箇所 |
 |---|---|---|
 | `parse.py` | raw/hojin の CSV → derived/*.json（A・B・Am・Bm・C・E・F） | ― |
-| `ccc.py` | $\CCC$ の算出 | 第16章 |
-| `e1.py` | $\CCC$ と売上高のラグ相関 | 予測E（第16章） |
-| `f2.py` | 規模別 $\mathrm{DSO}-\mathrm{DPO}$ | 予測F（第16章） |
-| `gstar.py`〜`gstar4.py` | $g^\star$ の算出（段階的に精密化） | 第4章・第14章 |
-| `decomp.py`, `decomp2.py` | 粗利率と販管費率の分解 | 第14章 |
+| `ccc.py` | $\CCC$ の算出 | 第18章 |
+| `e1.py` | $\CCC$ と売上高のラグ相関 | 予測E（第18章） |
+| `f2.py` | 規模別 $\mathrm{DSO}-\mathrm{DPO}$ | 予測F（第18章） |
+| `gstar.py`〜`gstar4.py` | $g^\star$ の算出（段階的に精密化） | 第4章・第16章 |
+| `decomp.py`, `decomp2.py` | 粗利率と販管費率の分解 | 第16章 |
 | `adj.py` | 人件費を原価に振り替えた上限感度比較 | 同上 |
-| `shift.py` | シフト・シェア分解 | 予測M（第16章） |
-| `comp.py` | DSO/DIO/DPO の成分分解 | 第16章 |
+| `shift.py` | シフト・シェア分解 | 予測M（第18章） |
+| `comp.py` | DSO/DIO/DPO の成分分解 | 第18章 |
 | `dso.py` | DSO の業種別分解 | 同上 |
-| `elast.py` | 運転資本の売上弾力性（OLS・クラスタ標準誤差付き） | 予測N（第16章） |
-| `lag.py` | 分布ラグ推定 | 予測O、P（第16章） |
-| `migration.py`, `ind_stab.py` | 推定の安定性 | 第14章 |
-| `sme.py`, `sme2.py`, `panel2.py` | 中小企業実態基本調査 | 予測U（第14章） |
-| `jinzai_test.py` | 手数料率と離職率の相関（看護師単体） | 予測X（第15章） |
-| `inv.py` | 棚卸資産の範囲が $\CCC$ と $\beta$ に与える影響 | 第16章 |
-| `parse_jinzai.py` | 詳細検索の結果一覧を名寄せして読む | 第15章 |
+| `elast.py` | 運転資本の売上弾力性（OLS・クラスタ標準誤差付き） | 予測N（第18章） |
+| `lag.py` | 分布ラグ推定 | 予測O、P（第18章） |
+| `migration.py`, `ind_stab.py` | 推定の安定性 | 第16章 |
+| `sme.py`, `sme2.py`, `panel2.py` | 中小企業実態基本調査 | 予測U（第16章） |
+| `jinzai_test.py` | 手数料率と離職率の相関（看護師単体） | 予測X（第17章） |
+| `inv.py` | 棚卸資産の範囲が $\CCC$ と $\beta$ に与える影響 | 第18章 |
+| `parse_jinzai.py` | 詳細検索の結果一覧を名寄せして読む | 第17章 |
 | `predY.py` | 予測Y の検定 | 同上 |
 | `fetch_jinzai_detail.py` | 事業所詳細ページを許可番号から取得 | 同上 |
 | `parse_jinzai_detail.py` | 詳細ページ → `derived/jinzai_detail.json` | 同上 |
@@ -191,10 +207,12 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `ocr_henreikin.py` | 文字を持たない PDF を OCR する | 同上 |
 | `henreikin_windows.py` | 判読すべき箇所を切り出す | 同上 |
 | `henreikin_strength.py` | 判読結果 → 強度（6ヶ月窓の積分） | 同上 |
-| `predZ.py` | 予測Z の検定 | 第15章 |
-| `phi/*.py` | 公開台帳（Ethereum / DefiLlama）の取得・検定 | 予測$\Phi$1--$\Phi$4（第18章） |
-| `ext_tests.py` | 拡張命題（第6章）に対する事前登録検定 E1--E5 | 第19章（`ch_ext_emp.tex`） |
-| `w_decomp.py` | $\Delta\ln W$ の低 $R^2$（0.076）の粗項目・分散分解 | 第16章（第16.7.3節） |
+| `predZ.py` | 予測Z の検定 | 第17章 |
+| `phi/*.py` | 公開台帳（Ethereum / DefiLlama）の取得・検定 | 予測$\Phi$1--$\Phi$4（第20章） |
+| `phi/lambda_decomp.py` | 観測窓内での攻撃（233件）・非攻撃停止（125件）の成分分解 | 第20章（`sec:lambda-decomp`） |
+| `ext_tests.py` | 拡張命題（第6章）に対する事前登録検定 E1--E5 | 第21章（`ch_ext_emp.tex`） |
+| `ai_pricing_test.py` | 商用 AI 30 サービス料金表に対する事前登録検定 E6 | 第21章（`sec:ext-emp-e6`） |
+| `w_decomp.py` | $\Delta\ln W$ の低 $R^2$（0.076）の粗項目・分散分解 | 第18章（`sec:w-variance-decomp`） |
 
 実行例。
 
@@ -256,6 +274,6 @@ zero        4  制度ありと申告、率は 0%（強度 0）
 unread      0
 ```
 
-`henreikin_strength.py` が式(15.2)の強度を算出し、
+`henreikin_strength.py` が第17章の返戻金強度式（`eq:henreikin-strength`）を算出し、
 `predZ.py` が予測Zを検定する。欠測を除外した場合と 0 と置いた場合の
 両方を出力する（判定は変わらない）。

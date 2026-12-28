@@ -48,7 +48,7 @@
 第19段階 & \texttt{v0.19.0} & 再現手段の同梱 & データと処理をリポジトリに入れ、付録\ref{app:data}の記述を実態に合わせた \\
 第20段階 & \texttt{v0.20.0} & 未解決一覧の整理 & 実施済みの項目を落とし、分類の誤りを直して19項目にした \\
 第21段階 & \texttt{v0.21.0} & 測定の拡張と取り扱いの明示 & 棚卸資産の範囲を62業種に広げ、第14段階の判定を弱めた（第\ref{sec:inventory-scope}節）。個社データの取り扱いを付録\ref{app:data}に明示した \\
-第22段階 & \texttt{v0.22.0} & 選定の論拠と参照の整合 & 族2と族5を選んだ理由を三分解と自由度から導いた（第\ref{ch:next}節）。$\phi_{\rm cog}$ の記述の矛盾を解いた（第\ref{sec:phicog-measurable}節） \\
+第22段階 & \texttt{v0.22.0} & 選定の論拠と参照の整合 & 族2と族5を選んだ理由を三分解と自由度から導いた（第\ref{ch:next}節）。$\phi_{\mathrm{cog}}$ の記述の矛盾を解いた（第\ref{sec:phicog-measurable}節） \\
 第23段階 & \texttt{v0.23.0} & 予測Zの検定 & 返戻金の書面907件を判読して強度を測り、予測Zを棄却した（第\ref{sec:predZ-result}節）。登録は18予測となり、未解決は18項目になった \\
 第24段階 & \texttt{v0.24.0} & 予測$\Phi$1--$\Phi$4 の検定 & 公開型の分散台帳の記録により第\ref{part:catalog}部の演繹を初めて検定した（第\ref{sec:protocol-results}節）。支持は $\Phi$2 のみ。登録は22予測となった \\
 第25段階 & \texttt{v0.25.0} & 副次的に測れた量 & $\lambda$ と手続きの継続期間を測り、命題\ref{prop:unmanned-period}に上限を与えた（第\ref{sec:protocol-byproducts}節）。予測Dが$\Phi$1 と同一であることが判明し、判定を棄却に改めた \\
@@ -67,6 +67,7 @@
 第38段階 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ 成分分解と現代的3ユースケース（第\ref{ch:modern-cases}章） & 第\ref{ch:protocol-emp}章に第\ref{sec:lambda-decomp}節を追加し、1,718 件全数フレームと DefiLlama Hacks 公開記録の突合により攻撃 283 件（コード脆弱性 53.0\%・人間運用境界 25.1\%・外部依存 20.1\%）と非攻撃経済撤退 121 件へ排反分解し、$1/\lambda_{\mathrm{novel}}$ 上限を 20.6 年以下から 11.9 年以下へ精密化した。あわせて第\ref{part:catalog}部に第\ref{ch:modern-cases}章（BNPL・データセンター・クリエイター経済の統一演繹）を新設し、7 定理を \texttt{Ch12\_ModernCases.lean} で機械検証した（合計 8 モジュール・80 定理） \\
 第39段階 & \texttt{v0.29.10} & 第I部・第II部の全数理精査と Lean 4 同期修正 & 第1--12章の全面監査に基づき、第I部（公理の排反性・$v(\delta)$ の可測性・系\ref{cor:gstar}および命題\ref{prop:depletion}の端点条件・命題\ref{prop:factoring-threshold}/\ref{prop:bilateral-sign}/\ref{prop:pooling-endogenous}/\ref{prop:cap-time-varying}の定義域と厳密不等号・例\ref{ex:factoring-threshold}と図\ref{fig:factoring-threshold}の 360 日基準統一）および第II部（命題\ref{prop:binding-switch}と系\ref{cor:exclusion}の証明補完・第\ref{ch:ai}章の従量課金分類を族2-2へ修正・第\ref{ch:modern-cases}章の BNPL 二重控除解消とデータセンター維持更新投資 $dr$ 相殺による $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$ への修正・クリエイター凸性二階微分）を修正し、\texttt{Ch12\_ModernCases.lean} を同期再検証した \\
 第40段階 & \texttt{v0.29.11} & 第III部〜第V部の実証データ修正と章間整合 & 全章監査の第2フェーズとして、(1) \texttt{lambda\_decomp.py} にプロトコル稼働観測窓フィルタを導入し攻撃 233 件・非攻撃停止 125 件・$1/\lambda_{\mathrm{novel}}\leq 13.5$ 年へ再算出、(2) 第\ref{part:industry}章の含意Eにおける先行（$k=+1$）と遅行（$k=-1$）の反転誤記、上位・下位4業種の集約行混入、$\mathrm{Var}(W)$ の 6 項完全分解、表の算術誤差を修正、(3) 第\ref{ch:instantiation}章の 9 年平均統一（命題\ref{prop:small-margin}）と E5/E6/$\lambda$ 反映、(4) 族5の307組・実企業約251社の単位明示、第\ref{ch:ext-emp}章 E6 の族2-2統一と便宜標本明記、第\ref{part:obstacles}章の重複ラベル分離、および第\ref{ch:conclusion}章の優先順位・弱点記述の整合化を実施した \\
+第41段階 & \texttt{v0.29.12} & 付録・SVG図・メタデータ・CI の最終整合 & 全章監査の第3フェーズとして、(1) 付録\ref{app:notation}に第6・11・12・20・21章の追加記号一覧および章限定再利用記号の適用範囲表を新設、(2) 付録\ref{app:priorwork}の第三層(a)/(b)を第\ref{ch:extensions}章の接続済内容と同期、(3) 付録\ref{app:data}に商用 AI 30 サービスおよび DefiLlama Hacks と最新スクリプトを追記し、全38参考文献を著者アルファベット順・著者名補完（\cite{nber2026pnbl}）・URL 明示へ統一、(4) 全 \texttt{.tex} の旧記法 \texttt{\textbackslash rm} を \texttt{\textbackslash mathrm} へ置換、(5) HTML 版 \texttt{figures.js}（360日換算・族2-2・境界式）、\texttt{README.md}・\texttt{README.en.md}・\texttt{data/README.md}・\texttt{index.html}、および Lean 4 CI 下限（80定理）を最新状態へ統一した \\
 \end{longtable}
 
 
@@ -94,7 +95,7 @@ $\CCC$ の上昇により $g^\star$ が四半世紀で三分の一低下した
 & 実際に拘束しているのは $m$。小規模層の $\CCC$ は大企業より短い
 & 規模階層別の測定（命題\ref{prop:small-margin}） \\
 \addlinespace
-$\phi_{\rm cog}$ は世界のどこでも測定されていない
+$\phi_{\mathrm{cog}}$ は世界のどこでも測定されていない
 & 測定例が存在する。手法も確立している
 & 先行研究の確認（第\ref{sec:phicog-measurable}節） \\
 \addlinespace
@@ -139,8 +140,8 @@ $m$ を取得していれば避けられた誤りであり、
 信用資産が最大となるのは退職直後である
 & 最大となるのは信用ではなく変換原資（人脈・技術知識）。信用はゼロのまま \\
 \addlinespace
-$\lambda_{\rm novel}$ は各成分の和である
-& 加法ではない。ロックファイルにより $\lambda_{\rm dep}$ は $\lambda_{\rm sec}$ に条件付く \\
+$\lambda_{\mathrm{novel}}$ は各成分の和である
+& 加法ではない。ロックファイルにより $\lambda_{\mathrm{dep}}$ は $\lambda_{\mathrm{sec}}$ に条件付く \\
 \addlinespace
 族5はデータ条件が良い
 & 集計層では族2より弱い。個社層に降りて初めて成立する \\
@@ -155,8 +156,8 @@ $\lambda_{\rm novel}$ は各成分の和である
 
 \section{事前登録が働いた記録}
 
-以下は、事前に予測を文章として固定していなければ
-事後的な解釈に流れていたと考えられる箇所である。
+以下は、初期の実証段階（第1--12段階）において事前に予測を文章として固定していなければ
+事後的な解釈に流れていたと考えられる三箇所である（その後の $\Phi$2・$\Phi$4・E1 を含めた全五箇所は付録\ref{app:prereg}に一覧した）。
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{上限制手数料の消滅。}
@@ -205,7 +206,7 @@ $\mathrm{DSO}-\mathrm{DPO}$ が大企業で大きいことを
 生産関数の定義域として未定義の記号 $\mathcal{X}$ を用いていた箇所を、
 定義域を明示しない記述に改めた。
 本稿は $f$ の内部構造を扱わないため、投入の空間を導入する必要がない。
-$\mathcal{D}$、$\mathcal{F}$、$H$、$\phi_{\rm risk}$ を記号一覧に追加した。
+$\mathcal{D}$、$\mathcal{F}$、$H$、$\phi_{\mathrm{risk}}$ を記号一覧に追加した。
 
 \section{遅れ時間の導入}
 
@@ -237,7 +238,7 @@ $\kappa$ のみで記述する形に改めた。
 前受を取引信用として扱う視点は未開拓 & reverse trade credit \cite{mateut2014,daripa2011} & 企業金融 \\
 労働の後払いに $\kappa$ の理論はない & bonding argument \cite{akerlof1986} & 労働経済学 \\
 公開実績の蓄積は本稿固有 & 労働市場シグナリング \cite{spence1973} & 情報の経済学 \\
-族2-4 の $\phi_{\rm cog}$ は未測定 & 前払い残高の退蔵の実証 \cite{nber2026pnbl} & 消費者行動 \\
+族2-4 の $\phi_{\mathrm{cog}}$ は未測定 & 前払い残高の退蔵の実証 \cite{nber2026pnbl} & 消費者行動 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{$\kappa_i$ の各項について、当初の見込みと確認された既存理論、分野。}
@@ -330,9 +331,9 @@ $\phi_{\mathrm{prod}}$ と $\phi_{\mathrm{cog}}$ には対応物がない。
 \toprule
 予測 & 内容 & 結果 \\
 \midrule
-Q & 資産の少ない労働者ほど支払サイクルが短い & 未検証 \\
-R & 労働者は企業より高い $M_{\rm floor}$ を保持する & 未検証 \\
-S & 雇用契約の類型の少なさは法の制約による & 未検証 \\
+Q & 資産の少ない労働者ほど支払サイクルが短い & 未検証（対象外により撤回；表\ref{tab:prereg-withdrawn}） \\
+R & 労働者は企業より高い $M_{\mathrm{floor}}$ を保持する & 未検証（同上） \\
+S & 雇用契約の類型の少なさは法の制約による & 未検証（同上） \\
 T & フリーランス新法が $\kappa$ の配分を移す & \textbf{検証不能} \\
 U & 個人企業の営業利益率は法人の役員報酬を戻した値に近い & \textbf{支持} \\
 \bottomrule
@@ -758,7 +759,7 @@ $\kappa_C$ は本文で頻出し、例\ref{ex:triple-index}では
 
 \subsection{予測Dの判定を改めた}
 
-予測Dは第13段階で「依存の少ない構成ほど $\lambda_{\rm dep}$ が小さく、
+予測Dは第13段階で「依存の少ない構成ほど $\lambda_{\mathrm{dep}}$ が小さく、
 無人運転可能期間が長い」として登録した。
 第16段階で登録した予測$\Phi$1 は「手続きが呼び出す他の手続きの数が少ないほど、
 改修されるまでの期間が長い」であり、\textbf{同一の関係である}。
@@ -800,7 +801,7 @@ $\phi_{\mathrm{cog}}$ は自由度(5)と(6)を、$\phi_{\mathrm{barg}}$ は自�
 また、乖離の発生条件は第2段階で命題から注に改めているが、
 \textbf{二箇所が「命題」と参照したままだった}。両方を注に直した。
 
-\section{\texorpdfstring{$\phi_{\rm cog}$}{phi-cog} の記述の矛盾を解いた}
+\section{\texorpdfstring{$\phi_{\mathrm{cog}}$}{phi-cog} の記述の矛盾を解いた}
 
 第\ref{sec:phicog-measurable}節の直前で「対応する測定値は族2の回収額のみ」と述べ、
 節の中で「先行研究には直接の測定例がある」と続けていた。
@@ -846,7 +847,7 @@ $\phi_{\mathrm{cog}}$ は自由度(5)と(6)を、$\phi_{\mathrm{barg}}$ は自�
 \toprule
 文字 & 残した意味 & 改めた側 \\
 \midrule
-$c$ & 限界費用 $c(\delta)$ & 定額料金 $\to F$、生活費 $\to c_{\rm liv}$ \\
+$c$ & 限界費用 $c(\delta)$ & 定額料金 $\to F$、生活費 $\to c_{\mathrm{liv}}$ \\
 $m$ & 粗利率・営業利益率 & 会員数 $\to n$ \\
 $r$ & 売上速度 & リスク回避度 $\to \gamma$ \\
 $\tau$ & 決済の遅れ $\tau_i$ & 倒産時刻 $\to \Tins$ \\
@@ -908,7 +909,7 @@ $0<\theta<\gamma$ の下では狭義単調減少であるから、
 目的にも制約にも入れていなかったための誤りである。
 
 第28段階で、基本不等式が要求する現金を制約として明示し、
-最適配分を制約の縁 $\Ccl^\ast=c_{\rm liv}/w$ として導き直した（命題\ref{prop:allocation}）。
+最適配分を制約の縁 $\Ccl^\ast=c_{\mathrm{liv}}/w$ として導き直した（命題\ref{prop:allocation}）。
 結論の向き——案件選択の基準が報酬額から $\theta$ に移ること——は変わらない。
 
 \section{第29段階の理論・実証・構成の全面改訂}
@@ -1070,6 +1071,16 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 含意E の先行（$k=+1$：負 31\%、逆符号 $p=0.997$）と遅行（$k=-1$：$p=0.72$）のラベル反転を正し、表\ref{tab:sync-corr-extremes}から集約行を除いて葉45業種の上位・下位4業種へ統一、第\ref{sec:w-variance-decomp}節の $\mathrm{Var}(W)$ を 6 項完全分解（合計 $100.0\%$）へ改め、規模別 DSO--DPO 差および建設業の算術誤差を修正した。
 \item \textbf{測定一覧・方法論・族2/5・E1--E6・総括の整合。}
 第\ref{ch:instantiation}章の命題\ref{prop:small-margin}を 9 年平均値で統一し、E5・E6・$\lambda$ 分解を反映した。第\ref{ch:family2-5}章では 307 組（実企業約 251 社）および 854 社 $\to$ 1,080 組の単位を明示し、第\ref{ch:ext-emp}章では E6 の従量課金を族2-2へ統一し便宜標本の旨を明記した。さらに第\ref{part:obstacles}章の重複ラベルを分離し、第\ref{ch:conclusion}章の未解決優先順位・既知の弱点・中粒度理論との接続記述の矛盾を解消した。
+\end{enumerate}
+
+\section{第41段階の付録・HTML図・メタデータ・CI の最終整合}
+
+全章精査の第3フェーズとして、付録 A--F、HTML 描画スクリプト、リポジトリ文書、および CI 検査条件の残余不備を一掃した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{付録 B・C・F と参考文献の完備。}
+付録\ref{app:notation}に第6・11・12・20・21章の記号一覧（表\ref{tab:notation-ext}）および章限定再利用記号の適用範囲（表\ref{tab:notation-scoped}）を追加し、付録\ref{app:priorwork}の第三層(a)/(b)を第\ref{ch:extensions}章の接続成果と同期した。付録\ref{app:data}へ商用 AI 30 サービス・DefiLlama Hacks・最新スクリプトを反映し、参考文献 38 件を著者アルファベット順・著者名補完・URL 明示に統一した。また全 \texttt{.tex} の旧記法 \texttt{\textbackslash rm} を \texttt{\textbackslash mathrm} へ統一した。
+\item \textbf{HTML 対話図・メタデータ・CI の同期。}
+\texttt{.github/assets/figures.js} のファクタリング臨界図を 360 日換算へ統一し、非対称破綻図・AI 成立領域図（族2-2・境界式・エージェント点）を TikZ 版と一致させた。\texttt{README.md} の重複 Lean 節を削除し、日英 README・\texttt{data/README.md}・\texttt{index.html}・\texttt{.github/workflows/lean.yml}（80 定理下限）を \texttt{v0.29.12} の最新状態へ統一した。
 \end{enumerate}
 
 \section{構成の変更}

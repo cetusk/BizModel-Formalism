@@ -31,8 +31,8 @@ $E,\ K_{\mathrm{debt}},\ A,\ \mathrm{Inv}$ & Eq.~\eqref{eq:cash} & set to 0 by t
 $\kappa_i$ & Eq.~\eqref{eq:kappa} & its sign is the design variable \\
 $\mathrm{Cap}$ & Eq.~\eqref{eq:solo-capacity} & one person's time. \textbf{not measured} \\
 $M(t)$ & Eq.~\eqref{eq:cash} & the object of the path constraint. \textbf{not measured} \\
-$\Tins$ & Section~\ref{sec:objective} & bounded above as a deadline by $E(0)/c_{\rm liv}$ \\
-$T_{\rm dev},T_{\rm acq},T_{\rm credit}$ & Eq.~\eqref{eq:E-required-2} & priced in Chapter~\ref{ch:platformfee} \\
+$\Tins$ & Section~\ref{sec:objective} & bounded above as a deadline by $E(0)/c_{\mathrm{liv}}$ \\
+$T_{\mathrm{dev}},T_{\mathrm{acq}},T_{\mathrm{credit}}$ & Eq.~\eqref{eq:E-required-2} & priced in Chapter~\ref{ch:platformfee} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Theoretical quantities in this chapter: the symbols relevant to a constrained solo business, and their measurement status.}
@@ -217,12 +217,12 @@ the extent of the fee and the payout lag.
 supports $M(t)$ during development then remains.
 \end{enumerate}
 
-A consequence follows from (c). Writing $T_{\rm dev}$ for the development period,
-$T_{\rm acq}$ for the acquisition period, and $c_{\rm liv}$ for the rate of living and
+A consequence follows from (c). Writing $T_{\mathrm{dev}}$ for the development period,
+$T_{\mathrm{acq}}$ for the acquisition period, and $c_{\mathrm{liv}}$ for the rate of living and
 infrastructure costs,
 
 \begin{equation}
-E_{\rm required} = c_{\rm liv}\,(T_{\rm dev} + T_{\rm acq})
+E_{\mathrm{required}} = c_{\mathrm{liv}}\,(T_{\mathrm{dev}} + T_{\mathrm{acq}})
 \label{eq:E-required}
 \end{equation}
 
@@ -272,8 +272,8 @@ The effect of $E(0)>0$ is not simply a loosening of the financial constraint. Wh
 decisive is \textbf{whether $E$ is a flow or a stock}.
 
 \begin{align}
-\text{Salaried:}\quad & E(t) = E(0) + (w-c_{\rm liv})\,t \qquad (\text{increasing if } w>c_{\rm liv}) \\
-\text{Retired:}\quad & E(t) = E(0) - c_{\rm liv}\,t \qquad\qquad\ \ (\text{monotonically decreasing})
+\text{Salaried:}\quad & E(t) = E(0) + (w-c_{\mathrm{liv}})\,t \qquad (\text{increasing if } w>c_{\mathrm{liv}}) \\
+\text{Retired:}\quad & E(t) = E(0) - c_{\mathrm{liv}}\,t \qquad\qquad\ \ (\text{monotonically decreasing})
 \end{align}
 
 For the salaried, the $M\geq 0$ of~\eqref{eq:constraint} is a \textbf{floor}: on approaching
@@ -281,7 +281,7 @@ it one can pull back, and time is an ally. For the retired it is a \textbf{deadl
 revenue the insolvency time is bounded above deterministically by
 
 \begin{equation}
-\Tins \;\leq\; \frac{E(0)}{c_{\rm liv}}
+\Tins \;\leq\; \frac{E(0)}{c_{\mathrm{liv}}}
 \label{eq:deadline}
 \end{equation}
 
@@ -292,7 +292,7 @@ Proposition~\ref{prop:deadline-variance} supplies this.
 \begin{proposition}[Preference over variance under a deadline]
 Under the deadline constraint~\eqref{eq:deadline}, a strategy that lowers variance is not
 necessarily optimal. If the expected time to completion of the safe route exceeds
-$E(0)/c_{\rm liv}$, that route's probability of success is nearly zero.
+$E(0)/c_{\mathrm{liv}}$, that route's probability of success is nearly zero.
 \end{proposition}
 
 The advice ``keep amounts small and numbers large to reduce variance'' derived in
@@ -314,7 +314,7 @@ R2 & living is separately provided for by pension and savings \\
 \label{tab:solo-r1-r2}
 \end{center}
 
-Under R2 the business need not cover $c_{\rm liv}$.
+Under R2 the business need not cover $c_{\mathrm{liv}}$.
 
 The bifurcation is also observed across age groups. Analyses of the labour economy by the
 Ministry of Health, Labour and Welfare show that economic reasons for working among those
@@ -440,7 +440,7 @@ The following correspondence holds.
 Device & Effect & Where the requirement moves \\
 \midrule
 The cloud & converts fixed assets $A$ into negative $\kappa_S$ & physical layer $\to$ credit layer \\
-Pensions & move living costs $c_{\rm liv}$ outside the business & constraint $\to$ exogenous \\
+Pensions & move living costs $c_{\mathrm{liv}}$ outside the business & constraint $\to$ exogenous \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Devices that remove a constraint: the cloud and pensions.}
@@ -458,17 +458,17 @@ The constraint of Section~\ref{sec:objective} has been written $M(t)\geq 0$, whi
 inappropriate for this group.
 
 \begin{equation}
-M(t,\omega) \;\geq\; M_{\rm floor}, \qquad M_{\rm floor} \gg 0
+M(t,\omega) \;\geq\; M_{\mathrm{floor}}, \qquad M_{\mathrm{floor}} \gg 0
 \end{equation}
 
 $E(0)$ cannot be re-earned through labour. Even for an identical loss, the asymmetry of
 utility differs from that of the working-age population. In practice the design is to carve
-out in advance a business budget $B_{\rm bud}$ that may be spent and leave $E(0)-B_{\rm bud}$
+out in advance a business budget $B_{\mathrm{bud}}$ that may be spent and leave $E(0)-B_{\mathrm{bud}}$
 untouched. The R2 trajectory of Figure~\ref{fig:trajectory} halts at a lower bound where this
 discipline operates.
 
 Note that support services and information aimed at this group face an incentive to have
-$E$ spent beyond $B_{\rm bud}$. Fixing $M_{\rm floor}$ in advance is not a modelling device but a
+$E$ spent beyond $B_{\mathrm{bud}}$. Fixing $M_{\mathrm{floor}}$ in advance is not a modelling device but a
 practical defence.
 
 \section{The formation of credit}
@@ -477,7 +477,7 @@ practical defence.
 \subsection{Why credit attributable to an individual is zero}
 
 Independently of $E$, consider whether a retiree can bring credit with them. The conclusion
-is $S_{\rm ind}\approx 0$, and this is not a rule of thumb but a consequence of the
+is $S_{\mathrm{ind}}\approx 0$, and this is not a rule of thumb but a consequence of the
 measurability condition of Section~\ref{sec:verifiable}.
 
 Credit is the ground on which a counterparty accepts $\kappa_C<0$, that is, a verifiable
@@ -522,7 +522,7 @@ separated.
 Quantity & Content & On leaving \\
 \midrule
 Usable credit & the degree to which counterparties actually accept advance payment & discontinuous downwards \\
-Held credit $S_{\rm ind}$ & what is in $\mathcal{G}$ under one's own name & continuous, remains near zero \\
+Held credit $S_{\mathrm{ind}}$ & what is in $\mathcal{G}$ under one's own name & continuous, remains near zero \\
 Convertible stock & personal networks, technical knowledge & continuous, but decays thereafter \\
 \bottomrule
 \end{tabularx}
@@ -564,7 +564,7 @@ zero, and remains zero after leaving.
 What is at a maximum is the \textbf{convertible stock}: contacts and technical knowledge.
 That is not credit but material that can be converted into credit through the operation of
 publishing. Properly stated, what is at a maximum is not credit but the stock of
-convertibility, and it decays thereafter as $e^{-\lambda_{\rm res} t}$ ($\lambda_{\rm res}$ is
+convertibility, and it decays thereafter as $e^{-\lambda_{\mathrm{res}} t}$ ($\lambda_{\mathrm{res}}$ is
 the decay rate of the convertible stock, a distinct quantity from the decay rate of cognitive
 surplus $\lambda(\nu)$ in Chapter~\ref{sec:surplus}).
 
@@ -575,7 +575,7 @@ depleting}.
 
 The shaded region of Figure~\ref{fig:credit-jump} is the structural problem. The non-compete
 period coincides with the period in which the stock decays fastest, and conversion is
-impossible during it. The higher the decay rate $\lambda_{\rm res}$ in a field, the greater the loss.
+impossible during it. The higher the decay rate $\lambda_{\mathrm{res}}$ in a field, the greater the loss.
 
 The only remedy for this lag is to produce results under one's own name while still employed.
 Structurally, remedies after leaving arrive too late.
@@ -621,11 +621,11 @@ Late & shift to $\kappa<0$ (advance payment becomes obtainable) \\
 Rewriting~\eqref{eq:E-required},
 
 \begin{equation}
-E_{\rm required} = c_{\rm liv}\,(T_{\rm dev} + T_{\rm acq} + T_{\rm credit})
+E_{\mathrm{required}} = c_{\mathrm{liv}}\,(T_{\mathrm{dev}} + T_{\mathrm{acq}} + T_{\mathrm{credit}})
 \label{eq:E-required-2}
 \end{equation}
 
-adds the term $T_{\rm credit}$. Without assets this term cannot be covered, which is why
+adds the term $T_{\mathrm{credit}}$. Without assets this term cannot be covered, which is why
 credit had to be borrowed from a platform as in Section~\ref{sec:bootstrap}(b). With capital
 it can be built without borrowing. That is the concrete content of the substitution.
 
@@ -659,7 +659,7 @@ parallelize.}
 \toprule
  & Referral credit & Public credit \\
 \midrule
-Where it resides & $\mathcal{G}_{\rm local}$ (the customer's private information) & $\mathcal{G}$ (verifiable public information) \\
+Where it resides & $\mathcal{G}_{\mathrm{local}}$ (the customer's private information) & $\mathcal{G}$ (verifiable public information) \\
 Cost of accumulating & simultaneous with the work, no extra cost & consumes $\mathrm{Cap}$ separately \\
 Growth & linear, slow & can be non-linear \\
 Reach & only within the network & reaches unknown counterparties \\
@@ -698,8 +698,8 @@ the part of the $\mathrm{Cap}$ of~\eqref{eq:solo-capacity} devoted to contract w
 $\mathrm{Cap}-\Ccl$ for the part devoted to publishing,
 
 \begin{equation}
-\text{accumulation of public credit} = \alpha_{\rm pub}\,(\mathrm{Cap}-\Ccl) + \theta\,\Ccl,
-\qquad 0<\theta<\alpha_{\rm pub}
+\text{accumulation of public credit} = \alpha_{\mathrm{pub}}\,(\mathrm{Cap}-\Ccl) + \theta\,\Ccl,
+\qquad 0<\theta<\alpha_{\mathrm{pub}}
 \label{eq:leakage}
 \end{equation}
 
@@ -708,34 +708,34 @@ The second term is the leakage. Of the problems solved on a client engagement,
 about, but the general technical problem encountered in it can. And because the thinking is
 already done, the marginal cost of writing is low.
 
-Equation~\eqref{eq:leakage} is linear in $\Ccl$ and, since $0<\theta<\alpha_{\rm pub}$, strictly
+Equation~\eqref{eq:leakage} is linear in $\Ccl$ and, since $0<\theta<\alpha_{\mathrm{pub}}$, strictly
 decreasing. On its own this makes the optimal allocation $\Ccl=0$, that is, no contract work
 at all. The allocation is settled at an interior value only because contract work brings in
 cash.
 
 \begin{proposition}[Contract work stays at the minimum the constraint requires]
 \label{prop:allocation}
-Let $w$ be the hourly return on contract work and $c_{\rm liv}$ the rate of living costs,
-and suppose the feasibility condition $c_{\rm liv}/w \leq \mathrm{Cap}$ holds. Under
+Let $w$ be the hourly return on contract work and $c_{\mathrm{liv}}$ the rate of living costs,
+and suppose the feasibility condition $c_{\mathrm{liv}}/w \leq \mathrm{Cap}$ holds. Under
 $E(0)=K_{\mathrm{debt}}=0$ and $\CCC=0$, the flow condition $\dot M\geq 0$ preserving cash
-is $w\,\Ccl\geq c_{\rm liv}$, and under this constraint the allocation
+is $w\,\Ccl\geq c_{\mathrm{liv}}$, and under this constraint the allocation
 maximizing~\eqref{eq:leakage} is
 \begin{equation}
-\Ccl^{\ast} = \frac{c_{\rm liv}}{w}
+\Ccl^{\ast} = \frac{c_{\mathrm{liv}}}{w}
 \label{eq:allocation}
 \end{equation}
-When $c_{\rm liv}/w > \mathrm{Cap}$, no feasible solution exists.
+When $c_{\mathrm{liv}}/w > \mathrm{Cap}$, no feasible solution exists.
 \end{proposition}
 
 \begin{proof}
 The objective is strictly decreasing in $\Ccl$ and the feasible set is
-$[c_{\rm liv}/w,\ \mathrm{Cap}]$. When $c_{\rm liv}/w\leq\mathrm{Cap}$, the smallest
+$[c_{\mathrm{liv}}/w,\ \mathrm{Cap}]$. When $c_{\mathrm{liv}}/w\leq\mathrm{Cap}$, the smallest
 feasible $\Ccl$ is optimal.
 \end{proof}
 
 \textbf{The optimum is not an interior point of the objective but the edge of the constraint.}
 If equity $E(0)>0$ can be drawn down over the planning horizon $H$, the constraint loosens
-to $w\,\Ccl\geq \max\{c_{\rm liv} - E(0)/H,\ 0\}$ and $\Ccl^\ast$ falls. The statement in Section~\ref{sec:retiree} that capital buys the period in which
+to $w\,\Ccl\geq \max\{c_{\mathrm{liv}} - E(0)/H,\ 0\}$ and $\Ccl^\ast$ falls. The statement in Section~\ref{sec:retiree} that capital buys the period in which
 credit is built can be written as a fall in the right-hand side of~\eqref{eq:allocation}.
 
 Separately from the allocation, there is room to raise $\theta$.
@@ -774,19 +774,19 @@ Apart from the reconciliation of family 3's revival with the distribution by age
 conclusions of this chapter are deductions from premises. If the premises are wrong, so are
 the conclusions.
 
-\item \textbf{$S_{\rm ind}\approx 0$ depends on the field.}
+\item \textbf{$S_{\mathrm{ind}}\approx 0$ depends on the field.}
 In fields that are small enough that participants know one another as individuals ---
 academic disciplines, particular technical communities, small professions --- an individual's
 performance is observed without passing through an organization. There the separation of the
 borrowed from the held part is already advanced during employment, and the discontinuity on
-departure is small. The size of $S_{\rm ind}$ depends not only on individual effort but on
+departure is small. The size of $S_{\mathrm{ind}}$ depends not only on individual effort but on
 \textbf{the measurability structure of the field}.
 
 \item \textbf{The objective under R2 is not identified.}
 It was shown that the change can be written through $H$ and $\beta$, but not verified that
 this is sufficient. Strictly, therefore, no claim of optimality under R2 has been made.
 
-\item \textbf{The decay rate $\lambda_{\rm res}$ of the convertible stock is not measured.}
-How serious the lag of Figure~\ref{fig:credit-jump} is in practice depends on $\lambda_{\rm res}$, and
+\item \textbf{The decay rate $\lambda_{\mathrm{res}}$ of the convertible stock is not measured.}
+How serious the lag of Figure~\ref{fig:credit-jump} is in practice depends on $\lambda_{\mathrm{res}}$, and
 there is no basis here for its value.
 \end{enumerate}

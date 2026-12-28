@@ -86,8 +86,12 @@
       "従来 SaaS（c_inf≈0）": "Classic SaaS (c_inf≈0)",
       "臨界点（α=2, c_inf/p=0.5）": "Threshold (α=2, c_inf/p=0.5)",
       "定額制（族2-1）成立領域": "Flat-rate (Family 2-1) viable",
-      "従量制（族1）または上限枠（族2-4）必須": "Usage (Family 1) or credit cap (2-4) required",
+      "従量制（族2-2）または上限枠（族2-4）必須": "Metered usage (Family 2-2) or credit cap (2-4) required",
       "エージェント型 AI（定額制破綻）": "Agentic AI (flat-rate collapse)",
+      "<math><mtext>存続可能（</mtext><mi>E</mi><mo>+</mo><msub><mi>K</mi><mi mathvariant=\"normal\">debt</mi></msub><mo>&lt;</mo><mi>A</mi><mtext>）</mtext></math>": "<math><mtext>Feasible (</mtext><mi>E</mi><mo>+</mo><msub><mi>K</mi><mi mathvariant=\"normal\">debt</mi></msub><mo>&lt;</mo><mi>A</mi><mtext>)</mtext></math>",
+      "<math><mfrac><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mi>p</mi></mfrac><mtext>（推論原価率）</mtext></math>": "<math><mfrac><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mi>p</mi></mfrac><mtext> (cost ratio)</mtext></math>",
+      "<math><mtext>従来 SaaS（</mtext><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mo>≈</mo><mn>0</mn><mtext>）</mtext></math>": "<math><mtext>Classic SaaS (</mtext><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mo>≈</mo><mn>0</mn><mtext>)</mtext></math>",
+      "<math><mtext>臨界点（</mtext><mi>α</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width=\"0.2em\"/><mfrac><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mi>p</mi></mfrac><mo>=</mo><mn>0.5</mn><mtext>）</mtext></math>": "<math><mtext>Threshold (</mtext><mi>α</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width=\"0.2em\"/><mfrac><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mi>p</mi></mfrac><mo>=</mo><mn>0.5</mn><mtext>)</mtext></math>",
       "κ<0 前受": "κ<0 advance",
       "κ>0 後払": "κ>0 arrears",
       "頭打ち": "capped",
@@ -601,7 +605,7 @@
   }
 
   // ================================================================
-  // 概念図7件（データを持たない静的な模式図。ホバーは付けない）
+  // 概念図・模式図10件（合計15図；データ図5件＋概念/理論図10件）
   // ================================================================
 
   function box(x, y, w, h, label, cls) {
@@ -930,12 +934,12 @@
   }
 
   function figRuinAsymmetry(container) {
-    var W = 520, H = 260, cx = 260, y0 = 225, y1 = 28;
+    var W = 540, H = 270, cx = 270, y0 = 232, y1 = 28;
     var svg = svgRoot(W, H);
-    svg.appendChild(arrow(24, y0, 496, y0));
+    svg.appendChild(arrow(20, y0, 514, y0));
     svg.appendChild(arrow(cx, y0, cx, y1));
-    svg.appendChild(text(500, y0 + 4, 'CCC', 'fig-label', 'start'));
-    svg.appendChild(text(cx, y1 - 8, 'r', 'fig-label', 'middle'));
+    svg.appendChild(text(518, y0 + 4, 'CCC', 'fig-label', 'start'));
+    svg.appendChild(mathLabel(cx, y1 - 12, '<math><mi>r</mi></math>', 20, 18, 'fig-label'));
     // Right curve (CCC > 0 ceiling) & left curve (CCC < 0 floor)
     var ptsR = [], ptsL = [];
     for (var i = 0; i <= 40; i++) {
@@ -954,24 +958,33 @@
     }));
     svg.appendChild(el('polyline', { points: ptsR.join(' '), class: 'fig-line fig-c-accent', fill: 'none' }));
     svg.appendChild(el('polyline', { points: ptsL.join(' '), class: 'fig-line fig-c-fg fig-p-dashed', fill: 'none' }));
-    svg.appendChild(text(cx + 125, y0 - 102, T('過成長による破綻領域'), 'fig-muted', 'middle'));
-    svg.appendChild(text(cx + 80, y0 - 24, T('存続可能（CCC>0）'), 'fig-label', 'middle'));
-    svg.appendChild(text(cx - 125, y0 - 102, T('存続可能（E+K_debt<A）'), 'fig-label', 'middle'));
-    svg.appendChild(text(cx - 100, y0 - 24, T('縮小による逆回転破綻'), 'fig-muted', 'middle'));
+    svg.appendChild(mathLabel(cx + 128, y0 - 148,
+      '<math><msup><mi>r</mi><mi mathvariant="normal">max</mi></msup><mo>=</mo><mfrac><mrow><mi>E</mi><mo>+</mo><msub><mi>K</mi><mi mathvariant="normal">debt</mi></msub><mo>&#8722;</mo><mi>A</mi></mrow><mi mathvariant="normal">CCC</mi></mfrac></math>', 150, 30, 'fig-c-accent'));
+    svg.appendChild(mathLabel(cx - 128, y0 - 148,
+      '<math><msup><mi>r</mi><mi mathvariant="normal">min</mi></msup><mo>=</mo><mfrac><mrow><mi>A</mi><mo>&#8722;</mo><mi>E</mi><mo>&#8722;</mo><msub><mi>K</mi><mi mathvariant="normal">debt</mi></msub></mrow><mrow><mo>|</mo><mi mathvariant="normal">CCC</mi><mo>|</mo></mrow></mfrac></math>', 150, 30, 'fig-c-fg'));
+    svg.appendChild(text(cx + 130, y0 - 94, T('過成長による破綻領域'), 'fig-muted', 'middle'));
+    svg.appendChild(text(cx + 88, y0 - 22, T('存続可能（CCC>0）'), 'fig-label', 'middle'));
+    svg.appendChild(mathLabel(cx - 126, y0 - 94,
+      T('<math><mtext>存続可能（</mtext><mi>E</mi><mo>+</mo><msub><mi>K</mi><mi mathvariant="normal">debt</mi></msub><mo>&lt;</mo><mi>A</mi><mtext>）</mtext></math>'), 190, 22, 'fig-label'));
+    svg.appendChild(text(cx - 102, y0 - 22, T('縮小による逆回転破綻'), 'fig-muted', 'middle'));
     container.appendChild(svg);
   }
 
   function figFactoringThreshold(container) {
+    // 360日換算（例 ex:factoring-threshold および figures/factoring-threshold.tex と完全一致）:
+    // s_0 = 4%, CCC_0 = 90/360 = 0.25, tau_C = 60/360 = 1/6, g*(0) = 16%
     var alphas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
+    var tauC = 1 / 6;
     function gcurve(eta) {
       return alphas.map(function (a) {
-        return ((0.04 - eta * 0.16438 * a) / (0.25 - 0.16438 * a)) * 100;
+        return ((0.04 - eta * tauC * a) / (0.25 - tauC * a)) * 100;
       });
     }
     lineChart(container, {
       xValues: alphas, xTickEvery: 5,
       xFmt: function (a) { return a.toFixed(1); },
       xAxisLabel: T('α（流動化比率）'), yAxisLabel: 'g*(α) %',
+      leftMargin: 52,
       series: [
         { key: 'lo', label: T('η = 6% < η*（改善）'), colorClass: 'fig-c-accent', values: gcurve(0.06) },
         { key: 'eq', label: T('η = η* = g*(0)（不変）'), colorClass: 'fig-c-fg fig-p-dashed', values: gcurve(0.16) },
@@ -983,22 +996,45 @@
   }
 
   function figAiFeasibilityMap(container) {
-    var W = 500, H = 290, x0 = 64, x1 = 440, y0 = 240, y1 = 32;
+    var W = 520, H = 305, x0 = 68, x1 = 448, y0 = 250, y1 = 38;
     var svg = svgRoot(W, H);
     svg.appendChild(el('polygon', { points: x0 + ',' + y0 + ' ' + x1 + ',' + y0 + ' ' + x0 + ',' + y1, fill: 'var(--line)', opacity: .28 }));
     svg.appendChild(el('polygon', { points: x0 + ',' + y1 + ' ' + x1 + ',' + y1 + ' ' + x1 + ',' + y0, fill: 'var(--line)', opacity: .55 }));
     svg.appendChild(arrow(x0, y0, x1 + 26, y0));
-    svg.appendChild(arrow(x0, y0, x0, y1 - 18));
+    svg.appendChild(arrow(x0, y0, x0, y1 - 22));
     svg.appendChild(el('line', { x1: x0, y1: y1, x2: x1, y2: y0, class: 'fig-line fig-c-accent' }));
-    svg.appendChild(text(x1 + 20, y0 + 20, T('1/α（裾の重さ）'), 'fig-label', 'end'));
-    svg.appendChild(text(x0 + 6, y1 - 10, T('c_inf/p（推論原価率）'), 'fig-label', 'start'));
+    // Axis ticks (0, 0.5, 1)
+    [0, 0.5, 1].forEach(function (v) {
+      var tx = x0 + (x1 - x0) * v;
+      var ty = y0 - (y0 - y1) * v;
+      if (v > 0) {
+        svg.appendChild(el('line', { x1: tx, x2: tx, y1: y0, y2: y0 + 5, class: 'fig-baseline' }));
+        svg.appendChild(text(tx, y0 + 18, v === 1 ? '1' : '0.5', 'fig-tick', 'middle'));
+        svg.appendChild(el('line', { x1: x0 - 5, x2: x0, y1: ty, y2: ty, class: 'fig-baseline' }));
+        svg.appendChild(text(x0 - 8, ty + 4, v === 1 ? '1' : '0.5', 'fig-tick', 'end'));
+      }
+    });
+    svg.appendChild(text(x0 - 8, y0 + 14, '0', 'fig-tick', 'end'));
+    svg.appendChild(text(x1 + 22, y0 + 30, T('1/α（裾の重さ）'), 'fig-label', 'end'));
+    svg.appendChild(mathLabel(x0 + 82, y1 - 14,
+      T('<math><mfrac><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mi>p</mi></mfrac><mtext>（推論原価率）</mtext></math>'), 160, 26, 'fig-label'));
+    // Boundary equation
+    svg.appendChild(mathLabel((x0 + x1) / 2 - 42, (y0 + y1) / 2 - 36,
+      '<math><mfrac><mn>1</mn><mi>α</mi></mfrac><mo>+</mo><mfrac><msub><mi>c</mi><mi mathvariant="normal\">inf</mi></msub><mi>p</mi></mfrac><mo>=</mo><mn>1</mn></math>', 120, 26, 'fig-c-accent'));
+    // Classic SaaS point
     svg.appendChild(el('circle', { cx: x0 + 38, cy: y0 - 10, r: 3.5, fill: 'var(--fg)' }));
-    svg.appendChild(text(x0 + 46, y0 - 7, T('従来 SaaS（c_inf≈0）'), 'fig-muted', 'start'));
+    svg.appendChild(mathLabel(x0 + 124, y0 - 12,
+      T('<math><mtext>従来 SaaS（</mtext><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mo>≈</mo><mn>0</mn><mtext>）</mtext></math>'), 160, 20, 'fig-muted'));
+    // Critical point (0.5, 0.5)
     svg.appendChild(el('circle', { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, r: 3.5, fill: 'var(--fg)' }));
-    svg.appendChild(text((x0 + x1) / 2 + 8, (y0 + y1) / 2 - 6, T('臨界点（α=2, c_inf/p=0.5）'), 'fig-label', 'start'));
-    svg.appendChild(text(x0 + 95, y0 - 65, T('定額制（族2-1）成立領域'), 'fig-label', 'middle'));
-    svg.appendChild(text(x1 - 95, y1 + 52, T('エージェント型 AI（定額制破綻）'), 'fig-label', 'middle'));
-    svg.appendChild(text(x1 - 95, y1 + 72, T('従量制（族1）または上限枠（族2-4）必須'), 'fig-muted', 'middle'));
+    svg.appendChild(mathLabel((x0 + x1) / 2 + 100, (y0 + y1) / 2 + 4,
+      T('<math><mtext>臨界点（</mtext><mi>α</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width=\"0.2em\"/><mfrac><msub><mi>c</mi><mi mathvariant=\"normal\">inf</mi></msub><mi>p</mi></mfrac><mo>=</mo><mn>0.5</mn><mtext>）</mtext></math>'), 190, 24, 'fig-label'));
+    // Agentic AI dot (0.75, 0.65)
+    var agX = x0 + (x1 - x0) * 0.75, agY = y0 - (y0 - y1) * 0.65;
+    svg.appendChild(el('circle', { cx: agX, cy: agY, r: 4, fill: 'var(--fig-accent)' }));
+    svg.appendChild(text(x0 + 100, y0 - 65, T('定額制（族2-1）成立領域'), 'fig-label', 'middle'));
+    svg.appendChild(text(x1 - 95, y1 + 36, T('エージェント型 AI（定額制破綻）'), 'fig-label', 'middle'));
+    svg.appendChild(text(x1 - 95, y1 + 56, T('従量制（族2-2）または上限枠（族2-4）必須'), 'fig-muted', 'middle'));
     container.appendChild(svg);
   }
 

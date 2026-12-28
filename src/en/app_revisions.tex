@@ -50,7 +50,7 @@ Stage 18 & \texttt{v0.18.0} & descriptions removed, format & a description resti
 Stage 19 & \texttt{v0.19.0} & means of reproduction included & data and processing placed in the repository, and the description in Appendix~\ref{app:data} brought into line with the fact \\
 Stage 20 & \texttt{v0.20.0} & open problems reorganized & completed items dropped and errors of classification corrected, leaving 19 items \\
 Stage 21 & \texttt{v0.21.0} & measurement extended, handling stated & the scope of inventories extended to 62 industries, weakening the verdict of stage 14 (Section~\ref{sec:inventory-scope}); the handling of per-firm data stated in Appendix~\ref{app:data} \\
-Stage 22 & \texttt{v0.22.0} & grounds for selection, consistency of references & the reason for choosing families 2 and 5 derived from the three-way decomposition and the degrees of freedom (Section~\ref{ch:next}); a contradiction in the description of $\phi_{\rm cog}$ resolved (Section~\ref{sec:phicog-measurable}) \\
+Stage 22 & \texttt{v0.22.0} & grounds for selection, consistency of references & the reason for choosing families 2 and 5 derived from the three-way decomposition and the degrees of freedom (Section~\ref{ch:next}); a contradiction in the description of $\phi_{\mathrm{cog}}$ resolved (Section~\ref{sec:phicog-measurable}) \\
 Stage 23 & \texttt{v0.23.0} & implication Z tested & 907 refund documents read, strength measured, and implication Z rejected (Section~\ref{sec:predZ-result}); registrations reached 18 and open problems 18 \\
 Stage 24 & \texttt{v0.24.0} & implications $\Phi$1--$\Phi$4 tested & the deductions of Part~\ref{part:catalog} tested for the first time using the records of a public distributed ledger (Section~\ref{sec:protocol-results}); only $\Phi$2 supported; registrations reached 22 \\
 Stage 25 & \texttt{v0.25.0} & quantities measured incidentally & $\lambda$ and the duration of procedures measured, giving an upper bound in Proposition~\ref{prop:unmanned-period} (Section~\ref{sec:protocol-byproducts}); implication D found identical to $\Phi$1 and its verdict changed to rejected \\
@@ -69,6 +69,7 @@ Stage 37 & \texttt{v0.29.8} & AI Jevons dynamics and pre-registered test E6 & ad
 Stage 38 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ decomposition and three modern use cases (Chapter~\ref{ch:modern-cases}) & added Section~\ref{sec:lambda-decomp} to Chapter~\ref{ch:protocol-emp}, matching the full 1{,}718-protocol frame with DefiLlama Hacks to decompose 283 attacks (53.0\% code flaws, 25.1\% human/ops boundary, 20.1\% external dependencies) and 121 non-hack economic exits, tightening $1/\lambda_{\mathrm{novel}}$ from $\leq 20.6$ to $\leq 11.9$ years; added Chapter~\ref{ch:modern-cases} (BNPL, data centres, creator economy) and machine-checked 7 theorems in \texttt{Ch12\_ModernCases.lean} (8 modules, 80 theorems total) \\
 Stage 39 & \texttt{v0.29.10} & full mathematical audit of Parts~I--II and Lean 4 sync & following a chapter-by-chapter audit of Chapters~1--12, refined Part~I (disjoint primitive sets, $\mathcal{G}$-measurability of $v(\delta)$, boundary cases of Corollary~\ref{cor:gstar} and Proposition~\ref{prop:depletion}, domains and strict inequalities in Propositions~\ref{prop:factoring-threshold}, \ref{prop:bilateral-sign}, \ref{prop:pooling-endogenous} and~\ref{prop:cap-time-varying}, 360-day unification of Example~\ref{ex:factoring-threshold} and Figure~\ref{fig:factoring-threshold}) and Part~II (proofs of Proposition~\ref{prop:binding-switch} and Corollary~\ref{cor:exclusion}, usage billing reclassified from family~1 to family~2-2 in Chapter~\ref{ch:ai} and Figure~\ref{fig:ai-feasibility-map}, BNPL funding-cost double-counting removed, data-centre maintenance capex $dr$ cancellation yielding $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$, creator second derivative), and re-verified \texttt{Ch12\_ModernCases.lean} \\
 Stage 40 & \texttt{v0.29.11} & empirical audit and cross-chapter alignment of Parts~III--V & as the second phase of the book-wide audit: (1)~filtered \texttt{lambda\_decomp.py} strictly to each protocol's exposure window, revising the decomposition to 233 attacks, 125 economic exits, and $1/\lambda_{\mathrm{novel}}\leq 13.5$ yr; (2)~fixed the lead ($k=+1$) vs.\ lag ($k=-1$) inversion in Implication~E, removed aggregate rows from Table~\ref{tab:sync-corr-extremes}, completed the six-term $\mathrm{Var}(W)$ decomposition, and fixed table arithmetic in Chapter~\ref{part:industry}; (3)~unified Proposition~\ref{prop:small-margin} on 9-year means and synced E5/E6/$\lambda$ into Chapter~\ref{ch:instantiation}; (4)~clarified firm--occupation pair units in Chapter~\ref{ch:family2-5}, aligned E6 usage billing to family~2-2 and flagged convenience-sample status in Chapter~\ref{ch:ext-emp}, separated the duplicate label in Chapter~\ref{part:obstacles}, and reconciled priorities and weaknesses in Chapter~\ref{ch:conclusion} \\
+Stage 41 & \texttt{v0.29.12} & final alignment of appendices, SVG figures, metadata, and CI & as the third phase of the book-wide audit: (1)~added extension/application/empirical notation (Table~\ref{tab:notation-ext}) and chapter-scoped symbol table (Table~\ref{tab:notation-scoped}) to Appendix~\ref{app:notation}; (2)~synced Layer~3(a)/(b) of Appendix~\ref{app:priorwork} with Chapter~\ref{ch:extensions}; (3)~updated Appendix~\ref{app:data} with commercial AI tariffs, DefiLlama Hacks, and new scripts, alphabetized all 38 bibliography entries with verified authors for \cite{nber2026pnbl} and visible URLs for official stats; (4)~replaced deprecated \texttt{\textbackslash rm} with \texttt{\textbackslash mathrm} across all \texttt{.tex} sources; (5)~aligned \texttt{figures.js} (360-day year, family~2-2, boundary equations), \texttt{README.md}, \texttt{README.en.md}, \texttt{data/README.md}, \texttt{index.html}, and the Lean~4 CI threshold (80 theorems) \\
 \end{longtable}
 
 
@@ -97,7 +98,7 @@ The constraint on small firms is credit ($\kappa$)
 & what actually binds is $m$; the $\CCC$ of small firms is shorter than that of large firms
 & measurement by size stratum (Proposition~\ref{prop:small-margin}) \\
 \addlinespace
-$\phi_{\rm cog}$ has been measured nowhere in the world
+$\phi_{\mathrm{cog}}$ has been measured nowhere in the world
 & instances of measurement exist, and the method is established
 & checking prior work (Section~\ref{sec:phicog-measurable}) \\
 \addlinespace
@@ -142,8 +143,8 @@ Credit was ``being sold continuously'' during employment
 The credit asset is greatest immediately after leaving employment
 & what is greatest is not credit but the resource for conversion (contacts, technical knowledge); credit remains zero \\
 \addlinespace
-$\lambda_{\rm novel}$ is the sum of its components
-& it is not additive: with a lock file, $\lambda_{\rm dep}$ is conditional on $\lambda_{\rm sec}$ \\
+$\lambda_{\mathrm{novel}}$ is the sum of its components
+& it is not additive: with a lock file, $\lambda_{\mathrm{dep}}$ is conditional on $\lambda_{\mathrm{sec}}$ \\
 \addlinespace
 Family 5 has favourable data conditions
 & at the aggregate layer it is weaker than family 2; the claim holds only on descending to the per-firm layer \\
@@ -158,8 +159,8 @@ Difficulty of access to real data is the principal obstacle to verification
 
 \section{A record of pre-registration at work}
 
-The following are places where, had the implication not been fixed in writing beforehand, the work
-would likely have drifted into retrospective interpretation.
+The following are three early places (stages~1--12) where, had the implication not been fixed in writing beforehand, the work
+would likely have drifted into retrospective interpretation (all five cases, including the later $\Phi$2, $\Phi$4, and E1, are collected in Appendix~\ref{app:prereg}).
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{The disappearance of capped-scheme fees.}
@@ -207,7 +208,7 @@ of the proofs was changed: \textbf{only the range of application was narrowed}.
 
 A passage using the undefined symbol $\mathcal{X}$ as the domain of the production function was
 rewritten without naming a domain. Since this work does not treat the internal structure of $f$,
-no space of inputs need be introduced. $\mathcal{D}$, $\mathcal{F}$, $H$ and $\phi_{\rm risk}$
+no space of inputs need be introduced. $\mathcal{D}$, $\mathcal{F}$, $H$ and $\phi_{\mathrm{risk}}$
 were added to the notation list.
 
 \section{Introducing the lag}
@@ -243,7 +244,7 @@ Original expectation & Existing theory found & Field \\
 Treating prepayment as trade credit is unexplored & reverse trade credit \cite{mateut2014,daripa2011} & corporate finance \\
 There is no theory of $\kappa$ for deferred labour & the bonding argument \cite{akerlof1986} & labour economics \\
 Accumulation of a public record is specific to this work & labour-market signalling \cite{spence1973} & economics of information \\
-$\phi_{\rm cog}$ in family 2-4 is unmeasured & empirical work on breakage of prepaid balances \cite{nber2026pnbl} & consumer behaviour \\
+$\phi_{\mathrm{cog}}$ in family 2-4 is unmeasured & empirical work on breakage of prepaid balances \cite{nber2026pnbl} & consumer behaviour \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{For each term of $\kappa_i$: the original expectation, the existing theory found, and the field.}
@@ -335,9 +336,9 @@ Five implications (Q--U) were registered in the course of this examination.
 \toprule
 Implication & Content & Result \\
 \midrule
-Q & workers with fewer assets have shorter payment cycles & untested \\
-R & workers hold a higher $M_{\rm floor}$ than firms & untested \\
-S & the paucity of types of employment contract is due to statutory constraint & untested \\
+Q & workers with fewer assets have shorter payment cycles & untested (withdrawn as out of scope; Table~\ref{tab:prereg-withdrawn}) \\
+R & workers hold a higher $M_{\mathrm{floor}}$ than firms & untested (ibid.) \\
+S & the paucity of types of employment contract is due to statutory constraint & untested (ibid.) \\
 T & the new freelance statute shifts the allocation of $\kappa$ & \textbf{untestable} \\
 U & the operating margin of individual enterprises is close to the corporate value with officers' remuneration added back & \textbf{supported} \\
 \bottomrule
@@ -765,7 +766,7 @@ Chapter~\ref{ch:protocol} and is therefore not used for individual agents.
 \subsection{Revising the verdict on implication D}
 
 Implication D was registered at stage 13 as ``the fewer the dependencies of a configuration, the
-smaller $\lambda_{\rm dep}$ and the longer the period of unattended operation''. Implication $\Phi$1,
+smaller $\lambda_{\mathrm{dep}}$ and the longer the period of unattended operation''. Implication $\Phi$1,
 registered at stage 16, reads ``the fewer the other procedures a procedure calls, the longer the
 period before it is repaired'' — \textbf{the same relation}. The duplication went unnoticed at
 registration.
@@ -807,7 +808,7 @@ to the premise dropped.
 Also, the conditions for divergence were changed from a proposition to a remark at stage 2, but
 \textbf{two places still referred to it as a proposition}. Both were corrected.
 
-\section{Resolving a contradiction in the description of \texorpdfstring{$\phi_{\rm cog}$}{phi-cog}}
+\section{Resolving a contradiction in the description of \texorpdfstring{$\phi_{\mathrm{cog}}$}{phi-cog}}
 
 Immediately before Section~\ref{sec:phicog-measurable} it was stated that ``the only corresponding
 measurement is the recovery figure for family 2'', while the section went on to say that ``prior
@@ -854,7 +855,7 @@ meanings were fixed.
 \toprule
 Letter & Meaning retained & Side changed \\
 \midrule
-$c$ & marginal cost $c(\delta)$ & flat fee $\to F$, living expenses $\to c_{\rm liv}$ \\
+$c$ & marginal cost $c(\delta)$ & flat fee $\to F$, living expenses $\to c_{\mathrm{liv}}$ \\
 $m$ & gross or operating margin & number of members $\to n$ \\
 $r$ & sales velocity & risk aversion $\to \gamma$ \\
 $\tau$ & settlement lag $\tau_i$ & time of insolvency $\to \Tins$ \\
@@ -916,7 +917,7 @@ into the constraints.
 
 At stage 28 the cash the fundamental inequality demands was made explicit as a constraint, and the
 optimal allocation re-derived as the edge of the constraint,
-$\Ccl^\ast=c_{\rm liv}/w$ (Proposition~\ref{prop:allocation}). The direction of the conclusion —
+$\Ccl^\ast=c_{\mathrm{liv}}/w$ (Proposition~\ref{prop:allocation}). The direction of the conclusion —
 that the criterion for selecting engagements moves from the fee to $\theta$ — is unchanged.
 
 \section{Comprehensive revision of theory, empirics and structure at stage 29}
@@ -1158,6 +1159,28 @@ reclassified E6 overage billing to family~2-2 and flagged convenience-sample sta
 Chapter~\ref{ch:ext-emp}; separated the duplicate label in Chapter~\ref{part:obstacles}; and
 reconciled priority rankings, weaknesses, and mid-level theory connections in
 Chapter~\ref{ch:conclusion}.
+\end{enumerate}
+
+\section{Final alignment of appendices, HTML figures, metadata, and CI at stage 41}
+
+As the third and final phase of the book-wide audit, remaining gaps across Appendices~A--F,
+HTML figure scripts, repository documentation, and CI thresholds were closed:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Appendices~B, C, F, and bibliography.}
+Added extension, application, and empirical notation (Table~\ref{tab:notation-ext}) together
+with chapter-scoped reused symbols (Table~\ref{tab:notation-scoped}) to
+Appendix~\ref{app:notation}; synced Layer~3(a)/(b) of Appendix~\ref{app:priorwork} with
+Chapter~\ref{ch:extensions}; added the 30-service AI tariff panel, DefiLlama Hacks, and
+reproduction scripts to Appendix~\ref{app:data}; alphabetized all 38 bibliography entries with
+verified authors for \cite{nber2026pnbl} and visible URLs for official statistics; and replaced
+deprecated \texttt{\textbackslash rm} with \texttt{\textbackslash mathrm} throughout \texttt{src/}.
+\item \textbf{Interactive HTML figures, documentation, and CI.}
+Aligned \texttt{.github/assets/figures.js} with the TikZ figures (360-day year in the factoring
+chart, boundary equations and MathML subscripts in the ruin-asymmetry and AI feasibility maps,
+family~2-2 for metered usage); removed the duplicate Lean section in \texttt{README.md}; and
+brought \texttt{README.md}, \texttt{README.en.md}, \texttt{data/README.md},
+\texttt{.github/assets/index.html}, and \texttt{.github/workflows/lean.yml} (80-theorem
+threshold) in sync with \texttt{v0.29.12}.
 \end{enumerate}
 
 \section{Changes of structure}
