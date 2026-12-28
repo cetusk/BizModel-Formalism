@@ -21,7 +21,7 @@ and Outcome/Agentic Services):
   requirement over a pre-revenue training phase
 - `prop:ai-wrapper-ccc`: Exact `CCC_AI = τ_C - (1 - m_gross) * τ_S` for API-wrapper SaaS,
   bootstrap condition `τ_C ≤ (1 - m_gross) * τ_S`, and upstream prepaid squeeze
-- `prop:ai-hitl-verification`: Production surplus boundary `c_inf + c_qa < c_hum` for
+- `prop:ai-hitl-verification`: Total-cost-net surplus boundary `c_inf + c_qa < c_hum` for
   human-in-the-loop (HITL) verification and automated-oracle (`𝒢`) advantage
 - `prop:ai-jevons-dynamics`: Dynamic tug-of-war between exponentially declining inference cost
   `c_inf(t) = c₀ exp(-η t)` and Jevons-style tail thickening `α(t)` (derivative criterion,
@@ -189,11 +189,11 @@ theorem prop_ai_wrapper_ccc (τ_C τ_S m_gross : ℝ) :
 
 /-! ## Proposition 4: HITL verification boundary and automated-oracle (`𝒢`) advantage -/
 
-/-- **Proposition `prop:ai-hitl-verification` (Production surplus boundary & verification oracle)**:
-(1) Replacing human production cost `c_hum` with AI inference cost `c_inf` plus human-in-the-loop
-verification cost `c_qa` strictly expands production surplus `φ_prod = p* δ - C_prod` iff
-`c_inf + c_qa < c_hum`. Whenever `c_qa ≥ c_hum` and `c_inf ≥ 0`, surplus strictly fails to
-improve even as token cost `c_inf → 0`.
+/-- **Proposition `prop:ai-hitl-verification` (Total-cost-net surplus boundary & verification oracle)**:
+(1) Holding fixed costs equal, replacing human production cost `c_hum` with AI inference cost `c_inf`
+plus human-in-the-loop verification cost `c_qa` strictly expands total-cost-net surplus
+`p* δ - (C_prod + C_admin)` iff `c_inf + c_qa < c_hum`. Whenever `c_qa ≥ c_hum` and `c_inf ≥ 0`,
+surplus strictly fails to improve even as token cost `c_inf → 0`.
 (2) Under the linear outcome contract (`prop:G-investment`), an automated verification oracle
 reducing outcome variance from `σ₀²` to `σ₁² = 0` raises optimal outcome contingency from
 `b*(σ₀²) < 1` to `b*(0) = 1`, yielding total surplus gain

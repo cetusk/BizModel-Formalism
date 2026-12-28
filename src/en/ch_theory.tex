@@ -102,8 +102,8 @@ Depending on the reader's interest, the following routes are suggested.
 
 \begin{itemize}
 \item \textbf{Theory alone}: Parts~\ref{part:theory} and~\ref{part:catalog}.
-Proofs of the propositions are in the body; only the proofs of methodological claims are
-collected in Appendix~\ref{app:proofs}
+Proofs of the propositions are in the body; proofs of methodological claims and the Lean~4
+formal verification index are collected in Appendix~\ref{app:proofs}
 \item \textbf{Practical design}: Chapter~\ref{sec:growth} and Part~\ref{part:catalog}
 \item \textbf{The magnitudes the theoretical quantities actually take}: Chapter~\ref{ch:instantiation}
 \item \textbf{Survey method}: Parts~\ref{part:method} and~\ref{part:results}
@@ -121,7 +121,7 @@ and tested in Part~\ref{part:results} were rejected. The framework works as a de
 instrument, but this text has no established result about what the quantities it describes
 predict.
 
-\textbf{Twenty-seven implications were nevertheless fixed in advance.} There are two reasons.
+\textbf{Twenty-eight implications were nevertheless fixed in advance.} There are two reasons.
 
 The first is that a descriptive framework \textbf{can supply an after-the-fact account of
 any fact whatever}. That something can be explained is no evidence that the framework is
@@ -168,8 +168,8 @@ T &= [0,H] \subset \R_{\geq 0} && \text{time} \\
 \mathcal{D} && &\text{the space of deliveries (goods and services)}
 \end{align}
 The parties are grouped into customers $C$, suppliers $S$, capital providers $K$,
-labour $L$, and third parties $R$ who assume risk. These are subsets of $N$ and cover
-$N\setminus\{0\}$. An individual party is written as an element of $N$, as in $i\in C$.
+labour $L$, and third parties $R$ who assume risk. These are pairwise disjoint subsets that
+partition $N\setminus\{0\}$. An individual party is written as an element of $N$, as in $i\in C$.
 When a group symbol is used directly as an index it denotes the sum over the parties in
 that group; for instance $\kappa_C=\sum_{i\in C}\kappa_i$.
 $R$ is where degree of freedom (3) moves the paying party, which is the transfer operation
@@ -188,13 +188,20 @@ The relationship with party $i$ is described as a pair of schedules.
 \delta_i : T\times\Omega \to \mathcal{D} && \text{delivery (value handed from the firm to $i$)} \\
 \pi_i : T\times\Omega \to \R && \text{settlement (payment from $i$ to the firm)}
 \end{align}
-A valuation map $v:\mathcal{D}\to\R$ measures deliveries in monetary units.
+A valuation map $v:\mathcal{D}\to\R$ measures deliveries in monetary units as the
+contractually agreed transaction value ($\mathcal{G}$-measurable; positive for deliveries
+from the firm to party $i$, negative for inflows from suppliers and labour). To accommodate
+discrete-time lump-sum settlements (such as month-end payments or upfront prepayments)
+uniformly, cumulative deliveries $D_i(t)$ and cumulative settlements $P_i(t)$ are defined as
+right-continuous bounded-variation processes (Lebesgue--Stieltjes integrals), reducing to
+the ordinary integrals~\eqref{eq:cum} whenever continuous flow densities exist.
 
-The collections of such tuples are taken as spaces.
+The collections of such tuples are taken as spaces (indexed over counterparties
+$i\in N\setminus\{0\}$):
 \begin{equation}
-\Delta = \bigl\{\, (\delta_i)_{i\in N} \ \bigm| \ \delta_i : T\times\Omega\to\mathcal{D} \,\bigr\},
+\Delta = \bigl\{\, (\delta_i)_{i\in N\setminus\{0\}} \ \bigm| \ \delta_i : T\times\Omega\to\mathcal{D} \,\bigr\},
 \qquad
-\Pi = \bigl\{\, (\pi_i)_{i\in N} \ \bigm| \ \pi_i : T\times\Omega\to\R \,\bigr\}
+\Pi = \bigl\{\, (\pi_i)_{i\in N\setminus\{0\}} \ \bigm| \ \pi_i : T\times\Omega\to\R \,\bigr\}
 \label{eq:spaces}
 \end{equation}
 $\Delta$ is called the \emph{space of delivery schedules} and $\Pi$ the
@@ -248,7 +255,7 @@ $\Phi$ returns.
 same delivery $\delta$. This is the central operation of the text.
 
 Equation~\eqref{eq:X} carries three indices: who, when, and in which state. The usual
-financial statements are projections that collapse this object along one index.
+financial statements are projections that collapse this object along its index directions.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}llX@{}}
@@ -308,7 +315,7 @@ those that do not.
 \item \textbf{Timing}: the order of $\operatorname{supp}(\pi)$ and $\operatorname{supp}(\delta)$. Moves $t$. Fixes the sign of $\kappa$.
 \setcounter{enumi}{2}
 \item \textbf{Paying party}: the beneficiary, a third party, or the opposite side of the market. Moves the index $i$.
-\item \textbf{State dependence}: whether $\pi$ is measurable with respect to $\omega$. Moves $\omega$, and fixes where risk resides.
+\item \textbf{State dependence}: with respect to which information $\sigma$-field ($\mathcal{G}\subseteq\mathcal{F}$) $\pi$ is measurable. Moves $\omega$, and fixes where risk resides.
 This is exactly the $\mathcal{G}$-measurability of Section~\ref{sec:verifiable}; the range the
 designer of $\Phi$ may choose from is bounded by $\mathcal{G}$
 (Proposition~\ref{prop:implementable}, Remark~\ref{rem:G-limits-dof4}).
@@ -537,18 +544,24 @@ required changes.
 
 Formally, \eqref{eq:phi} allows any map $\Phi:\Delta\to\Pi$, but only maps that depend on
 information jointly verifiable by the parties can actually be written as contracts.
-Write $\mathcal{G}_i\subseteq\mathcal{F}$ for the information party $i$ can observe, and
-$\mathcal{G}=\bigcap_i \mathcal{G}_i$ for the shared information verifiable between the
-parties.
+Write $\mathcal{G}_{i,t}\subseteq\mathcal{F}_t$ for the information party $i$ can observe by
+time $t$, and $\mathcal{G}_t=\mathcal{G}_{0,t}\cap\mathcal{G}_{i,t}\cap\mathcal{G}_{\mathrm{enf},t}$
+(abbreviated $\mathcal{G}$ in single-period notation) for the shared information jointly
+verifiable by the contracting parties and the enforcement authority.
 
 \begin{proposition}[Implementability]
 \label{prop:implementable}
 A necessary condition for a settlement schedule $\pi$ to be implementable as a contract is
-that $\pi$ be $\mathcal{G}$-measurable.
+that $\pi(t,\cdot)$ be $\mathcal{G}_t$-measurable at every $t$ (in particular, when
+$\mathcal{G}$ is generated by a finite or countable partition, this is equivalent to
+$\pi(\omega)=\pi(\omega')$ for any two states $\omega,\omega'$ indistinguishable under
+$\mathcal{G}$).
 \end{proposition}
 
 \begin{proof}
-Suppose $\pi$ is not $\mathcal{G}$-measurable. Then there exist two states $\omega,\omega'$
+An implementable contract must fix payment amounts uniquely from jointly verifiable events
+in $\mathcal{G}_t$. In particular, when $\mathcal{G}$ is generated by a finite or countable
+partition and $\pi$ is not $\mathcal{G}$-measurable, there exist two states $\omega,\omega'$
 indistinguishable under $\mathcal{G}$ with $\pi(\omega)\neq\pi(\omega')$. The payment
 obligation depends on which state obtains, yet the parties cannot jointly verify which one
 does. They therefore cannot reach agreement on the amount, and no third party can enforce
@@ -657,7 +670,9 @@ D_i(t) = \int_0^t v(\delta_i(s))\,ds, \qquad
 P_i(t) = \int_0^t \pi_i(s)\,ds
 \label{eq:cum}
 \end{equation}
-$D_i$ is value given and $P_i$ is consideration received.
+(understood generally as Lebesgue--Stieltjes integrals $D_i(t)=\int_{[0,t]} dD_i(s)$ and
+$P_i(t)=\int_{[0,t]} dP_i(s)$ when lump-sum pulses occur).
+$D_i$ is contractual value given and $P_i$ is consideration received.
 
 \begin{definition}[Credit position]
 The credit position towards party $i$ is defined as
@@ -671,8 +686,9 @@ By~\eqref{eq:cum},
 \]
 so \textbf{$\kappa_i$ is a function of the $\Phi$ of~\eqref{eq:phi}}: replacing $\Phi$ for
 the same delivery $\delta$ changes $\kappa_i$. A positive $\kappa_i$ means the firm is
-extending credit to $i$ (delivered, not yet collected); a negative $\kappa_i$ means $i$ is
-extending credit to the firm (received, not yet delivered).
+extending credit to $i$ (receivables for customers, advances paid for suppliers); a negative
+$\kappa_i$ means $i$ is extending credit to the firm (advances received for customers,
+payables for suppliers).
 \end{definition}
 
 Write $N_{\mathrm{op}} = N \setminus (\{0\}\cup K) = C\cup S\cup L\cup R$ for the set of
@@ -749,7 +765,7 @@ Theory & Field & Central question \\
 \midrule
 Trade credit & corporate finance & why a supplier can lend more cheaply than a bank \\
 Bonding argument & labour economics & why involuntary unemployment exists \\
-Signalling & economics of information & how ability is disclosed \\
+Capital structure \& agency theory & corporate finance & why the debt--equity mix is chosen as it is \\
 Work on prepaid contracts & consumer behaviour & why consumers pay first \\
 \bottomrule
 \end{tabularx}
@@ -814,15 +830,18 @@ Antisymmetry has a consequence for aggregation.
 
 \begin{corollary}[Inter-firm credit vanishes on aggregation]
 \label{cor:kappa-nets-out}
-Let $\mathcal{N}$ be the set of parties in the corporate sector. The sum of credit positions
-closed within $\mathcal{N}$ is zero, so
+Let $\mathcal{N}$ be the set of parties in the non-financial corporate sector, and suppose
+counterparties inside $\mathcal{N}$ share the contractual valuation $v$. Then the sum of
+operating credit positions closed within $\mathcal{N}$ is zero, so
 \begin{equation}
 \sum_{i\in\mathcal{N}} W^{(i)}
 = \kappa_{\text{vs.\ non-corporate}} + \sum_{i\in\mathcal{N}}\mathrm{Inv}^{(i)}
 \label{eq:aggregate-W}
 \end{equation}
-where $\kappa_{\text{vs.\ non-corporate}}$ is the net position of the corporate sector
-against households, government and the rest of the world.
+where $\kappa_{\text{vs.\ non-corporate}}$ is the net operating position of the
+non-financial corporate sector against households, government, financial intermediaries, and
+the rest of the world (including financial intermediaries breaks symmetry because loans sit
+in operating receivables for lenders but in $K_{\mathrm{debt}}$ for borrowers).
 \end{corollary}
 
 \begin{proof}
@@ -877,10 +896,12 @@ W = \sum_{k=1}^{K} W^{k}
 
 \begin{proof}
 $D_i$ and $P_i$ in~\eqref{eq:cum} are integrals and therefore additive in the integrand.
-Equation~\eqref{eq:kappa} is their difference and preserves additivity.
+Equation~\eqref{eq:kappa} is their difference and preserves $\kappa=\sum_k \kappa^k$.
+When inventories associated with each parallel activity are disjoint
+($\mathrm{Inv}=\sum_k \mathrm{Inv}^k$), Definition~\ref{def:wc} gives $W=\sum_k W^k$.
 \end{proof}
 
-What is additive is $\kappa$ and $W$, not $\CCC$. Since $\CCC=W/r$ is a ratio, and ratios
+What is additive is $\kappa$ and $W$, not $\CCC$: $\CCC=W/r$ is a ratio, and ratios
 are not additive (Corollary~\ref{cor:ccc-weighted}).
 
 \begin{remark}[The decomposition is not unique]
@@ -1124,8 +1145,8 @@ $\mathcal{G}$ of Section~\ref{sec:verifiable} they fall into three degrees.
 \toprule
 Degree & Condition & Examples \\
 \midrule
-Shared & $\mathcal{G}$-measurable & the settlement amount $\pi$, receivables \\
-Private information & $\mathcal{F}_t$-measurable but not $\mathcal{G}$-measurable & the valuation map $v$, effort $a$ \\
+Shared & $\mathcal{G}$-measurable & settlement amount $\pi$, contractual value $v(\delta)$, receivables $\kappa_C$ \\
+Private information & $\mathcal{F}_t$-measurable but not $\mathcal{G}$-measurable & subjective valuation $v_i^{\mathrm{subj}}(\delta)$, effort $a$ \\
 Measure-dependent & $\mathcal{F}_t$-measurable but dependent on $\Prob_j$ & the value of the residual claim $V_j$ \\
 \bottomrule
 \end{tabularx}
@@ -1133,7 +1154,9 @@ Measure-dependent & $\mathcal{F}_t$-measurable but dependent on $\Prob_j$ & the 
 \label{tab:subjectivity-levels}
 \end{center}
 
-The subjectivity of $v$ is informational asymmetry and can be resolved by disclosure.
+What enters the balance-sheet identity~\eqref{eq:cash} and~\eqref{eq:cum} is the shared
+contractual value $v(\delta)$; the subjectivity of each party's private valuation
+$v_i^{\mathrm{subj}}(\delta)$ is informational asymmetry and can be resolved by disclosure.
 The subjectivity of $V_j$ is \textbf{disagreement about the probability measure}; the same
 information yields different forecasts, so disclosure does not resolve it.
 
@@ -1190,9 +1213,11 @@ of the lag parameters.
 The $M(t,\omega)$ in the constraint is the cash balance of Proposition~\ref{prop:cash}.
 
 \begin{definition}[The optimization problem]
-With period profit $\phi_t$ and discount factor $\beta$,
+With instantaneous surplus flow $\phi(t)$ and continuous-time discount rate $\rho_0>0$ (or
+period profit $\phi_t$ and discount factor $\beta=e^{-\rho_0}\in(0,1)$ in discrete time),
 \begin{align}
-\max_{\Phi}\quad & \E\!\left[\sum_{t\in T}\beta^{t}\phi_t\right] \label{eq:obj}\\
+\max_{\Phi}\quad & \E\!\left[\int_0^{H} e^{-\rho_0 t}\,\phi(t)\,dt\right]
+\quad \Bigl(\text{in discrete time, }\E\!\left[\sum_{t=0}^{H}\beta^{t}\phi_t\right]\Bigr) \label{eq:obj}\\
 \text{s.t.}\quad & M(t,\omega)\geq 0 \qquad \forall t\in T,\ \forall\omega\in\Omega \label{eq:constraint}
 \end{align}
 \end{definition}
@@ -1235,8 +1260,8 @@ Section~\ref{sec:fcf} (Remark~\ref{rem:level-and-change}).
 
 \begin{example}[Insolvency while profitable, numerically]
 \label{ex:insolvency}
-A business with margin $m=10\%$ grows from 100 million yen of annual revenue to 200 million.
-Its profit is 20 million yen.
+A business with operating margin $m=10\%$ expands at the start of the period from 100 million yen of annual revenue to 200 million.
+Its annual profit is 20 million yen.
 
 If credit to customers runs at 20\% of revenue and inventory at 5\%, the sum of the credit
 positions of~\eqref{eq:kappa} and inventory is 25 million yen at 100 million of revenue and
@@ -1313,8 +1338,8 @@ contractual forms, and carries no information about demand or efficiency.
 
 \begin{corollary}[Aggregation is an $r$-weighted mean]
 \label{cor:ccc-weighted}
-In the parallel arrangement of Proposition~\ref{prop:kappa-additive}, writing $r_k$ for the
-rate of sales of each part,
+In the parallel arrangement of Proposition~\ref{prop:kappa-additive}, writing $r_k>0$
+($\sum_j r_j>0$) for the rate of sales of each part,
 \begin{equation}
 \CCC = \sum_k w_k\,\CCC_k, \qquad w_k = \frac{r_k}{\sum_j r_j}
 \label{eq:ccc-weighted}
@@ -1357,13 +1382,14 @@ The constraint $M\geq 0$ of Section~\ref{sec:objective} therefore takes the foll
 
 \begin{proposition}[The fundamental inequality]
 \label{prop:fundamental}
-The cash constraint~\eqref{eq:constraint} is equivalent to
+Under the steady-state approximation $W(t,\omega)=\CCC\cdot r(t,\omega)$, the cash
+constraint~\eqref{eq:constraint} is equivalent to
 \begin{equation}
-\CCC\cdot r(t,\omega) \ \leq\ E(t) + K_{\mathrm{debt}}(t) - A(t)
+\CCC\cdot r(t,\omega) \ \leq\ E(t,\omega) + K_{\mathrm{debt}}(t,\omega) - A(t,\omega)
 \label{eq:fundamental}
 \end{equation}
-When there is no external debt ($K_{\mathrm{debt}}=0$), this reduces to
-$\CCC\cdot r(t,\omega) \leq E(t) - A(t)$.
+(below, $\omega$ is omitted where clear from context). When there is no external debt
+($K_{\mathrm{debt}}=0$), this reduces to $\CCC\cdot r(t,\omega) \leq E(t,\omega) - A(t,\omega)$.
 \end{proposition}
 
 \begin{proof}
@@ -1383,7 +1409,7 @@ r \ \leq\ r^{\max} = \frac{E + K_{\mathrm{debt}} - A}{\CCC}
 \label{eq:rmax}
 \end{equation}
 When $\CCC\leq 0$ and $E+K_{\mathrm{debt}}\geq A$,
-\eqref{eq:fundamental} holds for every $r$.
+\eqref{eq:fundamental} holds for every non-negative sales rate $r\geq 0$.
 \end{corollary}
 
 The dimension is yen per year, matching the rate of sales.
@@ -1410,8 +1436,9 @@ Remark~\ref{rem:kappa-tau-average} notes, $\bar\kappa_i=r_i\tau_i$ is a time ave
 
 \begin{proposition}[Working capital at the peak]
 \label{prop:peak}
-For a single credit counterparty (constant rate of sales $r>0$, with no offset from payables
-or similar), settled with a billing period $T_b$ and a post-billing payment term
+For a single credit counterparty (constant rate of sales $r>0$, with $\kappa_i=0$ for
+$i\notin C$ so there is no offset from payables), settled with a billing period $T_b>0$ and
+a post-billing payment term
 $\tau_{\mathrm{pay}}\geq 0$, the time average of $\kappa_C(t)$ is
 $r(\tau_{\mathrm{pay}}+T_b/2)$ (so the average lag is $\tau_C=\tau_{\mathrm{pay}}+T_b/2$)
 and its maximum is $r(\tau_{\mathrm{pay}}+T_b)$. Evaluating~\eqref{eq:fundamental} at the
@@ -1451,7 +1478,7 @@ borrowing ($\dot K_{\mathrm{debt}}=0$).
 \label{prop:fcf}
 Writing $m$ for the operating margin, $d$ for depreciation as a fraction of sales, and $I$
 for capital expenditure, and \textbf{taking $\CCC$ to be constant and independent of $m$},
-with no dividends and no net new borrowing,
+with no dividends, no net new borrowing, and no equity issuance ($\dot P_K=\dot K_{\mathrm{debt}}=0$),
 \begin{equation}
 \FCF = \dot{M} = (m + d)\,r - \CCC\cdot\dot{r} - I
 \label{eq:fcf}
@@ -1481,7 +1508,7 @@ Solve~\eqref{eq:fcf} for $g$. The $\CCC$ of~\eqref{eq:ccc} appears in the denomi
 
 \begin{corollary}[Self-financeable growth rate]
 \label{cor:gstar}
-Writing $g=\dot r/r$ for the growth rate, the condition $\FCF\geq 0$ is
+Let $r>0$ and write $g=\dot r/r$ for the growth rate. When $\CCC>0$, the condition $\FCF\geq 0$ is
 % The only boxed equation in this text. \boxed is fine for PDF, but tex4ht emits
 % <menclose notation="box">, which MathML Core lacks: Chrome and Safari draw no box and
 % Firefox clips its top edge against the fraction. In HTML an empty span marks the spot and
@@ -1500,15 +1527,19 @@ g \ \leq\ g^{\star} = \frac{m + d - I/r}{\CCC}
 \label{eq:gstar}
 \end{equation}
 \fi
-When $\CCC<0$ there is no $g^\star$: under $m+d-I/r\geq 0$, $\FCF\geq 0$ holds at any growth
-rate.
+When $\CCC=0$, $\FCF\geq 0 \iff m+d-I/r\geq 0$, independent of $g$. When $\CCC<0$, there is
+instead a \textbf{lower bound} $g \geq -(m+d-I/r)/|\CCC|$; in particular, whenever
+$m+d-I/r\geq 0$, $\FCF\geq 0$ holds for every non-negative growth rate $g\geq 0$ (while
+negative growth below the floor triggers unwinding with $\FCF<0$;
+Section~\ref{sec:ext-stochastic}, Chapter~\ref{ch:ai}).
 \end{corollary}
 
 \begin{proof}
 Substituting $\dot r = g\,r$ into~\eqref{eq:fcf} and dividing by $r>0$ gives
-$\FCF/r = (m+d) - \CCC\,g - I/r$. When $\CCC>0$, solving $\FCF\geq 0$ for $g$
-gives~\eqref{eq:gstar}. When $\CCC<0$, we have $-\CCC\,g>0$, so $\FCF>0$ for every $g>0$
-whenever the numerator is non-negative.
+$\FCF/r = (m+d-I/r) - \CCC\,g$. When $\CCC>0$, solving $\FCF\geq 0$ for $g$
+gives~\eqref{eq:gstar}. The case $\CCC=0$ is immediate. When $\CCC<0$, we have
+$-\CCC=|\CCC|>0$, so $\FCF/r\geq 0 \iff g\geq -(m+d-I/r)/|\CCC|$, which holds for every
+$g\geq 0$ whenever $m+d-I/r\geq 0$.
 \end{proof}
 
 $g^\star$ is the rate of growth that can be financed internally and is in substance
@@ -1588,23 +1619,26 @@ falls and~\eqref{eq:constraint} is violated in finite time.
 
 \begin{proposition}[Time to cash depletion]
 \label{prop:depletion}
-Let $I=0$, let $g>0$ be constant, and let $r(t)=r_0e^{gt}$, and assume that depreciable fixed
-assets do not run out on $[0,\Tins]$ (that is, $A(0)\geq \frac{d\,r_0}{g}(e^{g\Tins}-1)$).
-When $\CCC>0$ and $g>g^\star=(m+d)/\CCC$, starting from $M(0)=M_0>0$ the cash runs out at
+Let $I=0$, $r_0>0$, and let $g>0$ and $m, d, \CCC>0$ be constant, with $r(t)=r_0e^{gt}$.
+When $g>g^\star=(m+d)/\CCC$ and opening fixed assets satisfy the non-exhaustion condition
+$A(0)\geq \frac{d\,M_0}{\CCC\,g - m - d}$, starting from $M(0)=M_0>0$ the cash runs out at
 \begin{equation}
 \Tins = \frac{1}{g}\,
-\ln\!\left(1+\frac{g\,M_0}{(\CCC\,g-m-d)\,r_0}\right)
+\ln\!\left(1+\frac{g\,M_0}{(\CCC\,g-m-d)\,r_0}\right) .
 \label{eq:depletion}
 \end{equation}
-and $\Tins\to\infty$ as $g\downarrow g^\star$. When $A(0)=0$, the formula takes $d=0$.
+When $d=0$ (or with maintenance investment $I=dr$ so that $g^\star=m/\CCC$), the $A(0)$
+condition is vacuous and $\Tins\to\infty$ as $g\downarrow g^\star$ (whereas for $d>0$ and
+finite $A(0)$, fixed assets exhaust before $\Tins$ as $g\downarrow g^\star$, dropping
+$d\to 0$ and accelerating depletion).
 \end{proposition}
 
 \begin{proof}
-By Proposition~\ref{prop:fcf}, $\dot M = a\,r_0e^{gt}$ with $a=(m+d)-\CCC g$.
-Integrating gives $M(t)=M_0+(a r_0/g)(e^{gt}-1)$. Under the assumption that fixed assets do
-not reach zero along the way, $d$ remains constant on $[0,\Tins]$. Since $g>g^\star$ implies
-$a<0$, $M$ decreases monotonically, and solving $M(\Tins)=0$ gives~\eqref{eq:depletion}. As
-$g\downarrow g^\star$, $a\uparrow 0$ and the argument of the logarithm diverges.
+By Proposition~\ref{prop:fcf}, $\dot M = a\,r_0e^{gt}$ with $a=(m+d)-\CCC g<0$.
+Integrating gives $M(t)=M_0+(a r_0/g)(e^{gt}-1)$, and solving $M(\Tins)=0$ gives~\eqref{eq:depletion}.
+Cumulative depreciation on $[0,\Tins]$ is $\int_0^{\Tins} d r_0 e^{gt}\,dt = \frac{d r_0}{g}(e^{g\Tins}-1)=\frac{d M_0}{\CCC g-m-d}$,
+so $d$ stays constant on $[0,\Tins]$ whenever $A(0)$ exceeds this bound. When $d=0$ (or
+$I=dr$), the bound disappears and $a\uparrow 0$ as $g\downarrow g^\star$ gives $\Tins\to\infty$.
 \end{proof}
 
 Equation~\eqref{eq:depletion} puts a value on the insolvency time that
@@ -1638,12 +1672,12 @@ A slight excess leaves more than a decade; a large one exhausts the cash within 
 
 \begin{remark}[$\CCC$ is also an amplifier of demand variation]
 \label{rem:ccc-amplifier}
-Equation~\eqref{eq:M-ccc} is linear in $r$ with coefficient $-\CCC$. If $E$ and $A$ are
-independent of $r$ in the short run,
+Equation~\eqref{eq:M-ccc} is linear in $r$ with coefficient $-\CCC$. If
+$E+K_{\mathrm{debt}}-A$ is deterministic (zero variance) in the short run,
 \[
 \operatorname{Var}[M] = \CCC^{2}\operatorname{Var}[r]
 \]
-So \textbf{$\CCC$ not only fixes the bound on the level; it amplifies variation in demand
+(if $E+K_{\mathrm{debt}}-A$ also fluctuates, its variance adds to the right-hand side). So \textbf{$\CCC$ not only fixes the bound on the level; it amplifies variation in demand
 into variation in cash.} The larger a sector's $\CCC$, the more readily
 \eqref{eq:constraint} is violated for the same variation in demand.
 
@@ -1678,6 +1712,7 @@ $\operatorname{Var}[M]$ & $\partial\operatorname{Var}[M]/\partial\CCC = 2\CCC\op
 
 \begin{proposition}[The marginal rate of substitution between lags is set by the flow ratio]
 \label{prop:tau-substitution}
+Suppose $r>0$, $\CCC>0$, $g^\star>0$ ($m+d-I/r>0$), and $r^{\max}>0$ ($E+K_{\mathrm{debt}}-A>0$).
 By~\eqref{eq:ccc-tau}, for every party $i\in N_{\mathrm{op}}$,
 \begin{equation}
 \frac{\partial\ln g^\star}{\partial\tau_i}
@@ -1700,7 +1735,8 @@ For $\tilde{\tau}_i$, the result follows immediately from $\partial\CCC/\partial
 \end{proof}
 
 \textbf{Collecting one day earlier and paying one day later are not equivalent in calendar
-days.} Across all customers $\sum_{i\in C}(r_i/r)=+1$, whereas across all suppliers
+days.} Across all customers $\sum_{i\in C}(r_i/r)=+1$, whereas across all suppliers (when cost of
+goods sold is entirely supplier-sourced, $m_{\mathrm{gross}}<1$)
 $\sum_{i\in S}(r_i/r)=-(1-m_{\mathrm{gross}})$ (the negative of the cost-of-goods ratio).
 Shortening collection by one day therefore has $1/(1-m_{\mathrm{gross}})$ times the effect
 of extending payment by one day. In a software business with an 80\% gross margin,
@@ -1761,8 +1797,9 @@ Section~\ref{sec:dof} --- the three risk operations and pooling, the divergence 
 and exercise (including the capacity constraint), and heterogeneity of discount factors ---
 and then unifies them in the \textbf{three-way decomposition of surplus}
 $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$. It then specifies how
-surplus interacts with cash balances and closes Part~\ref{part:theory} by ordering the whole
-structure into five layers by mutability.
+surplus interacts with cash balances and orders the baseline system of
+Chapters~\ref{sec:phi}--\ref{sec:surplus} into five layers by mutability (the six
+simplifying assumptions are then lifted in Chapter~\ref{ch:extensions}).
 
 \section{Three risk operations and pooling}
 \label{sec:three-ops}
@@ -1793,8 +1830,8 @@ theory and holds independently of the structure of $\Phi$.
 
 \begin{proposition}[Variance reduction by pooling]
 \label{prop:pooling}
-For identically distributed risks $X_1,\dots,X_n$ with variance $\sigma^2$ and pairwise
-correlation $\rho$, \textbf{provided $\rho$ does not depend on $n$},
+For identically distributed risks $X_1,\dots,X_n$ ($n\geq 1$) with variance $\sigma^2\geq 0$
+and non-negative pairwise correlation $\rho\in[0,1]$, \textbf{provided $\rho$ does not depend on $n$},
 \begin{equation}
 \operatorname{Var}\!\left[\frac{1}{n}\sum_{j=1}^{n} X_j\right]
 = \frac{\sigma^2}{n}\bigl(1+(n-1)\rho\bigr)
@@ -1946,21 +1983,19 @@ agree.
 
 \begin{proposition}[Membership under a capacity constraint]
 \label{prop:capacity}
-Suppose the capacity constraint~\eqref{eq:cap-simplified} is present and
-\textbf{the number of members $n$ and average use $\E[\delta]$ are determined independently}
-(the number of members is written $n$ because $m$ is reserved for the margin).
-Then a flat membership $\pi_j=F$ is feasible only if
+Suppose the capacity constraint~\eqref{eq:cap-simplified} is present and, for $n>0$ members,
+the capacity constraint binds against full exercise ($n\,\dbar > \mathrm{Cap}$; the number
+of members is written $n$ because $m$ is reserved for the operating margin).
+Then a flat membership $\pi_j=F$ is feasible in expectation only if
 \begin{equation}
-\sum_{j}\E[\delta_j] \ \ll\ \sum_{j}\dbar_j
+\sum_{j=1}^{n}\E[\delta_j] \ <\ \sum_{j=1}^{n}\dbar_j
 \end{equation}
-that is, low utilization is a condition of feasibility.
+(in particular, when $n\dbar\gg\mathrm{Cap}$, low utilization is a condition of feasibility).
 \end{proposition}
 
 \begin{proof}
-Let $n$ be the number of members and $\dbar$ each member's contractual ceiling. If every
-member exercised the right, demand would be $n\dbar$. Feasibility requires
-$n\,\E[\delta] \leq \mathrm{Cap}$. On the other hand, since members join because they value
-$\dbar$, normally $n\dbar > \mathrm{Cap}$ (otherwise the capacity constraint does not bind).
+Let $\dbar$ be each member's contractual ceiling. Feasibility requires
+$n\,\E[\delta] \leq \mathrm{Cap}$, whereas by hypothesis $\mathrm{Cap} < n\,\dbar$.
 Combining the two gives $\E[\delta] \leq \mathrm{Cap}/n < \dbar$.
 \end{proof}
 
@@ -1983,7 +2018,8 @@ valuations simultaneously without changing delivery $\delta$.
 
 \begin{proposition}[Gain from rearranging the settlement schedule]
 \label{prop:discount}
-If $\beta_C<\beta_0$ (the customer discounts the future more heavily than the firm), there
+If $0<\beta_C<\beta_0$ (the customer discounts the future more heavily than the firm) and
+price $p>0$, there
 exists a rearrangement of the timing of $\pi$ alone, leaving the delivery $\delta$ unchanged,
 that improves both parties' subjective valuations simultaneously.
 \end{proposition}
@@ -2001,9 +2037,9 @@ is non-empty. Any $p'$ in it improves both.
 Suppose the customer's annualized discount rate is 20\% ($\beta_C=0.833$) and the firm's cost
 of funds is 5\% ($\beta_0=0.952$). For an item with a cash price of 100{,}000 yen, a price
 $p'$ payable in one year improves both parties for $105{,}000 < p' < 120{,}000$. Taking
-$p'=112{,}000$: the firm receives $112{,}000\times 0.952 = 106{,}624$ yen in present value,
-a gain of 6{,}624 yen; the customer values it subjectively at
-$112{,}000\times 0.833=93{,}296$ yen, a gain of 6{,}704 yen.
+$p'=112{,}000$: the firm receives $112{,}000/1.05 \approx 106{,}667$ yen in present value,
+a gain of 6{,}667 yen; the customer values it subjectively at
+$112{,}000/1.20 \approx 93{,}333$ yen, a gain of 6{,}667 yen.
 \end{example}
 
 \begin{remark}[Two readings]
@@ -2032,7 +2068,7 @@ is present. The first two are defined in Definition~\ref{def:phi-prod}.
 \toprule
 Symbol & Source & Character and decay \\
 \midrule
-$\phi_{\mathrm{prod}}$ & advantage in marginal cost $c(\delta)$ & technical advantage; does not reduce anyone else's share; eroded by competition but reproducible through investment \\
+$\phi_{\mathrm{prod}}$ & advantage in production cost $C_{\mathrm{prod}}(\delta)$ & technical advantage; does not reduce anyone else's share; eroded by competition but reproducible through investment \\
 $\phi_{\mathrm{barg}}$ & the map $\Phi$ & transfer of shares; zero-sum with $\sum_i \phi_i = 0$; constrained by the institutional layer \\
 $\phi_{\mathrm{cog}}$ & divergence between $\dbar$ and $\delta$ & eroded by learning, regulation and better interfaces, and in principle not recovered \\
 \bottomrule
@@ -2048,7 +2084,7 @@ an insurer or a payment processor, say --- earns a return for bearing risk. Wher
 belong in~\eqref{eq:surplus}?
 
 The part by which variance is actually reduced through pooling is $\phi_{\mathrm{prod}}$.
-By Proposition~\ref{prop:pooling}, raising $n$ removes the $\sigma^2/n$ term; this is a
+By Proposition~\ref{prop:pooling}, raising $n$ removes the $(1-\rho)\sigma^2/n$ term; this is a
 technical advantage and reduces nobody else's share.
 
 The part corresponding to the limit $\rho\sigma^2$ of~\eqref{eq:pooling}, by contrast,
@@ -2070,10 +2106,15 @@ price $p^{\ast}$ that would obtain without market power, define
 \end{align}
 where $p$ is the actual price. The character of $p^{\ast}$ is discussed in
 Remark~\ref{rem:counterfactual-price}. In the special case of zero fixed cost and constant
-marginal cost $c$, this reduces to $\phi_{\mathrm{prod}}=(p^{\ast}-c)\,\delta$. Under a
-prepaid contract receiving $p\,\dbar$ with realized use $\delta$, the sum of the three terms
-$\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+p(\dbar-\delta)$ equals total profit
-$p\,\dbar - C_{\mathrm{prod}}(\delta)$ identically.
+marginal cost $c(\delta)\equiv c_0$, this reduces to $\phi_{\mathrm{prod}}=(p^{\ast}-c_0)\,\delta$. Under a
+prepaid or coupon contract receiving $p\,\dbar$ with realized use $\delta$, the sum of the
+three terms $\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}(\omega)$
+(in expectation, $\E[\phi]=\E[\phi_{\mathrm{prod}}]+\E[\phi_{\mathrm{barg}}]+\phi_{\mathrm{cog}}$)
+equals total profit $p\,\dbar - C_{\mathrm{prod}}(\delta)$ identically (under a pure flat
+membership charging $F=p\,\delta^\ast < p\,\dbar$, replacing $\dbar$ by the break-even
+volume $\delta^\ast$ yields the selection cognitive surplus
+$\phi_{\mathrm{cog}}^{\mathrm{sel}}=p(\delta^\ast-\E[\delta])$;
+Section~\ref{sec:ext-indep-cap}, Proposition~\ref{prop:menu-selection-breakage}).
 \end{definition}
 
 \begin{remark}[$p^{\ast}$ is a counterfactual]
@@ -2096,11 +2137,13 @@ $\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}$.
 Model the decay of cognitive surplus as a function of the transaction frequency $\nu$:
 \begin{equation}
 \dot{\phi}_{\mathrm{cog}} = -\lambda(\nu)\,\phi_{\mathrm{cog}},
-\qquad \lambda'(\nu)>0
+\qquad \lambda(\nu)>0,\ \lambda'(\nu)>0
 \label{eq:decay}
 \end{equation}
+(below, assume $\phi_{\mathrm{cog}}(0)>0$ and constant $\nu$).
 
 \begin{proposition}[Implication of the decay]
+\label{prop:cog-decay}
 The solution of~\eqref{eq:decay} is
 $\phi_{\mathrm{cog}}(t)=\phi_{\mathrm{cog}}(0)e^{-\lambda(\nu)t}$, with half-life
 $\ln 2/\lambda(\nu)$. The higher the transaction frequency, the faster cognitive surplus
@@ -2183,7 +2226,7 @@ in~\eqref{eq:cash-net} by the same amount, so they cancel.
 
 \begin{corollary}[The equity that can be built from cognitive surplus is bounded]
 \label{cor:cog-bounded}
-Under the decay~\eqref{eq:decay}, the total equity that can be accumulated from
+Under Proposition~\ref{prop:cog-decay} (equation~\eqref{eq:decay}), the total equity that can be accumulated from
 $\phi_{\mathrm{cog}}$ is bounded by
 \begin{equation}
 \int_0^{\infty}\phi_{\mathrm{cog}}(0)\,e^{-\lambda(\nu)s}\,ds
@@ -2194,7 +2237,7 @@ Since $\lambda'(\nu)>0$, the higher the transaction frequency the lower the boun
 \end{corollary}
 
 Substituting~\eqref{eq:cog-total} into Corollary~\ref{cor:rmax} for a debt-free
-($K_{\mathrm{debt}}=0$) business with $\CCC>0$ (for example, deploying equity accumulated
+($K_{\mathrm{debt}}=0$), zero-dividend, zero-issuance ($\mathrm{Div}=\Delta P_K=0$) business with $\CCC>0$ (for example, deploying equity accumulated
 from prepayments into an on-account business), for a business with no source of surplus
 other than cognitive surplus and given $\phi_{\mathrm{cog}}(0)$,
 \begin{equation}

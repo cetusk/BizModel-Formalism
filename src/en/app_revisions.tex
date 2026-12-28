@@ -67,6 +67,7 @@ Stage 35 & \texttt{v0.29.6} & formal verification of the theory in Lean 4 + Math
 Stage 36 & \texttt{v0.29.7} & AI business deduction (Chapter~\ref{ch:ai}) and Lean 4 CI & added Chapter~\ref{ch:ai} to Part~\ref{part:catalog}, decomposing AI businesses into three layers (foundation/compute, API-wrapper SaaS, outcome/agentic services) and deducing heavy-tail flat-rate collapse (Proposition~\ref{prop:ai-flat-rate-collapse}, Figure~\ref{fig:ai-feasibility-map}), capex survival growth floor $g^{\min}$ (Proposition~\ref{prop:ai-capex-growth-trap}), API-wrapper $\CCC_{\mathrm{AI}}$ (Proposition~\ref{prop:ai-wrapper-ccc}), and HITL verification boundary / automated oracle advantage (Proposition~\ref{prop:ai-hitl-verification}); machine-checked all 7 theorems in \texttt{Ch11\_AIBusiness.lean} (7 modules, 70 theorems total) and added a Lean~4 GitHub Actions workflow \\
 Stage 37 & \texttt{v0.29.8} & AI Jevons dynamics and pre-registered test E6 & added Section~\ref{sec:ai-dynamics} to Chapter~\ref{ch:ai}, deriving the dynamic tug-of-war between falling inference cost $c_{\mathrm{inf}}(t)$ and Jevons tail thickening $\alpha(t)$ together with tail-invariant dynamic credit buckets (Proposition~\ref{prop:ai-jevons-dynamics}), verified 3 additional Lean~4 theorems (73 total), and tested pre-registered Implication~E6 on public tariffs of 30 commercial AI services (Section~\ref{sec:ext-emp-e6}: Layer~B cap/usage $18/18$, Layer~C oracle $6/6$ vs.\ expert $0/6$, supported); fixed \texttt{make4ht} section-heading math expansion \\
 Stage 38 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ decomposition and three modern use cases (Chapter~\ref{ch:modern-cases}) & added Section~\ref{sec:lambda-decomp} to Chapter~\ref{ch:protocol-emp}, matching the full 1{,}718-protocol frame with DefiLlama Hacks to decompose 283 attacks (53.0\% code flaws, 25.1\% human/ops boundary, 20.1\% external dependencies) and 121 non-hack economic exits, tightening $1/\lambda_{\mathrm{novel}}$ from $\leq 20.6$ to $\leq 11.9$ years; added Chapter~\ref{ch:modern-cases} (BNPL, data centres, creator economy) and machine-checked 7 theorems in \texttt{Ch12\_ModernCases.lean} (8 modules, 80 theorems total) \\
+Stage 39 & \texttt{v0.29.10} & full mathematical audit of Parts~I--II and Lean 4 sync & following a chapter-by-chapter audit of Chapters~1--12, refined Part~I (disjoint primitive sets, $\mathcal{G}$-measurability of $v(\delta)$, boundary cases of Corollary~\ref{cor:gstar} and Proposition~\ref{prop:depletion}, domains and strict inequalities in Propositions~\ref{prop:factoring-threshold}, \ref{prop:bilateral-sign}, \ref{prop:pooling-endogenous} and~\ref{prop:cap-time-varying}, 360-day unification of Example~\ref{ex:factoring-threshold} and Figure~\ref{fig:factoring-threshold}) and Part~II (proofs of Proposition~\ref{prop:binding-switch} and Corollary~\ref{cor:exclusion}, usage billing reclassified from family~1 to family~2-2 in Chapter~\ref{ch:ai} and Figure~\ref{fig:ai-feasibility-map}, BNPL funding-cost double-counting removed, data-centre maintenance capex $dr$ cancellation yielding $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$, creator second derivative), and re-verified \texttt{Ch12\_ModernCases.lean} \\
 \end{longtable}
 
 
@@ -1098,6 +1099,35 @@ data centres and renewable energy (Proposition~\ref{prop:dc-ppa-conversion}), an
 economy (Proposition~\ref{prop:creator-bifurcation}) from the same axiomatic system, with
 seven additional Lean~4 theorems verified in \texttt{Ch12\_ModernCases.lean} (8 modules, 80
 theorems total).
+
+\section{Mathematical audit of Parts I--II and Lean 4 sync at stage 39}
+
+As the first phase of a book-wide audit, definitions, hypotheses, family assignments, and
+numerical examples across Part~I (Chapters~1--6) and Part~II (Chapters~7--12) were brought
+into full mathematical alignment:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Tightening Part~I definitions and hypotheses.}
+Specified disjointness of $C,S,K,L,R$ and $N\setminus\{0\}$, Lebesgue--Stieltjes integration
+for cumulative schedules, $\mathcal{G}$-measurability of $v(\delta)$ versus private
+valuations, all sign cases of Corollary~\ref{cor:gstar} and the asymptotic condition of
+Proposition~\ref{prop:depletion}, together with domain and inequality bounds in
+Propositions~\ref{prop:factoring-threshold}(1), \ref{prop:bilateral-sign},
+\ref{prop:pooling-endogenous}(1), and~\ref{prop:cap-time-varying}(2); unified
+Example~\ref{ex:factoring-threshold} and Figure~\ref{fig:factoring-threshold} to a 360-day year.
+\item \textbf{Part~II taxonomy alignment, Chapter~\ref{ch:modern-cases} corrections, and Lean~4 sync.}
+Completed the $\CCC\leq 0$ case of Proposition~\ref{prop:binding-switch} and the
+$M_{\mathrm{locked}}>0$ case of Corollary~\ref{cor:exclusion}, corrected the ``inside'' count
+in Chapter~\ref{ch:protocol} to 25 types, reclassified usage/overage billing from family~1 to
+family~2-2 in Chapter~\ref{ch:ai} and Figure~\ref{fig:ai-feasibility-map}, renamed
+$\pi_{\mathrm{flat}}\to\phi_{\mathrm{flat}}$, and clarified total-cost-net surplus for
+$c_{\mathrm{qa}}$. In Chapter~\ref{ch:modern-cases}, separated unlevered BNPL margin $m_0$
+from debt-funded margin $m_{\mathrm{lev}}$ (aligning securitization with
+Definition~\ref{def:transfer-op}, $\CCC(\alpha)=\CCC_{\mathrm{bnpl}}-\alpha\tau_C$),
+explicitly accounted for maintenance capex $dr$ in data centres so depreciation cancels to
+give $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$ (ROIC), added the second derivative proving
+convexity in Proposition~\ref{prop:creator-bifurcation}, and re-verified
+\texttt{Ch12\_ModernCases.lean}.
+\end{enumerate}
 
 \section{Changes of structure}
 

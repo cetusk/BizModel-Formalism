@@ -95,7 +95,7 @@
 
 \begin{itemize}
 \item \textbf{理論のみに関心がある場合}：第\ref{part:theory}部と第\ref{part:catalog}部。
-命題の証明は本文に置いてある。方法論上の主張の証明のみ付録\ref{app:proofs}にまとめた
+命題の証明は本文に置いてある。方法論上の主張の証明および Lean 4 形式検証対応表は付録\ref{app:proofs}にまとめた
 \item \textbf{実務的な設計に関心がある場合}：第\ref{sec:growth}章と第\ref{part:catalog}部
 \item \textbf{理論量が実際にどの程度の値をとるかに関心がある場合}：第\ref{ch:instantiation}章
 \item \textbf{調査方法に関心がある場合}：第\ref{part:method}部と第\ref{part:results}部
@@ -111,7 +111,7 @@
 その多くが棄却された。本稿の枠組みは記述の道具として機能するが、
 記述された量が何を予測するかについて、本稿は確立した結果を持たない。
 
-\textbf{それにもかかわらず本稿は27の含意を事前に固定している。} 理由は二つある。
+\textbf{それにもかかわらず本稿は28の含意を事前に固定している。} 理由は二つある。
 
 一つは、記述の枠組みが\textbf{観測されたどんな事実にも事後の説明を与えられる}ためである。
 説明できることは、枠組みが正しいことの証拠にならない。
@@ -157,7 +157,7 @@ T &= [0,H] \subset \R_{\geq 0} && \text{時間} \\
 \end{align}
 主体の内訳は、顧客 $C$、仕入先 $S$、資本提供者 $K$、労働 $L$、
 リスク引受の第三者 $R$ を想定する。
-これらは $N$ の部分集合であり、$N\setminus\{0\}$ を覆う。
+これらは $N\setminus\{0\}$ の互いに素な部分集合であり、$N\setminus\{0\}$ を分割する。
 個々の主体は $i\in C$ のように $N$ の元として書く。
 類別をそのまま添字にしたときは、その類別に属する主体についての和を表す。
 たとえば $\kappa_C=\sum_{i\in C}\kappa_i$ である。
@@ -176,13 +176,16 @@ $R$ は自由度(3) が支払主体を移す先であり、第\ref{sec:three-ops
 \delta_i : T\times\Omega \to \mathcal{D} && \text{履行（企業から $i$ への価値の引渡し）} \\
 \pi_i : T\times\Omega \to \R && \text{決済（$i$ から企業への支払い）}
 \end{align}
-評価写像 $v:\mathcal{D}\to\R$ により履行を貨幣単位で測る。
+評価写像 $v:\mathcal{D}\to\R$ により、契約上合意された取引対価（$\mathcal{G}$ 可測な貨幣額；企業から相手方 $i$ への引渡しを正、仕入先・労働からの流入を負とする）として履行を測る。
+離散時点のパルス決済（月末一括払いや期首一括前払い等）も含めて統一的に扱うため、
+累積履行 $D_i(t)$ と累積決済 $P_i(t)$ は右連続な有界変動過程（Lebesgue--Stieltjes 積分）として定義し、
+連続密度 $\delta_i(s),\pi_i(s)$ を持つ場合に式\eqref{eq:cum}の通常積分に帰着するものとする。
 
-これらの組の全体を空間として置く。
+これらの組の全体を空間として置く（添字は自社 $0$ を除く相手方 $i\in N\setminus\{0\}$ を動く）。
 \begin{equation}
-\Delta = \bigl\{\, (\delta_i)_{i\in N} \ \bigm| \ \delta_i : T\times\Omega\to\mathcal{D} \,\bigr\},
+\Delta = \bigl\{\, (\delta_i)_{i\in N\setminus\{0\}} \ \bigm| \ \delta_i : T\times\Omega\to\mathcal{D} \,\bigr\},
 \qquad
-\Pi = \bigl\{\, (\pi_i)_{i\in N} \ \bigm| \ \pi_i : T\times\Omega\to\R \,\bigr\}
+\Pi = \bigl\{\, (\pi_i)_{i\in N\setminus\{0\}} \ \bigm| \ \pi_i : T\times\Omega\to\R \,\bigr\}
 \label{eq:spaces}
 \end{equation}
 $\Delta$ を\emph{履行スケジュールの空間}、$\Pi$ を\emph{決済スケジュールの空間}と呼ぶ。
@@ -293,7 +296,7 @@ $\sum_{i\in S}X(i,t,\omega)=-30{,}000$ に等しい。
 \item \textbf{時間関係}：$\operatorname{supp}(\pi)$ と $\operatorname{supp}(\delta)$ の前後関係。$t$ を動かす。$\kappa$ の符号を決める。
 \setcounter{enumi}{2}
 \item \textbf{支払主体}：受益者本人か、第三者か、反対側の市場か。添字 $i$ を動かす。
-\item \textbf{状態依存性}：$\pi$ が $\omega$ に可測か。$\omega$ を動かす。リスクの所在を決める。
+\item \textbf{状態依存性}：$\pi$ がどの情報 $\sigma$ 加法族（$\mathcal{G}\subseteq\mathcal{F}$）に可測か。$\omega$ を動かす。リスクの所在を決める。
 これは第\ref{sec:verifiable}節の $\mathcal{G}$ 可測性そのものであり、
 $\Phi$ の設計者が自由に選べる範囲は $\mathcal{G}$ が限る
 （命題\ref{prop:implementable}、注\ref{rem:G-limits-dof4}）。
@@ -515,19 +518,21 @@ $\Phi$ & 決済 & $\kappa_C$（期央、顧客1名） \\
 
 式\eqref{eq:phi}は形式上任意の写像 $\Phi:\Delta\to\Pi$ を許すが、
 現実に契約として書けるのは当事者間で検証できる情報に依存するものに限られる。
-主体 $i$ が観測できる情報を $\mathcal{G}_i\subseteq\mathcal{F}$ とし、
-当事者間で検証可能な共有情報を $\mathcal{G}=\bigcap_i \mathcal{G}_i$ と書く。
+主体 $i$ が時刻 $t$ までに観測できる情報を $\mathcal{G}_{i,t}\subseteq\mathcal{F}_t$ とし、
+契約当事者および強制主体間で共通に検証可能な共有情報を $\mathcal{G}_t=\mathcal{G}_{0,t}\cap\mathcal{G}_{i,t}\cap\mathcal{G}_{\mathrm{enf},t}$
+（単一期間表記では簡略に $\mathcal{G}$）と書く。
 
 \begin{proposition}[実装可能性]
 \label{prop:implementable}
 決済スケジュール $\pi$ が契約として実装可能であるための必要条件は、
-$\pi$ が $\mathcal{G}$ 可測であることである。
+各時刻 $t$ において $\pi(t,\cdot)$ が $\mathcal{G}_t$ 可測であることである
+（とくに $\mathcal{G}$ が有限または可算分割で生成される場合、$\mathcal{G}$ 上で区別できない二状態 $\omega,\omega'$ に対して $\pi(\omega)=\pi(\omega')$ であることと同値である）。
 \end{proposition}
 
 \begin{proof}
-$\pi$ が $\mathcal{G}$ 可測でないとする。
-このとき $\mathcal{G}$ 上で区別できない二つの状態 $\omega,\omega'$ で
-$\pi(\omega)\neq\pi(\omega')$ となるものが存在する。
+実装可能な契約は、共通検証可能な事象集合 $\mathcal{G}_t$ のみによって支払額を一意に確定できる写像に限られる。
+とくに $\mathcal{G}$ が有限・可算分割で生成される場合に $\pi$ が $\mathcal{G}$ 可測でないとすれば、
+$\mathcal{G}$ 上で区別できない二つの状態 $\omega,\omega'$ で $\pi(\omega)\neq\pi(\omega')$ となるものが存在する。
 支払義務が $\omega$ か $\omega'$ かに依存するにもかかわらず、
 当事者はいずれであるかを共通に検証できない。
 したがって支払額について合意に到達できず、第三者による履行強制もできない。
@@ -627,7 +632,8 @@ D_i(t) = \int_0^t v(\delta_i(s))\,ds, \qquad
 P_i(t) = \int_0^t \pi_i(s)\,ds
 \label{eq:cum}
 \end{equation}
-と書く。$D_i$ は与えた価値、$P_i$ は受け取った対価である。
+と書く（離散パルスを含む一般形では $D_i(t)=\int_{[0,t]} dD_i(s),\ P_i(t)=\int_{[0,t]} dP_i(s)$ の Lebesgue--Stieltjes 積分と読む）。
+$D_i$ は契約対価ベースで与えた価値、$P_i$ は受け取った対価である。
 
 \begin{definition}[信用ポジション]
 主体 $i$ に対する信用ポジションを
@@ -640,8 +646,9 @@ P_i(t) = \int_0^t \pi_i(s)\,ds
 \kappa_i(t) = \int_0^t v(\delta_i(s))\,ds - \int_0^t \pi_i(s)\,ds
 \]
 であり、\textbf{$\kappa_i$ は式\eqref{eq:phi}の $\Phi$ の関数である。}
-同じ履行 $\delta$ に対して $\Phi$ を差し替えれば $\kappa_i$ が変わる。$\kappa_i>0$ は企業が $i$ に与信している状態（履行済み・未回収）、
-$\kappa_i<0$ は $i$ が企業に与信している状態（受領済み・未履行）を表す。
+同じ履行 $\delta$ に対して $\Phi$ を差し替えれば $\kappa_i$ が変わる。
+$\kappa_i>0$ は企業が $i$ に与信している状態（顧客なら売掛金、仕入先なら前渡金）、
+$\kappa_i<0$ は $i$ が企業に与信している状態（顧客なら前受金、仕入先なら買掛金）を表す。
 \end{definition}
 
 営業取引の相手方（資本提供者 $K$ を除いた主体）の集合を
@@ -717,7 +724,7 @@ $\kappa_K^{i}$ & 出資（残余請求権） & 主体依存。定義\ref{def:kap
 \midrule
 取引信用 & 企業金融 & なぜ供給者が銀行より安く与信できるか \\
 bonding argument & 労働経済学 & なぜ非自発的失業が存在するか \\
-シグナリング & 情報の経済学 & 能力をどう開示するか \\
+資本構成・エイジェンシー理論 & 企業金融 & なぜ負債と株式の比率が決まるか \\
 前払い契約の研究 & 消費者行動 & なぜ消費者が先に払うか \\
 \bottomrule
 \end{tabularx}
@@ -785,15 +792,15 @@ $\kappa_j^{(i)} = D_j^{(i)} - P_j^{(i)} = -(D_i^{(j)} - P_i^{(j)}) = -\kappa_i^{
 
 \begin{corollary}[企業間の信用は集計で消える]
 \label{cor:kappa-nets-out}
-法人部門に属する主体の集合を $\mathcal{N}$ とすると、
-$\mathcal{N}$ の内部で閉じた信用ポジションの総和はゼロである。したがって
+非金融法人部門に属する主体の集合を $\mathcal{N}$ とし、$\mathcal{N}$ 内の取引当事者が契約対価 $v$ を共有するとき、
+$\mathcal{N}$ の内部で閉じた営業信用ポジションの総和はゼロである。したがって
 \begin{equation}
 \sum_{i\in\mathcal{N}} W^{(i)}
 = \kappa_{\text{対非法人}} + \sum_{i\in\mathcal{N}}\mathrm{Inv}^{(i)}
 \label{eq:aggregate-W}
 \end{equation}
-が成立する。ここで $\kappa_{\text{対非法人}}$ は法人部門と家計・政府・海外との
-あいだの正味ポジションである。
+が成立する。ここで $\kappa_{\text{対非法人}}$ は非金融法人部門と家計・政府・金融機関・海外との
+あいだの正味営業ポジションである（金融機関を含めると貸付が一方では営業債権、他方では $K_{\mathrm{debt}}$ となり対称性が崩れる）。
 \end{corollary}
 
 \begin{proof}
@@ -848,7 +855,9 @@ W = \sum_{k=1}^{K} W^{k}
 
 \begin{proof}
 式\eqref{eq:cum}の $D_i$ と $P_i$ は積分であり、被積分関数について加法的である。
-式\eqref{eq:kappa}は両者の差であるから加法性を保つ。
+式\eqref{eq:kappa}は両者の差であるから $\kappa=\sum_k \kappa^k$ を保つ。
+また各事業に紐づく棚卸資産が互いに素に分割される（$\mathrm{Inv}=\sum_k \mathrm{Inv}^k$）とき、
+定義\ref{def:wc}より $W=\sum_k W^k$ が従う。
 \end{proof}
 
 加法的なのは $\kappa$ と $W$ であって、$\CCC$ ではない。
@@ -1088,8 +1097,8 @@ $\kappa_K^{i}$ は資本提供者 $i$ に依存するため、式\eqref{eq:cash}
 \toprule
 段階 & 条件 & 例 \\
 \midrule
-共有 & $\mathcal{G}$ 可測 & 決済額 $\pi$、売掛金 \\
-私的情報 & $\mathcal{F}_t$ 可測だが $\mathcal{G}$ 可測でない & 評価写像 $v$、努力 $a$ \\
+共有 & $\mathcal{G}$ 可測 & 決済額 $\pi$、契約対価 $v(\delta)$、売掛金 $\kappa_C$ \\
+私的情報 & $\mathcal{F}_t$ 可測だが $\mathcal{G}$ 可測でない & 各主体の主観評価 $v_i^{\mathrm{subj}}(\delta)$、努力 $a$ \\
 測度依存 & $\mathcal{F}_t$ 可測だが $\Prob_j$ に依存 & 残余請求権の価値 $V_j$ \\
 \bottomrule
 \end{tabularx}
@@ -1097,7 +1106,8 @@ $\kappa_K^{i}$ は資本提供者 $i$ に依存するため、式\eqref{eq:cash}
 \label{tab:subjectivity-levels}
 \end{center}
 
-$v$ の主観性は情報の非対称であり、開示によって解消しうる。
+貸借対照表恒等式\eqref{eq:cash}および式\eqref{eq:cum}に入るのは契約上合意された共有対価 $v(\delta)$ である一方、
+各主体が履行に付与する主観評価 $v_i^{\mathrm{subj}}(\delta)$ の主観性は情報の非対称であり、開示によって解消しうる。
 $V_j$ の主観性は\textbf{確率測度の不一致}であり、
 同じ情報を見ても予測が異なるため開示では解消しない。
 
@@ -1151,9 +1161,10 @@ $M(t) = M_{\mathrm{free}}(t) + M_{\mathrm{locked}}(t)$ と扱う必要がある�
 制約に現れる $M(t,\omega)$ は命題\ref{prop:cash}の現金残高である。
 
 \begin{definition}[最適化問題]
-期間利益を $\phi_t$、割引因子を $\beta$ として、
+瞬間余剰流量を $\phi(t)$、連続時間割引率を $\rho_0>0$（離散時間モデルでは期間利益 $\phi_t$、割引因子 $\beta=e^{-\rho_0}\in(0,1)$）として、
 \begin{align}
-\max_{\Phi}\quad & \E\!\left[\sum_{t\in T}\beta^{t}\phi_t\right] \label{eq:obj}\\
+\max_{\Phi}\quad & \E\!\left[\int_0^{H} e^{-\rho_0 t}\,\phi(t)\,dt\right]
+\quad \Bigl(\text{離散時間では }\E\!\left[\sum_{t=0}^{H}\beta^{t}\phi_t\right]\Bigr) \label{eq:obj}\\
 \text{s.t.}\quad & M(t,\omega)\geq 0 \qquad \forall t\in T,\ \forall\omega\in\Omega \label{eq:constraint}
 \end{align}
 \end{definition}
@@ -1198,7 +1209,7 @@ $\phi>0$ は式\eqref{eq:equity}を通じて $E$ を増やすが、
 
 \begin{example}[黒字倒産の数値例]
 \label{ex:insolvency}
-粗利率 $m=10\%$ の事業が、年商1億円から2億円へ成長する。利益は 2,000万円である。
+営業利益率 $m=10\%$ の事業が、期首に年商1億円から2億円へ拡大する。年間利益は 2,000万円である。
 
 顧客への与信が売上の 20\%、在庫が売上の 5\% で推移するとすれば、
 式\eqref{eq:kappa}の信用ポジションと在庫の合計は
@@ -1274,7 +1285,7 @@ $\operatorname{supp}(\pi)$ と $\operatorname{supp}(\delta)$ の前後関係が�
 
 \begin{corollary}[集計は $r$ 加重平均になる]
 \label{cor:ccc-weighted}
-命題\ref{prop:kappa-additive}の並置において、部分ごとの売上速度を $r_k$ とすると
+命題\ref{prop:kappa-additive}の並置において、部分ごとの売上速度を $r_k>0$（$\sum_j r_j>0$）とすると
 \begin{equation}
 \CCC = \sum_k w_k\,\CCC_k, \qquad w_k = \frac{r_k}{\sum_j r_j}
 \label{eq:ccc-weighted}
@@ -1315,13 +1326,13 @@ M(t) = E(t) + K_{\mathrm{debt}}(t) - \CCC\cdot r(t) - A(t)
 
 \begin{proposition}[基本不等式]
 \label{prop:fundamental}
-式\eqref{eq:constraint}の現金制約は
+運転資本が定常関係 $W(t,\omega)=\CCC\cdot r(t,\omega)$ に従う近似の下で、式\eqref{eq:constraint}の現金制約は
 \begin{equation}
-\CCC\cdot r(t,\omega) \ \leq\ E(t) + K_{\mathrm{debt}}(t) - A(t)
+\CCC\cdot r(t,\omega) \ \leq\ E(t,\omega) + K_{\mathrm{debt}}(t,\omega) - A(t,\omega)
 \label{eq:fundamental}
 \end{equation}
-と同値である。外部借入がない場合（$K_{\mathrm{debt}}=0$）は
-$\CCC\cdot r(t,\omega) \leq E(t) - A(t)$ に帰着する。
+と同値である（以下、文脈が明らかなときは $\omega$ を省いて書く）。外部借入がない場合（$K_{\mathrm{debt}}=0$）は
+$\CCC\cdot r(t,\omega) \leq E(t,\omega) - A(t,\omega)$ に帰着する。
 \end{proposition}
 
 \begin{proof}
@@ -1340,7 +1351,7 @@ r \ \leq\ r^{\max} = \frac{E + K_{\mathrm{debt}} - A}{\CCC}
 \label{eq:rmax}
 \end{equation}
 で上から抑えられる。$\CCC\leq 0$ かつ $E+K_{\mathrm{debt}}\geq A$ のとき、
-式\eqref{eq:fundamental}は任意の $r$ で成立する。
+式\eqref{eq:fundamental}は任意の非負の売上速度 $r\geq 0$ で成立する。
 \end{corollary}
 
 次元は円÷年であり、売上速度と一致する。
@@ -1365,8 +1376,8 @@ $E=0$、$K_{\mathrm{debt}}=0$、$A\geq 0$ かつ $r>0$ のとき、式\eqref{eq:
 
 \begin{proposition}[尖頭の運転資本]
 \label{prop:peak}
-単一の与信先（売上速度 $r>0$ 一定、買掛等による相殺なし）に対し、
-締め期間 $T_b$、締め後の支払サイト $\tau_{\mathrm{pay}}\geq 0$ で決済されるとき、
+単一の与信先（売上速度 $r>0$ 一定、他主体 $\kappa_i=0$ [$i\notin C$] で買掛等による相殺なし）に対し、
+締め期間 $T_b>0$、締め後の支払サイト $\tau_{\mathrm{pay}}\geq 0$ で決済されるとき、
 $\kappa_C(t)$ の時間平均は $r(\tau_{\mathrm{pay}}+T_b/2)$（すなわち平均遅れ $\tau_C=\tau_{\mathrm{pay}}+T_b/2$）、
 最大値は $r(\tau_{\mathrm{pay}}+T_b)$ である。
 したがって式\eqref{eq:fundamental}を尖頭で評価すると
@@ -1401,7 +1412,7 @@ r \ \leq\ \frac{E + K_{\mathrm{debt}} - A}{\CCC + T_b/2}
 \begin{proposition}[成長とフリーキャッシュフロー]
 \label{prop:fcf}
 営業利益率を $m$、売上高減価償却費率を $d$、設備投資を $I$ とし、
-\textbf{$\CCC$ を一定かつ $m$ と独立とすると}、配当と純新規借入がないとき
+\textbf{$\CCC$ を一定かつ $m$ と独立とすると}、配当・純新規借入・増減資がないとき（$\dot P_K=\dot K_{\mathrm{debt}}=0$）
 \begin{equation}
 \FCF = \dot{M} = (m + d)\,r - \CCC\cdot\dot{r} - I
 \label{eq:fcf}
@@ -1431,7 +1442,7 @@ $\dot A = I - d\,r$ である。$\CCC$ が一定であれば $\dot W=\CCC\cdot\d
 
 \begin{corollary}[自己金融可能成長率]
 \label{cor:gstar}
-成長率を $g=\dot r/r$ とすると、
+売上速度 $r>0$、成長率 $g=\dot r/r$ とする。$\CCC>0$ のとき、
 $\FCF\geq 0$ の条件は
 % 本稿で唯一、枠で囲む式。PDF は \boxed でよいが、HTML では tex4ht が
 % <menclose notation="box"> を出す。これは MathML Core に無いため
@@ -1453,14 +1464,18 @@ g \ \leq\ g^{\star} = \frac{m + d - I/r}{\CCC}
 \label{eq:gstar}
 \end{equation}
 \fi
-である。$\CCC<0$ のとき $g^\star$ は存在せず、$m+d-I/r\geq 0$ の下で任意の成長率で $\FCF\geq 0$ となる。
+である。$\CCC=0$ のとき $\FCF\geq 0 \iff m+d-I/r\geq 0$ であり $g$ に依存しない。
+$\CCC<0$ のときは上限ではなく\textbf{下限} $g \geq -(m+d-I/r)/|\CCC|$ が生じ、
+とくに $m+d-I/r\geq 0$ であれば任意の非負の成長率 $g\geq 0$ で $\FCF\geq 0$ となる
+（負の成長率で下限を下回ると逆回転により $\FCF<0$ となる；第\ref{sec:ext-stochastic}節・第\ref{ch:ai}章）。
 \end{corollary}
 
 \begin{proof}
 式\eqref{eq:fcf}に $\dot r = g\,r$ を代入して $r>0$ で割れば
-$\FCF/r = (m+d) - \CCC\,g - I/r$。
+$\FCF/r = (m+d-I/r) - \CCC\,g$。
 $\CCC>0$ のとき $\FCF\geq 0$ を $g$ について解けば式\eqref{eq:gstar}を得る。
-$\CCC<0$ のときは $-\CCC\,g>0$ となるため、分子が非負であればすべての $g>0$ で $\FCF>0$ である。
+$\CCC=0$ は自明。$\CCC<0$ のときは $-\CCC=|\CCC|>0$ であるから
+$\FCF/r\geq 0 \iff g\geq -(m+d-I/r)/|\CCC|$ であり、$m+d-I/r\geq 0$ ならすべての $g\geq 0$ で成り立つ。
 \end{proof}
 
 $g^\star$ は自己金融可能な成長率であり、\cite{churchill2001}の
@@ -1540,25 +1555,26 @@ $g^\star$ は約 73 ポイント動く。
 
 \begin{proposition}[現金の枯渇時刻]
 \label{prop:depletion}
-$I=0$、$g>0$ 一定、$r(t)=r_0e^{gt}$ とし、区間 $[0,\Tins]$ において償却可能な固定資産が
-尽きない（すなわち $A(0)\geq \frac{d\,r_0}{g}(e^{g\Tins}-1)$）とする。
-$\CCC>0$ かつ $g>g^\star=(m+d)/\CCC$ のとき、
+$I=0$、$r_0>0$、$g>0$ および $m, d, \CCC>0$ を一定とし、$r(t)=r_0e^{gt}$ とする。
+$g>g^\star=(m+d)/\CCC$ のとき、期首固定資産が区間 $[0,\Tins]$ の償却累計を上回る条件
+$A(0)\geq \frac{d\,M_0}{\CCC\,g - m - d}$ が満たされるならば、
 $M(0)=M_0>0$ から出発しても現金は
 \begin{equation}
 \Tins = \frac{1}{g}\,
 \ln\!\left(1+\frac{g\,M_0}{(\CCC\,g-m-d)\,r_0}\right)
 \label{eq:depletion}
 \end{equation}
-で尽きる。$g\downarrow g^\star$ のとき $\Tins\to\infty$ である。
-$A(0)=0$ のときは $d=0$ と置いた式になる。
+で尽きる。$d=0$（または維持投資 $I=dr$ で $g^\star=m/\CCC$ を用いる場合）では $A(0)$ 制約が消え、
+$g\downarrow g^\star$ のとき $\Tins\to\infty$ である（一方 $d>0$ かつ有限 $A(0)$ では
+$g\downarrow g^\star$ の途中で $A(t)$ が先にゼロへ達し $d\to 0$ となるため枯渇が早まる）。
 \end{proposition}
 
 \begin{proof}
-命題\ref{prop:fcf}より $\dot M = a\,r_0e^{gt}$、$a=(m+d)-\CCC g$ である。
-積分して $M(t)=M_0+(a r_0/g)(e^{gt}-1)$。
-固定資産が途中でゼロに達しない仮定の下では $d$ は区間 $[0,\Tins]$ で一定に保たれる。
-$g>g^\star$ より $a<0$ であるから $M$ は単調減少し、$M(\Tins)=0$ を解けば
-式\eqref{eq:depletion}を得る。$g\downarrow g^\star$ で $a\uparrow 0$ となり対数の引数が発散する。
+命題\ref{prop:fcf}より $\dot M = a\,r_0e^{gt}$、$a=(m+d)-\CCC g<0$ である。
+積分して $M(t)=M_0+(a r_0/g)(e^{gt}-1)$ を得、$M(\Tins)=0$ を解けば式\eqref{eq:depletion}となる。
+このとき区間 $[0,\Tins]$ の累積償却額は $\int_0^{\Tins} d r_0 e^{gt}\,dt = \frac{d r_0}{g}(e^{g\Tins}-1)=\frac{d M_0}{\CCC g-m-d}$ であり、
+$A(0)$ がこれを上回る範囲で $d$ が一定に保たれる。
+$d=0$（または $I=dr$）ならこの制約が不要であり、$g\downarrow g^\star$ で $a\uparrow 0$ より $\Tins\to\infty$。
 \end{proof}
 
 式\eqref{eq:depletion}は、命題\ref{prop:pathwise}が記号で導入した倒産時刻に値を与え、
@@ -1591,11 +1607,11 @@ $g^\star+0.5$ & 0.6 年 \\
 \begin{remark}[$\CCC$ は需要変動の増幅係数でもある]
 \label{rem:ccc-amplifier}
 式\eqref{eq:M-ccc}は $r$ について線形であり、係数は $-\CCC$ である。
-$E$ と $A$ が短期に $r$ と独立であれば
+$E+K_{\mathrm{debt}}-A$ が短期に確定的（分散ゼロ）であれば
 \[
 \operatorname{Var}[M] = \CCC^{2}\operatorname{Var}[r]
 \]
-となる。\textbf{$\CCC$ は水準の上限を決めるだけでなく、
+となる（$E+K_{\mathrm{debt}}-A$ も確率変動する場合はその分散が加算される）。\textbf{$\CCC$ は水準の上限を決めるだけでなく、
 需要の変動を現金の変動に増幅する。}
 $\CCC$ が大きい業種ほど、同じ需要変動に対して式\eqref{eq:constraint}が破れやすい。
 
@@ -1629,6 +1645,7 @@ $\operatorname{Var}[M]$ & $\partial\operatorname{Var}[M]/\partial\CCC = 2\CCC\op
 
 \begin{proposition}[遅れ時間の限界代替率は流量比で決まる]
 \label{prop:tau-substitution}
+$r>0$、$\CCC>0$、$g^\star>0$（$m+d-I/r>0$）、$r^{\max}>0$（$E+K_{\mathrm{debt}}-A>0$）とする。
 式\eqref{eq:ccc-tau}より、任意の主体 $i\in N_{\mathrm{op}}$ について
 \begin{equation}
 \frac{\partial\ln g^\star}{\partial\tau_i}
@@ -1651,7 +1668,7 @@ $\tilde{\tau}_i$ については $\partial\CCC/\partial\tilde{\tau}_i=1$ より�
 
 \textbf{回収を一日早める効果と支払を一日延ばす効果は、実日数ベースでは等価でない。}
 顧客全体では $\sum_{i\in C}(r_i/r)=+1$ であるのに対し、
-仕入先全体では $\sum_{i\in S}(r_i/r)=-(1-m_{\mathrm{gross}})$（仕入原価率の負値）である。
+仕入先全体では（売上原価が仕入先由来であるとき）$\sum_{i\in S}(r_i/r)=-(1-m_{\mathrm{gross}})$（$m_{\mathrm{gross}}<1$、仕入原価率の負値）である。
 したがって回収1日の短縮は支払1日の延長の $1/(1-m_{\mathrm{gross}})$ 倍の効き目を持つ。
 粗利率 80\% のソフトウェア事業では、顧客からの回収を1日早める（または前受化する）ことは、
 仕入先への支払を5日延ばすことに等しい。
@@ -1705,7 +1722,7 @@ $g^\star$ の変化を「制約の緩和」と解釈することはできない�
 まず第\ref{sec:dof}節の自由度から生じる三つの個別機構――リスク操作の三分類と集約、
 権利と行使の乖離（容量制約を含む）、割引因子の異質性――を順に定式化し、
 それらを\textbf{余剰の三分解} $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$ として統合する。
-続いて余剰と現金残高の関係を明示し、最後に第\ref{part:theory}部全体を可変性の順に五層へ整理する。
+続いて余剰と現金残高の関係を明示し、第\ref{sec:phi}章〜本章の基礎体系全体を可変性の順に五層へ整理する（次章の第\ref{ch:extensions}章では、基礎体系が置いた六つの簡略化仮定を解除する）。
 
 \section{リスク操作の三分類と集約}
 \label{sec:three-ops}
@@ -1736,7 +1753,7 @@ $\omega$ & 集約 (pooling) & 総額 & 保険引受、分散投資 \\
 
 \begin{proposition}[集約による分散低減]
 \label{prop:pooling}
-分散 $\sigma^2$、相互相関 $\rho$ の同分布リスク $X_1,\dots,X_n$ に対し、
+分散 $\sigma^2\geq 0$、非負の相互相関 $\rho\in[0,1]$ を持つ同分布リスク $X_1,\dots,X_n$（$n\geq 1$）に対し、
 \textbf{$\rho$ が $n$ に依存しないとき}、
 \begin{equation}
 \operatorname{Var}\!\left[\frac{1}{n}\sum_{j=1}^{n} X_j\right]
@@ -1883,21 +1900,19 @@ $\dbar$ が外生に与えられることを前提とする。
 
 \begin{proposition}[容量制約下の会員制]
 \label{prop:capacity}
-式\eqref{eq:cap-simplified}の容量制約が存在し、
-\textbf{会員数 $n$ と平均利用 $\E[\delta]$ が独立に決まるとき}（$m$ は粗利率に用いるため会員数は $n$ と書く）、
-定額会員制 $\pi_j=F$ が実行可能であるためには
+式\eqref{eq:cap-simplified}の容量制約が存在し、会員数 $n>0$ のもとで
+容量制約が全権利行使に対して拘束している（$n\,\dbar > \mathrm{Cap}$）とする
+（$m$ は営業利益率に用いるため会員数は $n$ と書く）。
+定額会員制 $\pi_j=F$ が期待値の意味で実行可能であるためには
 \begin{equation}
-\sum_{j}\E[\delta_j] \ \ll\ \sum_{j}\dbar_j
+\sum_{j=1}^{n}\E[\delta_j] \ <\ \sum_{j=1}^{n}\dbar_j
 \end{equation}
-が必要である。すなわち低稼働が実行可能性の条件になる。
+が必要である（とくに $n\dbar\gg\mathrm{Cap}$ のとき大幅な低稼働が実行可能性の条件になる）。
 \end{proposition}
 
 \begin{proof}
-会員数を $n$、各会員の契約上の上限を $\dbar$ とする。
-全会員が権利を行使すれば需要は $n\dbar$ となる。
-実行可能性は $n\,\E[\delta] \leq \mathrm{Cap}$ を要求する。
-一方、会員が $\dbar$ に価値を感じて加入している以上 $n\dbar > \mathrm{Cap}$ が通常成立する
-（そうでなければ容量制約が拘束していない）。
+各会員の契約上の上限を $\dbar$ とする。
+実行可能性は $n\,\E[\delta] \leq \mathrm{Cap}$ を要求する一方、仮定より $\mathrm{Cap} < n\,\dbar$ である。
 両者を合わせると $\E[\delta] \leq \mathrm{Cap}/n < \dbar$ を得る。
 \end{proof}
 
@@ -1919,7 +1934,7 @@ $\dbar$ を「毎日利用可能」とすれば $n\dbar$ は容量を大きく�
 
 \begin{proposition}[決済スケジュールの組み替え利得]
 \label{prop:discount}
-$\beta_C<\beta_0$（顧客が企業より将来を強く割り引く）であるとき、
+$0<\beta_C<\beta_0$（顧客が企業より将来を強く割り引く）かつ価格 $p>0$ であるとき、
 履行 $\delta$ を変えずに $\pi$ の時間配置のみを変更することで、
 両者の主観的評価を同時に改善する組み替えが存在する。
 \end{proposition}
@@ -1941,8 +1956,8 @@ $\beta_C<\beta_0$ より $p/\beta_0 < p/\beta_C$ であり、
 現金価格 100,000円の商品について、
 1年後払いの価格 $p'$ は $105{,}000 < p' < 120{,}000$ の範囲で
 双方が改善する。$p'=112{,}000$ とすれば、
-企業は割引現在価値で $112{,}000\times 0.952 = 106{,}624$ 円を得て 6,624円の増益、
-顧客は主観的に $112{,}000\times 0.833=93{,}296$ 円と評価し 6,704円の得となる。
+企業は割引現在価値で $112{,}000/1.05 \approx 106{,}667$ 円を得て 6,667円の増益、
+顧客は主観的に $112{,}000/1.20 \approx 93{,}333$ 円と評価し 6,667円の得となる。
 \end{example}
 
 \begin{remark}[解釈の分岐]
@@ -1971,7 +1986,7 @@ $\beta_C<\beta_0$ には二つの異なる原因がありうる。
 \toprule
 記号 & 源泉 & 性質と減衰 \\
 \midrule
-$\phi_{\mathrm{prod}}$ & 限界費用 $c(\delta)$ の優位 & 技術的優位。他者の取り分を減らさない。競争で削られるが投資で再生産できる \\
+$\phi_{\mathrm{prod}}$ & 生産費用 $C_{\mathrm{prod}}(\delta)$ の優位 & 技術的優位。他者の取り分を減らさない。競争で削られるが投資で再生産できる \\
 $\phi_{\mathrm{barg}}$ & 写像 $\Phi$ & 取り分の移転。$\sum_i \phi_i = 0$ のゼロサム。制度層が制約を課す \\
 $\phi_{\mathrm{cog}}$ & $\dbar$ と $\delta$ の乖離 & 学習・規制・UI改善で削られ、原則として回復しない \\
 \bottomrule
@@ -1987,7 +2002,7 @@ $\phi_{\mathrm{cog}}$ & $\dbar$ と $\delta$ の乖離 & 学習・規制・UI改
 リスクを引き受けた対価を得る。これは式\eqref{eq:surplus}のどこに属するか。
 
 集約によって実際に分散が減少した部分は $\phi_{\mathrm{prod}}$ である。
-命題\ref{prop:pooling}により $n$ を増やせば $\sigma^2/n$ の項は消え、
+命題\ref{prop:pooling}により $n$ を増やせば $(1-\rho)\sigma^2/n$ の項は消え、
 これは技術的な優位であって他者の取り分を減らさない。
 
 一方、式\eqref{eq:pooling}の極限 $\rho\sigma^2$ に対応する部分は消せない。
@@ -2009,10 +2024,12 @@ $\phi_{\mathrm{prod}}$ と $\phi_{\mathrm{barg}}$ の未分離な和である。
 \phi_{\mathrm{barg}} &= \bigl(p - p^{\ast}\bigr)\,\delta
 \end{align}
 と定める。$p$ は実際の価格である。$p^{\ast}$ の性質は注\ref{rem:counterfactual-price}で述べる。
-固定費ゼロかつ限界費用が定数 $c$ である特例では $\phi_{\mathrm{prod}}=(p^{\ast}-c)\,\delta$ に帰着する。
-前払い契約で $p\,\dbar$ を受け取り実現利用が $\delta$ であるとき、
-三項の和 $\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+p(\dbar-\delta)$ は
-総利益 $p\,\dbar - C_{\mathrm{prod}}(\delta)$ に厳密に一致する。
+固定費ゼロかつ限界費用が定数 $c(\delta)\equiv c_0$ である特例では $\phi_{\mathrm{prod}}=(p^{\ast}-c_0)\,\delta$ に帰着する。
+前払い・回数券契約で $p\,\dbar$ を受け取り実現利用が $\delta$ であるとき、
+三項の和 $\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}(\omega)$（期待値では $\E[\phi]=\E[\phi_{\mathrm{prod}}]+\E[\phi_{\mathrm{barg}}]+\phi_{\mathrm{cog}}$）は
+総利益 $p\,\dbar - C_{\mathrm{prod}}(\delta)$ に厳密に一致する
+（純粋定額契約で $F = p\,\delta^\ast < p\,\dbar$ を受け取る場合は、$\dbar$ を損益分岐量 $\delta^\ast$ に置き換えた
+選択認知余剰 $\phi_{\mathrm{cog}}^{\mathrm{sel}}=p(\delta^\ast-\E[\delta])$ を用いる；第\ref{sec:ext-indep-cap}節・命題\ref{prop:menu-selection-breakage}）。
 \end{definition}
 
 \begin{remark}[$p^{\ast}$ は反実仮想である]
@@ -2035,12 +2052,13 @@ $p^{\ast}$ を特定する追加の仮定が要る。
 認知余剰の減衰を、取引頻度 $\nu$ の関数として
 \begin{equation}
 \dot{\phi}_{\mathrm{cog}} = -\lambda(\nu)\,\phi_{\mathrm{cog}},
-\qquad \lambda'(\nu)>0
+\qquad \lambda(\nu)>0,\ \lambda'(\nu)>0
 \label{eq:decay}
 \end{equation}
-とモデル化する。
+とモデル化する（以下、$\phi_{\mathrm{cog}}(0)>0$ および $\nu$ 時間一定とする）。
 
 \begin{proposition}[減衰の含意]
+\label{prop:cog-decay}
 式\eqref{eq:decay}の解は $\phi_{\mathrm{cog}}(t)=\phi_{\mathrm{cog}}(0)e^{-\lambda(\nu)t}$ であり、
 半減期は $\ln 2/\lambda(\nu)$ である。
 すなわち取引頻度が高いほど認知余剰は速く消える。
@@ -2120,7 +2138,7 @@ $\phi_{\mathrm{cog}}$ & 契約時点。認識時点ではない \\
 
 \begin{corollary}[認知余剰から積める自己資本には上限がある]
 \label{cor:cog-bounded}
-式\eqref{eq:decay}に従って減衰するとき、
+命題\ref{prop:cog-decay}（式\eqref{eq:decay}）に従って減衰するとき、
 $\phi_{\mathrm{cog}}$ から蓄積できる自己資本の総額は
 \begin{equation}
 \int_0^{\infty}\phi_{\mathrm{cog}}(0)\,e^{-\lambda(\nu)s}\,ds
@@ -2130,7 +2148,7 @@ $\phi_{\mathrm{cog}}$ から蓄積できる自己資本の総額は
 で抑えられる。$\lambda'(\nu)>0$ より、取引頻度が高いほど上限は小さい。
 \end{corollary}
 
-無借金（$K_{\mathrm{debt}}=0$）で $\CCC>0$ の事業（たとえば前払いで蓄積した自己資本を
+無借金（$K_{\mathrm{debt}}=0$）・無配当・増資なし（$\mathrm{Div}=\Delta P_K=0$）で $\CCC>0$ の事業（たとえば前払いで蓄積した自己資本を
 掛売型事業へ投下する場合）に式\eqref{eq:cog-total}を系\ref{cor:rmax}へ代入すると、
 認知余剰以外の源泉がなく $\phi_{\mathrm{cog}}(0)$ を所与とする事業について
 \begin{equation}

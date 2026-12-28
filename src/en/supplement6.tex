@@ -342,7 +342,7 @@ No. & Type & Inside & Outside & Grounds \\
 \fi
 
 Nineteen types receive a contribution unconditionally in the ``inside'' partition
-(twenty-four including conditional ones) and five in the ``outside'' partition. Where the sieve of Chapter~\ref{ch:solo} cut 28 types down to about ten, the
+(twenty-five including conditional ones) and five in the ``outside'' partition. Where the sieve of Chapter~\ref{ch:solo} cut 28 types down to about ten, the
 ``inside'' sieve barely cuts at all. \textbf{This chapter's premises are a relaxation, not a
 constraint.}
 
@@ -369,7 +369,7 @@ by a single degree of freedom.
 \end{remark}
 
 \begin{remark}[The direction in which the institutional layer acts]
-Types 2-4 (prepaid) and 6-2 (escrow) were the ones removed in Section~\ref{sec:bootstrap} by
+Types 2-4 (prepaid) and 6-2 (escrow) were the ones removed in Section~\ref{sec:solo-filter} by
 deposit obligations and licensing. In the ``inside'' partition they are implemented as
 protocol.
 
@@ -486,11 +486,16 @@ capital is $0$.
 
 \begin{proof}
 Substituting $E=0$ into~\eqref{eq:protocol-finance} gives
-$\sum_i\max\{-\kappa_i,0\}\leq M_{\mathrm{locked}}$. If $M_{\mathrm{locked}}=0$, then
-$\kappa_i\geq 0$ for every $i$. On the other hand, by Proposition~\ref{prop:substitution},
-when $A=\mathrm{Inv}=K_{\mathrm{debt}}=E=0$ the requirement is
-$\sum_i\max\{-\kappa_i,0\}\geq\sum_i\max\{\kappa_i,0\}$, whose left-hand side is $0$,
-giving $\kappa_i\leq 0$, that is $\kappa_i=0$ for every $i$.
+$\sum_i\max\{-\kappa_i,0\} - M_{\mathrm{locked}} \leq 0$.
+On the other hand, substituting~\eqref{eq:cash} and $A=\mathrm{Inv}=K_{\mathrm{debt}}=E=0$ into the
+non-negativity of free cash $M_{\mathrm{free}} = M - M_{\mathrm{locked}} \geq 0$ from
+Remark~\ref{rem:escrow-cash} requires
+$-\sum_i\kappa_i - M_{\mathrm{locked}} = \sum_i\max\{-\kappa_i,0\} - \sum_i\max\{\kappa_i,0\} - M_{\mathrm{locked}} \geq 0$,
+that is $\sum_i\max\{-\kappa_i,0\} - M_{\mathrm{locked}} \geq \sum_i\max\{\kappa_i,0\} \geq 0$.
+Combining the two inequalities yields $\sum_i\max\{-\kappa_i,0\} - M_{\mathrm{locked}} = 0$ and
+$\sum_i\max\{\kappa_i,0\} = 0$. Hence even when $M_{\mathrm{locked}}>0$ is permitted, all custody
+funds received $\sum_i\max\{-\kappa_i,0\}$ are locked in full and net freely usable credit is $0$;
+in particular, if $M_{\mathrm{locked}}=0$, then $\kappa_i=0$ for every $i$.
 \end{proof}
 
 \begin{corollary}[Advance-funded growth that generates free cash requires capital]

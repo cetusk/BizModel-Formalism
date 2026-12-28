@@ -13,7 +13,23 @@
 
 本章は第\ref{part:catalog}部の他章と同じく演繹であり、実証ではない。
 導出した境界条件はすべて Lean 4（\texttt{Ch11\_AIBusiness.lean}、付録\ref{app:proofs}の第\ref{sec:lean-verification}節）で機械検証済みであり、
-実証検定のための事前登録候補を章末に整理する。
+公開料金表データによる事前登録検定（含意 E6）は第\ref{ch:ext-emp}章（第\ref{sec:ext-emp-e6}節）で実施する。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{本章で扱う理論量}}\\
+\midrule
+$c_{\mathrm{inf}},\ c_{\mathrm{qa}},\ c_{\mathrm{hum}}$ & 第\ref{sec:ai-layers}・\ref{sec:ai-hitl}節 & 推論・人手検証・従来人手の単位費用 \\
+$\alpha,\ \delta^\ast,\ \dbar_{\mathrm{cap}}$ & 命題\ref{prop:ai-flat-rate-collapse} & パレート裾指数・損益分岐利用量・クレジット上限枠 \\
+$g^{\min},\ I_{\mathrm{train}},\ T_{\mathrm{dev}}$ & 命題\ref{prop:ai-capex-growth-trap} & 最低存続成長率・事前学習投資速度・開発期間 \\
+$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ \tau_C,\ \tau_S$ & 命題\ref{prop:ai-wrapper-ccc} & API 仕入型事業の回転期間と上下流決済サイト \\
+$V(t),\ \eta,\ \theta$ & 命題\ref{prop:ai-jevons-dynamics} & 定額制安全余裕・推論単価低下率・目標原価率上限 \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{本章で扱う理論量の一覧。}
+\label{tab:ai-quantities}
+\end{center}
 
 %------------------------------------------------------------
 \section{三層分解：なぜ「AI 事業」を一括りに論じられないか}
@@ -21,7 +37,7 @@
 %------------------------------------------------------------
 
 「AI を使ったビジネスは成立するか」という問いが噛み合わない最大の理由は、
-本稿の記号（$A,\ I,\ c_{\mathrm{var}},\ \CCC,\ \mathcal{G}$）で見ると性質が正反対の三つの層が
+本稿の記号（$A,\ I,\ c_{\mathrm{inf}},\ \CCC,\ \mathcal{G}$）で見ると性質が正反対の三つの層が
 同一の名称で呼ばれていることにある（表\ref{tab:ai-three-layers}、注\ref{rem:ai-layer-bifurcation}）。
 
 \begin{center}
@@ -29,7 +45,7 @@
 \toprule
 層 & 代表事業 & 固定資産 $A$・投資 $I$ & 限界費用と検証費用 & 支配的な破綻様式 \\
 \midrule
-層A & 基盤モデル・GPU 基盤 & 極めて大（$A,I/r\gg m+d$） & 非ゼロ推論電力・急速償却 & 設備投資罠（$g<g^{\min}$）と負の $\CCC$ 逆回転（$r<r^{\min}$） \\
+層A & 基盤モデル・GPU 基盤 & 極めて大（$A$ が巨大かつ $I/r\gg m+d$） & 非ゼロ推論電力・急速償却 & 設備投資罠（$g<g^{\min}$）と負の $\CCC$ 逆回転（$r<r^{\min}$） \\
 層B & API 従量仕入型 AI SaaS & 極小（$A\approx 0$） & 推論 API 限界費用 $c_{\mathrm{inf}}>0$ & 重尾利用下の定額制破綻と上流前払圧迫 \\
 層C & AI 代行・成果報酬エージェント & 小〜中 & $c_{\mathrm{inf}}+$ 人手検証 $c_{\mathrm{qa}}$ & 検証費用超過（$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$）と長期自律減衰 \\
 \bottomrule
@@ -40,7 +56,7 @@
 
 \begin{remark}[従来ソフトウェア事業との決定的な構造差]
 \label{rem:ai-layer-bifurcation}
-従来の SaaS は限界供給費用がほぼゼロ（$c_{\mathrm{var}}\approx 0$）であり、固定開発費の回収後は
+従来の SaaS は限界供給費用がほぼゼロ（$c(\delta)\approx 0$）であり、固定開発費の回収後は
 定額課金（族2-1）と前受決済（$\CCC<0$）が同時に成立した。
 AI 事業では、(i) 推論のたびに厳密に正の限界計算費用 $c_{\mathrm{inf}}>0$ が発生すること、
 (ii) 出力が確率的であり検証費用 $c_{\mathrm{qa}}$（$C_{\mathrm{admin}}$ の一部）を伴うこと、
@@ -59,20 +75,22 @@ AI 事業では、(i) 推論のたびに厳密に正の限界計算費用 $c_{\m
 
 \begin{proposition}[非ゼロ推論限界費用下の定額制成立条件と重尾破綻]
 \label{prop:ai-flat-rate-collapse}
-都度利用の参照単価を $p>0$、利用 1 単位あたりの推論限界費用を $c_{\mathrm{inf}}\in(0,p)$、
+命題\ref{prop:menu-selection-breakage}の二択メニュー自己選択の下で、
+都度利用（族2-2）の参照単価を $p>0$、利用 1 単位あたりの推論限界費用を $c_{\mathrm{inf}}\in(0,p)$、
 定額会費を $F>0$（損益分岐利用量 $\delta^\ast=F/p>0$）とし、
-定額加入者の条件付き平均利用量を $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ とおく。
+合理的選択により $\mu\geq\delta^\ast$ の顧客が定額制へ加入するときの条件付き平均利用量を
+$\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ とおく。
 \begin{enumerate}[label=(\arabic*)]
-\item 加入者 1 人あたりの限界利益 $\pi_{\mathrm{flat}}(F)=F-c_{\mathrm{inf}}\,\bar\mu(F)$ が正であるための必要十分条件は
+\item 加入者 1 人あたりの限界利益 $\phi_{\mathrm{flat}}(F)=F-c_{\mathrm{inf}}\,\bar\mu(F)$ が正であるための必要十分条件は
 \begin{equation}
 \frac{\bar\mu(F)}{\delta^\ast} \ <\ \frac{p}{c_{\mathrm{inf}}}
 \label{eq:ai-flat-general}
 \end{equation}
 である。
-\item とくに自律エージェント利用のように利用量分布がパレート重尾（裾指数 $\alpha>1$、
-$\bar\mu(F)=\frac{\alpha}{\alpha-1}\delta^\ast$）に従うとき、
+\item とくに自律エージェント利用のように利用量分布が下端 $\mu_{\min}\leq\delta^\ast$ 上のパレート重尾（裾指数 $\alpha>1$、
+したがって $\bar\mu(F)=\frac{\alpha}{\alpha-1}\delta^\ast$）に従うとき、
 \begin{equation}
-\pi_{\mathrm{flat}}(F)
+\phi_{\mathrm{flat}}(F)
 = F\left(1 - \frac{c_{\mathrm{inf}}}{p}\,\frac{\alpha}{\alpha-1}\right)
 \label{eq:ai-pareto-margin}
 \end{equation}
@@ -86,7 +104,9 @@ $\bar\mu(F)=\frac{\alpha}{\alpha-1}\delta^\ast$）に従うとき、
 \end{equation}
 であり、$\alpha\leq p/(p-c_{\mathrm{inf}})$ の領域では\textbf{会費 $F$ をどれだけ引き上げても定額制は赤字のまま}である。
 \item これに対し、利用上限を $\dbar_{\mathrm{cap}} < F/c_{\mathrm{inf}}$ に設定する前払クレジット枠（族2-4）では、
-裾指数 $\alpha$ の値にかかわらず全加入者について $F-c_{\mathrm{inf}}\,\delta > 0$ が保証される。
+裾指数 $\alpha$ の値にかかわらず全加入者について $F-c_{\mathrm{inf}}\,\delta > 0$ が保証される
+（なお AI サービスの月額クレジット枠は短期失効型で未使用残高が長期滞留しないため、
+第\ref{sec:solo-filter}節で論じた資金決済法上の長期前払式支払手段の供託義務 $M_{\mathrm{locked}}$ とは制度的制約の水準が異なる）。
 \end{enumerate}
 \end{proposition}
 
@@ -108,7 +128,7 @@ $c_{\mathrm{inf}}\delta \leq c_{\mathrm{inf}}\dbar_{\mathrm{cap}} < F$ がすべ
 \begin{figure}[htbp]
 \centering
 \insertfig{ai-feasibility-map}
-\caption{推論原価率と利用量の裾の重さによる AI 事業の定額制成立領域。境界線より上の領域では会費を引き上げても定額制が黒字化せず、従量制（族1）または前払上限枠（族2-4）への移行を要する。}
+\caption{推論原価率と利用量の裾の重さによる AI 事業の定額制成立領域。境界線より上の領域では会費を引き上げても定額制が黒字化せず、従量制（族2-2）または前払上限枠（族2-4）への移行を要する。}
 \label{fig:ai-feasibility-map}
 \end{figure}
 
@@ -119,7 +139,7 @@ $c_{\mathrm{inf}}\delta \leq c_{\mathrm{inf}}\dbar_{\mathrm{cap}} < F$ がすべ
 自律エージェントによる反復実行で $\alpha=1.8$ となると、加入者の平均利用量は損益分岐点の
 $\alpha/(\alpha-1)=2.25$ 倍に達し、会費を月額 20 ドルから 200 ドルへ 10 倍に値上げしても
 式\eqref{eq:ai-pareto-margin}より限界利益率は常に $1 - 0.5\times 2.25 = -12.5\%$ の赤字にとどまる。
-実務で AI ツールが次々と「月額＋クレジット上限（超過従量）」（族2-4 と族1 の合成）へ移行するのは、
+実務で AI ツールが次々と「月額＋クレジット上限（超過従量）」（族2-4 と族2-2 の合成）へ移行するのは、
 この境界条件からの必然的な帰結である。
 \end{example}
 
@@ -147,8 +167,9 @@ g \ \geq\ g^{\min} \equiv \frac{I/r - (m+d)}{|\CCC|} \ >\ 0
 \end{equation}
 を上回り続けることである。売上がなお成長していても（$0 < g < g^{\min}$）、
 成長率が $g^{\min}$ を割り込んだ時点で $\FCF$ は負へ転落する。
-\item さらに収益化前の学習期間 $T_{\mathrm{dev}}$（期間中の学習支出速度 $I_{\mathrm{train}}$、固定計算設備 $A_0$）を
-経路制約 $M\geq 0$ の下で通過するには、初期資本が
+\item さらに収益化前の学習期間 $T_{\mathrm{dev}}$（期間中の学習支出速度 $I_{\mathrm{train}}$、固定計算設備 $A_0$、
+収益化開始時点 $T_{\mathrm{dev}}^+$ における初期売上速度 $r_0\geq 0$）を
+経路制約 $M\geq 0$ の下で通過するには（$T_{\mathrm{dev}}^-$ の収益化直前時点と $T_{\mathrm{dev}}^+$ の稼働開始時点の双方で現金非負を保つため）、初期資本が
 \begin{equation}
 E(0) + K_{\mathrm{debt}}(0) \ \geq\ A_0 + I_{\mathrm{train}}\,T_{\mathrm{dev}} + \max\{\CCC\cdot r_0,\,0\}
 \label{eq:ai-init-cap}
@@ -162,7 +183,8 @@ $\FCF = r\bigl((m+d-I/r)-\CCC\,g\bigr)$ と書け、$r>0$ かつ $m+d-I/r<0$ で
 (1) $\CCC>0,\ g\geq 0$ なら $-\CCC g\leq 0$ より括弧内は厳密に負である。
 (2) $\CCC=-|\CCC|<0$ のとき、括弧内が非負であることは
 $|\CCC|\,g \geq I/r-(m+d) \iff g \geq (I/r-(m+d))/|\CCC| = g^{\min}>0$ と同値である。
-(3) 学習期間終了時点の自己資本 $E(0)-I_{\mathrm{train}}T_{\mathrm{dev}}$ に対して
+(3) 学習期間終了時点の自己資本 $E(T_{\mathrm{dev}})=E(0)-I_{\mathrm{train}}T_{\mathrm{dev}}$（および借入 $K_{\mathrm{debt}}(0)$）に対して、
+収益化直前 $T_{\mathrm{dev}}^-$（$r=0$）と開始時点 $T_{\mathrm{dev}}^+$（$r=r_0$）の双方で
 基本不等式\eqref{eq:fundamental}を評価すれば式\eqref{eq:ai-init-cap}を得る。
 \end{proof}
 
@@ -235,9 +257,10 @@ $g^\star = 0.15/0.181 = 83\%/\text{年}$ に制限される。
 \begin{proposition}[人手検証の成立境界と自動検証オラクル $\mathcal{G}$ の優位]
 \label{prop:ai-hitl-verification}
 従来人手による単位生産費用を $c_{\mathrm{hum}}>0$、AI の単位推論費用を $c_{\mathrm{inf}}\geq 0$、
-出力のハルシネーションや誤りを検出・修正するための人手検証費用（$C_{\mathrm{admin}}$ の成分）を $c_{\mathrm{qa}}\geq 0$ とする。
+出力のハルシネーションや誤りを検出・修正するための人手検証費用（定義\ref{def:cost}の $C_{\mathrm{admin}}$ に属する検証・品質補正費）を $c_{\mathrm{qa}}\geq 0$ とする。
 \begin{enumerate}[label=(\arabic*)]
-\item 任意の履行量 $\delta>0$ について、AI 導入が生産余剰 $\phi_{\mathrm{prod}}=p^\ast\delta-C_{\mathrm{prod}}$ を
+\item 固定費が同一であるもとで、任意の履行量 $\delta>0$ について AI 導入が総費用控除後余剰
+$p^\ast\delta-(C_{\mathrm{prod}}+C_{\mathrm{admin}})$（あるいは品質補正費を含めた実効生産余剰）を
 厳密に拡大するための必要十分条件は
 \begin{equation}
 c_{\mathrm{inf}} + c_{\mathrm{qa}} \ <\ c_{\mathrm{hum}}
@@ -266,13 +289,13 @@ $\sigma_1^2=0$ を代入すれば式\eqref{eq:ai-oracle-gain}を得る。
 
 \begin{remark}[なぜソフトウェア開発が AI 事業の最前線になるか]
 \label{rem:ai-oracle-coding}
-命題\ref{prop:ai-hitl-verification}と命題\ref{prop:unmanned-period}（自律実行の成功確率 $e^{-\lambda_{\mathrm{step}} H}$）は、
+命題\ref{prop:ai-hitl-verification}と命題\ref{prop:unmanned-period}（期間 $H$ の無人継続確率 $e^{-\lambda_{\mathrm{novel}} H}$）は、
 AI エージェント事業が早期に成立する領域を明確に特徴づける。
 プログラミングや形式検証のように、出力の正誤をほぼゼロ費用で自動判定できる
 検証可能オラクル $\mathcal{G}$（コンパイラ・自動テスト・型検査器）が存在する領域では、
 $c_{\mathrm{qa}}\ll c_{\mathrm{hum}}$ かつ $\sigma_1^2\approx 0$ が同時に満たされ、
 生産余剰の拡大と高い成果連動 $b^\star\to 1$ が両立する。
-逆に法務・経営助言・対人判断のように、出力の妥当性確認に専門家による再検算を要する領域では
+逆に法務・医療・経営助言のように、出力の妥当性確認に専門家による再検算を要する領域では
 $c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モデル単価の低下だけでは事業が成立しない。
 \end{remark}
 
@@ -288,7 +311,7 @@ $c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モ�
 
 \begin{proposition}[推論単価低下とジェボンズの逆説の競争動学]
 \label{prop:ai-jevons-dynamics}
-時刻 $t\geq 0$ において、単位推論費用が率 $\eta>0$ で指数低下する $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$（$c_0>0$）とし、
+参照単価 $p>0$ を一定とし、時刻 $t\geq 0$ において単位推論費用が率 $\eta>0$ で指数低下する $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$（$c_0>0$）とし、
 利用量のパレート裾指数 $\alpha(t)>1$ が微分可能に変化するとする。
 純定額制（族2-1）の時刻 $t$ における安全余裕を
 \begin{equation}
@@ -310,9 +333,9 @@ $T_{\mathrm{safe}}=\frac{1}{\eta}\ln\!\left(\frac{c_0/p}{1-1/\alpha_{\min}}\righ
 以降の全時刻 $t>T_{\mathrm{safe}}$ で $V(t)>0$（コスト低下が勝利し純定額制へ復帰）。
 (b) 逆に任意の余裕 $\varepsilon\in(0,1)$ に対し、多段エージェント化により
 $\alpha(t)\in(1,\ 1/(1-\varepsilon))$ へ突入した時点では、推論単価がどれほど低下していても
-$V(t)<\varepsilon$ となる（ジェボンズの逆説による定額制再崩壊）。
+$V(t)<\varepsilon$ へと安全余裕が任意に圧縮される（とりわけ $1-1/\alpha(t)\leq c_{\mathrm{inf}}(t)/p$ となれば $V(t)\leq 0$ となりジェボンズの逆説による定額制再崩壊が生じる）。
 \item \textbf{動的クレジット枠の裾非依存性}：
-前払クレジット枠（族2-4）の上限を推論単価低下に反比例して連動させ、
+会費 $F>0$ の前払クレジット枠（族2-4）の上限を推論単価低下に反比例して連動させ、
 \begin{equation}
 \dbar_{\mathrm{cap}}(t) \;=\; \frac{\theta\,F}{c_0}\,e^{\eta t} \qquad (0<\theta<1)
 \label{eq:ai-dynamic-cap}
@@ -354,12 +377,12 @@ $c_{\mathrm{inf}}(t)/p>0$ を引けば $V(t)<\varepsilon$。
 AI 事業において持続的に生き残る $\Phi$ は表\ref{tab:ai-phi-survivors}のとおり絞り込まれる。
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}lXX@{}}
 \toprule
 類型 & 適用層 & 成立条件 & 破綻する条件 \\
 \midrule
-族2-4（前払クレジット枠）＋族1（超過従量） & 層B（主戦場） & $\dbar_{\mathrm{cap}}<F/c_{\mathrm{inf}}$、$\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$ & 上限を外した純定額化（$\alpha\leq p/(p-c_{\mathrm{inf}})$） \\
-族1（純従量・トークン課金） & 層A・層B & $p>c_{\mathrm{inf}}$、B2B 与信なら $r\leq r^{\max}$ & 上流前払と下流後払の二重圧迫（$\CCC_{\mathrm{AI}}\gg 0$） \\
+族2-4（前払クレジット枠）＋族2-2（超過従量） & 層B（主戦場） & $\dbar_{\mathrm{cap}}<F/c_{\mathrm{inf}}$、$\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$ & 上限を外した純定額化（$\alpha\leq p/(p-c_{\mathrm{inf}})$） \\
+族2-2（純従量・トークン課金） & 層A・層B & $p>c_{\mathrm{inf}}$、B2B 与信なら $r\leq r^{\max}$ & 上流前払と下流後払の二重圧迫（$\CCC_{\mathrm{AI}}\gg 0$） \\
 族5（成果連動）＋自動 $\mathcal{G}$ & 層C（検証可能領域） & $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ かつ低費用オラクル $\mathcal{G}$ & 人手検算が必須（$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$） \\
 族2-1（無制限純定額） & 層B の一部のみ & 軽尾利用（$\alpha>p/(p-c_{\mathrm{inf}})$）かつ低原価率 & エージェント型重尾利用 \\
 \bottomrule
@@ -370,13 +393,13 @@ AI 事業において持続的に生き残る $\Phi$ は表\ref{tab:ai-phi-survi
 
 結論として、\textbf{「AI 事業は成立するか」に対する本稿の演繹的回答は条件付きの肯定}である。
 無資本〜小資本で堅牢に成立するのは、
-(a) \textbf{層B の「前払クレジット枠（族2-4）＋超過従量（族1）」}により重尾赤字を遮断しつつ $\CCC_{\mathrm{AI}}\leq 0$ と動学的粗利下限を保つ設計（例\ref{ex:ai-wrapper-squeeze}・注\ref{rem:ai-dynamic-cap-practice}）、および
-(b) \textbf{層C の「低費用自動検証オラクル $\mathcal{G}$ を持つ領域」}（注意\ref{rem:ai-oracle-coding}のコード生成・定型テスト・自動データ処理等）である。
+(a) \textbf{層B の「前払クレジット枠（族2-4）＋超過従量（族2-2）」}により重尾赤字を遮断しつつ $\CCC_{\mathrm{AI}}\leq 0$ と動学的粗利下限を保つ設計（例\ref{ex:ai-wrapper-squeeze}・注\ref{rem:ai-dynamic-cap-practice}）、および
+(b) \textbf{層C の「低費用自動検証オラクル $\mathcal{G}$ を持つ領域」}（注\ref{rem:ai-oracle-coding}のコード生成・自動テスト・形式検証等）である。
 一方、層A の基盤モデル競争は巨大な初期資本（式\eqref{eq:ai-init-cap}）と最低存続成長率 $g^{\min}$（式\eqref{eq:ai-gmin}）を同時に要求する高リスク資本集約領域であり、
 純定額制（族2-1）のまま自律エージェントへ移行する層B 事業は式\eqref{eq:ai-pareto-threshold}により構造的に赤字化する。
 
 %------------------------------------------------------------
-\section{本章の限界と今後の事前登録課題}
+\section{本章の限界と実証への接続}
 \label{sec:ai-limits}
 %------------------------------------------------------------
 

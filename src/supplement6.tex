@@ -331,7 +331,7 @@ $\delta$ が $\mathcal{P}$ の状態にあっても、それを受ける\emph{�
 \end{center}
 \fi
 
-区分「内」で無条件に寄与を受けるのは19類型（条件付を含め24類型）、区分「外」では5類型である。
+区分「内」で無条件に寄与を受けるのは19類型（条件付を含め25類型）、区分「外」では5類型である。
 第\ref{ch:solo}章の篩が28類型を10前後に減らしたのに対し、
 区分「内」の篩はほとんど減らさない。
 \textbf{本章の前提は制約ではなく緩和だからである。}
@@ -357,7 +357,7 @@ $\delta$ が手続きの外にあれば前受か後払のいずれかに退化�
 \end{remark}
 
 \begin{remark}[制度層の作用の向き]
-2-4（プリペイド）と 6-2（エスクロー）は、第\ref{sec:bootstrap}節では
+2-4（プリペイド）と 6-2（エスクロー）は、第\ref{sec:solo-filter}節では
 供託義務と登録制により脱落した類型であった。
 区分「内」では手続きとして実装される。
 
@@ -466,11 +466,14 @@ $M_{\mathrm{locked}}>0$ を許す場合でも、受け取った預り金は全�
 
 \begin{proof}
 式\eqref{eq:protocol-finance}に $E=0$ を代入すると
-$\sum_i\max\{-\kappa_i,0\}\leq M_{\mathrm{locked}}$ を得る。
-$M_{\mathrm{locked}}=0$ ならば全ての $i$ について $\kappa_i\geq 0$ である。
-一方、命題\ref{prop:substitution}より $A=\mathrm{Inv}=K_{\mathrm{debt}}=E=0$ のとき
-$\sum_i\max\{-\kappa_i,0\}\geq\sum_i\max\{\kappa_i,0\}$ が要求され、
-左辺は $0$ であるから $\kappa_i\leq 0$、すなわち全ての $i$ で $\kappa_i=0$ を得る。
+$\sum_i\max\{-\kappa_i,0\} - M_{\mathrm{locked}} \leq 0$ を得る。
+一方、注\ref{rem:escrow-cash}の自由現金残高の非負条件 $M_{\mathrm{free}} = M - M_{\mathrm{locked}} \geq 0$ に
+式\eqref{eq:cash}および $A=\mathrm{Inv}=K_{\mathrm{debt}}=E=0$ を代入すると、
+$-\sum_i\kappa_i - M_{\mathrm{locked}} = \sum_i\max\{-\kappa_i,0\} - \sum_i\max\{\kappa_i,0\} - M_{\mathrm{locked}} \geq 0$、
+すなわち $\sum_i\max\{-\kappa_i,0\} - M_{\mathrm{locked}} \geq \sum_i\max\{\kappa_i,0\} \geq 0$ が要求される。
+両不等式を合わせると、$\sum_i\max\{-\kappa_i,0\} - M_{\mathrm{locked}} = 0$ および $\sum_i\max\{\kappa_i,0\} = 0$ が従う。
+したがって $M_{\mathrm{locked}}>0$ を許す場合でも受け取った預り金 $\sum_i\max\{-\kappa_i,0\}$ は全額拘束されて自由利用可能な正味与信は $0$ であり、
+特に $M_{\mathrm{locked}}=0$ ならば全ての $i$ で $\kappa_i=0$ を得る。
 \end{proof}
 
 \begin{corollary}[自由現金を生む前受成長は資本を要する]

@@ -1,5 +1,5 @@
 %============================================================
-\chapter[Extensions of the Theory]{Extensions of the Theory: Stochastic Dynamics, Transitions, Transferability, Bilateral Equilibrium, and Endogenous Cost}
+\chapter[Extensions of the Theory]{Extensions of the Theory: Stochastic Dynamics, Transitions, Transferability, Bilateral Equilibrium, Endogenous Cost, and Correlation and Capacity}
 \label{ch:extensions}
 %============================================================
 
@@ -113,8 +113,8 @@ growth ceiling.
 
 \begin{corollary}[Minimum cash buffer and stochastic self-financeable growth rate]
 \label{cor:buffer-min}
-Let $\epsilon\in(0,1)$ be the maximum tolerable ruin probability. Under~\eqref{eq:sde-cash},
-$\Prob(\Tins<\infty)\leq\epsilon$ holds if and only if $\mu_M>0$ and initial cash
+Let $\epsilon\in(0,1)$ be the maximum tolerable ruin probability. Under~\eqref{eq:sde-cash}
+with $\CCC\neq 0$ and $\sigma_r>0$, $\Prob(\Tins<\infty)\leq\epsilon$ holds if and only if $\mu_M>0$ and initial cash
 satisfies
 \begin{equation}
 M_0 \ \geq\ M_{\min}(\epsilon)
@@ -359,10 +359,11 @@ $g^\star(\alpha)=(s_0-\alpha\eta\tau_C)/(\CCC_0-\alpha\tau_C)$ with respect to $
 whose sign is independent of $\alpha$. The critical discount rate is therefore
 $\eta^\star = g^\star(0)$:
 \begin{enumerate}[label=(\arabic*)]
-\item When $\eta < g^\star(0)$, $g^\star(\alpha)$ is strictly increasing in $\alpha$, so
-maximizing the transfer fraction expands the growth ceiling (in particular, if
-$\tau_C\geq\CCC_0$, setting $\alpha\geq\CCC_0/\tau_C$ achieves $\CCC(\alpha)\leq 0$ while
-preserving $s(\alpha)>0$).
+\item When $\eta < g^\star(0)$, $g^\star(\alpha)$ is strictly increasing in $\alpha$ on the
+region $\CCC(\alpha)>0$, so raising the transfer fraction expands the growth ceiling (in
+particular, if $\tau_C\geq\CCC_0$, setting
+$\alpha\in\bigl[\CCC_0/\tau_C,\ \min\{1,\,s_0/(\eta\tau_C)\}\bigr)$ achieves
+$\CCC(\alpha)\leq 0$ while preserving $s(\alpha)>0$).
 \item When $\eta > g^\star(0)$, $g^\star(\alpha)$ is strictly decreasing in $\alpha$, so
 transferring claims lowers the growth ceiling (the optimum is $\alpha^\star=0$).
 \end{enumerate}
@@ -378,14 +379,17 @@ By the quotient rule,
 Substituting $s_0 = \CCC_0\,g^\star(0)$ gives~\eqref{eq:factoring-deriv}. Since the
 denominator and $\tau_C\CCC_0$ are positive, the sign depends solely on $g^\star(0)-\eta$.
 When $\tau_C\geq\CCC_0$, at $\alpha_0=\CCC_0/\tau_C\leq 1$ where $\CCC(\alpha_0)=0$, the
-numerator is $s(\alpha_0)=s_0-\eta\CCC_0=\CCC_0(g^\star(0)-\eta)$, which is strictly
-positive whenever $\eta<g^\star(0)$.
+numerator is $s(\alpha_0)=s_0-\eta\CCC_0=\CCC_0(g^\star(0)-\eta)>0$, and because
+$s(\alpha)=s_0-\alpha\eta\tau_C$ decreases monotonically in $\alpha$, both $s(\alpha)>0$
+and $\CCC(\alpha)\leq 0$ hold simultaneously on
+$\alpha\in[\alpha_0,\ \min\{1, s_0/(\eta\tau_C)\})$.
 \end{proof}
 
 \begin{remark}[Divergence of level and change constraints under factoring]
 \label{rem:factoring-level-change}
 Proposition~\ref{prop:factoring-threshold} governs the change constraint $g^\star$. By
 contrast, the level ceiling $r^{\max}(\alpha)=(E+K_{\mathrm{debt}}-A)/(\CCC_0-\alpha\tau_C)$
+(for $E+K_{\mathrm{debt}}>A$ and $\CCC_0-\alpha\tau_C>0$)
 does not contain $m(\alpha)$ directly, so factoring raises the instantaneous scale bound
 $r^{\max}$ regardless of $\eta$. High-fee factoring with $\eta > g^\star(0)$ is therefore
 an operation that \textbf{widens the short-run liquidity ceiling $r^{\max}$ at the cost of
@@ -395,13 +399,14 @@ of level and change constraints (Remark~\ref{rem:level-and-change}).
 
 \begin{example}[Reversal of $g^\star$ across factoring rates]
 \label{ex:factoring-threshold}
-For a firm with $s_0=4\%$, $\CCC_0=90$ days ($0.25$ yr), and $\tau_C=60$ days ($0.164$ yr),
-the baseline growth ceiling is $g^\star(0)=0.04/0.25=16\%/\text{yr}$. Full bank factoring
-($\alpha=1$) at annualized $\eta=6\%$ ($<16\%$) lowers $\CCC(1)$ to 30 days ($0.082$ yr)
-and $s(1)$ to $4\%-6\%\times 0.164=3.01\%$, more than doubling $g^\star(1)$ to
-$36.7\%/\text{yr}$. By contrast, high-fee factoring at annualized $\eta=24\%$ (4\% fee on
-60-day receivables, $>16\%$) cuts $s(1)$ to $0.05\%$ and collapses $g^\star(1)$ to
-$0.6\%/\text{yr}$ (Figure~\ref{fig:factoring-threshold}).
+Using a 360-day year for a firm with $s_0=4.0\%$, $\CCC_0=90$ days ($0.25$ yr), and
+$\tau_C=60$ days ($1/6\approx 0.167$ yr), the baseline growth ceiling is
+$g^\star(0)=0.04/0.25=16.0\%/\text{yr}$. Full bank factoring ($\alpha=1$) at annualized
+$\eta=6\%$ ($<16\%$) lowers $\CCC(1)$ to 30 days ($1/12\approx 0.083$ yr) and $s(1)$ to
+$4.0\%-6\%\times(1/6)=3.0\%$, more than doubling $g^\star(1)$ to $36.0\%/\text{yr}$. By
+contrast, high-fee factoring at annualized $\eta=24\%$ (4.0\% fee on 60-day receivables,
+$>16\%$) cuts $s(1)$ to $0\%$ and collapses $g^\star(1)$ to $0.0\%/\text{yr}$
+(Figure~\ref{fig:factoring-threshold}).
 \end{example}
 
 \begin{figure}[htbp]
@@ -438,7 +443,8 @@ for prepayment) of a unit transaction. Their present-value surpluses are
 Write $\tau\in[\underline{\tau}_1,\,\overline{\tau}_0]$ for the bilateral feasible
 interval imposed by the two parties' respective fundamental
 inequalities~\eqref{eq:fundamental}, where $\overline{\tau}_0$ is the seller's upper bound
-on credit extended and $\underline{\tau}_1$ is the buyer's lower bound on prepayment.
+on credit extended and $\underline{\tau}_1$ is the buyer's upper bound on prepayment
+(lower bound on $\tau$).
 \end{definition}
 
 Here $k_0$ and $k_1$ represent effective marginal costs of liquidity, encompassing both
@@ -449,7 +455,8 @@ explicit borrowing rates and the shadow prices of each party's fundamental inequ
 Under Definition~\ref{def:bilateral}, a price $p$ satisfying both participation
 constraints ($\Pi_0\geq 0$ and $\Pi_1\geq 0$) exists on the interval
 $c_0 e^{k_0\tau} \leq p \leq u_1 e^{k_1\tau}$. Whenever the bilateral feasible interval
-$[\underline{\tau}_1,\overline{\tau}_0]$ is non-empty, every Pareto-efficient contract
+$[\underline{\tau}_1,\overline{\tau}_0]$ is non-empty and contains points satisfying both
+participation constraints ($(k_0-k_1)\tau\leq\ln(u_1/c_0)$), every Pareto-efficient contract
 $(p^\star,\tau^\star)$ sets the lag as follows:
 \begin{enumerate}[label=(\arabic*)]
 \item When $k_0 < k_1$ (the seller has the lower cost of liquidity),
@@ -484,7 +491,9 @@ the relation between accounting margin $m$ and $\CCC$ follows immediately.
 
 \begin{corollary}[Equilibrium price and positive accounting co-movement of $m$ and $\CCC$]
 \label{cor:m-ccc-comovement}
-Under Definition~\ref{def:bilateral}, for any fixed $\tau$ and seller bargaining power
+Under Definition~\ref{def:bilateral}, for any lag $\tau$ satisfying strict bilateral
+participation ($c_0 e^{k_0\tau} < u_1 e^{k_1\tau}$, equivalently
+$(k_0-k_1)\tau < \ln(u_1/c_0)$) and seller bargaining power
 $\theta_0\in(0,1)$, the Nash bargaining price
 $p^\star(\tau) = \arg\max_p \Pi_0(p,\tau)^{\theta_0}\,\Pi_1(p,\tau)^{1-\theta_0}$ is
 \begin{equation}
@@ -524,7 +533,7 @@ margin $m$, whereas prepayments compress nominal $m$ via upfront discounts.
 \label{sec:ext-endogenous}
 %------------------------------------------------------------
 
-Finally, we restore the contract administration cost $C_{\mathrm{admin}}$ omitted in
+Next, we restore the contract administration cost $C_{\mathrm{admin}}$ omitted in
 Section~\ref{sec:production} (Remark~\ref{rem:cadmin-negligible}) and endogenize the
 information structure $\mathcal{G}$ taken as given in Section~\ref{sec:verifiable}
 (Remark~\ref{rem:G-endogenous}).
@@ -589,9 +598,10 @@ correspond directly to this $c_{\mathrm{admin}}(\Phi)$.
 
 \subsection{Investment condition for the information structure \texorpdfstring{$\mathcal{G}$}{G}}
 
-Finally, introduce verification investment $I_{\mathcal{G}}\geq 0$ into the linear
-outcome-contingent contract of Example~\ref{ex:bstar} (\cite{holmstrom1991}). With agent
-effort $a$, effort cost $\frac{1}{2}ka^2$, absolute risk aversion $\gamma>0$, and
+Next, introduce verification investment $I_{\mathcal{G}}\geq 0$ into the linear
+outcome-contingent contract of Example~\ref{ex:bstar} (\cite{holmstrom1991}, with a
+risk-neutral principal whose marginal value of output is normalized to $1$). With agent
+effort $a$, effort cost $\frac{1}{2}ka^2$ ($k>0$), absolute risk aversion $\gamma>0$, and
 observable outcome $y = a + \varepsilon$ ($\varepsilon\sim N(0,\sigma^2)$), the agent
 chooses $a=b/k$ under $\pi=\alpha+by$, and certainty-equivalent total surplus at the
 optimal slope $b^\star(\sigma^2)=1/(1+\gamma\sigma^2 k)$ is
@@ -608,7 +618,7 @@ variance to $\sigma^2(I_{\mathcal{G}})$.
 In the linear-contract environment above:
 \begin{enumerate}[label=(\arabic*)]
 \item A discrete tracking or verification investment costing $I_{\mathcal{G}}>0$ that
-reduces variance from $\sigma_0^2$ to $\sigma_1^2<\sigma_0^2$ raises net surplus if and
+reduces variance from $\sigma_0^2$ to $0\leq\sigma_1^2<\sigma_0^2$ raises net surplus if and
 only if
 \begin{equation}
 I_{\mathcal{G}} \ <\ \frac{b^\star(\sigma_1^2) - b^\star(\sigma_0^2)}{2k}
@@ -623,7 +633,10 @@ differentiable and strictly decreasing, the marginal return to expanding $\mathc
   \bigl|(\sigma^2)'(I_{\mathcal{G}})\bigr|
 \label{eq:G-marginal}
 \end{equation}
-and an interior optimum satisfies $dS/dI_{\mathcal{G}}=1$.
+and an interior maximizer satisfies the first-order condition $dS/dI_{\mathcal{G}}=1$ and
+second-order condition $d^2 S/dI_{\mathcal{G}}^2\leq 0$ (because $S(\sigma^2)$ is strictly
+convex in $\sigma^2$, an interior maximum exists only when $\sigma^2(I_{\mathcal{G}})$ is
+sufficiently convex; otherwise the optimum is a corner solution).
 \end{enumerate}
 \end{proposition}
 
@@ -682,9 +695,9 @@ $V(n)=\frac{\sigma^2}{n}\bigl(1+(n-1)\rho(n)\bigr)$ satisfies:
 = \sigma^2\!\left(\frac{n-1}{n}\,\rho'(n) - \frac{1-\rho(n)}{n^2}\right) ,
 \label{eq:pooling-endog-deriv}
 \end{equation}
-so further pooling worsens variance whenever $\rho'(n)>(1-\rho(n))/\bigl(n(n-1)\bigr)$.
+so for $n>1$ further pooling worsens variance whenever $\rho'(n)>(1-\rho(n))/\bigl(n(n-1)\bigr)$.
 In particular, for linear overlap $\rho(n)=\rho_0+\lambda(n-1)$ ($0\leq\rho_0<1$,
-$\lambda>0$), $V(n)$ attains a unique global minimum at the finite interior scale
+$\lambda>0$, on the valid correlation domain $n\in[1,\,1+(1-\rho_0)/\lambda)$ where $\rho(n)<1$), $V(n)$ attains a unique global minimum at the finite interior scale
 \begin{equation}
 n_{\mathrm{priv}}^\star = \sqrt{1 + \frac{1-\rho_0}{\lambda}}
 \label{eq:pooling-nstar}
@@ -746,7 +759,7 @@ In particular, no positive cognitive surplus is extracted from customers without
 overestimation bias ($\hat\mu\leq\mu$), while heavy users ($\mu>\delta^\ast$) self-select
 into the flat fee and reduce firm surplus.
 \item Suppose customer expected usage $\mu$ has continuous density $g(\mu)>0$ on $[0,\dbar]$
-across $N_0$ potential customers who self-select rationally ($\mu\geq\delta^\ast$). Then
+across $N_0>0$ potential customers who self-select rationally ($\mu\geq\delta^\ast$). Then
 membership $n(F)=N_0\int_{\delta^\ast}^{\dbar}g(\mu)\,d\mu$ is strictly decreasing in $F$,
 conditional mean usage $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ is strictly increasing in
 $F$, and total physical load $L(F)=n(F)\,\bar\mu(F)$ obeys
@@ -797,7 +810,7 @@ formalize peak congestion and off-peak membership tiers (Section~\ref{sec:cap-ob
 \label{prop:cap-time-varying}
 Partition the operating horizon $T$ into $K$ disjoint time slots $T_1,\dots,T_K$ with slot
 capacities $\mathrm{Cap}_k=\int_{T_k}\mathrm{Cap}(t)\,dt>0$ ($\sum_{k=1}^K \mathrm{Cap}_k=\mathrm{Cap}$)
-and average member usage shares $q_k>0$ ($\sum_{k=1}^K q_k=1$).
+and average member usage $\bar\mu>0$ with time-slot shares $q_k>0$ ($\sum_{k=1}^K q_k=1$).
 \begin{enumerate}[label=(\arabic*)]
 \item Under a single all-hours plan, slot-wise feasibility $n\,\bar\mu\,q_k\leq\mathrm{Cap}_k$
 for all $k$ holds if and only if
@@ -814,10 +827,11 @@ effective ceiling is strictly tighter than the aggregate bound~\eqref{eq:cap-sim
 to $T\setminus T_{k^\star}$ unlocks total slack capacity equal to exactly
 \begin{equation}
 \sum_{k\neq k^\star}\bigl(\mathrm{Cap}_k - n_{\mathrm{all}}\bar\mu\,q_k\bigr)
-= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} \ >\ 0
+= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} \ \geq\ 0
 \label{eq:cap-offpeak-slack}
 \end{equation}
-without violating the peak capacity $\mathrm{Cap}_{k^\star}$.
+without violating the peak capacity $\mathrm{Cap}_{k^\star}$ (strictly $>0$ whenever
+$K\geq 2$ and $\mathrm{Cap}_k/q_k$ is non-uniform across slots).
 \end{enumerate}
 \end{proposition}
 

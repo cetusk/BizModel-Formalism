@@ -86,7 +86,7 @@ comparable.
 By Corollary~\ref{cor:rmax}, when $\CCC>0$ and $E+K_{\mathrm{debt}}>A$, the cash constraint
 gives $r\leq(E+K_{\mathrm{debt}}-A)/\CCC$. When the valuation $v$ of delivery is linear so
 that~\eqref{eq:solo-capacity} (with per-unit-time capacity ceiling $\mathrm{Cap}$) converts
-into a value-rate bound $r\leq v(\mathrm{Cap})$, with
+into a value-rate bound $r\leq v(\mathrm{Cap})$ with $v(\mathrm{Cap})>0$, with
 \begin{equation}
 \CCC^{\dagger} = \frac{E + K_{\mathrm{debt}} - A}{v(\mathrm{Cap})}
 \label{eq:ccc-dagger}
@@ -97,9 +97,14 @@ $\CCC>0$ is itself infeasible, and the capacity constraint binds for $\CCC\leq 0
 \end{proposition}
 
 \begin{proof}
-The smaller of the two bounds binds. When $E+K_{\mathrm{debt}}>A$,
+The smaller of the two bounds binds. When $E+K_{\mathrm{debt}}>A$ and $\CCC>0$,
 $(E+K_{\mathrm{debt}}-A)/\CCC \leq v(\mathrm{Cap})$ holds exactly when
 $\CCC\geq(E+K_{\mathrm{debt}}-A)/v(\mathrm{Cap})=\CCC^{\dagger}$.
+When $\CCC\leq 0$ and $E+K_{\mathrm{debt}}>A$, inequality~\eqref{eq:fundamental} holds for all
+$r\geq 0$, so the cash constraint imposes no upper bound and only the capacity constraint
+$r\leq v(\mathrm{Cap})$ binds. When $E+K_{\mathrm{debt}}\leq A$, $\CCC>0$ violates~\eqref{eq:fundamental}
+for every $r>0$ and is infeasible, while for $\CCC\leq 0$ (and $r\geq (A-E-K_{\mathrm{debt}})/(-\CCC)$
+when $\CCC<0$) the capacity constraint $r\leq v(\mathrm{Cap})$ binds as the upper bound.
 \end{proof}
 
 \textbf{Effort to reduce $\CCC$ increases scale only in the range $\CCC>\CCC^{\dagger}$.}
@@ -194,7 +199,7 @@ thing happens through entry requirements.
 Equation~\eqref{eq:solo-finance} requires $\kappa_C<0$. But being paid in advance requires
 credit, and premise (3) says there is none. The contradiction is structural.
 
-There are only three solutions.
+The basic remedies that do not presuppose prior credit fall into three routes (a fourth route specific to zero-marginal-cost goods, the free trial, is added in Chapter~\ref{part:unmanned}).
 
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{Make the amount small.} If the absolute amount paid in advance is negligible to
@@ -435,7 +440,7 @@ The following correspondence holds.
 Device & Effect & Where the requirement moves \\
 \midrule
 The cloud & converts fixed assets $A$ into negative $\kappa_S$ & physical layer $\to$ credit layer \\
-Pensions & move living costs $c_{\rm liv}$ outside the business & objective $\to$ exogenous \\
+Pensions & move living costs $c_{\rm liv}$ outside the business & constraint $\to$ exogenous \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Devices that remove a constraint: the cloud and pensions.}
@@ -754,7 +759,7 @@ price of placing the attribution of credit with the organization.} In exchange f
 monthly receipt, the credit asset accumulated does not become one's own.
 
 This has the same form as the argument about discount factors in
-Section~\ref{sec:objective}, and the same structure as the choice between families 5-1 and
+Proposition~\ref{prop:discount}, and the same structure as the choice between families 5-1 and
 1-3 discussed in Chapter~\ref{ch:catalog}.
 
 The terms of attribution are a negotiable variable. Securing what may be produced under one's

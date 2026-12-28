@@ -83,7 +83,7 @@ $\mathrm{Cap}$ は命題\ref{prop:capacity}で会員制の実行可能性を規�
 系\ref{cor:rmax}より、$\CCC>0$ かつ $E+K_{\mathrm{debt}}>A$ のとき現金制約は
 $r\leq(E+K_{\mathrm{debt}}-A)/\CCC$ を与える。
 履行の評価 $v$ が線形であり、式\eqref{eq:solo-capacity}（単位時間あたりの容量上限 $\mathrm{Cap}$）を
-価値速度に直して $r\leq v(\mathrm{Cap})$ と書けるとき、
+価値速度に直して $r\leq v(\mathrm{Cap})$（ただし $v(\mathrm{Cap})>0$）と書けるとき、
 \begin{equation}
 \CCC^{\dagger} = \frac{E + K_{\mathrm{debt}} - A}{v(\mathrm{Cap})}
 \label{eq:ccc-dagger}
@@ -95,8 +95,10 @@ $E+K_{\mathrm{debt}}\leq A$ のときは $\CCC>0$ 自体が実行不能であり
 
 \begin{proof}
 二つの上限のうち小さいほうが拘束する。
-$E+K_{\mathrm{debt}}>A$ のとき $(E+K_{\mathrm{debt}}-A)/\CCC \leq v(\mathrm{Cap})$ となるのは
+$E+K_{\mathrm{debt}}>A$ かつ $\CCC>0$ のとき $(E+K_{\mathrm{debt}}-A)/\CCC \leq v(\mathrm{Cap})$ となるのは
 $\CCC\geq(E+K_{\mathrm{debt}}-A)/v(\mathrm{Cap})=\CCC^{\dagger}$ のときである。
+また $\CCC\leq 0$ のときは $E+K_{\mathrm{debt}}>A$ であれば式\eqref{eq:fundamental}は任意の $r\geq 0$ で成立して現金制約が上限を与えず、容量制約 $r\leq v(\mathrm{Cap})$ のみが拘束する。
+$E+K_{\mathrm{debt}}\leq A$ のときは $\CCC>0$ で $r>0$ に対し式\eqref{eq:fundamental}が破綻するため実行不能となり、$\CCC\leq 0$（かつ $r\geq (A-E-K_{\mathrm{debt}})/(-\CCC)$（$\CCC<0$ のとき））では容量制約 $r\leq v(\mathrm{Cap})$ が上限として拘束する。
 \end{proof}
 
 \textbf{$\CCC$ を下げる努力が規模を増やすのは $\CCC>\CCC^{\dagger}$ の範囲だけである。}
@@ -189,7 +191,7 @@ $\kappa_S<0$ が生じる。すなわちインフラ事業者からの与信で�
 しかし前受を受け入れてもらうには信用が必要であり、前提(3)によりそれがない。
 構造的な矛盾である。
 
-解は三つに限られる。
+信用を前提としない基本的な対処は三つに大別される（限界費用ゼロの財に対する第四の解である無料試用期間は第\ref{part:unmanned}章で補足する）。
 
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{金額を小さくする。} 前受の絶対額が相手にとって無視できる水準なら、
@@ -427,7 +429,7 @@ $E(0)>0$ を入れれば族3 は復活するはずである。
 装置 & 作用 & 移動先 \\
 \midrule
 クラウド & 固定資産 $A$ を負の $\kappa_S$ に変換 & 物理層 $\to$ 信用層 \\
-年金 & 生活費 $c_{\rm liv}$ を事業の外へ切り出す & 目的関数 $\to$ 外生 \\
+年金 & 生活費 $c_{\rm liv}$ を事業の外へ切り出す & 制約 $\to$ 外生 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{制約を外す装置とその作用。クラウドと年金の対応。}
@@ -729,7 +731,7 @@ $w\,\Ccl\geq \max\{c_{\rm liv} - E(0)/H,\ 0\}$ に緩み、$\Ccl^\ast$ は下が
 \textbf{雇用契約とは、信用の帰属を組織に置く代わりに $\kappa$ の安定を買う取引である。}
 毎月確実に入金される代わりに、蓄積される信用資産は自らのものにならない。
 
-これは第\ref{sec:objective}節の割引因子の議論と同型であり、
+これは命題\ref{prop:discount}の割引因子の議論と同型であり、
 第\ref{ch:catalog}章で族5-1 と 1-3 の選択について述べたのと同じ構造である。
 
 帰属の条件は交渉可能な変数である。

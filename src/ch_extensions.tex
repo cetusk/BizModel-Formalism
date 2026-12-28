@@ -1,5 +1,5 @@
 %============================================================
-\chapter{理論の拡張：確率動学・移行・流動化・二面均衡・内生費用}
+\chapter{理論の拡張：確率動学・移行・流動化・二面均衡・内生費用・相関と容量}
 \label{ch:extensions}
 %============================================================
 
@@ -102,7 +102,7 @@ $\CCC\neq 0$ かつ $\sigma_r>0$ である限り有限時間内の破産確率�
 \begin{corollary}[必要現金バッファと確率的自己金融可能成長率]
 \label{cor:buffer-min}
 許容破産確率を $\epsilon\in(0,1)$ とする。
-式\eqref{eq:sde-cash}の下で $\Prob(\Tins<\infty)\leq\epsilon$ を満たすためには、
+式\eqref{eq:sde-cash}の下で $\CCC\neq 0,\ \sigma_r>0$ とし、$\Prob(\Tins<\infty)\leq\epsilon$ を満たすためには、
 $\mu_M>0$ かつ初期現金残高が
 \begin{equation}
 M_0 \ \geq\ M_{\min}(\epsilon)
@@ -333,8 +333,9 @@ $g^\star(\alpha) = (s_0 - \alpha\eta\tau_C)/(\CCC_0 - \alpha\tau_C)$ の微分�
 であり、符号は $\alpha$ に依存しない。したがって臨界割引率は $\eta^\star = g^\star(0)$ である。
 \begin{enumerate}[label=(\arabic*)]
 \item $\eta < g^\star(0)$ のとき、$g^\star(\alpha)$ は $\alpha$ について狭義単調増加し、
-流動化比率を最大化するほど成長限界が拡大する（とくに $\tau_C\geq\CCC_0$ なら
-$\alpha\geq\CCC_0/\tau_C$ で $s(\alpha)>0$ を保ったまま $\CCC(\alpha)\leq 0$ に到達する）。
+$\CCC(\alpha)>0$ の範囲で流動化比率を引き上げるほど成長限界が拡大する
+（とくに $\tau_C\geq\CCC_0$ なら、$\alpha\in\bigl[\CCC_0/\tau_C,\ \min\{1,\,s_0/(\eta\tau_C)\}\bigr)$ の範囲で
+$s(\alpha)>0$ を保ったまま $\CCC(\alpha)\leq 0$ に到達する）。
 \item $\eta > g^\star(0)$ のとき、$g^\star(\alpha)$ は $\alpha$ について狭義単調減少し、
 流動化は成長限界をかえって悪化させる（最適比率は $\alpha^\star=0$）。
 \end{enumerate}
@@ -350,14 +351,15 @@ $\alpha\geq\CCC_0/\tau_C$ で $s(\alpha)>0$ を保ったまま $\CCC(\alpha)\leq
 $s_0 = \CCC_0\,g^\star(0)$ を代入すれば式\eqref{eq:factoring-deriv}を得る。
 分母と $\tau_C\CCC_0$ は正であるから、符号は $g^\star(0)-\eta$ のみで決まる。
 また $\tau_C\geq\CCC_0$ のとき、$\CCC(\alpha)=0$ となる点 $\alpha_0=\CCC_0/\tau_C\leq 1$ における分子は
-$s(\alpha_0)=s_0-\eta\CCC_0=\CCC_0(g^\star(0)-\eta)$ であり、
-$\eta<g^\star(0)$ のとき厳密に正となる。
+$s(\alpha_0)=s_0-\eta\CCC_0=\CCC_0(g^\star(0)-\eta)>0$ であり、
+$s(\alpha)=s_0-\alpha\eta\tau_C$ は $\alpha$ について単調減少であるから
+$\alpha\in[\alpha_0,\ \min\{1, s_0/(\eta\tau_C)\})$ において $s(\alpha)>0$ と $\CCC(\alpha)\leq 0$ が同時に成り立つ。
 \end{proof}
 
 \begin{remark}[水準制約と変化制約の乖離が流動化に現れる]
 \label{rem:factoring-level-change}
 命題\ref{prop:factoring-threshold}は変化の制約 $g^\star$ についての結果である。
-一方、水準の制約 $r^{\max}(\alpha)=(E+K_{\mathrm{debt}}-A)/(\CCC_0-\alpha\tau_C)$ には
+一方、水準の制約 $r^{\max}(\alpha)=(E+K_{\mathrm{debt}}-A)/(\CCC_0-\alpha\tau_C)$（$E+K_{\mathrm{debt}}>A$、$\CCC_0-\alpha\tau_C>0$）には
 利益率 $m(\alpha)$ が直接入らないため、割引率 $\eta$ の高低にかかわらず流動化は
 瞬間的な規模上限 $r^{\max}$ を引き上げる。
 したがって $\eta > g^\star(0)$ の高料率ファクタリングは、
@@ -367,13 +369,13 @@ $\eta<g^\star(0)$ のとき厳密に正となる。
 
 \begin{example}[ファクタリング料率と $g^\star$ の逆転]
 \label{ex:factoring-threshold}
-$s_0=4\%$、$\CCC_0=90$ 日（$0.25$ 年）、$\tau_C=60$ 日（$0.164$ 年）の事業では、
-譲渡前の成長限界は $g^\star(0)=0.04/0.25=16\%/\text{年}$ である。
+360 日暦で $s_0=4.0\%$、$\CCC_0=90$ 日（$0.25$ 年）、$\tau_C=60$ 日（$1/6\approx 0.167$ 年）の事業では、
+譲渡前の成長限界は $g^\star(0)=0.04/0.25=16.0\%/\text{年}$ である。
 年率 $\eta=6\%$（$<16\%$）の銀行ファクタリングで全額流動化（$\alpha=1$）すると、
-$\CCC(1)=30$ 日（$0.082$ 年）、$s(1)=4\%-6\%\times 0.164=3.01\%$ となり、
-$g^\star(1)=36.7\%/\text{年}$ へ倍増する。
-一方、年率換算 $\eta=24\%$（60日サイトで手数料 4\%、$>16\%$）の高料率ファクタリングでは
-$s(1)=0.05\%$ まで削られ、$g^\star(1)=0.6\%/\text{年}$ へと急落する（図\ref{fig:factoring-threshold}）。
+$\CCC(1)=30$ 日（$1/12\approx 0.083$ 年）、$s(1)=4.0\%-6\%\times(1/6)=3.0\%$ となり、
+$g^\star(1)=36.0\%/\text{年}$ へ倍増する。
+一方、年率換算 $\eta=24\%$（60日サイトで手数料 4.0\%、$>16\%$）の高料率ファクタリングでは
+$s(1)=0\%$ まで削られ、$g^\star(1)=0.0\%/\text{年}$ へと急落する（図\ref{fig:factoring-threshold}）。
 \end{example}
 
 \begin{figure}[htbp]
@@ -417,7 +419,7 @@ $\kappa$ の符号と、注\ref{rem:m-ccc-independence}で未定式化だった 
 \label{prop:bilateral-sign}
 定義\ref{def:bilateral}において、双方の参加制約 $\Pi_0\geq 0,\ \Pi_1\geq 0$ を同時に満たす価格 $p$ が
 存在する範囲は $c_0 e^{k_0\tau} \leq p \leq u_1 e^{k_1\tau}$ である。
-二面実行可能区間 $[\underline{\tau}_1,\overline{\tau}_0]$ が空でないとき、
+二面実行可能区間 $[\underline{\tau}_1,\overline{\tau}_0]$ が空でなく、その上で参加制約を満たす点（$(k_0-k_1)\tau\leq\ln(u_1/c_0)$）が存在するとき、
 パレート効率的な契約 $(p^\star,\tau^\star)$ の決済遅れは次で定まる。
 \begin{enumerate}[label=(\arabic*)]
 \item $k_0 < k_1$（売り手の方が資金コストが低い）のとき、$\tau^\star = \overline{\tau}_0$（掛売方向へ最大化、$\overline{\tau}_0>0$ なら $\kappa_C>0$）。
@@ -446,7 +448,9 @@ $k_0>k_1$ のとき $\tau$ について狭義単調減少である。
 
 \begin{corollary}[均衡価格と会計上の $m$・$\CCC$ の正の共変]
 \label{cor:m-ccc-comovement}
-定義\ref{def:bilateral}において、任意の $\tau$ の下で売り手の交渉力を $\theta_0\in(0,1)$ とする
+定義\ref{def:bilateral}において、双方の厳密な参加制約を満たす決済遅れ $\tau$
+（すなわち $c_0 e^{k_0\tau} < u_1 e^{k_1\tau}$、同値に $(k_0-k_1)\tau < \ln(u_1/c_0)$）の下で、
+売り手の交渉力を $\theta_0\in(0,1)$ とする
 ナッシュ交渉解 $p^\star(\tau) = \arg\max_p \Pi_0(p,\tau)^{\theta_0}\,\Pi_1(p,\tau)^{1-\theta_0}$ は
 \begin{equation}
 p^\star(\tau) = \theta_0\,u_1\,e^{k_1\tau} + (1-\theta_0)\,c_0\,e^{k_0\tau}
@@ -484,7 +488,7 @@ $m(\tau)=1-c_0/p^\star(\tau)$ を微分して式\eqref{eq:m-ccc-comovement}を�
 \label{sec:ext-endogenous}
 %------------------------------------------------------------
 
-最後に、第\ref{sec:production}節で省略した契約運営費用 $C_{\mathrm{admin}}$（注\ref{rem:cadmin-negligible}）と、
+次に、第\ref{sec:production}節で省略した契約運営費用 $C_{\mathrm{admin}}$（注\ref{rem:cadmin-negligible}）と、
 第\ref{sec:verifiable}節で所与とした情報構造 $\mathcal{G}$（注\ref{rem:G-endogenous}）を内生化する。
 
 \subsection{契約運営費用を組み戻した最適決済遅れ}
@@ -542,9 +546,9 @@ $-c'_{\mathrm{admin}}(\tau_C)$ が $g^\star_{\mathrm{net}}$ を下回る間だ�
 
 \subsection{情報構造 \texorpdfstring{$\mathcal{G}$}{G} への投資条件}
 
-最後に、例\ref{ex:bstar}の線形成果連動契約（\cite{holmstrom1991}）に
+続いて、例\ref{ex:bstar}の線形成果連動契約（\cite{holmstrom1991}、プリンシパルはリスク中立で成果限界価値を $1$ に正規化）に
 検証投資 $I_{\mathcal{G}}\geq 0$ を導入する。
-エージェントの努力を $a$、努力費用を $\frac{1}{2}ka^2$、絶対的リスク回避度を $\gamma>0$、
+エージェントの努力を $a$、努力費用を $\frac{1}{2}ka^2$（$k>0$）、絶対的リスク回避度を $\gamma>0$、
 観測可能な成果を $y = a + \varepsilon$（$\varepsilon\sim N(0,\sigma^2)$）とする。
 線形契約 $\pi=\alpha+by$ の下でエージェントは $a=b/k$ を選び、
 最適強度 $b^\star(\sigma^2)=1/(1+\gamma\sigma^2 k)$ の下での確実性等価総余剰は
@@ -560,7 +564,7 @@ S(\sigma^2) = a - \frac{1}{2}ka^2 - \frac{1}{2}\gamma b^2\sigma^2\bigg|_{b=b^\st
 \label{prop:G-investment}
 上の線形契約環境において、
 \begin{enumerate}[label=(\arabic*)]
-\item 費用 $I_{\mathcal{G}}>0$ の離散的な追跡・検証投資によって分散を $\sigma_0^2$ から $\sigma_1^2<\sigma_0^2$ へ
+\item 費用 $I_{\mathcal{G}}>0$ の離散的な追跡・検証投資によって分散を $\sigma_0^2$ から $0\leq\sigma_1^2<\sigma_0^2$ へ
 低下させるとき、純余剰が増加するための必要十分条件は
 \begin{equation}
 I_{\mathcal{G}} \ <\ \frac{b^\star(\sigma_1^2) - b^\star(\sigma_0^2)}{2k}
@@ -576,7 +580,8 @@ $\mathcal{G}$ 拡張の限界収益は
   \bigl|(\sigma^2)'(I_{\mathcal{G}})\bigr|
 \label{eq:G-marginal}
 \end{equation}
-であり、内点最適投資は $dS/dI_{\mathcal{G}}=1$ を満たす。
+であり、内点極大解は一階条件 $dS/dI_{\mathcal{G}}=1$ および二階条件 $d^2S/dI_{\mathcal{G}}^2\leq 0$ を満たす
+（$S(\sigma^2)$ は $\sigma^2$ について狭義凸であるため、$\sigma^2(I_{\mathcal{G}})$ の凸性が十分強い場合にのみ内点極大が存在し、そうでなければ端点解となる）。
 \end{enumerate}
 \end{proposition}
 
@@ -630,8 +635,8 @@ $\rho_{\mathrm{sys}}(n)$ が高まり、個別最適と社会最適が乖離す�
 = \sigma^2\!\left(\frac{n-1}{n}\,\rho'(n) - \frac{1-\rho(n)}{n^2}\right)
 \label{eq:pooling-endog-deriv}
 \end{equation}
-であり、$\rho'(n) > (1-\rho(n))/\bigl(n(n-1)\bigr)$ となる領域では集約を広げるほど分散が悪化する。
-とくに線形重複 $\rho(n)=\rho_0+\lambda(n-1)$（$0\leq\rho_0<1,\ \lambda>0$）に対して、
+であり、$n>1$ において $\rho'(n) > (1-\rho(n))/\bigl(n(n-1)\bigr)$ となる領域では集約を広げるほど分散が悪化する。
+とくに線形重複 $\rho(n)=\rho_0+\lambda(n-1)$（$0\leq\rho_0<1,\ \lambda>0$、相関上界 $\rho(n)<1$ を満たす定義域 $n\in[1,\,1+(1-\rho_0)/\lambda)$）に対して、
 $V(n)$ は有限の内点規模
 \begin{equation}
 n_{\mathrm{priv}}^\star = \sqrt{1 + \frac{1-\rho_0}{\lambda}}
@@ -691,7 +696,7 @@ $\hat\mu\geq\delta^\ast$ のとき定額を選ぶとする。
 で上から抑えられる。とくに過大予測がない顧客（$\hat\mu\leq\mu$）からは正の認知余剰は生じず、
 $\mu>\delta^\ast$ の高利用者の自己選択は逆に企業から余剰を奪う。
 \item 顧客の期待利用量 $\mu$ が $[0,\dbar]$ 上の連続密度 $g(\mu)>0$ に従い、
-合理的自己選択（$\mu\geq\delta^\ast$ で定額加入、潜在顧客数 $N_0$）を行うとする。
+合理的自己選択（$\mu\geq\delta^\ast$ で定額加入、潜在顧客数 $N_0>0$）を行うとする。
 このとき会員数 $n(F)=N_0\int_{\delta^\ast}^{\dbar}g(\mu)\,d\mu$ は $F$ について狭義減少、
 条件付き平均利用 $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ は $F$ について狭義増加であり、
 総容量負荷 $L(F)=n(F)\,\bar\mu(F)$ の会費弾力性は
@@ -739,7 +744,7 @@ $\delta^\ast$ 代理の限界と、会員制施設が単純な値上げでは混
 \label{prop:cap-time-varying}
 営業期間 $T$ を $K$ 個の互いに素な時間帯 $T_1,\dots,T_K$ に分割し、
 各時間帯の容量を $\mathrm{Cap}_k=\int_{T_k}\mathrm{Cap}(t)\,dt>0$（総容量 $\mathrm{Cap}=\sum_{k=1}^K \mathrm{Cap}_k$）、
-平均会員の利用時間配分を $q_k>0$（$\sum_{k=1}^K q_k=1$）とする。
+平均会員の利用総量を $\bar\mu>0$、利用時間配分を $q_k>0$（$\sum_{k=1}^K q_k=1$）とする。
 \begin{enumerate}[label=(\arabic*)]
 \item 全時間帯利用可能な単一プランの下で、時間帯別の容量制約 $n\,\bar\mu\,q_k\leq\mathrm{Cap}_k$（$\forall k$）が
 成立するための必要十分条件は
@@ -756,10 +761,10 @@ n\,\bar\mu \ \leq\ \mathrm{Cap}_{\mathrm{eff}}
 ピーク制約 $\mathrm{Cap}_{k^\star}$ を破らずに解放できる余剰容量の総量は正確に
 \begin{equation}
 \sum_{k\neq k^\star}\bigl(\mathrm{Cap}_k - n_{\mathrm{all}}\bar\mu\,q_k\bigr)
-= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} \ >\ 0
+= \mathrm{Cap} - \mathrm{Cap}_{\mathrm{eff}} \ \geq\ 0
 \label{eq:cap-offpeak-slack}
 \end{equation}
-である。
+である（$K\geq 2$ かつ時間帯間で $\mathrm{Cap}_k/q_k$ が一様でないピーク集中があるとき、厳密に $>0$）。
 \end{enumerate}
 \end{proposition}
 

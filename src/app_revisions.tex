@@ -65,6 +65,7 @@
 第36段階 & \texttt{v0.29.7} & AI 事業の演繹章（第\ref{ch:ai}章）と Lean 4 CI 追加 & 第\ref{part:catalog}部に第\ref{ch:ai}章を新設し、AI 事業を三層（基盤モデル・API 従量仕入型 SaaS・成果代行エージェント）へ分解して、非ゼロ推論限界費用下の定額制重尾破綻（命題\ref{prop:ai-flat-rate-collapse}・図\ref{fig:ai-feasibility-map}）、設備投資超過下の最低存続成長率 $g^{\min}$（命題\ref{prop:ai-capex-growth-trap}）、API 仕入型 $\CCC_{\mathrm{AI}}$（命題\ref{prop:ai-wrapper-ccc}）、および検証費用境界と自動オラクル $\mathcal{G}$ の優位（命題\ref{prop:ai-hitl-verification}）を演繹し、7 定理を \texttt{Ch11\_AIBusiness.lean} で機械検証（計 7 モジュール・70 定理）するとともに Lean 4 自動検証 CI を追加した \\
 第37段階 & \texttt{v0.29.8} & AI 動学拡張（ジェボンズ競争則）と事前登録実証 E6 & 第\ref{ch:ai}章に推論単価低下 $c_{\mathrm{inf}}(t)$ とジェボンズの逆説 $\alpha(t)$ の競争動学および動的クレジット枠の粗利保存則（命題\ref{prop:ai-jevons-dynamics}）を追加して Lean 4 で 3 定理を機械検証（計 73 定理）し、さらに商用 AI 30 サービスの公開料金表を収集して事前登録検定 E6（第\ref{sec:ext-emp-e6}節：層B 上限・従量収斂 $18/18$、層C 自動オラクル $6/6$ vs 専門家 $0/6$、支持）を実施した。また HTML 変換（\texttt{make4ht}）の節見出し数式展開エラーを修正した \\
 第38段階 & \texttt{v0.29.9} & $\lambda_{\mathrm{novel}}$ 成分分解と現代的3ユースケース（第\ref{ch:modern-cases}章） & 第\ref{ch:protocol-emp}章に第\ref{sec:lambda-decomp}節を追加し、1,718 件全数フレームと DefiLlama Hacks 公開記録の突合により攻撃 283 件（コード脆弱性 53.0\%・人間運用境界 25.1\%・外部依存 20.1\%）と非攻撃経済撤退 121 件へ排反分解し、$1/\lambda_{\mathrm{novel}}$ 上限を 20.6 年以下から 11.9 年以下へ精密化した。あわせて第\ref{part:catalog}部に第\ref{ch:modern-cases}章（BNPL・データセンター・クリエイター経済の統一演繹）を新設し、7 定理を \texttt{Ch12\_ModernCases.lean} で機械検証した（合計 8 モジュール・80 定理） \\
+第39段階 & \texttt{v0.29.10} & 第I部・第II部の全数理精査と Lean 4 同期修正 & 第1--12章の全面監査に基づき、第I部（公理の排反性・$v(\delta)$ の可測性・系\ref{cor:gstar}および命題\ref{prop:depletion}の端点条件・命題\ref{prop:factoring-threshold}/\ref{prop:bilateral-sign}/\ref{prop:pooling-endogenous}/\ref{prop:cap-time-varying}の定義域と厳密不等号・例\ref{ex:factoring-threshold}と図\ref{fig:factoring-threshold}の 360 日基準統一）および第II部（命題\ref{prop:binding-switch}と系\ref{cor:exclusion}の証明補完・第\ref{ch:ai}章の従量課金分類を族2-2へ修正・第\ref{ch:modern-cases}章の BNPL 二重控除解消とデータセンター維持更新投資 $dr$ 相殺による $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$ への修正・クリエイター凸性二階微分）を修正し、\texttt{Ch12\_ModernCases.lean} を同期再検証した \\
 \end{longtable}
 
 
@@ -1047,6 +1048,16 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 データセンター・再生可能エネルギー（命題\ref{prop:dc-ppa-conversion}）、
 クリエイター経済（命題\ref{prop:creator-bifurcation}）の三ユースケースを同一枠組みから演繹し、
 7 定理を \texttt{Ch12\_ModernCases.lean} で形式証明した（合計 8 モジュール・80 定理）。
+
+\section{第39段階の第I部・第II部数理精査と Lean 4 同期修正}
+
+全章精査の第1フェーズとして、第I部（第1--6章）および第II部（第7--12章）の数理定義・仮定条件・類型分類・数値例を一斉修正した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{第I部の基礎定義と仮定条件の厳密化。}
+基本集合 $C,S,K,L,R$ の排反性と $N\setminus\{0\}$、累積量のルベーグ--スティルチェス積分解釈、評価写像 $v(\delta)$ の $\mathcal{G}$ 可測性と私的評価の分離、系\ref{cor:gstar}（$\CCC=0$・$\CCC<0$ の場合分け）と命題\ref{prop:depletion}（$d=0$ または $I=dr$ の漸近条件）、および第\ref{ch:extensions}章の債権流動化域（命題\ref{prop:factoring-threshold}(1)）・二面参加条件（命題\ref{prop:bilateral-sign}）・内生相関定義域（命題\ref{prop:pooling-endogenous}(1)）・時間依存容量の等号条件（命題\ref{prop:cap-time-varying}(2)）を補完し、例\ref{ex:factoring-threshold}と図\ref{fig:factoring-threshold}を 360 日換算へ統一した。
+\item \textbf{第II部の分類整合と第\ref{ch:modern-cases}章のモデル修正・Lean 4 同期。}
+命題\ref{prop:binding-switch}の $\CCC\leq 0$ 証明と系\ref{cor:exclusion}の $M_{\mathrm{locked}}>0$ 証明を補完し、第\ref{ch:protocol}章の区分「内」件数を 25 類型へ訂正した。第\ref{ch:ai}章と図\ref{fig:ai-feasibility-map}の従量・超過課金分類を族1から族2-2へ正し、$\pi_{\mathrm{flat}}\to\phi_{\mathrm{flat}}$ および $c_{\mathrm{qa}}$ の総費用控除後余剰定義を明確化した。第\ref{ch:modern-cases}章では BNPL の無借金マージン $m_0$ と借入後マージン $m_{\mathrm{lev}}$ を分離して金利二重控除を解消し（定義\ref{def:transfer-op}の $\CCC(\alpha)=\CCC_{\mathrm{bnpl}}-\alpha\tau_C$ へ統一）、データセンターの維持更新投資 $dr$ を明示して減価償却 $dr$ との相殺から $g^\star_{\mathrm{infra}}=m/(k_A+\CCC)$（ROIC）へ訂正し、クリエイター存続売上の二階微分を含めて \texttt{Ch12\_ModernCases.lean} を同期再検証した。
+\end{enumerate}
 
 \section{構成の変更}
 

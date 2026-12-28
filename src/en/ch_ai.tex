@@ -15,8 +15,24 @@ baseline system of Part~\ref{part:theory} and the extensions of Chapter~\ref{ch:
 Like the rest of Part~\ref{part:catalog}, this chapter is deductive rather than empirical.
 All boundary propositions derived here are machine-checked in Lean~4
 (\texttt{Ch11\_AIBusiness.lean}; Section~\ref{sec:lean-verification} of
-Appendix~\ref{app:proofs}), and candidate pre-registrations for future empirical tests are
-recorded at the end of the chapter.
+Appendix~\ref{app:proofs}), and a pre-registered empirical test (Implication~E6) on public
+rate-card data is carried out in Chapter~\ref{ch:ext-emp} (Section~\ref{sec:ext-emp-e6}).
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{Theoretical quantities in this chapter}}\\
+\midrule
+$c_{\mathrm{inf}},\ c_{\mathrm{qa}},\ c_{\mathrm{hum}}$ & Sections~\ref{sec:ai-layers}, \ref{sec:ai-hitl} & unit inference, human-QA, and human-delivery costs \\
+$\alpha,\ \delta^\ast,\ \dbar_{\mathrm{cap}}$ & Proposition~\ref{prop:ai-flat-rate-collapse} & Pareto tail exponent, break-even usage, credit cap \\
+$g^{\min},\ I_{\mathrm{train}},\ T_{\mathrm{dev}}$ & Proposition~\ref{prop:ai-capex-growth-trap} & survival growth floor, training outlay rate, dev period \\
+$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ \tau_C,\ \tau_S$ & Proposition~\ref{prop:ai-wrapper-ccc} & API-wrapper CCC and customer/upstream lags \\
+$V(t),\ \eta,\ \theta$ & Proposition~\ref{prop:ai-jevons-dynamics} & flat-rate viability margin, cost-decay rate, target cost cap \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Theoretical quantities in this chapter.}
+\label{tab:ai-quantities}
+\end{center}
 
 %------------------------------------------------------------
 \section{Three-layer decomposition: why ``AI business'' is not one regime}
@@ -24,7 +40,7 @@ recorded at the end of the chapter.
 %------------------------------------------------------------
 
 Debates over whether ``AI businesses work'' talk past each other because the label merges
-three layers whose balance-sheet parameters ($A,\ I,\ c_{\mathrm{var}},\ \CCC,\ \mathcal{G}$)
+three layers whose balance-sheet parameters ($A,\ I,\ c_{\mathrm{inf}},\ \CCC,\ \mathcal{G}$)
 obey opposite constraints (Table~\ref{tab:ai-three-layers}, Remark~\ref{rem:ai-layer-bifurcation}).
 
 \begin{center}
@@ -32,7 +48,7 @@ obey opposite constraints (Table~\ref{tab:ai-three-layers}, Remark~\ref{rem:ai-l
 \toprule
 Layer & Representative business & Fixed assets $A$ and capex $I$ & Variable and verification cost & Dominant failure mode \\
 \midrule
-Layer~A & Foundation models / GPU clouds & Massive ($A, I/r \gg m+d$) & Non-zero inference power and rapid depreciation & Capex growth trap ($g<g^{\min}$) and negative-$\CCC$ unwinding ($r<r^{\min}$) \\
+Layer~A & Foundation models / GPU clouds & Massive (huge $A$ and $I/r \gg m+d$) & Non-zero inference power and rapid depreciation & Capex growth trap ($g<g^{\min}$) and negative-$\CCC$ unwinding ($r<r^{\min}$) \\
 Layer~B & API-wrapper / vertical AI SaaS & Tiny ($A\approx 0$) & Strictly positive inference API cost $c_{\mathrm{inf}}>0$ & Heavy-tail flat-rate collapse and upstream prepaid squeeze \\
 Layer~C & AI agency / outcome-based agents & Small to medium & $c_{\mathrm{inf}}+$ human review $c_{\mathrm{qa}}$ & Verification bottleneck ($c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$) and horizon decay \\
 \bottomrule
@@ -43,7 +59,7 @@ Layer~C & AI agency / outcome-based agents & Small to medium & $c_{\mathrm{inf}}
 
 \begin{remark}[Structural departure from classic SaaS]
 \label{rem:ai-layer-bifurcation}
-Classic SaaS has near-zero marginal serving cost ($c_{\mathrm{var}}\approx 0$), allowing
+Classic SaaS has near-zero marginal serving cost ($c(\delta)\approx 0$), allowing
 unlimited flat-rate subscriptions (family~2-1) and negative $\CCC$ to coexist effortlessly
 once fixed software development is sunk. In AI businesses, three departures alter both the
 fundamental inequality~\eqref{eq:fundamental} and the three-way surplus decomposition:
@@ -65,21 +81,22 @@ Section~\ref{sec:ext-indep-cap} (Proposition~\ref{prop:menu-selection-breakage})
 
 \begin{proposition}[Flat-rate viability threshold and heavy-tail collapse under positive inference cost]
 \label{prop:ai-flat-rate-collapse}
-Let $p>0$ be the reference pay-per-use price, $c_{\mathrm{inf}}\in(0,p)$ the inference
+Under the binary-menu self-selection setting of Proposition~\ref{prop:menu-selection-breakage},
+let $p>0$ be the reference pay-per-use price (family~2-2), $c_{\mathrm{inf}}\in(0,p)$ the inference
 marginal cost per unit of usage, $F>0$ the flat subscription fee (break-even usage
 $\delta^\ast=F/p>0$), and $\bar\mu(F)=\E[\mu\mid\mu\geq\delta^\ast]$ the conditional mean
-usage among subscribers.
+usage among customers who rationally self-select into the flat plan ($\mu\geq\delta^\ast$).
 \begin{enumerate}[label=(\arabic*)]
-\item Per-subscriber contribution margin $\pi_{\mathrm{flat}}(F)=F-c_{\mathrm{inf}}\,\bar\mu(F)$
+\item Per-subscriber contribution margin $\phi_{\mathrm{flat}}(F)=F-c_{\mathrm{inf}}\,\bar\mu(F)$
 is strictly positive if and only if
 \begin{equation}
 \frac{\bar\mu(F)}{\delta^\ast} \ <\ \frac{p}{c_{\mathrm{inf}}} .
 \label{eq:ai-flat-general}
 \end{equation}
-\item When usage follows a Pareto heavy tail typical of autonomous agents (tail exponent
-$\alpha>1$, so $\bar\mu(F)=\frac{\alpha}{\alpha-1}\delta^\ast$),
+\item When usage follows a Pareto heavy tail on $[\mu_{\min},\infty)$ with $\mu_{\min}\leq\delta^\ast$
+typical of autonomous agents (tail exponent $\alpha>1$, so $\bar\mu(F)=\frac{\alpha}{\alpha-1}\delta^\ast$),
 \begin{equation}
-\pi_{\mathrm{flat}}(F)
+\phi_{\mathrm{flat}}(F)
 = F\left(1 - \frac{c_{\mathrm{inf}}}{p}\,\frac{\alpha}{\alpha-1}\right) ,
 \label{eq:ai-pareto-margin}
 \end{equation}
@@ -96,7 +113,10 @@ yield positive unit margin}.
 \item By contrast, a prepaid credit bucket (family~2-4) capping entitlement at
 $\dbar_{\mathrm{cap}} < F/c_{\mathrm{inf}}$ guarantees strictly positive margin
 $F-c_{\mathrm{inf}}\,\delta > 0$ for every usage level $\delta\leq\dbar_{\mathrm{cap}}$,
-irrespective of the tail exponent $\alpha$.
+irrespective of the tail exponent $\alpha$ (because monthly AI credit buckets expire at
+period end rather than accumulating long-lived unused balances, they differ in institutional
+burden from the statutory deposit $M_{\mathrm{locked}}$ on prepaid payment instruments in
+Section~\ref{sec:solo-filter}).
 \end{enumerate}
 \end{proposition}
 
@@ -120,7 +140,7 @@ $c_{\mathrm{inf}}/p=1-1/\alpha$ into structural flat-rate collapse
 \begin{figure}[htbp]
 \centering
 \insertfig{ai-feasibility-map}
-\caption{Feasible region for flat-rate AI pricing across inference cost ratio and tail heaviness. Above the boundary, raising the subscription fee cannot restore positive unit margin, forcing a shift to usage-based billing (family~1) or prepaid credit caps (family~2-4).}
+\caption{Feasible region for flat-rate AI pricing across inference cost ratio and tail heaviness. Above the boundary, raising the subscription fee cannot restore positive unit margin, forcing a shift to usage-based billing (family~2-2) or prepaid credit caps (family~2-4).}
 \label{fig:ai-feasibility-map}
 \end{figure}
 
@@ -132,7 +152,7 @@ is $\alpha^\star = 1/(1-0.5) = 2$. Once autonomous agent loops pull the usage ta
 $\alpha=1.8$, subscriber mean usage reaches $\alpha/(\alpha-1)=2.25$ times break-even
 usage; raising the monthly fee tenfold from \$20 to \$200 leaves contribution margin stuck
 at $1 - 0.5\times 2.25 = -12.5\%$ by~\eqref{eq:ai-pareto-margin}. The industry-wide shift of
-AI tools to monthly credit buckets with overage billing (a hybrid of families~2-4 and~1) is
+AI tools to monthly credit buckets with overage billing (a hybrid of families~2-4 and~2-2) is
 a direct deductive consequence of this threshold.
 \end{example}
 
@@ -162,8 +182,10 @@ g \ \geq\ g^{\min} \equiv \frac{I/r - (m+d)}{|\CCC|} \ >\ 0 .
 Even while revenue is still growing ($0<g<g^{\min}$), falling below $g^{\min}$ turns $\FCF$
 strictly negative.
 \item Surviving a pre-revenue training phase of duration $T_{\mathrm{dev}}$ (training outlay
-rate $I_{\mathrm{train}}$, fixed compute assets $A_0$) under $M\geq 0$ requires initial
-capital satisfying
+rate $I_{\mathrm{train}}$, fixed compute assets $A_0$, and initial launch sales rate
+$r_0\geq 0$ at $T_{\mathrm{dev}}^+$) under $M\geq 0$ (preserving non-negative cash both
+immediately prior to launch at $T_{\mathrm{dev}}^-$ and upon launch at $T_{\mathrm{dev}}^+$)
+requires initial capital satisfying
 \begin{equation}
 E(0) + K_{\mathrm{debt}}(0) \ \geq\ A_0 + I_{\mathrm{train}}\,T_{\mathrm{dev}} + \max\{\CCC\cdot r_0,\,0\} .
 \label{eq:ai-init-cap}
@@ -176,8 +198,10 @@ Rewrite $\FCF = r\bigl((m+d-I/r)-\CCC\,g\bigr)$ with $r>0$ and $m+d-I/r<0$.
 For~(1), $\CCC>0$ and $g\geq 0$ give $-\CCC\,g\leq 0$, so the bracket is strictly negative.
 For~(2), with $\CCC=-|\CCC|<0$, non-negativity of the bracket is equivalent to
 $|\CCC|\,g \geq I/r-(m+d) \iff g \geq g^{\min}>0$.
-For~(3), evaluating the fundamental inequality~\eqref{eq:fundamental} at post-development
-equity $E(0)-I_{\mathrm{train}}T_{\mathrm{dev}}$ gives~\eqref{eq:ai-init-cap}.
+For~(3), evaluating the fundamental inequality~\eqref{eq:fundamental} with post-development
+equity $E(T_{\mathrm{dev}})=E(0)-I_{\mathrm{train}}T_{\mathrm{dev}}$ (and debt
+$K_{\mathrm{debt}}(0)$) both at $T_{\mathrm{dev}}^-$ ($r=0$) and at $T_{\mathrm{dev}}^+$
+($r=r_0$) yields~\eqref{eq:ai-init-cap}.
 \end{proof}
 
 Proposition~\ref{prop:ai-capex-growth-trap} explains why Layer~A requires massive initial
@@ -254,10 +278,11 @@ decay (Proposition~\ref{prop:unmanned-period}), and verification investment
 \label{prop:ai-hitl-verification}
 Let $c_{\mathrm{hum}}>0$ be the unit cost of human delivery, $c_{\mathrm{inf}}\geq 0$ the
 unit AI inference cost, and $c_{\mathrm{qa}}\geq 0$ the unit human-in-the-loop verification
-and correction cost (a component of $C_{\mathrm{admin}}$).
+and quality-correction cost (a component of $C_{\mathrm{admin}}$ in Definition~\ref{def:cost}).
 \begin{enumerate}[label=(\arabic*)]
-\item For any delivery volume $\delta>0$, AI adoption strictly expands production surplus
-$\phi_{\mathrm{prod}}=p^\ast\delta-C_{\mathrm{prod}}$ if and only if
+\item Holding fixed costs equal, for any delivery volume $\delta>0$, AI adoption strictly
+expands total-cost-net surplus $p^\ast\delta-(C_{\mathrm{prod}}+C_{\mathrm{admin}})$ (or
+effective production surplus including quality correction) if and only if
 \begin{equation}
 c_{\mathrm{inf}} + c_{\mathrm{qa}} \ <\ c_{\mathrm{hum}} .
 \label{eq:ai-hitl-boundary}
@@ -284,7 +309,7 @@ substituting $\sigma_1^2=0$ into~\eqref{eq:G-discrete} of Proposition~\ref{prop:
 \begin{remark}[Why software engineering leads AI commercialization]
 \label{rem:ai-oracle-coding}
 Proposition~\ref{prop:ai-hitl-verification} and Proposition~\ref{prop:unmanned-period}
-(unmanned completion probability $e^{-\lambda_{\mathrm{step}} H}$) pinpoint where AI agents
+(unmanned survival probability $e^{-\lambda_{\mathrm{novel}} H}$ over horizon $H$) pinpoint where AI agents
 become viable first. Software engineering and formal verification possess near-zero-cost
 automated verification oracles $\mathcal{G}$ (compilers, test suites, type checkers) that
 jointly deliver $c_{\mathrm{qa}}\ll c_{\mathrm{hum}}$ and $\sigma_1^2\approx 0$, enabling
@@ -307,9 +332,10 @@ Extending Proposition~\ref{prop:ai-flat-rate-collapse} over time pins down which
 
 \begin{proposition}[Dynamic tug-of-war between cost decline and Jevons tail thickening]
 \label{prop:ai-jevons-dynamics}
-Suppose unit inference cost falls exponentially as $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$
-($c_0>0$, $\eta>0$) while the Pareto usage tail exponent $\alpha(t)>1$ varies differentiably
-over $t\geq 0$. Define the flat-rate (family~2-1) viability margin at time $t$ by
+Hold the reference usage price $p>0$ constant, and suppose unit inference cost falls
+exponentially as $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$ ($c_0>0$, $\eta>0$) while the Pareto
+usage tail exponent $\alpha(t)>1$ varies differentiably over $t\geq 0$. Define the flat-rate
+(family~2-1) viability margin at time $t$ by
 \begin{equation}
 V(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p} ,
 \label{eq:ai-viability-margin}
@@ -331,9 +357,11 @@ $t>T_{\mathrm{safe}} := \frac{1}{\eta}\ln\!\left(\frac{c_0/p}{1-1/\alpha_{\min}}
 (cost decline wins and flat-rate pricing recovers).
 (b)~Conversely, for any target margin $\varepsilon\in(0,1)$, whenever agentic looping pushes
 $\alpha(t)\in(1,\ 1/(1-\varepsilon))$, one has $V(t)<\varepsilon$ regardless of how small
-$c_{\mathrm{inf}}(t)$ becomes (Jevons-driven collapse).
+$c_{\mathrm{inf}}(t)$ becomes, compressing the viability margin arbitrarily close to zero
+(and in particular triggering outright flat-rate deficit $V(t)\leq 0$ whenever
+$1-1/\alpha(t)\leq c_{\mathrm{inf}}(t)/p$).
 \item \textbf{Tail-invariant margin under dynamic credit buckets}:
-If a prepaid credit bucket (family~2-4) indexes its usage cap inversely to inference cost,
+If a prepaid credit bucket (family~2-4) with fee $F>0$ indexes its usage cap inversely to inference cost,
 \begin{equation}
 \dbar_{\mathrm{cap}}(t) \;=\; \frac{\theta\,F}{c_0}\,e^{\eta t} \qquad (0<\theta<1),
 \label{eq:ai-dynamic-cap}
@@ -377,12 +405,12 @@ Mapping these deductions back onto the 28-type catalogue of Chapter~\ref{ch:cata
 the surviving AI business models $\Phi$ to Table~\ref{tab:ai-phi-survivors}.
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\begin{tabularx}{\textwidth}{@{}P{0.26\textwidth}lXX@{}}
 \toprule
 Type & Layer & Viability condition & Failure condition \\
 \midrule
-Family~2-4 (prepaid credit bucket) + Family~1 (overage) & Layer~B (core) & $\dbar_{\mathrm{cap}}<F/c_{\mathrm{inf}}$ and $\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$ & Removing caps into pure flat-rate ($\alpha\leq p/(p-c_{\mathrm{inf}})$) \\
-Family~1 (pure usage / token billing) & Layer~A, Layer~B & $p>c_{\mathrm{inf}}$; $r\leq r^{\max}$ if B2B arrears & Double credit squeeze ($\CCC_{\mathrm{AI}}\gg 0$) \\
+Family~2-4 (prepaid credit bucket) + Family~2-2 (overage) & Layer~B (core) & $\dbar_{\mathrm{cap}}<F/c_{\mathrm{inf}}$ and $\tau_C\leq(1-m_{\mathrm{gross}})\tau_S$ & Removing caps into pure flat-rate ($\alpha\leq p/(p-c_{\mathrm{inf}})$) \\
+Family~2-2 (pure usage / token billing) & Layer~A, Layer~B & $p>c_{\mathrm{inf}}$; $r\leq r^{\max}$ if B2B arrears & Double credit squeeze ($\CCC_{\mathrm{AI}}\gg 0$) \\
 Family~5 (outcome-contingent) + automated $\mathcal{G}$ & Layer~C (verifiable domains) & $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ and low-cost oracle $\mathcal{G}$ & Expert re-verification required ($c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$) \\
 Family~2-1 (unlimited flat-rate) & Narrow subset of Layer~B & Light-tailed usage ($\alpha>p/(p-c_{\mathrm{inf}})$) and low $c_{\mathrm{inf}}/p$ & Heavy-tailed agentic usage \\
 \bottomrule
@@ -393,7 +421,7 @@ Family~2-1 (unlimited flat-rate) & Narrow subset of Layer~B & Light-tailed usage
 
 In sum, the framework's deductive answer to whether an AI business works is a \textbf{sharp
 conditional yes}. Asset-light, bootstrap-feasible AI businesses survive robustly in
-(a)~\textbf{Layer~B prepaid credit-bucket hybrids (family~2-4 + family~1)} that cap heavy-tail
+(a)~\textbf{Layer~B prepaid credit-bucket hybrids (family~2-4 + family~2-2)} that cap heavy-tail
 inference exposure while maintaining $\CCC_{\mathrm{AI}}\leq 0$ and a tail-invariant gross-margin
 floor (Example~\ref{ex:ai-wrapper-squeeze}, Remark~\ref{rem:ai-dynamic-cap-practice}), and
 (b)~\textbf{Layer~C domains equipped with low-cost automated verification oracles $\mathcal{G}$}
@@ -405,7 +433,7 @@ floor~\eqref{eq:ai-gmin}, while Layer~B businesses that retain unlimited flat pr
 (family~2-1) under agentic heavy tails collapse structurally by~\eqref{eq:ai-pareto-threshold}.
 
 %------------------------------------------------------------
-\section{Limitations and future pre-registration}
+\section{Limitations and empirical link}
 \label{sec:ai-limits}
 %------------------------------------------------------------
 
