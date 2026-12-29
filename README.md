@@ -4,7 +4,7 @@
 
 🌐 **日本語** ・ [English](README.en.md)
 
-> **v0.29.13**（2026年12月29日）— **本稿は建設中です。**
+> **v0.29.14**（2026年12月30日）— **本稿は建設中です。**
 > 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 > 引用される場合は版を明記してください。
 
@@ -12,11 +12,11 @@
 信用ポジション κ、自己金融可能成長率 g*、余剰の三分解を導く。
 
 📖 **[HTML で読む](https://cetusk.github.io/BizModel-Formalism/book/book.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（272ページ）
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（276ページ）
 
 English edition（全訳）:
 [HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html) ・
-[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（326 pages）
+[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（330 pages）
 
 ## 構成
 
@@ -53,9 +53,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex   # 日本語 PDF
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # 英語 PDF
 ./build-figures.sh                                            # 図を SVG 化
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.13 ja             # 目次サイドバー
+python3 inject-sidebar.py ../docs/book v0.29.14 ja             # 目次サイドバー
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.13 en
+python3 inject-sidebar.py ../docs/book-en v0.29.14 en
 ```
 
 必要なもの: TeX Live（luatexja, unicode-math）、Noto CJK、Latin Modern、
@@ -115,6 +115,7 @@ python3 gstar4.py     # g* の算出
 - 日本資金決済業協会「発行事業実態調査統計」
 - Ethereum 公開 JSON-RPC・DefiLlama（TVL・手数料・Hacks DB）・Blockscout・Sourcify
 - 主要商用 AI 30 サービスの公開料金表（`data/raw/ai_pricing/ai_pricing_panel.tsv`）
+- 日米有名企業 10 社の監査済決算・公開報道パネル（`data/raw/famous_cases/famous_cases_panel.tsv`）
 
 ## 版
 
@@ -125,7 +126,7 @@ python3 gstar4.py     # g* の算出
 | 第二桁 | 構成の変更、命題の追加・撤回、新たな実証 |
 | 第三桁 | 誤記の修正、体裁の調整、参照の整合 |
 
-現在は v0.29.13（付録Eの第42段階）。
+現在は v0.29.14（付録Eの第43段階）。
 
 ## ライセンス
 

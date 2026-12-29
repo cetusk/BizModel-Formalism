@@ -213,6 +213,7 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `ext_tests.py` | 拡張命題（第6章）に対する事前登録検定 E1--E5 | 第21章（`ch_ext_emp.tex`） |
 | `ai_pricing_test.py` | 商用 AI 30 サービス料金表に対する事前登録検定 E6 | 第21章（`sec:ext-emp-e6`） |
 | `w_decomp.py` | $\Delta\ln W$ の低 $R^2$（0.076）の粗項目・分散分解 | 第18章（`sec:w-variance-decomp`） |
+| `famous_cases.py` | 有名企業 10 社の監査済決算（`raw/famous_cases/famous_cases_panel.tsv`）による FCF 再現精度・第11/12章境界点検 | 第21章（`sec:ext-emp-famous`） |
 
 実行例。
 

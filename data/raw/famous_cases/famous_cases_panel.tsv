@@ -1,0 +1,11 @@
+id	company_en	company_ja	ticker	fy	standard	currency_unit	regime	revenue	growth	op_inc	dep	capex	ar	inv	ap	unearned	ppe	debt	interest	equity	cash	ocf	actual_fcf	sbc	gmv	extra_note
+1	Fast Retailing	ファーストリテイリング	9983.T	FY2024/08	IFRS	JPY_M	pos_ccc_spa	3103836	0.122	500904	204388	112112	83929	474460	388656	0	245742	315917	0	2016535	1193560	651521	539409	0	0	ROU_assets=416712M;IFRS16_lease_repayment_in_CFF
+2	Keyence	キーエンス	6861.T	FY2024/03	J-GAAP	JPY_M	pos_ccc_high_m	967288	0.049	495014	11523	12492	307526	77613	18381	0	75870	0	0	2806193	406065	387916	375424	0	0	Zero_debt_fabless_FA;high_corporate_tax_outflow
+3	NVIDIA	NVIDIA	NVDA	FY2025/01	US-GAAP	USD_M	pos_ccc_hypergrowth	130497	1.142	81453	1864	3236	23065	10080	6310	0	0	0	0	79327	43210	64089	60853	0	0	Fabless_AI_GPU;cash_incl_mkt_sec=43210M
+4	Amazon.com	Amazon.com	AMZN	FY2024/12	US-GAAP	USD_M	neg_ccc_capex_surge	637959	0.110	68589	65756	77700	53171	34214	94363	18103	0	0	0	285970	101202	115877	38177	22011	0	Retail_neg_CCC_plus_AWS_AI_CapEx;SBC=22011M
+5	Costco Wholesale	Costco Wholesale	COST	FY2024/09	US-GAAP	USD_M	neg_ccc_membership	254453	0.050	9285	2237	4710	2721	18647	19421	2501	29032	5897	0	23622	9906	11339	6629	0	0	Membership_fees=4828M(52%_of_OpInc);accrued_liab_funds_cash
+6	Salesforce	Salesforce	CRM	FY2025/01	US-GAAP	USD_M	neg_ccc_saas	37944	0.090	7210	3477	658	11945	0	0	20743	0	12433	0	61173	0	13092	12434	3211	0	dUnearned=+1584M;dAR=-490M;SBC=3211M
+7	Equinix	Equinix	EQIX	FY2024/12	US-GAAP	USD_M	dc_infra	8748	0.075	1328	2015	2781	949	0	0	0	19249	17609	457	13527	0	3217	436	0	0	REIT_dividend_obligation;growth_7%_reported_8%_const_fx
+8	Affirm Holdings	Affirm Holdings	AFRM	FY2025/06	US-GAAP	USD_M	bnpl_transfer	3224.4	0.390	-87.3	0	0	0	0	0	0	0	6456.7	421.1	3069.0	0	0	0	0	36700	Merchant=847.5M;IntInc=1577.1M;Prov=620.0M;HFI_avg=6500M;Sold=15800M;GainSale=380.9M;tau=5.5mo
+9	OpenAI & Cursor	OpenAI / Cursor	Private	2024-2025	Reported	USD_B	ai_layer_ab	13.07	2.532	-20.92	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	OpenAI_2024_3.7B_2025_13.07B_OpLoss_-20.92B;Cursor_peak_GM_-23%
+10	note Inc.	note株式会社	5243.T	FY2024/11	J-GAAP	JPY_M	creator_pf	3312	0.165	53	0	0	0	0	0	0	97	0	0	1722	3046	225	0	0	17064	CurrLiab=2046M_mostly_creator_deposits(1600-2000M);payout_rule=45d

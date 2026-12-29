@@ -672,6 +672,7 @@ $\Phi$ の類型カタログ（第\ref{part:catalog}部） & 本稿の整理 \\
 支払期日規制 & 特定受託事業者に係る取引の適正化等に関する法律（2024年11月施行） & 第\ref{sec:not-tabulated}節 \\
 手続き記録 & Ethereum 公開 JSON-RPC、DefiLlama（TVL・手数料・Hacks DB）、Blockscout、Sourcify & 第\ref{ch:protocol-emp}章・第\ref{ch:ext-emp}章 \\
 商用 AI 料金表 & 主要商用 AI 30 サービスの公開料金表（\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv}） & 第\ref{sec:ext-emp-e6}節 \\
+有名企業 10 社決算 & 監査済有価証券報告書・SEC Form 10-K・公開報道（\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}） & 第\ref{sec:ext-emp-famous}節 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{実証に用いたデータ源の一覧。}
@@ -686,7 +687,7 @@ $\Phi$ の類型カタログ（第\ref{part:catalog}部） & 本稿の整理 \\
 第\ref{part:industry}章の算出は \texttt{ccc.py}、\texttt{e1.py}、\texttt{elast.py}、\texttt{w\_decomp.py} ほか、
 第\ref{sec:predY-result}節・第\ref{sec:predZ-result}節の検定は \texttt{parse\_jinzai.py}、\texttt{predY.py}、\texttt{predZ.py}（返戻金書面の判読細目は \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md}）、
 第\ref{sec:lambda-decomp}節の攻撃・停止分解は \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py}、
-第\ref{ch:ext-emp}章の拡張命題検定（E1--E6）は \texttt{ext\_tests.py} および \texttt{ai\_pricing\_test.py} による。
+第\ref{ch:ext-emp}章の拡張命題検定（E1--E6）および有名企業 10 社点検は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、および \texttt{famous\_cases.py} による。
 対応の一覧は \texttt{data/README.md} にある。
 
 \paragraph{取り扱いについて。}

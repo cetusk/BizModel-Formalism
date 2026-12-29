@@ -411,6 +411,129 @@ institutional liability.
 \end{remark}
 
 %------------------------------------------------------------
+\section{Descriptive calibration and boundary checks on ten well-known firms}
+\label{sec:ext-emp-famous}
+%------------------------------------------------------------
+
+Kept strictly separate from the pre-registered tests E1--E6, this section confronts the
+deductive formulas with audited FY2024--2025 filings (and reported figures for two private
+AI firms) across ten well-known companies spanning Japan and the United States
+(\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}; reproduced by
+\texttt{famous\_cases.py}).
+
+\textbf{Methodological status.}
+As Section~\ref{sec:survivorship} and Example~\ref{ex:collider-2x2} establish, a sample
+conditioned on famous surviving firms lacks a failed control group and therefore cannot
+identify causal effects of $\Phi$. This section is accordingly \emph{not} a pre-registered
+hypothesis test; its purpose is twofold: (a)~to evaluate the \textbf{descriptive fidelity
+and residual structure} obtained when audited statement inputs are plugged directly into
+equations~\eqref{eq:fcf} and~\eqref{eq:gstar}, and (b)~to run a \textbf{boundary
+falsifiability check} on Chapters~\ref{ch:ai} and~\ref{ch:modern-cases}---verifying whether
+prominent real firms thrive inside regions the theory rules out or instead occupy the
+deduced survival regimes.
+
+\subsection{FCF and self-financeable growth calibration (seven audited firms)}
+
+Table~\ref{tab:famous-fcf} compares the clean prediction of Proposition~\ref{prop:fcf},
+$\FCF/r = (m+d-I/r)-\CCC\cdot g$, against reported $\FCF/r$ (operating cash flow minus
+capital expenditures) across seven audited firms ranging from positive-$\CCC$ retail and
+high-margin fabless hardware to negative-$\CCC$ membership retail, capex-heavy cloud/retail,
+enterprise SaaS, and capital-intensive data centres.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}lrrrrrrX@{}}
+\toprule
+Firm (FY) & $\CCC$ & $m$ & $g$ & $g^\star$ & Pred & Actual & Main bridge factor \\
+\midrule
+Fast Retailing (24/8) & $+20.0$d & $16.1\%$ & $12.2\%$ & $349.5\%$ & $18.4\%$ & $17.4\%$ & Cash tax offset by IFRS~16 D\&A \\
+Keyence (24/3) & $+138.4$d & $51.2\%$ & $4.9\%$ & $134.7\%$ & $49.2\%$ & $38.8\%$ & Zero-debt corporate tax ($\approx 30\%$) \\
+NVIDIA (25/1) & $+75.1$d & $62.4\%$ & $114.2\%$ & $298.4\%$ & $37.9\%$ & $46.6\%$ & Discrete $g/(1+g)$ hyper-growth \\
+Amazon (24/12) & $-14.3$d & $10.8\%$ & $11.0\%$ & $\infty$ & $9.3\%$ & $6.0\%$ & CapEx $12.2\%$, SBC $3.5\%$, tax \\
+Costco (24/9) & $-0.8$d & $3.6\%$ & $5.0\%$ & $\infty$ & $2.69\%$ & $2.61\%$ & Prepaid dues flip sign; accrued $\kappa_L$ \\
+Salesforce (25/1) & $-84.6$d & $19.0\%$ & $9.0\%$ & $\infty$ & $28.5\%$ & $32.8\%$ & Non-cash SBC ($8.5\%$) minus tax \\
+Equinix (24/12) & $+39.6$d & $15.2\%$ & $7.5\%$ & $59.2\%$ & $5.6\%$ & $5.0\%$ & REIT dividend payout $\dot P_K>0$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Calibration of Proposition~\ref{prop:fcf} ($\FCF/r$) across seven audited firms. $\CCC$ is converted at 365 days using operating working capital $W/r$ inclusive of unearned revenue; $g^\star$ uses~\eqref{eq:gstar} ($\infty$ when $\CCC<0$).}
+\label{tab:famous-fcf}
+\end{center}
+
+Three quantitative takeaways emerge from Table~\ref{tab:famous-fcf}:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{First-order fidelity}: The compact formula~\eqref{eq:fcf} lands within roughly
+  one percentage point of reported $\FCF/r$ for Fast Retailing ($+1.1$~pp; predicted
+  572.5~B vs.\ actual 539.4~B yen), Costco ($+0.08$~pp; \$6.84B vs.\ \$6.63B), and Equinix
+  ($+0.6$~pp; \$491M vs.\ \$436M). At Salesforce, predicted working-capital cash inflow
+  $-\CCC\cdot g\,r = +\$792\text{M}$ matches the sign and magnitude of reported
+  $\Delta\text{unearned}+\Delta\text{AR} = +\$1{,}094\text{M}$, reproducing why reported FCF
+  reaches $1.72\times$ operating income.
+\item \textbf{Self-financing under large positive $\CCC$ and hyper-growth}: Both Keyence
+  ($\CCC=+138.4$~days) and NVIDIA ($\CCC=+75.1$~days, $g=+114.2\%$) carry substantial
+  positive working capital, yet fabless operating margins ($51.2\%$ and $62.4\%$) lift
+  $g^\star$ to $134.7\%$ and $298.4\%$, well above realized growth, generating massive net
+  cash without external financing.
+\item \textbf{Negative $\CCC$ and non-AP operating payables $\kappa_L$}: Excluding deferred
+  membership fees, Costco has $\CCC=+2.79$~days; including \$2.50B of prepaid dues (with
+  membership revenue equal to $52.0\%$ of operating income) flips $\CCC$ to $-0.79$~days.
+  Moreover, while $E+K_{\mathrm{debt}}-A(\text{PP\&E})=+\$0.49\text{B}$, Costco holds
+  \$9.91B in cash because accrued payroll and operating liabilities act as additional
+  negative $\kappa_L$ (Chapter~\ref{sec:kappa}).
+\end{enumerate}
+
+\subsection{Boundary and inversion checks on Chapters~\ref{ch:ai} and~\ref{ch:modern-cases} (four regimes)}
+
+Table~\ref{tab:famous-boundaries} evaluates the regime-specific thresholds of
+Chapters~\ref{ch:ai} and~\ref{ch:modern-cases} on Equinix, Affirm, OpenAI/Cursor, and
+note~Inc.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\toprule
+Firm (regime) & Proposition & Model output / inversion & Alignment with observed structure \\
+\midrule
+Equinix (DC) & Prop.~\ref{prop:dc-ppa-conversion} & $k_A=2.20$~yr, $r_K=2.60\%$, $\lambda_L=56.6\%$ give $g^\star_{\mathrm{infra}}=6.57\%$, $g^\star_{\mathrm{lev}}=11.23\%$ & Realized $g=7.5\%$ sits strictly inside $(6.57\%,11.23\%)$; refinancing above $r_K=6.57\%$ reverses into negative leverage \\
+Affirm (BNPL) & Prop.~\ref{prop:bnpl-viability}, \ref{prop:factoring-threshold} & At $f_{\mathrm{mdr}}=2.31\%$, $r_{\mathrm{fund}}=6.52\%$, pure 0\% APR gives $q^{\max}=-0.68\%$ (infeasible); interest-bearing lifts $q^{\max}=3.62\%$ & Against retained loss rate $2.97\%$, viability relies on interest income ($4.30\%$ of GMV) and loan sales ($43.1\%$ of GMV at $+2.41\%$ gain, $2.59\times$ balance-sheet relief) \\
+OpenAI / Cursor (AI) & Prop.~\ref{prop:ai-capex-growth-trap}, \ref{prop:ai-flat-rate-collapse} & OpenAI ($m=-160\%$): $g^{\min}=320\%$ even at $\CCC=-0.5$~yr; Cursor (GM $-23\%$): implied $\alpha\approx 1.68\text{--}1.95$ & OpenAI cannot self-finance even at $+253\%$ growth (external equity inevitable); Cursor pivoted to 2-4$+$2-2 after $\alpha<\alpha^\star$ collapse \\
+note Inc.\ (Creator) & Prop.~\ref{prop:creator-bifurcation} & GMV 17.06B yen, $f_{\mathrm{pf}}=19.4\%$, deposits 1.6--2.0B yen invert to payout lag $\tau_{\mathrm{pf}}=42.5\text{--}53.1$~days & Cash (3.05B) exceeds equity (1.72B); inferred lag closely matches actual month-end / next-month-end payout cycle ($\approx 45$~days plus withdrawal hold) \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Boundary and parameter-inversion checks on four contemporary business models against Chapters~\ref{ch:ai} and~\ref{ch:modern-cases}.}
+\label{tab:famous-boundaries}
+\end{center}
+
+Across all four regimes, no prominent firm thrives inside a region excluded by the theory;
+each instead operates along the deduced survival channel (leveraged infrastructure debt,
+interest-bearing instalments plus loan transfer $\mathcal{T}$, external equity rounds,
+credit-pool hybrid \texttt{2-4 + 2-2}, and creator-deposit float); Remark~\ref{rem:famous-bridge}
+summarizes the five accounting-bridge residuals exposed by Table~\ref{tab:famous-fcf}.
+
+\begin{remark}[Five practical accounting-bridge residuals exposed by the calibration]
+\label{rem:famous-bridge}
+Decomposing the gaps in Table~\ref{tab:famous-fcf} pins down five concrete adjustments when
+applying~\eqref{eq:fcf} to individual corporate filings:
+(1)~\textbf{Corporate tax}: At debt-free, low-SBC Keyence, pre-tax prediction ($49.2\%$)
+exceeds reported FCF ($38.8\%$) by $+10.4$~pp, directly reflecting $\approx 30\%$ effective
+taxation.
+(2)~\textbf{Discrete hyper-growth}: At NVIDIA ($g=+114.2\%$), continuous-time
+$-\CCC\cdot g\,r_t$ overstates working-capital absorption by applying YoY growth to ending
+sales (predicting $37.9\%$ vs.\ actual $46.6\%$); replacing $g$ with the exact discrete
+increment $\Delta r/r_t = g/(1+g)=53.3\%$ lifts the pre-tax prediction to $50.4\%$ ($41.0\%$
+at $15\%$ effective tax).
+(3)~\textbf{Stock-based compensation (SBC)}: At Salesforce ($8.5\%$ of revenue) and Amazon
+($3.5\%$, equal to $57.6\%$ of reported FCF), non-cash SBC depresses GAAP $m$ without
+consuming cash; adding SBC back and deducting cash tax closes the gap.
+(4)~\textbf{IFRS~16 leases and REIT dividends}: Store lease principal repayments (Fast
+Retailing) and mandatory REIT distributions (Equinix) reduce internal funding capacity via
+financing cash flows.
+(5)~\textbf{Broad operating payables $\kappa_L$}: As Costco's cash balance shows, omitting
+non-AP accrued expenses understates liquidity in the level inequality~\eqref{eq:fundamental}.
+\end{remark}
+
+%------------------------------------------------------------
 \section{Limitations of this chapter}
 \label{sec:ext-emp-limits}
 %------------------------------------------------------------
@@ -433,5 +556,7 @@ technology, and E6 rests on a 30-service convenience sample in which verificatio
 $c_{\mathrm{qa}}$ cannot be separated from legal liability rules in law and medicine
 (Remark~\ref{rem:e6-caveats}).
 \end{enumerate}
-All six outcomes are incorporated into the pre-registration list
-(Appendix~\ref{app:prereg}) and synthesized in Chapter~\ref{ch:conclusion}.
+All six pre-registered outcomes are incorporated into the pre-registration list
+(Appendix~\ref{app:prereg})---while the ten-firm calibration in Section~\ref{sec:ext-emp-famous}
+serves strictly as a descriptive-fidelity and boundary check rather than a causal test---and
+synthesized in Chapter~\ref{ch:conclusion}.
