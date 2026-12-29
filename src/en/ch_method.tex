@@ -49,7 +49,41 @@ firm that failed with the same $\Phi$, so there is no control group. The problem
 understatement but that \textbf{estimation is impossible at all}: the sample contains no
 information that separates $\Phi$ from $\varepsilon$.
 
-Treating both as one and the same ``survivorship bias'' hides this difference.
+Treating both as one and the same ``survivorship bias'' hides this difference
+(Example~\ref{ex:collider-2x2} illustrates both regimes in a discrete $2\times 2$ table).
+
+\begin{example}[Understatement under survival conditioning versus non-identification under success conditioning]
+\label{ex:collider-2x2}
+Suppose $400$~firms enter at $t_0$ with contract structure $\Phi\in\{0,1\}$ ($200$~each)
+and external factor $\varepsilon\in\{0,1\}$ ($200$~each) distributed independently in the
+population (exactly $100$~firms per cell). Under the survival rule
+$S=\Ind\{\Phi+\varepsilon\geq 1\}$, only the $100$~firms in cell $(0,0)$ exit and
+$300$~firms survive:
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\varepsilon=0$ & $\varepsilon=1$ & Survival rate \\
+\midrule
+$\Phi=1$ (favourable structure) & $100$ (survive) & $100$ (survive, succeed) & $100\%$ \\
+$\Phi=0$ (unfavourable structure) & $100$ (exit) & $100$ (survive) & $50\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the population, $\Prob(\varepsilon=1\mid\Phi=1)=\Prob(\varepsilon=1\mid\Phi=0)=50\%$,
+and $\Phi$ has a true $+50$~percentage-point causal effect on survival.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Conditioning on survival ($S=1$, $300$~firms):}
+  Every surviving $\Phi=0$ firm must have $\varepsilon=1$, giving
+  $\Prob(\varepsilon=1\mid\Phi=0,S=1)=100\%$ versus $50\%$ for $\Phi=1$. Conditioning on
+  the collider induces a spurious negative association between $\Phi$ and $\varepsilon$
+  (matching the continuous normal correlation $-0.57$ in Appendix~\ref{app:proofs}),
+  systematically understating the advantage of $\Phi$.
+\item \textbf{Conditioning on success ($\Phi+\varepsilon=2$, $100$~famous firms):}
+  All observed firms collapse into the single cell $(\Phi,\varepsilon)=(1,1)$. Because
+  neither a $\Phi=0$ control group nor any failed firms appear in the sample, estimation
+  is not merely biased downward---it is impossible.
+\end{enumerate}
+\end{example}
 
 \section{Selection into disclosure: correlated with the axis of interest}
 \label{sec:disclosure}

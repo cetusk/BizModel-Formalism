@@ -156,8 +156,27 @@ $M_{\min}(\sigma)=\ln(1/\epsilon)/\theta(\sigma)$ の比を取れば共通因子
 単なる売上の先取りではない。命題\ref{prop:dc-ppa-conversion}(3)のとおり、$\Phi$ をスポット従量（族2-2）から
 長期固定容量予約（族2-3/族3）へ変換することで収益分散 $\sigma^2$ を圧縮し、同一リスク水準で許容される
 プロジェクトファイナンスの LTV $\lambda_L$ を引き上げ（かつ調達金利 $r_K$ を式\eqref{eq:dc-leverage-cond}の下側へ押し下げ）て
-初めて巨額の固定資産 $k_A$ を建設可能にする構造的仕掛けである。
+初めて巨額の固定資産 $k_A$ を建設可能にする構造的仕掛けである（数値例を例\ref{ex:dc-leverage-ppa}に示す）。
 \end{remark}
+
+\begin{example}[データセンターにおけるレバレッジ反転と長期 PPA のバッファ圧縮]
+\label{ex:dc-leverage-ppa}
+営業利益率 $m=30\%$、資本係数 $k_A=4.0$ 年、$\CCC=0.10$ 年（$36$ 日）のデータセンター事業を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{無借入の成長上限：}
+  式\eqref{eq:dc-gstar-infra}より $g^\star_{\mathrm{infra}}=0.30/(4.0+0.10)=7.32\%/\text{年}$ にとどまる
+  （$\CCC$ を完全にゼロにしても $0.30/4.0=7.50\%$ までしか上がらず、支配的制約は $k_A$ である）。
+\item \textbf{プロジェクトファイナンス（LTV $\lambda_L=70\%$）の正負反転：}
+  借入金利が $r_K=5.0\% < g^\star_{\mathrm{infra}}$ のとき、
+  $g^\star_{\mathrm{lev}}=(0.30-0.05\times 0.70\times 4.0)/(0.30\times 4.0+0.10)=0.16/1.30=12.31\%/\text{年}$
+  へ $1.68$ 倍に拡大する。逆に金利が $r_K=8.0\% > 7.32\%$ へ上昇すると
+  $g^\star_{\mathrm{lev}}=(0.30-0.224)/1.30=5.85\%/\text{年}$ へ低下し、逆レバレッジが作動する（式\eqref{eq:dc-leverage-cond}）。
+\item \textbf{長期 PPA による必要バッファの二乗圧縮：}
+  スポット従量から長期固定容量契約への転換により収益変動幅が $\sigma_{\mathrm{spot}}=40\%$ から
+  $\sigma_{\mathrm{ppa}}=10\%$ へ $1/4$ に縮小すると、式\eqref{eq:dc-ppa-buffer}より同一破産確率を保つ必要現金バッファは
+  $(10/40)^2 = 1/16$（$93.75\%$ 削減）まで圧縮される。
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{クリエイター経済：限界費用ゼロの重尾反転とプラットフォーム非対称}
@@ -208,8 +227,30 @@ $\kappa_{\mathrm{pf}}=\CCC_{\mathrm{pf}}\cdot r$ と $\kappa_{\mathrm{cr}}=(1-f_
 第\ref{sec:surplus}章の余剰三分解で見れば、配信の決済代行コスト（$C_{\mathrm{admin}}$）を上回る手数料部分は
 集客・発見アルゴリズムへの依存を通じたプラットフォーム側の交渉余剰 $\phi_{\mathrm{barg}}$ であり、
 クリエイターが自立後に独自ドメインの会員制（族2-1：低手数料）へ移住する動学は、
-$\phi_{\mathrm{barg}}$ の奪還と式\eqref{eq:creator-rmin}の存続閾値引き下げとして統一的に記述される。
+$\phi_{\mathrm{barg}}$ の奪還と式\eqref{eq:creator-rmin}の存続閾値引き下げとして統一的に記述される（数値例を例\ref{ex:creator-asymmetry}に示す）。
 \end{remark}
+
+\begin{example}[クリエイター経済における重尾反転・反対称フロート・手数料の凸加速]
+\label{ex:creator-asymmetry}
+追加配信限界費用 $c=0$、生活・制作固定費 $c_{\mathrm{liv}}=30$ 万円/月（$360$ 万円/年）、
+プラットフォームの支払留保期間 $\tau_{\mathrm{pf}}=45$ 日（$0.125$ 年、$1$ 年 $=360$ 日）、
+年間総売上（GMV）$r=1{,}200$ 万円のクリエイターを考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{AI 層B との重尾符号反転：}
+  月額 $1{,}000$ 円の会員制で上位 $1\%$ の熱狂的ファンが平均の $50$ 倍の動画・記事を消費しても
+  追加原価は $0$ 円であり、例\ref{ex:ai-pareto-collapse}と真逆に定額制が赤字化しない。
+\item \textbf{プラットフォームとの反対称信用ポジション：}
+  手数料率 $f_{\mathrm{pf}}=30\%$ のとき、プラットフォームの GMV ベース回転期間は
+  $\CCC_{\mathrm{pf}}=-0.70\times 45 = -31.5$ 日となり、クリエイター $1$ 人あたり
+  $\kappa_{\mathrm{pf}}=-105$ 万円の負の信用ポジション（フロート）を得る。
+  同時にクリエイターは同額反対称の売掛ポジション $\kappa_{\mathrm{cr}}=+105$ 万円を負担する（$\kappa_{\mathrm{pf}}+\kappa_{\mathrm{cr}}=0$）。
+\item \textbf{最低存続売上 $r^{\min}_{\mathrm{cr}}$ の強凸加速：}
+  式\eqref{eq:creator-rmin}より、手数料率 $f_{\mathrm{pf}}=5\%$（独自会員制）では $r^{\min}_{\mathrm{cr}}=378.9$ 万円/年だが、
+  $f_{\mathrm{pf}}=30\%$（$+25$ pt）で $514.3$ 万円/年（$+135.4$ 万円増）、
+  $f_{\mathrm{pf}}=50\%$（さらに $+20$ pt）では $720.0$ 万円/年（さらに $+205.7$ 万円増）と、
+  小さい手数料幅の引き上げがより大きな存続売上の跳ね上がりを引き起こす。
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{四つの現代的ユースケースの統一比較}

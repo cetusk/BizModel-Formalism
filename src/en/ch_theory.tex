@@ -867,7 +867,34 @@ positive, contradicting zero.
 Corollary~\ref{cor:no-uniform-direction} places a structural constraint on comparisons
 across size strata. When the direction of credit is measured by size in
 Part~\ref{part:results}, part of the observed sign pattern follows automatically from this
-constraint.
+constraint (Example~\ref{ex:kappa-chain} illustrates this cancellation in a three-firm chain).
+
+\begin{example}[Inter-firm credit cancellation and residual inventory in a three-firm chain]
+\label{ex:kappa-chain}
+Consider a chain of three non-financial corporations---parts maker A, assembler B, and
+retailer C---selling to household sector H. Each firm has constant monthly sales of
+10~million yen (120~million yen/year). Both inter-firm links (A$\to$B and B$\to$C) carry
+60-day payment terms (2~months), whereas retail sales from C to H are settled in cash
+immediately (0~days). Only assembler B holds inventory, $\mathrm{Inv}^{(B)}=5$~million yen.
+The resulting positions and working capital $W$ are:
+\begin{itemize}
+\item Parts maker A: holds only receivables $\kappa_B^{(A)}=+20$~million yen from B, so
+  $W^{(A)}=+20$~million yen (net credit provider).
+\item Assembler B: payables $\kappa_A^{(B)}=-20$~million yen to A and receivables
+  $\kappa_C^{(B)}=+20$~million yen from C cancel out; adding inventory gives
+  $W^{(B)}=+5$~million yen.
+\item Retailer C: payables $\kappa_B^{(C)}=-20$~million yen to B and zero receivables from H
+  give $W^{(C)}=-20$~million yen (net credit recipient).
+\end{itemize}
+Summing over the corporate sector $\mathcal{N}=\{A,B,C\}$ yields
+\[
+\sum_{i\in\mathcal{N}} W^{(i)} = 20 + 5 - 20 = +5\text{ million yen}
+= \kappa_{\text{non-corp}}(0) + \sum_{i\in\mathcal{N}}\mathrm{Inv}^{(i)}(5\text{ million yen}),
+\]
+confirming~\eqref{eq:aggregate-W} exactly. Every inter-firm $\pm 20$~million yen pair vanishes
+upon aggregation, and A's net provision of credit necessitates an equal net receipt at C
+(Corollary~\ref{cor:no-uniform-direction}).
+\end{example}
 
 \begin{remark}[What the aggregate $\CCC$ measures]
 Dividing~\eqref{eq:aggregate-W} by total sales gives the aggregate $\CCC$. Since inter-firm
@@ -1460,11 +1487,30 @@ of~\eqref{eq:fundamental} at the peak gives~\eqref{eq:rmax-peak}.
 
 With monthly billing, $T_b/2$ is about fifteen days.
 \textbf{Estimating the capital required from a $\CCC$ computed as an average understates it
-by half a month in a single-counterparty credit setting.} When receivables and payables
+by half a month in a single-counterparty credit setting (Example~\ref{ex:peak-wc}).} When receivables and payables
 coexist, the relative phase of the two sawtooths (the order of collection and payment dates)
 partially offsets or amplifies the peak, so $T_b/2$ serves as the benchmark for receivables
 alone. The measurements in Part~\ref{part:results} rest on period-end balances or
 within-period averages and do not include this difference.
+
+\begin{example}[Reversal between average and peak evaluation under a monthly billing sawtooth]
+\label{ex:peak-wc}
+Consider a B2B service firm with annual sales $r=120$~million yen (10~million yen/month,
+360-day year), monthly billing ($T_b=30$~days $=1/12$~year), payment 30~days after billing
+($\tau_{\mathrm{pay}}=30$~days $=1/12$~year), and zero fixed assets, debt, payables, and
+inventory ($A=K_{\mathrm{debt}}=0$). The period-average $\CCC$ is
+$\tau_{\mathrm{pay}}+T_b/2 = 45$~days ($0.125$~year), giving average receivables
+$\bar{\kappa}_C = 120\times 0.125 = 15$~million yen. Immediately before each month-end
+receipt, however, receivables peak at $\CCC + T_b/2 = 60$~days ($1/6$~year) of sales, or
+$\kappa_C^{\max} = 20$~million yen.
+
+Suppose equity is $E=18$~million yen. The average-based sales ceiling
+$r^{\max} = 18/(45/360) = 144$~million yen exceeds $120$~million yen and appears safe. Yet
+the peak ceiling~\eqref{eq:rmax-peak} is
+$r^{\max}_{\mathrm{peak}} = 18/(60/360) = 108$~million yen $< 120$~million yen: just before
+each monthly settlement, cash falls to $18 - 20 = -2$~million yen, triggering a liquidity
+shortfall.
+\end{example}
 
 \section{Change constraints: growth and free cash flow}
 \label{sec:fcf}
@@ -1743,7 +1789,30 @@ of extending payment by one day. In a software business with an 80\% gross margi
 collecting from customers one day earlier (or shifting to prepayment) equals extending
 supplier payment by five days. Moreover, by the fourth row of
 Table~\ref{tab:comparative-statics}, the same coefficient appears for $r^{\max}$, so whether
-one looks at the level or at change, the design guidance for $\Phi$ is the same.
+one looks at the level or at change, the design guidance for $\Phi$ is the same
+(Example~\ref{ex:tau-mrs} illustrates the quantitative contrast).
+
+\begin{example}[Asymmetry between faster collection and slower payment in wholesale versus software]
+\label{ex:tau-mrs}
+Using a 360-day year, compare two firms that start with identical $\CCC=45$~days
+($0.125$~year) and $m+d-I/r=2.5\%$, hence identical self-financeable growth rate
+$g^\star = 0.025/0.125 = 20.0\%$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Wholesaler (gross margin $m_{\mathrm{gross}}=30\%$, supplier flow ratio $r_S/r=-0.70$).}
+  Shortening customer collection $\tau_C$ by 10~days reduces $\CCC$ from 45 to 35~days and
+  raises $g^\star$ from $20.0\%$ to $25.7\%$. Extending supplier payment $\tau_S$ by 10~days
+  cuts $\CCC$ by only $0.70\times 10 = 7.0$~days (to 38~days), raising $g^\star$ only to
+  $23.7\%$. Matching a 10-day collection cut requires extending payables by
+  $10/0.70 \approx 14.3$~days.
+\item \textbf{Software firm (gross margin $m_{\mathrm{gross}}=80\%$, supplier flow ratio $r_S/r=-0.20$).}
+  A 10-day reduction in $\tau_C$ again lifts $g^\star$ to $25.7\%$, whereas a 10-day
+  extension of $\tau_S$ shrinks $\CCC$ by only $0.20\times 10 = 2.0$~days (to 43~days),
+  nudging $g^\star$ to $20.9\%$. Achieving the same effect requires extending supplier
+  payment by $10/0.20 = 50.0$~days.
+\end{enumerate}
+The higher the gross margin, the weaker supplier-side $\tau_S$ leverage becomes, making
+customer-side $\tau_C$ acceleration the dominant cash-flow lever.
+\end{example}
 
 Corollary~\ref{cor:no-cross-comparison} supplies a deductive ground for the limitation
 stated in Remark~\ref{rem:level-vs-change}. That the quantities here are defined as levels

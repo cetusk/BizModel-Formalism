@@ -208,7 +208,29 @@ Proposition~\ref{prop:ai-capex-growth-trap} explains why Layer~A requires massiv
 equity $E(0)$ alongside prepaid float ($\CCC<0$). Moreover, sinking prepaid float into GPU
 fixed assets pushes the firm into $E+K_{\mathrm{debt}}<A$, activating both the scale floor
 $r^{\min}$ of Proposition~\ref{prop:negative-ccc-run} and the growth floor $g^{\min}$
-of~\eqref{eq:ai-gmin} simultaneously.
+of~\eqref{eq:ai-gmin} simultaneously (Example~\ref{ex:ai-capex-trap} illustrates the numbers).
+
+\begin{example}[Minimum viable growth rate $g^{\min}$ and initial capital for a foundation-model firm]
+\label{ex:ai-capex-trap}
+Consider a Layer~A firm with annual revenue $r=\$1.0\text{B}$, operating cash margin
+$m+d=25\%$, and GPU capital expenditure ratio $I/r=55\%$ ($I=\$550\text{M}$, so
+$m+d-I/r=-30\%$).
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Positive cycle ($\CCC=+0.10$~year $=36$~days):}
+  Steady-state ($g=0\%$) free cash flow is $\FCF=-\$300\text{M}$, and growing at $g=50\%$
+  deepens the deficit to $\FCF=1.0\times(-0.30-0.10\times 0.50)=-\$350\text{M}$.
+\item \textbf{Annual prepayment ($\CCC=-0.50$~year $=-180$~days):}
+  Equation~\eqref{eq:ai-gmin} sets the minimum viable growth rate at
+  $g^{\min}=(0.55-0.25)/0.50=60\%/\text{year}$. At $g=80\%$ the firm generates
+  $\FCF=1.0\times(-0.30+0.50\times 0.80)=+\$100\text{M}$, but decelerating to $g=40\%$---still
+  rapid top-line growth---swings $\FCF$ abruptly to $-\$100\text{M}$.
+\item \textbf{Pre-revenue capital floor:}
+  With initial GPU hardware $A_0=\$500\text{M}$ and pre-revenue training of duration
+  $T_{\mathrm{dev}}=1.5$~years at $I_{\mathrm{train}}=\$400\text{M}/\text{year}$,
+  equation~\eqref{eq:ai-init-cap} requires at least
+  $E(0)+K_{\mathrm{debt}}(0)\geq 500 + 400\times 1.5 = \$1.1\text{B}$ of initial capital.
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{Initial conditions and cash flow in Layer~B: API-wrapper cash conversion}
@@ -316,8 +338,29 @@ jointly deliver $c_{\mathrm{qa}}\ll c_{\mathrm{hum}}$ and $\sigma_1^2\approx 0$,
 both surplus expansion and high outcome contingency ($b^\star\to 1$). Conversely,
 high-stakes legal, medical, or executive advisory tasks require expert re-verification
 ($c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$), preventing viability regardless of falling
-token prices.
+token prices (Example~\ref{ex:ai-oracle-vs-expert} contrasts the two regimes numerically).
 \end{remark}
+
+\begin{example}[Surplus contrast between automated-oracle tasks and expert-reverified tasks]
+\label{ex:ai-oracle-vs-expert}
+Compare the surplus condition $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ of
+Proposition~\ref{prop:ai-hitl-verification} across two workflows.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Automated support resolution (verifiable oracle):}
+  Against human handling cost $c_{\mathrm{hum}}=\$6.00/\text{ticket}$, inference cost
+  $c_{\mathrm{inf}}=\$0.15$ and automated rule/log verification $c_{\mathrm{qa}}=\$0.25$
+  sum to $\$0.40\ll \$6.00$, creating $+\$5.60$ of production surplus per ticket. With
+  $\sigma_1^2\approx 0$, optimal contingency reaches $b^\star\to 1$, enabling per-resolution
+  outcome billing (family~5).
+\item \textbf{High-stakes legal contract review (full expert re-verification):}
+  Against partner review cost $c_{\mathrm{hum}}=\$300/\text{contract}$, even tiny inference
+  cost $c_{\mathrm{inf}}=\$2$ leaves total cost at $\$312>c_{\mathrm{hum}}$ if liability
+  forces full partner re-verification costing $c_{\mathrm{qa}}=\$310$. Cutting inference cost
+  $100$-fold to $\$0.02$ still leaves $\$310.02>\$300$: without an institutional or technical
+  verification mechanism $\mathcal{G}$ that lowers $c_{\mathrm{qa}}$, outcome-based AI
+  delivery fails to expand surplus.
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{Dynamics: falling inference costs versus Jevons tail thickening}
@@ -383,6 +426,29 @@ subtracting $c_{\mathrm{inf}}(t)/p>0$ yields $V(t)<\varepsilon$.
 For~(3), $c_{\mathrm{inf}}(t)\dbar_{\mathrm{cap}}(t)=c_0 e^{-\eta t}(\theta F/c_0)e^{\eta t}=\theta F$,
 so $F-c_{\mathrm{inf}}(t)\delta\geq(1-\theta)F>0$ for all $\delta\leq\dbar_{\mathrm{cap}}(t)$.
 \end{proof}
+
+Example~\ref{ex:ai-jevons-bucket} shows numerically how tail thickening can re-collapse a
+flat-rate plan even as inference costs halve, and how dynamic credit buckets block that risk.
+
+\begin{example}[Flat-rate re-collapse despite halving inference costs and margin defense via dynamic credit buckets]
+\label{ex:ai-jevons-bucket}
+Set reference price $p=\$1.00$, initial inference cost $c_0=\$0.40$ ($c_0/p=0.40$), and
+initial tail exponent $\alpha(0)=2.5$. At $t=0$, equation~\eqref{eq:ai-viability-margin}
+gives a profitable viability margin $V(0)=1-1/2.5-0.40=+0.20>0$. Suppose inference cost
+halves after one year ($\eta=\ln 2\approx 0.693/\text{year}$, $c_{\mathrm{inf}}(1)=\$0.20$).
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Constant tail ($\alpha(1)=2.5$):}
+  $V(1)=1-0.40-0.20=+0.40$; falling costs double the flat-rate cushion.
+\item \textbf{Agentic tail thickening ($\alpha(0)=2.5\to\alpha(1)=1.20$):}
+  Despite $50\%$ cheaper inference, $1/\alpha(1)=0.833$ pushes the margin to
+  $V(1)=1-0.833-0.20=-0.033<0$, collapsing the unlimited flat-rate plan (family~2-1).
+\item \textbf{Dynamic credit bucket~\eqref{eq:ai-dynamic-cap}:}
+  With subscription fee $F=\$20$ and target cost cap $\theta=0.50$, the allowance doubles
+  from $\dbar_{\mathrm{cap}}(0)=0.50\times 20/0.40=25$~units at $t=0$ to $50$~units at $t=1$,
+  passing cost savings to users while guaranteeing a gross margin of at least $50\%$
+  ($\geq \$10/\text{month}$) regardless of how $\alpha(t)$ evolves.
+\end{enumerate}
+\end{example}
 
 \begin{remark}[Why AI vendors expand credit allowances rather than cutting list prices]
 \label{rem:ai-dynamic-cap-practice}

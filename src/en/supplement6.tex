@@ -521,7 +521,26 @@ identically $0$}: 1-1 (immediate exchange), 2-2 (usage) and 6-1 (transaction fee
 Part~\ref{part:catalog} recorded as $\kappa\approx 0$, and their composites.
 In Chapter~\ref{ch:solo}, $E=0$ required $\kappa_C<0$; here it forces $\kappa=0$.
 Solutions (a), (b) and (c) of Section~\ref{sec:bootstrap} all presumed a shortage of credit;
-what is short here is capital.
+what is short here is capital (Example~\ref{ex:protocol-collateral} illustrates how
+collateral rules close the advance-float route).
+
+\begin{example}[Closure of capital-free advance float under over-collateralized protocols]
+\label{ex:protocol-collateral}
+Consider an ``inside''-partition protocol whose code enforces $150\%$ collateralization
+against every prepayment or liability position $-\kappa_i>0$ ($B_i\geq 1.5\max\{-\kappa_i,0\}$).
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Zero-capital party ($E=0$):}
+  Even if customers pay $10$~million yen in advance ($-\kappa_C=10$~million yen),
+  Corollary~\ref{cor:exclusion} locks the full proceeds inside the smart contract
+  ($M_{\mathrm{locked}}=10$~million yen), leaving freely usable working capital at
+  $M_{\mathrm{free}}=0$.
+\item \textbf{Extracting unrestricted working capital ($M_{\mathrm{locked}}=0$):}
+  Unlocking $10$~million yen of prepayment for free operational use requires posting
+  $E\geq 15$~million yen of equity collateral upfront (Corollary~\ref{cor:growth-needs-capital}).
+  Net free liquidity drops by $5$~million yen, structurally blocking the capital-free annual
+  prepayment float available in the ``outside'' partition.
+\end{enumerate}
+\end{example}
 
 \begin{remark}[Correspondence with existing theory]
 \label{rem:collateral-priorwork}

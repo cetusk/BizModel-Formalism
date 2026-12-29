@@ -192,7 +192,26 @@ $|\CCC|\,g \geq I/r-(m+d) \iff g \geq (I/r-(m+d))/|\CCC| = g^{\min}>0$ と同値
 前受契約による負の $\CCC$ を同時に要する理由を示す。
 さらに前受資金を GPU 資産 $A$ へ固定化すると $E+K_{\mathrm{debt}}<A$ の領域へ踏み込むため、
 命題\ref{prop:negative-ccc-run}の規模下限 $r^{\min}$ と式\eqref{eq:ai-gmin}の成長下限 $g^{\min}$ が
-二重の下方リスクとして同時に作動する。
+二重の下方リスクとして同時に作動する（具体値を例\ref{ex:ai-capex-trap}に示す）。
+
+\begin{example}[基盤モデル事業における最低存続成長率 $g^{\min}$ と初期資本要件]
+\label{ex:ai-capex-trap}
+年商 $r=\$1.0\text{B}$、営業キャッシュ創出力 $m+d=25\%$ に対し、
+GPU 設備投資比率が $I/r=55\%$（$I=\$550\text{M}$、したがって $m+d-I/r=-30\%$）の層A 企業を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{正の回転期間（$\CCC=+0.10$ 年 $=36$ 日）：}
+  定常状態（$g=0\%$）で $\FCF=-\$300\text{M}$ の赤字であり、年率 $g=50\%$ で成長すると
+  $\FCF = 1.0\times(-0.30 - 0.10\times 0.50) = -\$350\text{M}$ へ赤字が拡大する。
+\item \textbf{年額前受（$\CCC=-0.50$ 年 $=-180$ 日）：}
+  式\eqref{eq:ai-gmin}より最低存続成長率は $g^{\min}=(0.55-0.25)/0.50=60\%/\text{年}$ となる。
+  年率 $g=80\%$ なら $\FCF = 1.0\times(-0.30+0.50\times 0.80)=+\$100\text{M}$ の黒字を保つが、
+  高成長であっても $g=40\%$ へ減速した瞬間に $\FCF=-\$100\text{M}$ の急激な赤字へ転落する。
+\item \textbf{収益化前の初期資本要件：}
+  初期 GPU 投資 $A_0=\$500\text{M}$ に加え、収益化前の事前学習に $T_{\mathrm{dev}}=1.5$ 年、
+  年率 $I_{\mathrm{train}}=\$400\text{M}/\text{年}$ を要するとき、式\eqref{eq:ai-init-cap}より
+  $E(0)+K_{\mathrm{debt}}(0)\geq 500 + 400\times 1.5 = \$1.1\text{B}$ の初期資本が不可欠となる。
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{層Bの初期条件とキャッシュフロー：API 仕入型事業の回転期間}
@@ -296,8 +315,26 @@ AI エージェント事業が早期に成立する領域を明確に特徴づ�
 $c_{\mathrm{qa}}\ll c_{\mathrm{hum}}$ かつ $\sigma_1^2\approx 0$ が同時に満たされ、
 生産余剰の拡大と高い成果連動 $b^\star\to 1$ が両立する。
 逆に法務・医療・経営助言のように、出力の妥当性確認に専門家による再検算を要する領域では
-$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モデル単価の低下だけでは事業が成立しない。
+$c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モデル単価の低下だけでは事業が成立しない
+（対照的な二領域の試算を例\ref{ex:ai-oracle-vs-expert}に示す）。
 \end{remark}
+
+\begin{example}[自動オラクル領域と専門家再検証領域の余剰対比]
+\label{ex:ai-oracle-vs-expert}
+命題\ref{prop:ai-hitl-verification}の成立条件 $c_{\mathrm{inf}}+c_{\mathrm{qa}}<c_{\mathrm{hum}}$ を二領域で比較する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{定型サポート自動解決（自動検証可能）：}
+  従来の人的処理費用 $c_{\mathrm{hum}}=\$6.00/\text{件}$ に対し、AI 推論費 $c_{\mathrm{inf}}=\$0.15$、
+  自動ルール検証・ログ照合費 $c_{\mathrm{qa}}=\$0.25$ であれば、合計費用は $\$0.40\ll \$6.00$ となり
+  $1$ 件あたり $+\$5.60$ の生産余剰が創出される。さらに $\sigma_1^2\approx 0$ ゆえ $b^\star\to 1$ が可能となり、
+  解決件数ベースの完全成果報酬（族 5）が成立する。
+\item \textbf{高度契約書の法的レビュー（専門家再検証が必須）：}
+  弁護士による従来処理費 $c_{\mathrm{hum}}=\$300/\text{件}$ に対し、AI 推論費は $c_{\mathrm{inf}}=\$2$ と僅少であっても、
+  誤答責任のため専門家が全文を再検証する費用が $c_{\mathrm{qa}}=\$310$ かかれば、合計 $\$312>c_{\mathrm{hum}}$ となり余剰が縮小する。
+  ここでモデル単価が $100$ 分の $1$（$c_{\mathrm{inf}}=\$0.02$）まで下落しても合計は $\$310.02>\$300$ のままであり、
+  $c_{\mathrm{qa}}$ を下げる検証機構 $\mathcal{G}$ の設計なしに成果連動事業は成立しない。
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{動学：推論単価低下とジェボンズの逆説の競争}
@@ -356,6 +393,26 @@ $c_{\mathrm{inf}}(t)/p>0$ を引けば $V(t)<\varepsilon$。
 (3) は $c_{\mathrm{inf}}(t)\dbar_{\mathrm{cap}}(t)=c_0 e^{-\eta t}\cdot(\theta F/c_0)e^{\eta t}=\theta F$ ゆえ
 任意の $\delta\leq\dbar_{\mathrm{cap}}(t)$ で $F-c_{\mathrm{inf}}(t)\delta\geq (1-\theta)F>0$。
 \end{proof}
+
+推論単価が半減しても裾の重化によって定額制が赤字化する数値と、動的クレジット枠による遮断を例\ref{ex:ai-jevons-bucket}に示す。
+
+\begin{example}[推論単価半減下の定額制再崩壊と動的クレジット枠による粗利防衛]
+\label{ex:ai-jevons-bucket}
+参照単価 $p=\$1.00$、初期推論原価 $c_0=\$0.40$（$c_0/p=0.40$）、初期裾指数 $\alpha(0)=2.5$ とする。
+$t=0$ の安全余裕は式\eqref{eq:ai-viability-margin}より $V(0)=1-1/2.5-0.40=+0.20>0$ で黒字である。
+$1$ 年後に推論単価が半減する（$\eta=\ln 2\approx 0.693/\text{年}$、$c_{\mathrm{inf}}(1)=\$0.20$）ときの推移を比較する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{裾指数が不変（$\alpha(1)=2.5$）：}
+  $V(1)=1-0.40-0.20=+0.40$ となり、コスト低下の恩恵で定額制の余裕は倍増する。
+\item \textbf{エージェント化による裾の重化（$\alpha(0)=2.5\to\alpha(1)=1.20$）：}
+  推論単価が半減したにもかかわらず $1/\alpha(1)=0.833$ へ跳ね上がるため、
+  $V(1)=1-0.833-0.20=-0.033<0$ となり、純定額制（族 2-1）は赤字へ再崩壊する。
+\item \textbf{動的クレジット枠（式\eqref{eq:ai-dynamic-cap}）：}
+  会費 $F=\$20$、上限原価率 $\theta=0.50$ と設定すると、利用枠は $t=0$ の
+  $\dbar_{\mathrm{cap}}(0)=0.50\times 20/0.40 = 25$ 単位から $t=1$ には $50$ 単位へ倍増し、
+  利用者に単価低下を還元しながら $\alpha(t)$ の推移にかかわらず粗利率 $\geq 50\%$（粗利 $\geq \$10/\text{月}$）を恒等的に維持する。
+\end{enumerate}
+\end{example}
 
 \begin{remark}[なぜ AI サービスは値下げではなく「同額のまま枠拡大」を行うか]
 \label{rem:ai-dynamic-cap-practice}

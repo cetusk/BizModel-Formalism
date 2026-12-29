@@ -481,7 +481,32 @@ $m(\tau)=1-c_0/p^\star(\tau)$ を微分して式\eqref{eq:m-ccc-comovement}を�
 「なぜ $m$ と $\CCC$ が独立でないか」に対する理論的回答を与える。
 財務会計は名目決済額 $p^\star(\tau)$ を時間割引せずに売上として計上するため、
 顧客に与信を与える対価としての暗黙の金利上乗せが営業利益率 $m$ に混入する。
-逆に年額前受割引のように $\tau<0$ を引き出す契約では、割引分だけ名目の $m$ が低くなる。
+逆に年額前受割引のように $\tau<0$ を引き出す契約では、割引分だけ名目の $m$ が低くなる（例\ref{ex:bilateral-credit}）。
+
+\begin{example}[資金調達コスト差による最適与信と名目利益率 $m(\tau)$ の共変]
+\label{ex:bilateral-credit}
+調達コストの低い大手供給者（$k_0=2\%/\text{年}$、原価 $c_0=80$）と、
+調達コストの高い中小購入者（$k_1=14\%/\text{年}$、効用 $u_1=100$）の二面交渉を考える。
+交渉力は対等（$\theta_0=0.5$）、実行可能な決済遅れの区間は $[\underline{\tau}_1,\overline{\tau}_0]=[-0.25,\,+0.25]$ 年
+（$1$ 年 $=360$ 日換算で $\pm 90$ 日）とする。
+$k_0 < k_1$ より命題\ref{prop:bilateral-sign}から最適決済遅れは $\tau^\star = +0.25$ 年（$90$ 日掛売り）の端点解となる。
+式\eqref{eq:nash-price}から得られる均衡価格 $p^\star(\tau)$、会計上の名目粗利率 $m(\tau)=1-c_0/p^\star(\tau)$、
+および総余剰 $\Pi_0+\Pi_1$ を三つの決済条件で比較すると次のとおりである。
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+決済条件 $\tau$ & 均衡価格 $p^\star(\tau)$ & 名目利益率 $m(\tau)$ & 総余剰 $\Pi_0+\Pi_1$ \\
+\midrule
+$\tau=-0.25$ 年（$90$ 日前受） & $88.08$ & $9.17\%$ & $17.30$ \\
+$\tau=0$（現金即時決済） & $90.00$ & $11.11\%$ & $20.00$ \\
+$\tau=+0.25$ 年（$90$ 日掛売り、最適） & $91.98$ & $13.03\%$ & $22.70$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+掛売りへの移行は総余剰を $20.00\to 22.70$ へ拡大すると同時に、
+暗黙の与信対価が売上に含まれることで名目利益率を $+1.92$ ポイント押し上げる（系\ref{cor:m-ccc-comovement}）。
+逆に $90$ 日前受を強制すると総余剰が $17.30$ へ縮小し、名目利益率も $9.17\%$ へ圧縮される。
+\end{example}
 
 %------------------------------------------------------------
 \section{契約運営費用 \texorpdfstring{$C_{\mathrm{admin}}$}{C\_admin} と情報構造 \texorpdfstring{$\mathcal{G}$}{G} の内生化}
@@ -605,7 +630,30 @@ $b^\star$ が低いため $\mathcal{G}$ に投資する誘因も弱まり、
 
 系\ref{cor:G-bstar-complement}は、第\ref{sec:jinzai-structure}節で観測される
 人材紹介事業所の「離職が判明せず」欄の多寡や、
-返戻金制度の強度と離職追跡の選択が同時に決まる構造に理論的な基盤を与える。
+返戻金制度の強度と離職追跡の選択が同時に決まる構造に理論的な基盤を与える
+（本節の二つの内生化命題の数値を例\ref{ex:cadmin-G-invest}で確認する）。
+
+\begin{example}[契約運営費用下の内点最適サイトと情報構造 $\mathcal{G}$ への投資閾値]
+\label{ex:cadmin-G-invest}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{契約運営費用下の最適決済遅れ（命題\ref{prop:cadmin-optimal-tau}）。}
+  顧客流量比 $r_C/r=1$、$\CCC=\tau_C$、$m_0+d-I/r=5.0\%$ とし、
+  決済代行・前受管理・督促を含む運営費用率が $c_{\mathrm{admin}}(\tau_C)=0.01+(\tau_C-0.25)^2$
+  （$\tau_C=0.25$ 年 $=90$ 日で最小費用 $1.00\%$）で与えられるとする（$1$ 年 $=360$ 日）。
+  一階条件\eqref{eq:cadmin-foc}より $2(0.25-\tau_C^\star) = \bigl(0.04-(\tau_C^\star-0.25)^2\bigr)/\tau_C^\star$ を解くと
+  一意の最適解は $\tau_C^\star=0.15$ 年（$54$ 日）となる。
+  このとき $c_{\mathrm{admin}}=2.00\%$、正味現金利益率 $s_{\mathrm{net}}=3.00\%$、
+  $g^\star_{\mathrm{net}}=0.03/0.15=20.0\%$ となり、限界費用 $-c'_{\mathrm{admin}}(0.15)=20.0\%$ と厳密に一致する。
+  運営費用最小の $90$ 日では $g^\star_{\mathrm{net}}=16.0\%$ にとどまり、逆に $36$ 日（$0.10$ 年）まで短縮しすぎると
+  $c_{\mathrm{admin}}=3.25\%$ に跳ね上がって $g^\star_{\mathrm{net}}=17.5\%$ へ低下する。
+\item \textbf{情報構造 $\mathcal{G}$ への投資判断（命題\ref{prop:G-investment}）。}
+  $\gamma=2,\ k=1$ の線形契約環境で、追跡システム導入により成果ノイズ分散が $\sigma_0^2=1.5$ から $\sigma_1^2=0.25$ へ低下するとする。
+  最適成果連動強度は $b^\star(1.5)=1/(1+3)=0.25$ から $b^\star(0.25)=1/(1+0.5)=2/3\approx 0.667$ へ上昇し、
+  式\eqref{eq:G-discrete}より総余剰の増分は $(2/3-1/4)/2 = 5/24 \approx 0.208$ である。
+  したがって追跡投資が正当化されるのは $I_{\mathcal{G}} < 0.208$ のときに限られ、
+  導入と同時に成果連動強度 $b^\star$ を $2.67$ 倍へ引き上げることが補完的に最適となる（系\ref{cor:G-bstar-complement}）。
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{内生相関・メニュー自己選択・時間依存容量}
@@ -785,7 +833,32 @@ $\mathrm{Cap}$ 以下で、等号は全比が一致するときのみ成り立�
 
 命題\ref{prop:cap-time-varying}は、第\ref{sec:cap-observation}節で観測された
 「定額会員制における平日昼間限定プランや時間帯別価格差」が単なる価格差別ではなく、
-$\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ の遊休容量を基本制約内で現金化するための必然的な $\Phi$ 設計であることを示す。
+$\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ の遊休容量を基本制約内で現金化するための必然的な $\Phi$ 設計であることを示す
+（本節の三命題の具体値を例\ref{ex:endog-selection-cap}にまとめる）。
+
+\begin{example}[内生相関・逆選択値上げ・オフピーク解放の数値例]
+\label{ex:endog-selection-cap}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{内生相関下の過剰集約（命題\ref{prop:pooling-endogenous}）。}
+  $\rho_0=0.10,\ \lambda=0.009$ の線形重複 $\rho(n)=0.10+0.009(n-1)$ では、
+  式\eqref{eq:pooling-nstar}より個別最適集約規模は $n_{\mathrm{priv}}^\star=\sqrt{1+0.90/0.009}=\sqrt{101}\approx 10.05$ 件
+  （$\rho=0.181$）である。$n=10$ で単位あたり分散は $V/\sigma^2=0.263$ まで下がるが、
+  さらに $n=30$ へ拡大すると相関が $\rho=0.361$ へ上昇し、分散は $0.382$ へかえって悪化する。
+\item \textbf{値上げによる会員減と総負荷減の乖離（命題\ref{prop:menu-selection-breakage}）。}
+  月間利用回数 $\mu\sim\mathrm{Unif}[0,20]$、都度単価 $p=2{,}000$ 円、定額会費 $F=16{,}000$ 円のジムを考える。
+  損益分岐は $\delta^\ast=8$ 回、加入者の平均利用は $\bar\mu(F)=14$ 回であり、
+  式\eqref{eq:load-elasticity}の弾力性比は $\delta^\ast/\bar\mu(F)=8/14\approx 0.571$ である。
+  会費を $10\%$ 引き上げ $F=17{,}600$ 円（$\delta^\ast=8.8$ 回）にすると、
+  会員数は $(20-8.8)/(20-8)-1 = -6.67\%$ 減るが、残存会員の平均利用が $14.0\to 14.4$ 回へ上がるため、
+  施設の総容量負荷 $L(F)$ は $-4.00\%$ しか減らない。
+\item \textbf{時間帯分割による余剰容量の解放（命題\ref{prop:cap-time-varying}）。}
+  日次総容量 $\mathrm{Cap}=1{,}000$ 枠がピーク帯 $400$ 枠・オフピーク帯 $600$ 枠に分かれ、
+  全時間帯会員の利用比率が $q_{\mathrm{peak}}=0.70,\ q_{\mathrm{off}}=0.30$ であるとする。
+  式\eqref{eq:cap-eff}の実効上限は $\mathrm{Cap}_{\mathrm{eff}}=\min(400/0.70,\,600/0.30)=571.4$ 枠に抑えられ、
+  式\eqref{eq:cap-offpeak-slack}よりオフピーク限定プランの追加で解放できる遊休容量は
+  $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}=428.6$ 枠（総容量の $42.9\%$）にのぼる。
+\end{enumerate}
+\end{example}
 
 \section{基礎体系と拡張の接続}
 \label{sec:ext-summary}

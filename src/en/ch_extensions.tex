@@ -526,7 +526,35 @@ Corollary~\ref{cor:m-ccc-comovement} provides a theoretical answer to why $m$ an
 are not independent (Remark~\ref{rem:m-ccc-independence}). Because financial accounting
 books nominal revenue $p^\star(\tau)$ without discounting for the credit period $\tau$,
 the implicit financing charge for extending customer credit enters the recorded operating
-margin $m$, whereas prepayments compress nominal $m$ via upfront discounts.
+margin $m$, whereas prepayments compress nominal $m$ via upfront discounts
+(Example~\ref{ex:bilateral-credit}).
+
+\begin{example}[Optimal trade credit and accounting margin co-movement under asymmetric financing costs]
+\label{ex:bilateral-credit}
+Consider bilateral bargaining between a low-cost large supplier ($k_0=2\%/\text{year}$,
+unit cost $c_0=80$) and a higher-cost small buyer ($k_1=14\%/\text{year}$, utility
+$u_1=100$) with symmetric bargaining power ($\theta_0=0.5$) over the feasible lag interval
+$[\underline{\tau}_1,\overline{\tau}_0]=[-0.25,\,+0.25]$~year ($\pm 90$~days on a 360-day
+year). Since $k_0<k_1$, Proposition~\ref{prop:bilateral-sign} selects the upper corner
+$\tau^\star=+0.25$~year (90-day trade credit). Evaluating the Nash equilibrium price
+$p^\star(\tau)$ from~\eqref{eq:nash-price}, the accounting nominal margin
+$m(\tau)=1-c_0/p^\star(\tau)$, and joint surplus $\Pi_0+\Pi_1$ across three terms gives:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Payment term $\tau$ & Price $p^\star(\tau)$ & Margin $m(\tau)$ & Surplus $\Pi_0+\Pi_1$ \\
+\midrule
+$\tau=-0.25$~yr (90d advance) & $88.08$ & $9.17\%$ & $17.30$ \\
+$\tau=0$ (spot cash) & $90.00$ & $11.11\%$ & $20.00$ \\
+$\tau=+0.25$~yr (90d credit, opt.) & $91.98$ & $13.03\%$ & $22.70$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Extending 90-day credit expands joint surplus from $20.00$ to $22.70$ while simultaneously
+lifting the booked nominal margin by $+1.92$~percentage points via the embedded financing
+premium (Corollary~\ref{cor:m-ccc-comovement}). Forcing 90-day prepayment instead shrinks
+joint surplus to $17.30$ and compresses nominal margin to $9.17\%$.
+\end{example}
 
 %------------------------------------------------------------
 \section{Endogenizing contract administration cost \texorpdfstring{$C_{\mathrm{admin}}$}{C\_admin} and information structure \texorpdfstring{$\mathcal{G}$}{G}}
@@ -662,7 +690,34 @@ untracked and remain at weak contingency.
 Corollary~\ref{cor:G-bstar-complement} supplies a theoretical basis for the prevalence of
 ``separation unknown'' counts among staffing agencies in
 Section~\ref{sec:jinzai-structure} and for the joint determination of refund-clause
-strength and follow-up tracking.
+strength and follow-up tracking (Example~\ref{ex:cadmin-G-invest} gives numerical
+illustrations of both endogenization results in this section).
+
+\begin{example}[Interior optimal payment lag under $C_{\mathrm{admin}}$ and investment threshold for $\mathcal{G}$]
+\label{ex:cadmin-G-invest}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Optimal payment lag with administration cost (Proposition~\ref{prop:cadmin-optimal-tau}).}
+  Take customer flow ratio $r_C/r=1$, $\CCC=\tau_C$, $m_0+d-I/r=5.0\%$, and convex
+  administration cost ratio $c_{\mathrm{admin}}(\tau_C)=0.01+(\tau_C-0.25)^2$ (minimum cost
+  $1.00\%$ at $\tau_C=0.25$~year $=90$~days on a 360-day year). Solving the first-order
+  condition~\eqref{eq:cadmin-foc},
+  $2(0.25-\tau_C^\star)=\bigl(0.04-(\tau_C^\star-0.25)^2\bigr)/\tau_C^\star$, yields the
+  unique interior optimum $\tau_C^\star=0.15$~year ($54$~days), where
+  $c_{\mathrm{admin}}=2.00\%$, $s_{\mathrm{net}}=3.00\%$, and
+  $g^\star_{\mathrm{net}}=0.03/0.15=20.0\%$, matching the marginal shortening cost
+  $-c'_{\mathrm{admin}}(0.15)=20.0\%$ exactly. Leaving $\tau_C$ at the cost-minimizing
+  90~days gives only $g^\star_{\mathrm{net}}=16.0\%$, while over-shortening to 36~days
+  ($0.10$~year) pushes $c_{\mathrm{admin}}$ to $3.25\%$ and lowers $g^\star_{\mathrm{net}}$
+  to $17.5\%$.
+\item \textbf{Investment in information structure $\mathcal{G}$ (Proposition~\ref{prop:G-investment}).}
+  With $\gamma=2,\ k=1$, suppose a verification system cuts outcome noise variance from
+  $\sigma_0^2=1.5$ to $\sigma_1^2=0.25$. Optimal outcome contingency jumps from
+  $b^\star(1.5)=0.25$ to $b^\star(0.25)=2/3\approx 0.667$, and~\eqref{eq:G-discrete} yields
+  a surplus gain of $(2/3-1/4)/2 = 5/24 \approx 0.208$. The investment pays off if and only
+  if $I_{\mathcal{G}}<0.208$, and adopting it is optimally paired with a $2.67$-fold
+  increase in $b^\star$ (Corollary~\ref{cor:G-bstar-complement}).
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{Endogenous correlation, menu self-selection, and time-varying capacity}
@@ -852,7 +907,35 @@ coincide. For~(2), using $\mathrm{Cap}_{k^\star}-\mathrm{Cap}_{\mathrm{eff}}q_{k
 Proposition~\ref{prop:cap-time-varying} shows that the weekday-daytime and time-windowed
 membership tiers observed in Section~\ref{sec:cap-observation} are not mere price
 discrimination, but the natural $\Phi$ design that monetizes the idle slack capacity
-$\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ inside the physical constraint.
+$\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ inside the physical constraint
+(Example~\ref{ex:endog-selection-cap} illustrates all three propositions in this section).
+
+\begin{example}[Numerical illustrations of endogenous correlation, adverse-selection price hikes, and off-peak capacity release]
+\label{ex:endog-selection-cap}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Excessive pooling under endogenous correlation (Proposition~\ref{prop:pooling-endogenous}).}
+  With linear overlap $\rho(n)=0.10+0.009(n-1)$ ($\rho_0=0.10,\ \lambda=0.009$),
+  equation~\eqref{eq:pooling-nstar} gives private optimum
+  $n_{\mathrm{priv}}^\star=\sqrt{1+0.90/0.009}=\sqrt{101}\approx 10.05$ risks
+  ($\rho=0.181$). Unit variance falls to $V/\sigma^2=0.263$ at $n=10$, but expanding to
+  $n=30$ lifts correlation to $\rho=0.361$ and worsens variance to $0.382$.
+\item \textbf{Divergence between member drop and load drop after a fee hike (Proposition~\ref{prop:menu-selection-breakage}).}
+  For a gym with $\mu\sim\mathrm{Unif}[0,20]$ monthly visits, drop-in price $p=2{,}000$~yen,
+  and flat fee $F=16{,}000$~yen, the breakeven threshold is $\delta^\ast=8$, mean member usage
+  is $\bar\mu(F)=14$, and the elasticity ratio in~\eqref{eq:load-elasticity} is
+  $\delta^\ast/\bar\mu(F)=8/14\approx 0.571$. A $10\%$ fee increase to $F=17{,}600$~yen
+  ($\delta^\ast=8.8$) reduces membership by $(20-8.8)/(20-8)-1 = -6.67\%$, yet surviving
+  mean usage rises from $14.0$ to $14.4$ visits, so total facility load $L(F)$ falls by only
+  $-4.00\%$.
+\item \textbf{Releasing slack capacity via time-windowed tiers (Proposition~\ref{prop:cap-time-varying}).}
+  Suppose daily capacity $\mathrm{Cap}=1{,}000$~slots is split into $400$~peak and
+  $600$~off-peak slots, while all-hours members allocate usage $q_{\mathrm{peak}}=0.70$ and
+  $q_{\mathrm{off}}=0.30$. By~\eqref{eq:cap-eff}, effective all-hours capacity is capped at
+  $\mathrm{Cap}_{\mathrm{eff}}=\min(400/0.70,\,600/0.30)=571.4$~slots, and
+  by~\eqref{eq:cap-offpeak-slack} an off-peak tier unlocks
+  $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}=428.6$~slots ($42.9\%$ of total capacity).
+\end{enumerate}
+\end{example}
 
 \section{Connecting the baseline system and its extensions}
 \label{sec:ext-summary}

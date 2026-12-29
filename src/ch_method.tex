@@ -46,7 +46,37 @@ $S$ は $\Phi$ と外生的衝撃 $\varepsilon$ の共通の帰結、すなわ�
 過小推定ではなく\textbf{そもそも推定が不可能}であり、
 $\Phi$ と $\varepsilon$ を分離する情報が標本内に存在しない。
 
-両者を同一の「生存バイアス」として扱うと、この差が見えなくなる。
+両者を同一の「生存バイアス」として扱うと、この差が見えなくなる（例\ref{ex:collider-2x2}に離散 $2\times 2$ 表で示す）。
+
+\begin{example}[生存条件づけによる過小推定と成功条件づけによる識別不能]
+\label{ex:collider-2x2}
+初期時点で $400$ 社が起業し、契約構造 $\Phi\in\{0,1\}$（各 $200$ 社）と
+外部要因 $\varepsilon\in\{0,1\}$（各 $200$ 社）が母集団で独立に分布しているとする
+（各セルに厳密に $100$ 社）。生存規則を $S=\Ind\{\Phi+\varepsilon\geq 1\}$ とすると、
+$(\Phi,\varepsilon)=(0,0)$ の $100$ 社のみが撤退し、残り $300$ 社が生存する。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\varepsilon=0$ & $\varepsilon=1$ & 生存率 \\
+\midrule
+$\Phi=1$（有利な構造） & $100$（生存） & $100$（生存・成功） & $100\%$ \\
+$\Phi=0$（不利な構造） & $100$（撤退） & $100$（生存） & $50\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+母集団では $\Prob(\varepsilon=1\mid\Phi=1)=\Prob(\varepsilon=1\mid\Phi=0)=50\%$ であり、
+構造 $\Phi$ は生存率を $+50$ ポイント高める真の効果を持つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{生存標本（$S=1$ の $300$ 社）での条件づけ：}
+  $\Phi=0$ の生存企業はすべて $\varepsilon=1$ であるため
+  $\Prob(\varepsilon=1\mid\Phi=0,S=1)=100\%$ となる一方、$\Phi=1$ では $50\%$ にとどまる。
+  本来無相関だった $\Phi$ と $\varepsilon$ の間に見かけ上の負の相関（合流点バイアス、付録\ref{app:proofs}の連続正規例では $-0.57$）が生じ、
+  $\Phi$ の優位が過小評価される。
+\item \textbf{成功標本（$\Phi+\varepsilon=2$ の有名企業 $100$ 社）での条件づけ：}
+  観測される企業はすべて $(\Phi,\varepsilon)=(1,1)$ の単一セルに集中する。
+  $\Phi=0$ の対照群も失敗群も標本から完全に欠落するため、構造効果の過小推定ではなく推定そのものが不可能となる。
+\end{enumerate}
+\end{example}
 
 \section{開示選択：調べたい軸との相関}
 \label{sec:disclosure}

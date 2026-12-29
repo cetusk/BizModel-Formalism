@@ -736,7 +736,32 @@ feasible $\Ccl$ is optimal.
 \textbf{The optimum is not an interior point of the objective but the edge of the constraint.}
 If equity $E(0)>0$ can be drawn down over the planning horizon $H$, the constraint loosens
 to $w\,\Ccl\geq \max\{c_{\mathrm{liv}} - E(0)/H,\ 0\}$ and $\Ccl^\ast$ falls. The statement in Section~\ref{sec:retiree} that capital buys the period in which
-credit is built can be written as a fall in the right-hand side of~\eqref{eq:allocation}.
+credit is built can be written as a fall in the right-hand side of~\eqref{eq:allocation}
+(Example~\ref{ex:solo-allocation} evaluates Propositions~\ref{prop:binding-switch}
+and~\ref{prop:allocation} numerically).
+
+\begin{example}[Binding-constraint switch and minimum contract hours in a solo business]
+\label{ex:solo-allocation}
+Consider a solo operator with monthly capacity $\mathrm{Cap}=160$~hours, contract hourly
+rate $w=5{,}000$~yen/hour (full-capacity revenue ceiling $v(\mathrm{Cap})=800{,}000$~yen/month
+$=9.6$~million yen/year), living cost $c_{\mathrm{liv}}=300{,}000$~yen/month, and
+$A=K_{\mathrm{debt}}=0$ (360-day year).
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Binding-constraint switch (Proposition~\ref{prop:binding-switch}):}
+  With equity $E=1.2$~million yen, equation~\eqref{eq:ccc-dagger} gives the critical cycle
+  $\CCC^\dagger = 1.2/9.6 = 0.125$~year $=45$~days. Under 60-day receivables
+  ($\CCC=60>\CCC^\dagger$), cash binds first and caps annual revenue at
+  $r^{\max}=1.2/(60/360)=7.2$~million yen/year ($600{,}000$~yen/month, $75\%$ utilization).
+  Cutting $\CCC$ to 30~days ($<\CCC^\dagger$) via a $50\%$ deposit shifts the binding
+  constraint to capacity, unlocking the full $800{,}000$~yen/month ceiling.
+\item \textbf{Minimum contract allocation and capital buffer (Proposition~\ref{prop:allocation}):}
+  With $E(0)=0$ and $\CCC=0$, equation~\eqref{eq:allocation} sets minimum contract hours at
+  $\Ccl^\ast = 300{,}000/5{,}000 = 60$~hours/month, leaving $100$~hours/month for public
+  product building. Drawing down $E(0)=2.4$~million yen in savings over $H=12$~months
+  ($200{,}000$~yen/month) lowers $\Ccl^\ast$ to $(300{,}000-200{,}000)/5{,}000 = 20$~hours/month,
+  freeing $140$~hours/month for asset building.
+\end{enumerate}
+\end{example}
 
 Separately from the allocation, there is room to raise $\theta$.
 \textbf{The criterion for choosing engagements moves from the fee to $\theta$.}

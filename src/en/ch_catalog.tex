@@ -232,6 +232,30 @@ so they split into two components, assigned to 1-1 and 2-2 respectively and reco
 composite 4-1.
 \end{remark}
 
+Example~\ref{ex:catalog-walkthrough} walks through Table~\ref{tab:family-assignment-order}
+and the decomposition rule of Remark~\ref{rem:composite-assignment} on three concrete
+contemporary contracts.
+
+\begin{example}[Assigning real-world contracts via the decision order]
+\label{ex:catalog-walkthrough}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{E-commerce marketplace storefront (10\% GMV take rate plus 10{,}000~yen/month listing fee):}
+  Delivery and settlement close over two separate correspondences---intermediated sales and
+  ongoing storefront access (Remark~\ref{rem:composite-assignment}). The first component is a
+  three-party fee proportional to transaction volume, matching Step~2 of
+  Table~\ref{tab:family-assignment-order} as family~6 (6-1). The second is a fixed-period
+  access right, reaching Step~6 as family~2 (2-1). The composite code is \texttt{6-1 + 2-1}.
+\item \textbf{AI coding assistant (\$20/month credit bucket plus metered token overage):}
+  Decompose into the prepaid allowance and metered overage. Both are bilateral exchanges
+  passing Steps~1--2 without outcome contingency, ownership transfer, or bundling (Steps~3--5),
+  landing at Step~6 as 2-4 (prepaid cap) and 2-2 (usage), recorded as \texttt{2-4 + 2-2}.
+\item \textbf{Ad-funded free social network (free to users, pay-per-click by advertisers):}
+  Because the beneficiary of delivery $\delta$ (the user) differs from the payer of $\pi$
+  (the advertiser), Step~1 (payer $\neq$ beneficiary) matches immediately, assigning
+  family~7 (7-1).
+\end{enumerate}
+\end{example}
+
 \section{Limits of the catalogue}
 
 The twenty-eight types above are not exhaustive. Of three omissions considered, two can be

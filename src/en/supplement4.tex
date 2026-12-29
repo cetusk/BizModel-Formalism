@@ -152,7 +152,28 @@ interrupted and resumed at will, this restriction is weakened, though switching 
 The $T_{\mathrm{dev}}$ of Chapter~\ref{ch:solo} requires long uninterrupted stretches, whereas
 operation is a repetition of short responses. Proposition~\ref{prop:granularity} derives the
 difficulty of combining development with operation in a solo business as the intersection of
-two constraints.
+two constraints (Example~\ref{ex:unmanned-granularity} illustrates
+Propositions~\ref{prop:unmanned-period} and~\ref{prop:granularity} numerically).
+
+\begin{example}[Unmanned survival probabilities and fragmentation of development granularity]
+\label{ex:unmanned-granularity}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Arrival rate of novel states and unmanned duration (Proposition~\ref{prop:unmanned-period}):}
+  At the public-ledger lower bound $\lambda_{\mathrm{novel}}=0.0742/\text{year}$ from
+  Chapter~\ref{ch:platformfee} (expected unmanned span $1/\lambda_{\mathrm{novel}}=13.5$~years),
+  the probability $e^{-\lambda_{\mathrm{novel}}H}$ of running completely unmanned is $92.8\%$
+  over $1$~year, $69.0\%$ over $5$~years, and drops to $10.8\%$ over $30$~years. For an
+  API-dependent SaaS hit roughly once a year by external breaking changes
+  ($\lambda_{\mathrm{novel}}=1.0/\text{year}$), the unmanned survival probability falls to
+  $36.8\%$ at $1$~year and $0.67\%$ at $5$~years, ruling out long-term hands-off operation.
+\item \textbf{Spare capacity versus granularity fragmentation (Proposition~\ref{prop:granularity}):}
+  Consider a solo operator with $\mathrm{Cap}=40$~hours/week whose routine operational work
+  takes only $7$~hours/week ($33$~hours of spare capacity). If payment outages require a
+  response deadline of $T_{\mathrm{resp}}=2$~hours, a non-preemptive $4$-hour deep
+  development block ($u=4>T_{\mathrm{resp}}$) violates~\eqref{eq:availability} and is
+  infeasible despite abundant aggregate spare capacity.
+\end{enumerate}
+\end{example}
 
 \begin{remark}[They loosen in different directions]
 Equation~\eqref{eq:solo-capacity} loosens by adding people.

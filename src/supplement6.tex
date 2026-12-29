@@ -499,7 +499,24 @@ $\CCC<0$ を作る経路を示した。成長が現金を生む状態である�
 第\ref{ch:solo}章では $E=0$ が $\kappa_C<0$ を要求したが、
 ここでは $\kappa=0$ を強制する。
 第\ref{sec:bootstrap}節の解(a)(b)(c)はいずれも信用の不足を前提としていたが、
-ここで不足するのは資本である。
+ここで不足するのは資本である（担保制約による前受フロート遮断の数値を例\ref{ex:protocol-collateral}に示す）。
+
+\begin{example}[過剰担保プロトコルにおける無資本前受の遮断]
+\label{ex:protocol-collateral}
+区分「内」のプロトコルにおいて、相手方への負債・前受ポジション $-\kappa_i>0$ に対し
+$150\%$ の担保ロック（$B_i\geq 1.5\max\{-\kappa_i,0\}$）がコードで強制される環境を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{無資本（$E=0$）の主体：}
+  顧客から $1{,}000$ 万円の前受（$-\kappa_C=1{,}000$ 万円）を受け取っても、
+  系\ref{cor:exclusion}より受領額はそのまま全額拘束残高（$M_{\mathrm{locked}}=1{,}000$ 万円）として
+  スマートコントラクト内にロックされ、事業者が運転資金として自由に使える現金は $M_{\mathrm{free}}=0$ にとどまる。
+\item \textbf{自由運転資金として引き出す場合：}
+  預り金を拘束せず（$M_{\mathrm{locked}}=0$）$1{,}000$ 万円を自由に引き出すには、
+  事前に $E\geq 1{,}500$ 万円の自己資本を担保としてロックする必要がある（系\ref{cor:growth-needs-capital}）。
+  結果として手元の自由資金は差し引き $500$ 万円の純減となり、
+  区分「外」で成立した「無資本からの年額前受フロート」は構造的に再現できない。
+\end{enumerate}
+\end{example}
 
 \begin{remark}[既存理論との対応]
 \label{rem:collateral-priorwork}

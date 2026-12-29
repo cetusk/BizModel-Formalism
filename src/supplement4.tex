@@ -144,7 +144,25 @@ $\sup u\leq T_{\mathrm{resp}}$ は、応答しない区間の長さが $T_{\math
 第\ref{ch:solo}章の $T_{\mathrm{dev}}$ は長い連続時間を要する一方、
 運用は短い応答の反復である。命題\ref{prop:granularity}は、
 一人事業において開発と運用が両立しにくいことを、
-二つの制約の交差として与える。
+二つの制約の交差として与える（命題\ref{prop:unmanned-period}と命題\ref{prop:granularity}の数値例を例\ref{ex:unmanned-granularity}に示す）。
+
+\begin{example}[無人継続確率と応答期限による開発粒度の分断]
+\label{ex:unmanned-granularity}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{未想定事象の到来率と無人継続確率（命題\ref{prop:unmanned-period}）：}
+  第\ref{ch:platformfee}章の公開台帳から得られる下限 $\lambda_{\mathrm{novel}}=0.0742/\text{年}$
+  （期待無人期間 $1/\lambda_{\mathrm{novel}}=13.5$ 年）では、
+  完全無人で稼働し続けられる確率 $e^{-\lambda_{\mathrm{novel}}H}$ は
+  $1$ 年で $92.8\%$、$5$ 年で $69.0\%$、$30$ 年では $10.8\%$ まで低下する。
+  一方、外部 API 仕様変更や決済規約改定が年 $1$ 回ペースで到来する SaaS（$\lambda_{\mathrm{novel}}=1.0/\text{年}$）では、
+  $1$ 年の無人確率は $36.8\%$、$5$ 年では $0.67\%$ に過ぎず、長期の放置運転は事実上成立しない。
+\item \textbf{容量の余裕と粒度制約の乖離（命題\ref{prop:granularity}）：}
+  週の総稼働上限が $\mathrm{Cap}=40$ 時間、定常運用に要する実労働は週 $7$ 時間（余力 $33$ 時間）の一人事業主を考える。
+  決済障害に対する応答期限が $T_{\mathrm{resp}}=2$ 時間に設定されているとき、
+  総労働量には十分な余裕があるにもかかわらず、途中で中断できない $4$ 時間連続の集中開発ブロック（$u=4>T_{\mathrm{resp}}$）は
+  式\eqref{eq:availability}に抵触して実行できない。
+\end{enumerate}
+\end{example}
 
 \begin{remark}[緩和の方向が異なる]
 式\eqref{eq:solo-capacity}は人を増やせば緩む。

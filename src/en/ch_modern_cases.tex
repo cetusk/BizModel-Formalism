@@ -176,8 +176,31 @@ advance sales. By Proposition~\ref{prop:dc-ppa-conversion}(3), converting $\Phi$
 usage (family~2-2) into fixed long-term capacity reservations (family~2-3/family~3) compresses
 cash-flow variance $\sigma^2$, raising the bankable project-finance LTV $\lambda_L$ and
 pushing debt cost $r_K$ below the threshold~\eqref{eq:dc-leverage-cond} so that massive
-fixed assets $k_A$ become financeable.
+fixed assets $k_A$ become financeable (Example~\ref{ex:dc-leverage-ppa} illustrates the numbers).
 \end{remark}
+
+\begin{example}[Leverage reversal and quadratic PPA buffer compression in a data center]
+\label{ex:dc-leverage-ppa}
+Consider a data-center operator with operating margin $m=30\%$, capital-to-revenue ratio
+$k_A=4.0$~years, and $\CCC=0.10$~year ($36$~days).
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Unlevered growth ceiling:}
+  Equation~\eqref{eq:dc-gstar-infra} caps self-financeable growth at
+  $g^\star_{\mathrm{infra}}=0.30/(4.0+0.10)=7.32\%/\text{year}$ (even setting $\CCC=0$
+  raises it only to $7.50\%$, confirming that $k_A$ is the dominant constraint).
+\item \textbf{Sign reversal of project-finance leverage (LTV $\lambda_L=70\%$):}
+  At debt rate $r_K=5.0\% < g^\star_{\mathrm{infra}}$, levered growth climbs $1.68$-fold to
+  $g^\star_{\mathrm{lev}}=(0.30-0.05\times 0.70\times 4.0)/(0.30\times 4.0+0.10)=0.16/1.30=12.31\%/\text{year}$.
+  Once debt cost rises to $r_K=8.0\% > 7.32\%$, growth drops to
+  $g^\star_{\mathrm{lev}}=(0.30-0.224)/1.30=5.85\%/\text{year}$, reversing into negative
+  leverage (condition~\eqref{eq:dc-leverage-cond}).
+\item \textbf{Quadratic cash-buffer reduction under long-term PPAs:}
+  Cutting revenue volatility fourfold from spot usage ($\sigma_{\mathrm{spot}}=40\%$) to
+  long-term fixed capacity leases ($\sigma_{\mathrm{ppa}}=10\%$) compresses the cash buffer
+  needed for a fixed ruin probability to $(10/40)^2=1/16$---a $93.75\%$ reduction
+  by~\eqref{eq:dc-ppa-buffer}.
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{The creator economy: zero marginal cost and platform antisymmetry}
@@ -236,8 +259,34 @@ decomposition (Chapter~\ref{sec:surplus}), any take rate above payment-processin
 administration cost $C_{\mathrm{admin}}$ represents platform bargaining surplus
 $\phi_{\mathrm{barg}}$ extracted via discovery bottlenecks. The familiar migration of
 established creators to low-fee direct memberships (family~2-1) is thus unified as
-reclaiming $\phi_{\mathrm{barg}}$ and lowering the survival threshold~\eqref{eq:creator-rmin}.
+reclaiming $\phi_{\mathrm{barg}}$ and lowering the survival threshold~\eqref{eq:creator-rmin}
+(Example~\ref{ex:creator-asymmetry} works out the numbers).
 \end{remark}
+
+\begin{example}[Heavy-tail reversal, antisymmetric float, and convex take-rate impact in the creator economy]
+\label{ex:creator-asymmetry}
+Consider a digital creator with zero marginal delivery cost ($c=0$), fixed living and
+production outflow $c_{\mathrm{liv}}=300{,}000$~yen/month ($3.6$~million yen/year),
+platform payout lag $\tau_{\mathrm{pf}}=45$~days ($0.125$~year on a 360-day year), and
+annual gross revenue (GMV) $r=12$~million yen.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Heavy-tail sign reversal relative to Layer~B AI:}
+  Under a $1{,}000$-yen/month membership, even if the top $1\%$ of superfans consume $50$
+  times the average volume of videos and posts, incremental delivery cost is zero---the exact
+  opposite of the flat-rate collapse in Example~\ref{ex:ai-pareto-collapse}.
+\item \textbf{Antisymmetric credit position:}
+  At take rate $f_{\mathrm{pf}}=30\%$, the platform's GMV-basis cycle is
+  $\CCC_{\mathrm{pf}}=-0.70\times 45 = -31.5$~days, yielding $\kappa_{\mathrm{pf}}=-1.05$~million yen
+  of float per creator while the creator bears the equal-and-opposite receivable
+  $\kappa_{\mathrm{cr}}=+1.05$~million yen ($\kappa_{\mathrm{pf}}+\kappa_{\mathrm{cr}}=0$).
+\item \textbf{Strongly convex survival revenue $r^{\min}_{\mathrm{cr}}$:}
+  By~\eqref{eq:creator-rmin}, minimum survival revenue is $3.789$~million yen/year at
+  $f_{\mathrm{pf}}=5\%$ (direct membership), rises by $+1.354$~million yen to
+  $5.143$~million yen/year at $f_{\mathrm{pf}}=30\%$ ($+25$~pp), and jumps by a further
+  $+2.057$~million yen to $7.200$~million yen/year at $f_{\mathrm{pf}}=50\%$ (a smaller
+  $+20$~pp step).
+\end{enumerate}
+\end{example}
 
 %------------------------------------------------------------
 \section{Unified comparison of the four contemporary use cases}

@@ -712,7 +712,28 @@ $c_{\mathrm{liv}}/w\leq\mathrm{Cap}$ のとき最小の実行可能な $\Ccl$ �
 計画期間 $H$ にわたり取り崩せる自己資本 $E(0)>0$ があれば、制約は
 $w\,\Ccl\geq \max\{c_{\mathrm{liv}} - E(0)/H,\ 0\}$ に緩み、$\Ccl^\ast$ は下がる。
 第\ref{sec:retiree}節の「資本は信用を積む期間を買う」は、
-式\eqref{eq:allocation}の右辺が下がることとして書ける。
+式\eqref{eq:allocation}の右辺が下がることとして書ける（命題\ref{prop:binding-switch}と命題\ref{prop:allocation}の具体値を例\ref{ex:solo-allocation}に示す）。
+
+\begin{example}[一人事業における拘束の入れ替わりと最小受託時間]
+\label{ex:solo-allocation}
+月間稼働上限 $\mathrm{Cap}=160$ 時間、受託単価 $w=5{,}000$ 円/時（満稼働時の年商上限 $v(\mathrm{Cap})=80\text{万円/月}=960\text{万円/年}$）、
+生活費 $c_{\mathrm{liv}}=30$ 万円/月の個人事業主を考える（$1$ 年 $=360$ 日、$A=K_{\mathrm{debt}}=0$）。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{拘束の入れ替わり（命題\ref{prop:binding-switch}）：}
+  手元自己資本が $E=120$ 万円のとき、式\eqref{eq:ccc-dagger}の臨界回転期間は
+  $\CCC^\dagger = 120/960 = 0.125$ 年 $=45$ 日である。
+  請求サイトが $\CCC=60$ 日（$>\CCC^\dagger$）の環境では現金制約が先に拘束し、
+  年商上限は $r^{\max}=120/(60/360)=720$ 万円/年（月商 $60$ 万円、稼働率 $75\%$）に頭打ちとなる。
+  着手金 $50\%$ の導入等で $\CCC=30$ 日（$<\CCC^\dagger$）へ短縮すると拘束が容量へ移り、
+  満稼働の月商 $80$ 万円まで稼働できるようになる。
+\item \textbf{最小受託配分と自己資本の効果（命題\ref{prop:allocation}）：}
+  自己資本 $E(0)=0$・$\CCC=0$ のとき、式\eqref{eq:allocation}より生活維持に必要な最小受託時間は
+  $\Ccl^\ast = 30\text{万円}/5{,}000 = 60$ 時間/月であり、公開活動・自社製品開発に充てられる時間は $100$ 時間/月となる。
+  一方、貯蓄 $E(0)=240$ 万円を計画期間 $H=12$ か月で取り崩す（月 $20$ 万円補填）と、
+  必要受託時間は $\Ccl^\ast = (30-20)\text{万円}/5{,}000 = 20$ 時間/月へ低下し、
+  自社資産の構築に $140$ 時間/月を振り向けられる。
+\end{enumerate}
+\end{example}
 
 配分そのものとは別に、$\theta$ を上げる余地がある。
 \textbf{案件選択の基準が報酬額から $\theta$ に移る}。
