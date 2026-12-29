@@ -44,4 +44,4 @@ jobs:
           fi
           count=$(echo "$output" | grep -c "depends on axioms:")
           echo "Verified $count theorems with standard axioms only."
-          test "$count" -ge 80
+          test "$count" -ge 86

@@ -72,6 +72,14 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06.prop_menu_load_elasticity
 #print axioms BizModelFormalism.Ch06.prop_cap_time_varying
 
+-- Chapter 6 (Section 6.7: Phase Transitions, Hysteresis, Stranded Assets & Open Boundary)
+#print axioms BizModelFormalism.Ch06Phase.prop_phase_transition_sign_flip
+#print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_entry_drop
+#print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_growth_boost
+#print axioms BizModelFormalism.Ch06Phase.prop_stranded_asset_npv
+#print axioms BizModelFormalism.Ch06Phase.prop_stranded_accel_monotonic
+#print axioms BizModelFormalism.Ch06Phase.prop_open_boundary_undecidable
+
 -- Part II
 #print axioms BizModelFormalism.Part2.prop_binding_switch
 #print axioms BizModelFormalism.Part2.prop_allocation

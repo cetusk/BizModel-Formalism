@@ -318,7 +318,7 @@ through time differs.
 The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--6)
 and Part~\ref{part:catalog} (Chapters~8--12) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all eight modules and 80 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all nine modules and 86 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -333,11 +333,12 @@ Module & Chapters & Principal results verified & Theorems \\
 \texttt{Ch04\_GrowthLimits} & Ch.\ 4 & Pathwise constraint, profitable insolvency, $\CCC$ structure, fundamental inequality, $r^{\max}$, peak, $\FCF$, $g^\star$, $\Tins$, MRS & 14 \\
 \texttt{Ch05\_SurplusRisk} & Ch.\ 5 & Pooling variance and limit, membership capacity, discount rescheduling, three-way split, decay/half-life, cash neutrality, bounded equity & 8 \\
 \texttt{Ch06\_Extensions} & Ch.\ 6 & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
+\texttt{Ch06\_PhaseTransition} & Ch.\ 6 & Critical-boundary phase flip, legacy-asset hysteresis revival, stranded-asset lifecycle threshold, open-boundary undecidability & 6 \\
 \texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
 \texttt{Ch11\_AIBusiness} & Ch.\ 11 & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
 \texttt{Ch12\_ModernCases} & Ch.\ 12 & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
 \midrule
-Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 80 \\
+Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 86 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
@@ -660,6 +661,7 @@ Regulation of payment dates & Act on Ensuring Proper Transactions Involving Spec
 Protocol records & Ethereum public JSON-RPC, DefiLlama (TVL, fees, Hacks DB), Blockscout, Sourcify & Chapters~\ref{ch:protocol-emp} and~\ref{ch:ext-emp} \\
 Commercial AI tariffs & Public rate cards for 30 commercial AI services (\texttt{data/raw/ai\_pricing/}\allowbreak\texttt{ai\_pricing\_panel.tsv}) & Section~\ref{sec:ext-emp-e6} \\
 Ten well-known firms & Audited statutory filings (EDINET / SEC Form 10-K) and reported private AI financials (\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}) & Section~\ref{sec:ext-emp-famous} \\
+SEC firm panel & US SEC EDGAR XBRL Company Facts (66 firms, FY2015--2025, 682 firm-years; \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_firm\_panel.tsv}) & Section~\ref{sec:ext-emp-panel} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Data sources used in the empirical work.}
@@ -676,7 +678,7 @@ The calculations of Chapter~\ref{part:industry} use \texttt{ccc.py}, \texttt{e1.
 and~\ref{sec:predZ-result} use \texttt{parse\_jinzai.py}, \texttt{predY.py} and \texttt{predZ.py}
 (coding rules for refund filings are documented in \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md});
 the hack and exit decomposition of Section~\ref{sec:lambda-decomp} uses \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py};
-and the extension tests (E1--E6) and ten-firm calibration of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}, \texttt{ai\_pricing\_test.py}, and \texttt{famous\_cases.py}. The full mapping is listed in \texttt{data/README.md}.
+and the extension tests (E1--E6), ten-firm calibration, and SEC EDGAR firm-level panel validation of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}, \texttt{ai\_pricing\_test.py}, \texttt{famous\_cases.py}, \texttt{fetch\_sec\_panel.py}, and \texttt{analyze\_firm\_panel.py}. The full mapping is listed in \texttt{data/README.md}.
 
 \paragraph{On handling.}
 All statistics used are public. The Jinzai Service General Site alone, however, publishes

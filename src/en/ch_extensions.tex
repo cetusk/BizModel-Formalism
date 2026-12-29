@@ -937,15 +937,218 @@ $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ inside the physical constraint
 \end{enumerate}
 \end{example}
 
+%------------------------------------------------------------
+\section{Phase transitions, hysteresis revival, lifecycle acceleration, and the open boundary}
+\label{sec:ext-phase-transition}
+%------------------------------------------------------------
+
+The six extensions above treat environments with stationary parameters or known transition
+paths. Real markets, however, experience abrupt boom--bust reversals driven by human desire,
+rivalry, and innovation, the revival of long-dormant business models decades later, and the
+compression of trend lifecycles as technology accelerates. This section formalizes four
+dynamical-boundary mechanisms atop the baseline system: (1)~discontinuous phase transitions
+across critical manifolds, (2)~hysteresis revival atop legacy sunk infrastructure,
+(3)~stranded-asset thresholds under accelerating lifecycle turnover, and (4)~internal
+undecidability over an open state space $\Omega\setminus\hat\Omega$.
+
+\subsection{Phase transitions and discontinuous shakeouts across critical manifolds}
+
+\begin{proposition}[Cash-flow phase transitions across critical growth thresholds]
+\label{prop:phase-transition-jump}
+For revenue rate $r>0$, net cash margin $s := m+d-I/r$, and cash conversion cycle $\CCC$,
+write $\FCF(g) = r\,(s - \CCC\,g)$ as a function of growth rate $g$.
+\begin{enumerate}[label=(\arabic*)]
+\item When $\CCC>0$, $\FCF(g)$ flips strictly from positive ($g<g^\star$) to negative
+  ($g>g^\star$) across $g^\star = s/\CCC$, and cash burn $-\FCF(g)$ increases strictly
+  with $g$ beyond the threshold.
+\item In the capex-trap prepaid regime ($s<0,\ \CCC<0$), $\FCF(g)$ flips strictly from
+  positive ($g>g^{\min}$) to negative ($g<g^{\min}$) across the strictly positive threshold
+  $g^{\min} = s/\CCC = (-s)/(-\CCC) > 0$.
+\end{enumerate}
+Thus an arbitrarily small smooth drift in $g$ across the critical boundary induces a
+discontinuous jump from indefinite self-financing ($\Tins=\infty$) to finite-time cash
+depletion ($\Tins<\infty$, Proposition~\ref{prop:depletion}).
+\end{proposition}
+
+\begin{proof}
+For~(1), $\CCC>0$ and $r>0$ give $s-\CCC g>0 \iff g<s/\CCC$, and $g_1<g_2$ implies
+$\CCC g_1<\CCC g_2$ and hence $\FCF(g_2)<\FCF(g_1)$. For~(2), $-\CCC>0$ and $-s>0$ give
+$g^{\min}=(-s)/(-\CCC)>0$ and $s-\CCC g = g(-\CCC)-(-s)>0 \iff g>g^{\min}$.
+\end{proof}
+
+Proposition~\ref{prop:phase-transition-jump} explains how a seemingly gradual cooling from a
+hot boom to moderate growth triggers an abrupt, industry-wide liquidity shakeout the moment
+$g$ crosses $g^{\min}$.
+
+\subsection{Hysteresis revival atop legacy sunk infrastructure}
+
+The return of a long-dormant business model decades after an initial bust can be formalized
+as hysteresis driven by legacy sunk assets (dark fibre, overbuilt compute clusters, or
+standardized verification rails) acquired at a distress discount.
+
+\begin{proposition}[Entry-capital drop and hysteresis revival atop legacy assets]
+\label{prop:hysteresis-revival}
+Consider a business model $\Phi$ requiring greenfield fixed infrastructure $A_0 = k_A r > 0$
+($k_A>0,\ r>0$) and earning operating margin $m>0$. If a failed prior boom leaves behind a
+reusable legacy asset share $\psi = A_{\mathrm{legacy}}/A_0 \in (0,1]$ acquirable at
+distress fraction $\xi \in [0,1)$, effective re-entry capital falls to
+$A_{\mathrm{re}} := A_0\bigl(1 - (1-\xi)\psi\bigr)$ with effective capital intensity
+$\tilde{k}_A := k_A\bigl(1 - (1-\xi)\psi\bigr)$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Hysteresis equity band}: $0 \leq A_{\mathrm{re}} < A_0$, so over the
+  non-empty interval $E(0) \in [A_{\mathrm{re}},\,A_0)$, greenfield entry is infeasible yet
+  revival atop legacy infrastructure is strictly feasible.
+\item \textbf{Strict growth-ceiling jump}: Whenever $\tilde{k}_A + \CCC > 0$,
+  \begin{equation}
+  g^\star_{\mathrm{init}} \;=\; \frac{m}{k_A + \CCC}
+  \ <\ \frac{m}{\tilde{k}_A + \CCC} \;=\; g^\star_{\mathrm{re}} .
+  \label{eq:hysteresis-gstar}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\psi\in(0,1]$ and $\xi\in[0,1)$, we have $0 < (1-\xi)\psi \leq 1$, hence
+$0 \leq 1-(1-\xi)\psi < 1$. Multiplying by $A_0>0$ yields $0 \leq A_{\mathrm{re}} < A_0$
+(with $E=A_{\mathrm{re}}$ witnessing the hysteresis band). Likewise $\tilde{k}_A < k_A$ and
+$0 < \tilde{k}_A+\CCC < k_A+\CCC$ immediately imply~\eqref{eq:hysteresis-gstar} for $m>0$.
+\end{proof}
+
+Proposition~\ref{prop:hysteresis-revival} shows why models that failed in an earlier wave
+can reignite rapidly years later once exogenous cost declines align with discounted legacy
+infrastructure $A_{\mathrm{legacy}}$.
+
+\subsection{Lifecycle acceleration and stranded-asset thresholds}
+
+Generalizing the stationary arrival rate $\lambda_{\mathrm{novel}}$ of
+Chapter~\ref{part:unmanned}, suppose technological and informational acceleration raises the
+regime-obsolescence rate $\lambda_{\mathrm{trend}} > 0$ (expected remaining regime lifetime
+$T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}}$).
+
+\begin{proposition}[Stranded-asset boundary under lifecycle acceleration]
+\label{prop:stranded-lifecycle}
+Consider a firm committing upfront fixed assets $A_0 = k_A r$ ($k_A>0,\ r>0$), earning cash
+EBITDA margin $s_{\mathrm{ebitda}} = m+d > 0$ while the regime survives (exponential lifetime
+$\mathrm{Exp}(\lambda_{\mathrm{trend}})$, $\lambda_{\mathrm{trend}}>0$), discounting at
+$\rho \geq 0$, and recovering salvage fraction $\zeta \in [0,1)$ upon obsolescence. Expected
+net present value per unit revenue,
+$\mathrm{NPV}/r := (s_{\mathrm{ebitda}} + \zeta\lambda_{\mathrm{trend}} k_A)/(\rho + \lambda_{\mathrm{trend}}) - k_A$,
+satisfies:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Stranded-asset condition}:
+  \begin{equation}
+  \frac{\mathrm{NPV}}{r}
+  \;=\; \frac{s_{\mathrm{ebitda}} - \bigl(\rho + (1-\zeta)\lambda_{\mathrm{trend}}\bigr)k_A}{\rho + \lambda_{\mathrm{trend}}} \ <\ 0
+  \quad\Longleftrightarrow\quad
+  \lambda_{\mathrm{trend}} \ >\ \lambda_{\mathrm{trend}}^\star \;:=\; \frac{s_{\mathrm{ebitda}}/k_A - \rho}{1 - \zeta} .
+  \label{eq:stranded-threshold}
+  \end{equation}
+  In the undiscounted zero-salvage limit ($\rho=0,\ \zeta=0$), assets are stranded if and
+  only if expected trend lifetime falls below cash payback:
+  $T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}} < k_A/s_{\mathrm{ebitda}}$.
+\item \textbf{Monotonicity in speed and reusability}: For any asset profitable under infinite
+  life ($s_{\mathrm{ebitda}} > \rho k_A$), faster obsolescence ($\lambda_0 < \lambda_1$)
+  strictly lowers $\mathrm{NPV}$, whereas higher salvage reusability ($\zeta_0 < \zeta_1 < 1$)
+  or lower capital intensity $k_A$ strictly raises the critical threshold
+  $\lambda_{\mathrm{trend}}^\star$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), putting over the common denominator $\rho+\lambda_{\mathrm{trend}}>0$ gives
+$(s_{\mathrm{ebitda}}+\zeta\lambda_{\mathrm{trend}}k_A)-k_A(\rho+\lambda_{\mathrm{trend}})
+= s_{\mathrm{ebitda}}-(\rho+(1-\zeta)\lambda_{\mathrm{trend}})k_A$; solving numerator $<0$
+using $k_A>0$ and $1-\zeta>0$ yields~\eqref{eq:stranded-threshold}. For~(2),
+$\mathrm{NPV}(\lambda_0)/r - \mathrm{NPV}(\lambda_1)/r
+= (\lambda_1-\lambda_0)(s_{\mathrm{ebitda}}-\zeta\rho k_A)/\bigl((\rho+\lambda_0)(\rho+\lambda_1)\bigr) > 0$
+since $\zeta\in[0,1)$, $\rho\geq 0$, and $s_{\mathrm{ebitda}}>\rho k_A$. Monotonicity of
+$\lambda_{\mathrm{trend}}^\star$ follows directly from $s_{\mathrm{ebitda}}/k_A-\rho>0$ and
+$1-\zeta>0$.
+\end{proof}
+
+Proposition~\ref{prop:stranded-lifecycle} explains why accelerating trend lifecycles push
+markets away from specialized, capital-heavy designs toward low-$k_A$ or reusable
+general-purpose platforms (high $\zeta$).
+
+\subsection{Open state space \texorpdfstring{$\Omega\setminus\hat\Omega$}{Ω \textbackslash{} Ω̂} and internal undecidability}
+
+Because phase transitions, revivals, and lifecycle compression are driven by external
+controls (new technology, cultural re-evaluation, policy shocks), we close by stating the
+exact epistemic boundary of any closed cash-flow formalism.
+
+\begin{proposition}[Internal undecidability over an open state space]
+\label{prop:open-boundary-undecidability}
+Let viability $V(x,\theta_{\mathrm{ext}})\in\R$ depend on internal variables $x\in X$ and an
+exogenous control state $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$, with external
+novelty arrival rate $\lambda_{\mathrm{ext}}>0$ from $\Omega\setminus\hat\Omega$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Domain-exit probability}: For any finite horizons $0 < H_1 < H_2$, the
+  probability $P_{\mathrm{exit}}(H) = 1 - e^{-\lambda_{\mathrm{ext}}H}$ of encountering an
+  unmodeled state satisfies $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$ and
+  converges to $1$ as $H\to\infty$.
+\item \textbf{Internal undecidability of unconditional sign}: Whenever $\Theta_{\mathrm{ext}}$
+  contains two admissible states $\theta_{+},\ \theta_{-}$ straddling zero viability
+  ($V(x,\theta_{+}) > 0 > V(x,\theta_{-})$), no decision rule
+  $f:X\to\{\mathrm{true},\mathrm{false}\}$ depending solely on internal variables $x$ can
+  correctly decide $V(x,\theta_{\mathrm{ext}})>0$ for all $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $\lambda_{\mathrm{ext}}>0$ and $0<H_1<H_2$ give
+$-\lambda_{\mathrm{ext}}H_2 < -\lambda_{\mathrm{ext}}H_1 < 0$, so strict monotonicity of
+$\exp$ gives $0 < e^{-\lambda_{\mathrm{ext}}H_2} < e^{-\lambda_{\mathrm{ext}}H_1} < 1$ and
+hence $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$. For~(2), any such $f$
+would satisfy $f(x)=\mathrm{true}$ by $V(x,\theta_{+})>0$, which in turn implies
+$V(x,\theta_{-})>0$, contradicting $V(x,\theta_{-})<0$.
+\end{proof}
+
+Proposition~\ref{prop:open-boundary-undecidability} formalizes the exact boundary of
+predictability without conflating it with G\"odel's arithmetic incompleteness theorem:
+\textbf{unconditional future outcomes cannot be decided without external assumptions, yet
+conditional on exogenous control trajectories, phase transitions, shakeouts, and revivals are
+uniquely pinned down} (Example~\ref{ex:phase-revival-stranded} illustrates the numbers).
+
+\begin{example}[Hysteresis revival, stranded-asset compression, and open-boundary exit probability]
+\label{ex:phase-revival-stranded}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Hysteresis revival atop legacy infrastructure (Proposition~\ref{prop:hysteresis-revival}):}
+  Take a telecom/compute venture with greenfield assets $A_0=\$1{,}000\text{M}$, annual sales
+  $r=\$400\text{M}$ ($k_A=2.50$~yr), $m=20\%$, and $\CCC=0.10$~yr ($36$~days). Acquiring a
+  reusable legacy share $\psi=80\%$ ($\$800\text{M}$) after a bust at $\xi=20\%$ cuts required
+  capital by $64\%$ to $A_{\mathrm{re}}=\$360\text{M}$ (opening the hysteresis band
+  $[\$360\text{M},\,\$1{,}000\text{M})$), reduces $\tilde{k}_A$ to $0.90$~yr, and lifts
+  self-financeable growth $2.60$-fold from $g^\star_{\mathrm{init}}=7.69\%/\text{yr}$ to
+  $g^\star_{\mathrm{re}}=20.00\%/\text{yr}$.
+\item \textbf{Stranded assets under lifecycle acceleration (Proposition~\ref{prop:stranded-lifecycle}):}
+  With $k_A=2.5$~yr, cash EBITDA margin $s_{\mathrm{ebitda}}=40\%$, and $\rho=8\%$, a
+  specialized asset ($\zeta=0$) has critical obsolescence rate
+  $\lambda_{\mathrm{trend}}^\star=8.00\%/\text{yr}$ ($T_{\mathrm{life}}^\star=12.5$~yr;
+  undiscounted payback $6.25$~yr). At $T_{\mathrm{life}}=15$~yr, $\mathrm{NPV}/r=+0.227>0$,
+  but compressing the lifecycle to $4$~yr ($\lambda=25\%$) plunges $\mathrm{NPV}/r$ to
+  $-1.288<0$ (stranded). Raising reusability to $\zeta=50\%$ doubles the critical rate to
+  $16.00\%/\text{yr}$ ($T_{\mathrm{life}}^\star=6.25$~yr), keeping an $8$-year regime
+  profitable ($+0.213$) where the specialized asset loses ($-0.549$).
+\item \textbf{Open-boundary exit probability (Proposition~\ref{prop:open-boundary-undecidability}):}
+  Even at the conservative Chapter~\ref{ch:protocol-emp} lower bound
+  $\lambda_{\mathrm{ext}}=0.0742/\text{yr}$, the probability $1-e^{-\lambda_{\mathrm{ext}}H}$
+  of encountering an unmodeled external state rises from $7.2\%$ at $1$~yr to $31.0\%$ at
+  $5$~yr, $52.4\%$ at $10$~yr, and $89.2\%$ at $30$~yr.
+\end{enumerate}
+\end{example}
+
 \section{Connecting the baseline system and its extensions}
 \label{sec:ext-summary}
 
-Through the six extensions in this chapter, the principal simplifying boundaries left open by
+Through the seven extensions in this chapter, the principal simplifying boundaries left open by
 the baseline system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics,
-transitions, transferability, bilateral equilibrium, endogenous cost and information, and
-endogenous correlation, menu selection, and time-varying capacity) are all closed directly
-atop the fundamental inequality~\eqref{eq:fundamental}, the self-financeable growth
-rate~\eqref{eq:gstar}, and the surplus decomposition. Every result in this chapter is purely deductive and must be tested separately against
+transitions, transferability, bilateral equilibrium, endogenous cost and information,
+endogenous correlation, menu selection, and time-varying capacity, together with phase
+transitions, hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem)
+are all closed directly atop the fundamental inequality~\eqref{eq:fundamental}, the
+self-financeable growth rate~\eqref{eq:gstar}, and the surplus decomposition (all four
+propositions of Section~\ref{sec:ext-phase-transition} are also machine-checked in Lean~4;
+Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
 observation. Pre-registered empirical tests of five implications derived from Sections~\ref{sec:ext-stochastic}--\ref{sec:ext-endogenous}
 --- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows
 under negative $\CCC$ / locked balances, the critical factoring discount rate

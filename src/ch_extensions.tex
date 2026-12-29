@@ -860,14 +860,186 @@ $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ の遊休容量を基本制約内で�
 \end{enumerate}
 \end{example}
 
+%------------------------------------------------------------
+\section{相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界}
+\label{sec:ext-phase-transition}
+%------------------------------------------------------------
+
+前節までの六つの拡張は、環境パラメータが定常または既知の軌道上にある状況を扱った。
+しかし現実の市場では、人間の欲望・競争・技術革新によってブームが突如過熱・冷却し、
+かつて消滅したビジネスモデルが何十年後に再復活したり、技術発展に伴ってトレンドの寿命そのものが短縮したりする。
+本節では、これら四つの動学現象――(1) 臨界線での不連続な相転移、(2) 沈没資産上のヒステリシス再復活、
+(3) ライフサイクル高速化による座礁資産化、(4) 非閉鎖状態空間 $\Omega\setminus\hat\Omega$ におけるモデル内決定不能性――を、
+基礎体系の延長上に定式化する。
+
+\subsection{臨界多様体での相転移と不連続淘汰}
+
+\begin{proposition}[臨界多様体でのキャッシュフロー相転移]
+\label{prop:phase-transition-jump}
+売上速度 $r>0$、正味現金利益率 $s := m+d-I/r$、運転資本回転期間 $\CCC$ に対し、
+成長率 $g$ の関数として $\FCF(g) = r\,(s - \CCC\,g)$ を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item $\CCC>0$ のとき、臨界値 $g^\star = s/\CCC$ を境に $g<g^\star$ では $\FCF(g)>0$、
+  $g>g^\star$ では $\FCF(g)<0$ へ厳密に符号反転し、超過領域では成長率が高いほど資金流出 $-\FCF(g)$ が狭義単調増加する。
+\item 設備投資超過かつ前受型（$s<0,\ \CCC<0$）のとき、正の臨界値 $g^{\min} = s/\CCC = (-s)/(-\CCC)>0$ を境に
+  $g>g^{\min}$ では $\FCF(g)>0$、$g<g^{\min}$ では $\FCF(g)<0$ へ厳密に符号反転する。
+\end{enumerate}
+したがって制御パラメータ $g$ が連続的に微動するだけでも、臨界線を跨いだ瞬間に自己金融可能状態（$\Tins=\infty$）から
+有限時間枯渇状態（$\Tins<\infty$、命題\ref{prop:depletion}）への不連続な相転移が生じる。
+\end{proposition}
+
+\begin{proof}
+(1) $\CCC>0,\ r>0$ より $s-\CCC g > 0 \iff g < s/\CCC$ であり、$g_1<g_2$ なら $\CCC g_1<\CCC g_2$ より $\FCF(g_2)<\FCF(g_1)$。
+(2) $\CCC<0,\ s<0$ より $-\CCC>0,\ -s>0$ ゆえ $g^{\min}=(-s)/(-\CCC)>0$ であり、
+$s-\CCC g = g(-\CCC)-(-s) > 0 \iff g > g^{\min}$ を得る。
+\end{proof}
+
+命題\ref{prop:phase-transition-jump}は、ブームの「ホット $\to$ コールド」転換が緩やかな成長減速に見えても、
+$g$ が $g^{\min}$ を下回った瞬間に業界全体が一斉に資金枯渇相へ落ち込む不連続性を与える。
+
+\subsection{沈没資産上のヒステリシス再復活}
+
+過ぎ去ったブームが長い時を経て復活する現象は、過去の破綻が残した沈没インフラ資産（ダークファイバー、過剰計算基盤、標準化された検証機構等）が
+割引価格で再利用される構造（ヒステリシス）として記述できる。
+
+\begin{proposition}[沈没資産下の参入障壁低下とヒステリシス再復活]
+\label{prop:hysteresis-revival}
+新規参入に固定資産 $A_0 = k_A r > 0$（$k_A>0,\ r>0$）および営業利益率 $m>0$ を要するビジネスモデル $\Phi$ を考える。
+先行ブームの破綻後、再利用可能な沈没資産割合 $\psi = A_{\mathrm{legacy}}/A_0 \in (0,1]$ が
+割引取得比率 $\xi \in [0,1)$ で承継できるとき、再参入時の実効固定資産は
+$A_{\mathrm{re}} := A_0\bigl(1 - (1-\xi)\psi\bigr)$、実効資本係数は
+$\tilde{k}_A := k_A\bigl(1 - (1-\xi)\psi\bigr)$ となる。このとき次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{ヒステリシス帯の存在}：$0 \leq A_{\mathrm{re}} < A_0$ であり、
+  初期自己資本 $E(0) \in [A_{\mathrm{re}},\,A_0)$ の領域では、ゼロからの新規参入は不可能だが
+  沈没資産上の再復活は厳密に実行可能である。
+\item \textbf{自己金融可能成長率の厳密上昇}：$\tilde{k}_A + \CCC > 0$ のとき、
+  \begin{equation}
+  g^\star_{\mathrm{init}} \;=\; \frac{m}{k_A + \CCC}
+  \ <\ \frac{m}{\tilde{k}_A + \CCC} \;=\; g^\star_{\mathrm{re}}
+  \label{eq:hysteresis-gstar}
+  \end{equation}
+  が厳密に成り立つ。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\psi\in(0,1]$ と $\xi\in[0,1)$ より $0 < (1-\xi)\psi \leq 1$ であるから、
+$0 \leq 1-(1-\xi)\psi < 1$ が従い、$A_0>0$ を掛けて $0 \leq A_{\mathrm{re}} < A_0$ および区間 $[A_{\mathrm{re}}, A_0)$ の非空性（例：$E=A_{\mathrm{re}}$）を得る。
+同様に $\tilde{k}_A < k_A$ かつ $0 < \tilde{k}_A+\CCC < k_A+\CCC$ より、$m>0$ で割った式\eqref{eq:hysteresis-gstar}が従う。
+\end{proof}
+
+命題\ref{prop:hysteresis-revival}により、初回のブーム時に高い初期資本 $A_0$ や未成熟な技術原価のため不成立だった $\Phi$ が、
+外生的な原価低下と過去の沈没インフラ $A_{\mathrm{legacy}}$ の重なりによって、はるかに低い資本閾値から急速に再復活する非対称性が導かれる。
+
+\subsection{技術発展によるライフサイクル高速化と座礁資産化}
+
+次に、第\ref{part:unmanned}章の定常到来率 $\lambda_{\mathrm{novel}}$ を一般化し、
+技術革新・情報伝播の高速化に伴ってトレンドや技術世代の終焉率 $\lambda_{\mathrm{trend}} > 0$
+（期待残存寿命 $T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}}$）が上昇する局面を分析する。
+
+\begin{proposition}[ライフサイクル高速化下の座礁資産化条件]
+\label{prop:stranded-lifecycle}
+期首に固定資産 $A_0 = k_A r$（$k_A>0,\ r>0$）を投じ、トレンド継続中（指数寿命 $\mathrm{Exp}(\lambda_{\mathrm{trend}})$、$\lambda_{\mathrm{trend}}>0$）は
+現金営業利益率（EBITDA 率）$s_{\mathrm{ebitda}} = m+d > 0$ を得て、割引率 $\rho \geq 0$ で評価し、
+トレンド終焉時に残存転用価値率 $\zeta \in [0,1)$ を回収する事業を考える。
+売上高あたりの期待純現在価値 $\mathrm{NPV}/r := (s_{\mathrm{ebitda}} + \zeta\lambda_{\mathrm{trend}} k_A)/(\rho + \lambda_{\mathrm{trend}}) - k_A$ は次を満たす。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{座礁資産化の必要十分条件}：
+  \begin{equation}
+  \frac{\mathrm{NPV}}{r}
+  \;=\; \frac{s_{\mathrm{ebitda}} - \bigl(\rho + (1-\zeta)\lambda_{\mathrm{trend}}\bigr)k_A}{\rho + \lambda_{\mathrm{trend}}} \ <\ 0
+  \quad\Longleftrightarrow\quad
+  \lambda_{\mathrm{trend}} \ >\ \lambda_{\mathrm{trend}}^\star \;:=\; \frac{s_{\mathrm{ebitda}}/k_A - \rho}{1 - \zeta}
+  \label{eq:stranded-threshold}
+  \end{equation}
+  である。とくに無割引・転用価値ゼロ（$\rho=0,\ \zeta=0$）では、期待寿命が現金回収期間を下回る条件
+  $T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}} < k_A/s_{\mathrm{ebitda}}$ に帰着する。
+\item \textbf{高速化による単調悪化と転用性による回避}：
+  無限寿命なら黒字となる事業（$s_{\mathrm{ebitda}} > \rho k_A$）について、
+  ライフサイクルの高速化（$\lambda_0 < \lambda_1$）は $\mathrm{NPV}$ を狭義単調に悪化させる。
+  一方、資産の汎用・転用性 $\zeta$ の引き上げ（$\zeta_0 < \zeta_1 < 1$）または資本係数 $k_A$ の圧縮は、
+  臨界陳腐化率 $\lambda_{\mathrm{trend}}^\star$ を狭義単調に引き上げる。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 通分すると $(s_{\mathrm{ebitda}} + \zeta\lambda_{\mathrm{trend}} k_A) - k_A(\rho + \lambda_{\mathrm{trend}})
+= s_{\mathrm{ebitda}} - (\rho + (1-\zeta)\lambda_{\mathrm{trend}})k_A$ である。
+$\rho+\lambda_{\mathrm{trend}}>0,\ k_A>0,\ 1-\zeta>0$ を用いて分子 $<0$ を $\lambda_{\mathrm{trend}}$ について解けば式\eqref{eq:stranded-threshold}を得る。
+(2) $\mathrm{NPV}(\lambda_0)/r - \mathrm{NPV}(\lambda_1)/r
+= (\lambda_1-\lambda_0)(s_{\mathrm{ebitda}}-\zeta\rho k_A)/\bigl((\rho+\lambda_0)(\rho+\lambda_1)\bigr)$ である。
+$\zeta\in[0,1)$ と $\rho\geq 0,\ s_{\mathrm{ebitda}}>\rho k_A$ より $s_{\mathrm{ebitda}}-\zeta\rho k_A > 0$ ゆえ狭義に正となる。
+$\lambda_{\mathrm{trend}}^\star$ の単調性は分子 $s_{\mathrm{ebitda}}/k_A-\rho>0$ と分母 $1-\zeta>0$ の減少から直ちに従う。
+\end{proof}
+
+命題\ref{prop:stranded-lifecycle}は、技術発展によってトレンドの寿命 $T_{\mathrm{life}}$ が短縮するほど、
+専用固定資産 $k_A$ を抱えるモデルが回収前に座礁資産化し、市場全体が低 $k_A$ あるいは汎用転用可能（高 $\zeta$）な $\Phi$ へと強制的に相転移する力学を与える。
+
+\subsection{開放状態空間 \texorpdfstring{$\Omega\setminus\hat\Omega$}{Ω \textbackslash{} Ω̂} とモデル内決定不能性}
+
+以上の相転移・再復活・ライフサイクル高速化はいずれも、外部からの制御変数（新技術・文化的再評価・金利・制度ショック）によって駆動される。
+最後に、閉じたキャッシュフロー体系が原理的に越えられない認識論的境界をメタ命題として明記する。
+
+\begin{proposition}[開放状態空間におけるモデル内決定不能性]
+\label{prop:open-boundary-undecidability}
+内部変数 $x\in X$ と外生制御状態 $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$ に依存する存続評価 $V(x,\theta_{\mathrm{ext}})\in\R$、
+および想定空間 $\hat\Omega$ 外からの新事象到来率 $\lambda_{\mathrm{ext}}>0$ を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{開放領域への脱出確率}：任意の有限予測期間 $0 < H_1 < H_2$ に対し、
+  想定外状態 $\Omega\setminus\hat\Omega$ に遭遇する確率 $P_{\mathrm{exit}}(H) = 1 - e^{-\lambda_{\mathrm{ext}}H}$ は
+  $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$ を満たし、$H\to\infty$ で $1$ に収束する。
+\item \textbf{無条件予測のモデル内決定不能性}：外生空間 $\Theta_{\mathrm{ext}}$ に臨界境界を跨ぐ二つの許容状態
+  $\theta_{+},\ \theta_{-}$ が存在し $V(x,\theta_{+}) > 0 > V(x,\theta_{-})$ を満たすとき、
+  内部変数 $x$ のみに依存するいかなる判定規則 $f:X\to\{\mathrm{true},\mathrm{false}\}$ も、
+  すべての $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$ に対して存続符号 $V(x,\theta_{\mathrm{ext}})>0$ を正しく決定できない。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\lambda_{\mathrm{ext}}>0$ と $0<H_1<H_2$ より $-\lambda_{\mathrm{ext}}H_2 < -\lambda_{\mathrm{ext}}H_1 < 0$ であり、
+指数関数の狭義単調性から $0 < e^{-\lambda_{\mathrm{ext}}H_2} < e^{-\lambda_{\mathrm{ext}}H_1} < 1$、したがって $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$ を得る。
+(2) そのような $f$ が存在すると仮定すると、$V(x,\theta_{+})>0$ より $f(x)=\mathrm{true}$ が導かれるが、
+$f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{-})<0$ に矛盾する。
+\end{proof}
+
+命題\ref{prop:open-boundary-undecidability}が画定する線引きは明快である。
+厳密な算術形式体系のゲーデル不完全性定理の比喩ではなく、非閉鎖状態空間 $\Omega\setminus\hat\Omega$ 上の演繹制約として、
+\textbf{「外生要因の仮定なしに無条件の未来は決まらないが、外生制御パラメータの位置を条件づけた瞬間に相転移・淘汰・再復活の境界は一意に決まる」}
+という本理論の予測可能性の正確な射程が定まる（本節の三命題の数値例を例\ref{ex:phase-revival-stranded}に示す）。
+
+\begin{example}[沈没インフラ上の再復活・技術加速による座礁資産化・開放境界の数値例]
+\label{ex:phase-revival-stranded}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{沈没インフラ上のヒステリシス再復活（命題\ref{prop:hysteresis-revival}）：}
+  初期固定資産 $A_0=\$1{,}000\text{M}$、年商 $r=\$400\text{M}$（$k_A=2.50$ 年）、$m=20\%$、$\CCC=0.10$ 年（$36$ 日）の通信・計算インフラ事業を考える。
+  先行ブーム破綻後に資産の $\psi=80\%$（$\$800\text{M}$）を割引比率 $\xi=20\%$ で承継すると、
+  再参入資本は $A_{\mathrm{re}}=\$360\text{M}$（$64\%$ 削減）へ低下してヒステリシス帯 $[\$360\text{M},\,\$1{,}000\text{M})$ が開き、
+  実効資本係数は $\tilde{k}_A=0.90$ 年、自己金融可能成長率は $g^\star_{\mathrm{init}}=7.69\%/\text{年}$ から
+  $g^\star_{\mathrm{re}}=20.00\%/\text{年}$（$2.60$ 倍）へ跳ね上がる。
+\item \textbf{ライフサイクル高速化による座礁資産化（命題\ref{prop:stranded-lifecycle}）：}
+  $k_A=2.5$ 年、現金 EBITDA 率 $s_{\mathrm{ebitda}}=40\%$、割引率 $\rho=8\%$ の設備投資を考える。
+  専用資産（$\zeta=0$）の臨界陳腐化率は式\eqref{eq:stranded-threshold}より $\lambda_{\mathrm{trend}}^\star=8.00\%/\text{年}$
+  （臨界寿命 $T_{\mathrm{life}}^\star=12.5$ 年；無割引回収期間 $6.25$ 年）である。
+  トレンド寿命が $15$ 年なら $\mathrm{NPV}/r=+0.227>0$ で成立するが、技術加速により $4$ 年（$\lambda=25\%$）へ縮むと
+  $\mathrm{NPV}/r=-1.288<0$ へ急落して座礁資産化する。
+  一方、転用性 $\zeta=50\%$ を備えた汎用資産では臨界率が $\lambda_{\mathrm{trend}}^\star=16.00\%/\text{年}$（臨界寿命 $6.25$ 年）へ倍増し、
+  寿命 $8$ 年の環境でも専用資産が赤字（$-0.549$）に沈むなかで黒字（$+0.213$）を維持する。
+\item \textbf{開放境界の脱出確率（命題\ref{prop:open-boundary-undecidability}）：}
+  第\ref{ch:protocol-emp}章の公開台帳下限 $\lambda_{\mathrm{ext}}=0.0742/\text{年}$ でも、
+  閉じたモデルの想定外事象に遭遇する確率 $1-e^{-\lambda_{\mathrm{ext}}H}$ は $1$ 年で $7.2\%$、$5$ 年で $31.0\%$、
+  $10$ 年で $52.4\%$、$30$ 年では $89.2\%$ に達する。
+\end{enumerate}
+\end{example}
+
 \section{基礎体系と拡張の接続}
 \label{sec:ext-summary}
 
-本章の六つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
+本章の七つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
 主要な簡略化境界（確率化、移行、流通、二面均衡、費用・情報の内生化、
-および内生相関・自己選択・時間依存容量）が
+内生相関・自己選択・時間依存容量、および相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界）が
 いずれも基本不等式\eqref{eq:fundamental}・自己金融可能成長率\eqref{eq:gstar}・余剰分解の
-延長上で閉じた形に定式化された。
+延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の四命題も Lean 4 で機械検証済み、付録\ref{app:proofs}）。
 ただし本章の命題はいずれも演繹であり、その妥当性は観測によって別途検証される必要がある。
 このうち第\ref{sec:ext-stochastic}節〜第\ref{sec:ext-endogenous}節から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
 流動化の臨界割引率 $\eta^\star=g^\star(0)$、および $\mathcal{G}$ 拡張と成果連動強度の補完性）に対する事前登録検定は、

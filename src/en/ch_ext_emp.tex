@@ -534,6 +534,97 @@ non-AP accrued expenses understates liquidity in the level inequality~\eqref{eq:
 \end{remark}
 
 %------------------------------------------------------------
+\section{Firm-level panel validation on SEC EDGAR XBRL filings (66 firms, 682 firm-years)}
+\label{sec:ext-emp-panel}
+%------------------------------------------------------------
+
+To test directly whether the rejections of E1, E2, and E4 in
+Sections~\ref{sec:ext-emp-e1}--\ref{sec:ext-emp-e4} were driven by industry-level
+aggregation, and to evaluate the five bridge factors of Remark~\ref{rem:famous-bridge}
+statistically, we built a multi-year individual-firm panel from the public SEC EDGAR XBRL
+Company Facts API across 66 US-listed firms spanning five strata (17 negative-$\CCC$
+tech/SaaS/retail firms, 8 high-margin fabless semiconductor/hardware firms, 13
+capital-intensive infrastructure/transport/energy firms, 13 traditional positive-$\CCC$
+manufacturing/consumer/healthcare firms, and 15 high-growth/fintech/liquidity-strained
+firms) over FY2015--FY2025, yielding 682 annual 10-K/20-F/40-F firm-years (667 with full
+balance sheets; \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_firm\_panel.tsv},
+reproduced by \texttt{fetch\_sec\_panel.py} and \texttt{analyze\_firm\_panel.py}). As a
+post-hoc stratified panel of US public firms, this section is kept strictly distinct from
+the pre-registered tests E1--E6.
+
+\subsection{FCF identity fidelity and accounting-bridge progression ($n=642$ firm-years)}
+
+Across all valid firm-years ($n=642$, 65 firms), Table~\ref{tab:sec-panel-fcf} evaluates
+predicted $\FCF/r$ against reported $(\mathrm{OCF}-\mathrm{CapEx})/r$ using the parameter-free
+identity $R^2_{\mathrm{id}} = 1 - \mathrm{SSE}/\mathrm{SST}$.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}lrrrrX@{}}
+\toprule
+Specification ($n=642$) & MedAE & MeanAE & Spearman $\rho$ & $R^2_{\mathrm{id}}$ & Diagnostic effect \\
+\midrule
+(a) Raw $m+d-I/r-\CCC\,g$ & $4.90$~pp & $20.52$~pp & $+0.810$ & $-7.107$ & Continuous-time overshoot on hyper-growth ramps \\
+(b) Discrete $-\CCC\cdot g/(1+g)$ & $4.91$~pp & $10.49$~pp & $+0.801$ & $+0.838$ & MeanAE halved; Pearson $r$ jumps $0.654\to 0.962$ \\
+(c) Bridge $+\mathrm{SBC}/r-\mathrm{Tax}/r$ & $2.90$~pp & $5.78$~pp & $+0.905$ & $+0.965$ & MedAE $-40.8\%$; improves $67.0\%$ of firm-years \\
+(c') Bridge $+$ interest & $2.51$~pp & $5.71$~pp & $+0.914$ & $+0.961$ & High-growth ($g\geq 30\%$) MedAE $11.5\to 3.8$~pp \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Parameter-free FCF fidelity of Proposition~\ref{prop:fcf} and accounting-bridge adjustments across 642 SEC EDGAR firm-years.}
+\label{tab:sec-panel-fcf}
+\end{center}
+
+Applying the discrete-growth correction $g/(1+g)$ and the SBC/tax bridge identified in
+Remark~\ref{rem:famous-bridge} cuts median absolute error by $40.8\%$ to $2.90$~pp
+($2.51$~pp with interest), lifting identity $R^2_{\mathrm{id}}$ to $0.965$ and Spearman
+$\rho$ to $+0.905$ ($p=4.5\times 10^{-240}$) without fitting any free parameters (in the
+operating subsample with revenue $\geq \$100\text{M}$ and $|m|\leq 100\%$, $n=625$, MedAE
+is $2.76$~pp and $R^2_{\mathrm{id}}=0.785$).
+
+\subsection{Firm-level re-tests of E1, E2, E4 and structural boundary events}
+
+Table~\ref{tab:sec-panel-tests} summarizes the firm-level re-tests of E1, E2, and E4
+alongside direct tests of the growth ceiling ($g>g^\star$) and the Chapter~\ref{ch:modern-cases}
+infrastructure leverage reversal ($r_K \lessgtr g^\star_{\mathrm{infra}}$).
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Test & Sample & Key firm-level finding & $p$-value \\
+\midrule
+E1 firm-level & $n=647$ (65 firms) & Two-way FE DSO slope $\hat\beta=-0.621$ ($t=-6.92$), trade $\CCC$ $-0.503$; denominator/cyclical shocks dominate (rejection confirmed) & $2.5\times 10^{-9}$ \\
+E2 firm-level & $G=31$ ($\CCC>0$) & $\mathrm{Spearman}(\CCC\hat\sigma_{\mathrm{rel}}^2,g_{\mathrm{med}})=+0.144$; direct $W_0/M_0=0.70$ implies $5\%$-ruin penalty of only $1.23\%/\text{yr}$ vs.\ median $g^\star(0)=108\%$ & $0.441$ \\
+E4 firm-level & $n=325$ (32 firms) & Left tail ($g^\star(0)\leq 24\%$) is $20.0\%$ ($25.0\%$ of firms); \textbf{size gap emerges strongly}: small median $-53.0\%$ vs.\ large $+193.7\%$ ($z=-3.05$) & $0.0023$ \\
+Boundary: $g>g^\star$ & $n=325$ ($\CCC>0$) & Breach ($60$) vs.\ within ($265$): negative FCF $68.3\%$ vs.\ $2.6\%$ ($\mathrm{OR}=79.5$); positive net financing CF $78.3\%$ vs.\ $19.2\%$ ($\mathrm{OR}=15.2$) & $4.5\times 10^{-30}$ \\
+Boundary: $r_K\lessgtr g^\star_{\mathrm{infra}}$ & $n=57$ ($k_A\geq 1, m>0$) & Positive-leverage ($47$) vs.\ negative-leverage ($10$): median FCF $+13.6\%$ vs.\ $-7.7\%$, pre-tax ROE $+9.6\%$ vs.\ $+1.3\%$, debt share $51.8\%$ vs.\ $42.5\%$ & $1.6\times 10^{-4}$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Firm-level re-tests of E1, E2, and E4 and boundary-event tests of $g>g^\star$ and $r_K\lessgtr g^\star_{\mathrm{infra}}$ on SEC EDGAR filings.}
+\label{tab:sec-panel-tests}
+\end{center}
+
+Table~\ref{tab:sec-panel-tests} draws a sharp empirical separation across the theory's
+predictions (synthesized in Remark~\ref{rem:sec-panel-takeaways}).
+
+\begin{remark}[Sharp firm-level divide between rejected co-movements and decisive structural boundaries]
+\label{rem:sec-panel-takeaways}
+Across 682 firm-years, individual-firm data resolves three open questions left by macro
+aggregates. First, E1 and E2 fail at the firm level as well: cyclical denominator shocks
+dominate within-firm DSO slopes, and direct observation of cash $M_0$ (missing in Japan's
+corporate statistics) yields median $W_0/M_0=0.70$, showing quantitatively why the
+stochastic penalty ($1.23\%/\text{yr}$) is two orders of magnitude too small to bind cash-rich
+public corporations. Second, E4's firm-size gradient ($-53.0\%$ vs.\ $+193.7\%$, $p=0.0023$)
+emerges cleanly once industry averaging is removed, confirming Remark~\ref{rem:e4-agg-vs-firm}.
+Third, \textbf{the core boundary inequalities of the formalism---$g\leq g^\star$ (negative-FCF
+odds ratio $79.5$, external-financing odds ratio $15.2$) and $r_K < g^\star_{\mathrm{infra}}$
+(among strictly profitable heavy-asset firms alone, median FCF $+13.6\%$ vs.\ $-7.7\%$ and
+ROE $+9.6\%$ vs.\ $+1.3\%$)---separate real firms with overwhelming statistical power}.
+\end{remark}
+
+%------------------------------------------------------------
 \section{Limitations of this chapter}
 \label{sec:ext-emp-limits}
 %------------------------------------------------------------
@@ -558,5 +649,7 @@ $c_{\mathrm{qa}}$ cannot be separated from legal liability rules in law and medi
 \end{enumerate}
 All six pre-registered outcomes are incorporated into the pre-registration list
 (Appendix~\ref{app:prereg})---while the ten-firm calibration in Section~\ref{sec:ext-emp-famous}
-serves strictly as a descriptive-fidelity and boundary check rather than a causal test---and
+and the 66-firm SEC EDGAR panel in Section~\ref{sec:ext-emp-panel} serve as post-hoc
+descriptive-fidelity, boundary-falsifiability, and firm-level resolution checks rather than
+pre-registered causal tests---and
 synthesized in Chapter~\ref{ch:conclusion}.
