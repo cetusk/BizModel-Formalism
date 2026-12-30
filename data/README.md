@@ -219,7 +219,9 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `fetch_sec_quarterly_ch11.py` | Chapter 11 24社の申立直前 8 四半期 10-Q パネル（`raw/firm_panel/sec_quarterly_ch11.tsv`、191社四半期）取得と E8-Q 四半期追試 | 第17章（`sec:ext-emp-large`） |
 | `build_sec_presets.py` | 存続 399社 11 区分信用保存則監査（AP/AR=101.5%）および `simulator.html` 用 SEC 421社実決算プリセット（`.github/assets/sec_presets.json`）生成 | 第17章・Web アプリ |
 | `fetch_sec_10k_customers.py` / `fetch_ecosystem_xbrl_latest.py` / `analyze_network_kij.py` | AI サプライチェーン 5層・38社の最新 SEC Form 10-K/20-F（FY2025–2026）主要顧客開示抽出（`raw/firm_panel/sec_10k_customer_concentration.tsv`, `sec_ecosystem_latest_financials.tsv`）、67有向辺グラフ $K_{ij}$ 再構成、Eisenberg–Noe 清算ストレス（N0–N4）、および `.github/assets/ai_network_graph.json` 生成 | 第17章（`sec:ext-emp-kij`）・Web アプリ |
-| `fetch_market_panel.py` / `analyze_market_theory.py` | 423社パネルの SEC XBRL 株式数（421社）＋Yahoo Finance 月次分割・配当調整済株価履歴（405社・4,414社年、`raw/firm_panel/sec_market_panel.tsv`）取得とキャッシュフロー市場物理壁検証（M1–M4） | 第17章（`sec:ext-emp-market`） |
+| `fetch_market_panel.py` / `analyze_market_theory.py` / `analyze_market_advanced.py` | 423社パネルの SEC XBRL 株式数＋Yahoo Finance 月次分割・配当調整済株価履歴（`raw/firm_panel/sec_market_panel.tsv`）取得とキャッシュフロー市場物理壁（M1–M4）・生存バイアス補正9年運用・バリュートラップ・実測ケリー/MoS（M5–M7）・内生相関床/CapEx弾力性（U1・U3）検証 | 第17章（`sec:ext-emp-market`・`sec:ext-emp-h3u`） |
+| `fetch_japan_panel.py` / `analyze_japan_panel.py` | 東証プライム非金融124社（483社年、`raw/firm_panel/jp_tse_panel.tsv`）の監査済財務・11年月次株価取得、日米構造比較・$g>g^\star$/吸収床日本再現（J1–J2）および2023年東証PBR1倍割れ改革準実験（J3） | 第17章（`sec:ext-emp-japan`） |
+| `analyze_horizon3_stranding.py` / `analyze_jepx_capacity.py` | Big-5 CapEx推移・AWS/ネオクラウドGPU価格減衰（`raw/horizon3/infra_gpu_decay.tsv`）による連立座礁時間 $t^\star_{\mathrm{strand}}$・$\theta^\star$ 較正（H3）、および JEPX 公式 FY2025 30分コマ全17,520コマ（`raw/horizon3/jepx_fy2025_slots.tsv`）による時間依存実効容量検証（U2） | 第17章（`sec:ext-emp-h3u`） |
 | `evolve_phi_sim.py` | $\Phi$ 空間進化・信用ネットワーク淘汰シミュレータ（120社・6類型・40四半期・4外生ショック） | 第17章（`sec:ext-emp-sim`） |
 
 実行例。

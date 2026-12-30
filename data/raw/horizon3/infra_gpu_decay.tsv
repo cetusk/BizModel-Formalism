@@ -1,0 +1,14 @@
+series	item	launch_ym	obs_ym	age_yr	price_usd_per_gpu_hr	fp16_tflops	usd_per_1000_tflops_hr	source
+AWS_OD_H100	p5.48xlarge (8x H100 SXM5)	2023-07	2023-07	0.00	12.290	989	12.427	AWS EC2 p5 GA launch (US East $98.32/hr / 8)
+AWS_OD_H100	p5.48xlarge (8x H100 SXM5)	2023-07	2025-06	1.92	6.880	989	6.957	AWS June 2025 official -44% cut ($55.04/hr / 8)
+AWS_3YSP_H100	p5.48xlarge 3Y Savings Plan	2023-07	2025-06	1.92	2.973	989	3.006	AWS June 2025 3Y EC2 Savings Plan ($23.78/hr / 8)
+AWS_OD_A100	p4d.24xlarge (8x A100 40GB)	2020-11	2020-11	0.00	4.096	312	13.128	AWS EC2 p4d GA launch (US East $32.77/hr / 8)
+AWS_OD_A100	p4d.24xlarge (8x A100 40GB)	2020-11	2025-06	4.58	2.745	312	8.798	AWS June 2025 official -33% cut ($21.96/hr / 8)
+AWS_OD_V100	p3.2xlarge (1x V100 16GB)	2017-10	2017-10	0.00	3.060	125	24.480	AWS EC2 p3 GA launch (US East $3.06/hr / 1)
+AWS_OD_B200	p6-b200.48xlarge (8x B200)	2025-05	2025-05	0.00	14.242	2250	6.330	AWS EC2 p6-b200 GA launch (US East $113.93/hr / 8)
+NEOCLOUD_H100	Market/Neocloud H100 SXM	2023-07	2023-09	0.17	8.000	989	8.089	Peak scarcity neocloud/marketplace H100 rate (~$8/hr)
+NEOCLOUD_H100	Market/Neocloud H100 SXM	2023-07	2024-09	1.17	4.500	989	4.550	2024 neocloud H100 SXM normalized rate (~$4.50/hr)
+NEOCLOUD_H100	Market/Neocloud H100 SXM	2023-07	2025-09	2.17	2.990	989	3.023	2025 SDH100RT / Lambda H100 index range ($2.70-$3.50/hr)
+NEOCLOUD_A100	Market/Neocloud A100 80GB	2021-06	2021-09	0.25	3.670	312	11.763	Early cloud A100 80GB on-demand rate
+NEOCLOUD_A100	Market/Neocloud A100 80GB	2021-06	2023-09	2.25	2.000	312	6.410	Mid-cycle neocloud A100 80GB rate
+NEOCLOUD_A100	Market/Neocloud A100 80GB	2021-06	2025-09	4.25	1.290	312	4.135	2025 mature neocloud A100 80GB rate

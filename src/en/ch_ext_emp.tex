@@ -869,7 +869,7 @@ non-significant ($p=0.405$) owing to goodwill write-downs at asset-light M\&A ac
 Following the pre-registered criterion, \textbf{E10 is recorded as partially supported}.
 
 %------------------------------------------------------------
-\section{Empirical tests of cash-flow market walls, dilution spirals, and rate-shock filtering (M1--M4)}
+\section{Empirical tests of cash-flow market walls, portfolio backtests, and Kelly sizing (M1--M7)}
 \label{sec:ext-emp-market}
 %------------------------------------------------------------
 
@@ -939,22 +939,206 @@ M4 Ch.\ 11 reflexive dilution & $60$ vs.\ $4{,}139$ yrs & Pre-Ch.\ 11 med.\ $+2.
 \label{tab:emp-mkt-m234}
 \end{center}
 
-Tables~\ref{tab:emp-mkt-m1} and~\ref{tab:emp-mkt-m234} pin down the exact boundary between
-predictable structure and irreducible noise (Remark~\ref{rem:market-epistemology}).
+\subsection{Zero-look-ahead 9-year backtest, value-trap separation, and empirical Kelly / MoS (M5--M7)}
+
+To bridge the cross-sectional tests M1--M4 to practical capital allocation, we assembled 407 monthly
+total-return series over nine years (April~2016--March~2025), explicitly injecting $-95\%$ wipeouts
+in the filing month for Chapter~11 constituents to remove survivorship bias
+(\texttt{analyze\_market\_advanced.py}). We evaluated (a)~strictly zero-look-ahead annual April
+rebalanced portfolios formed solely on prior-FY 10-K filings (M5), (b)~separation of $\Phi$-healthy
+compounders from shrinking value traps inside the high-yield cohort $y_{\mathrm{own}}\ge 5\%$ (M6),
+and (c)~empirical Kelly geometric growth curves $g_{\mathrm{geom}}(f)$ alongside volatility-adjusted
+real-option $\mathrm{MoS}^\star(\sigma_i)$ screening from Proposition~\ref{prop:market-timing-kelly}
+(M7; Table~\ref{tab:emp-mkt-m567}).
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Test component & Sample / rule & Key empirical finding (Apr~2016--Mar~2025, survivorship-adjusted) & Metric / $p$ \\
+\midrule
+M5 P2 High-yield floor ($y_{\mathrm{own}}\ge 6\%$) & Avg.\ $79.3$ firms & CAGR $+15.79\%$ (SPY $+13.67\%$), Vol $18.75\%$, Calmar $0.58$ (SPY $0.57$), \textbf{2022 $-1.27\%$ (SPY $-18.18\%$)}, \textbf{$0$ Ch.\ 11 wipeouts} & Sharpe $0.77$ \\
+M5 P1 Quality floor ($y_{\mathrm{own}}\ge 4\%$+) & Avg.\ $86.8$ firms & CAGR $+13.24\%$, Vol $17.68\%$, MaxDD $-28.53\%$, 2022 $-8.78\%$, \textbf{$0$ Ch.\ 11 wipeouts} & Sharpe $0.68$ \\
+M5 P3 Dilution-wall fragile & Avg.\ $70.8$ firms & ZIRP rally yields $+19.32\%$ CAGR but Vol $25.19\%$, MaxDD $-40.99\%$, \textbf{2022 $-36.60\%$}, and \textbf{$9$ Ch.\ 11 wipeouts} & Sharpe $0.75$ \\
+M6 Value-trap separation & $y_{\mathrm{own}}\ge 5\%$ ($1{,}094$) & \textbf{Horizon crossover}: traps rebound at 1Y ($+19.71\%$ vs.\ $+11.66\%$, $p=0.0002$), converge at 2Y ($p=0.61$), and trail $\Phi$-healthy compounders at 3Y ($+42.22\%$ vs.\ $+49.54\%$); 1Y $-40\%$ crash $2.6\%$ vs.\ $1.1\%$ ($\mathrm{OR}=2.28$) & $p=0.15\text{--}0.25$ \\
+M7a Empirical Kelly curve & P1 / SPY (9Y mo.) & Gaussian Kelly predicts P1 peak $f^\star=3.82\times$ (ruin $2f^\star=7.64\times$), yet realized CAGR peaks early at $3.0\times$ ($+26.0\%$) and hits \textbf{$-100\%$ total ruin at $6.0\times$} (fat tails pull the ruin cliff inward); SPY peaks at $4.0\times$ vs.\ $f^\star=5.03\times$ & Ruin $f<2f^\star$ \\
+M7b Real-option $\mathrm{MoS}^\star(\sigma_i)$ & $1{,}066$ vs.\ $654$ yrs & $y_{\mathrm{own}}/\mathrm{MoS}^\star\ge 12\%$ vs.\ $<0\%$: med.\ 1Y $+12.90\%$ vs.\ $+9.09\%$ ($p=0.0195$), \textbf{$-50\%$ crash $1.3\%$ vs.\ $9.3\%$ ($\mathrm{OR}=7.73$)} & $p=5.1\times 10^{-15}$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Zero-look-ahead 9-year portfolio backtest (M5), high-yield value-trap horizon crossover (M6), and empirical Kelly / real-option $\mathrm{MoS}^\star(\sigma_i)$ validation (M7).}
+\label{tab:emp-mkt-m567}
+\end{center}
+
+Tables~\ref{tab:emp-mkt-m1}, \ref{tab:emp-mkt-m234}, and~\ref{tab:emp-mkt-m567} pin down the exact
+boundary between predictable structure and irreducible noise (Remark~\ref{rem:market-epistemology}).
 
 \begin{remark}[Exact scope of predictability in equity markets]
 \label{rem:market-epistemology}
-Tests M1--M4 resolve the false dichotomy between ``markets are purely random'' and ``short-term
-prices can be point-predicted''. Low calm-year rank variance ($\rho^2=0.23\%$) confirms that
-short-horizon cross-sectional returns are dominated by sentiment noise. Yet \textbf{(a)~forced
-equity dilution under cash deficits ($\mathrm{OR}=8.25$, $p=2.5\times 10^{-169}$) and pre-Ch.~11
-reflexive spirals ($\mathrm{OR}=4.79$)}, \textbf{(b)~catastrophic crash suppression below the
-Owner-FCF absorption floor ($\mathrm{OR}=6.28$)}, and \textbf{(c)~regime-shock sensitivity
-explosion during the 2022 rate surge ($\rho=+0.3547$, $-40\%$ crash $\mathrm{OR}=14.72$, $33.9$~pp
-median return spread)} operate as market-independent physical boundaries. Cash-flow formalism does
-not forecast tomorrow's tick; it supplies \textbf{an inorganic filter to avoid dilution walls,
-survive regime transitions, and allocate capital below multiple-independent absorption floors}.
+Tests M1--M7 resolve the false dichotomy between ``markets are purely random'' and ``short-term
+prices can be point-predicted''. Low calm-year rank variance ($\rho^2=0.23\%$), the ZIRP-era
+headline CAGR of fragile portfolio P3 ($+19.32\%$), and M6's 1-year cyclical bounce of value traps
+(before $\Phi$-healthy compounders overtake at 3Y) confirm that short-horizon returns are dominated
+by sentiment and mean-reversion noise. Yet \textbf{(a)~forced equity dilution under cash deficits
+($\mathrm{OR}=8.25$, $p=2.5\times 10^{-169}$) and pre-Ch.~11 reflexive spirals ($\mathrm{OR}=4.79$;
+9 wipeouts in P3 vs.\ 0 in P1/P2)}, \textbf{(b)~catastrophic crash suppression via the Owner-FCF
+floor and real-option $\mathrm{MoS}^\star(\sigma_i)$ ($\mathrm{OR}=6.28\to 7.73$,
+$p=5.1\times 10^{-15}$)}, \textbf{(c)~regime-shock sensitivity explosion in 2022 (P2 $-1.27\%$ vs.\
+SPY $-18.18\%$ and P3 $-36.60\%$; $-40\%$ crash $\mathrm{OR}=14.72$)}, and \textbf{(d)~fat-tail
+compression of the empirical Kelly ruin cliff below the Gaussian $2f^\star$ bound (P1 total wipeout
+at $6.0\times < 2f^\star=7.64\times$)} operate as market-independent physical boundaries. Cash-flow
+formalism does not forecast tomorrow's tick; it supplies \textbf{an inorganic filter to avoid
+dilution walls and over-levered ruin, survive regime transitions, and allocate capital below
+multiple-independent absorption floors}.
 \end{remark}
+
+%------------------------------------------------------------
+\section{Japan TSE Prime panel (124 firms) and the 2023 PBR-below-1x reform quasi-experiment (J1--J3)}
+\label{sec:ext-emp-japan}
+%------------------------------------------------------------
+
+To test whether the boundary separations and market floors established on US SEC filings generalize
+across a distinct corporate-governance and compensation regime, we built an audited Japanese firm
+panel covering 124 Tokyo Stock Exchange (TSE) Prime non-financial operating companies across eight
+sectors (483 firm-years, FY2022--FY2025) matched to 11-year dividend-adjusted monthly total returns
+(2015--2026, including TOPIX ETF \texttt{1306.T};
+\texttt{data/raw/firm\_panel/}\allowbreak\texttt{jp\_tse\_panel.tsv},
+\texttt{fetch\_japan\_panel.py}, \texttt{analyze\_japan\_panel.py}). On this panel we conducted
+(J1)~US--Japan structural comparison and replication of the FCF bridge and $g>g^\star$ trap,
+(J2)~Japan Owner-FCF floor drawdown testing, and (J3)~a natural quasi-experiment on the
+\textbf{March~31, 2023 TSE PBR-below-$1\times$ corporate governance reform}, comparing 3-year
+pre-reform (2020/03--2023/03) and post-reform (2023/03--2026/03) total returns and audited
+share-count shrinkage across treated ($\mathrm{PBR}_0<1\times$) versus control
+($\mathrm{PBR}_0\ge 1\times$) firms (Table~\ref{tab:emp-japan-j123}).
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Test (Japan 124 firms) & Sample & Key empirical finding (US--Japan contrast \& 2023 TSE reform) & $p$-value \\
+\midrule
+J1a US--Japan structure & JP $483$ vs.\ US $1{,}600+$ & Cash/Rev med.: JP $17.9\%$ vs.\ US $11.4\%$ ($+57\%$ higher Japanese cash hoarding); OpMargin $9.0\%$ vs.\ $14.2\%$; \textbf{SBC/Rev: JP $0.000\%$ ($>0.1\%$ in only $5.6\%$) vs.\ US $0.85\%$ ($>2\%$ in $30.7\%$)}; Owner-FCF yield $3.76\%$ vs.\ $3.07\%$ & structural \\
+J1b Japan FCF bridge & $n=344$ yrs & Parameter-free bridge ($\mathrm{OpInc}+\mathrm{D\&A}-\Delta\mathrm{NWC}-\mathrm{CapEx}$) vs.\ realized FCF: Spearman $\rho=+0.8548$; $\mathrm{AR}/\mathrm{AP}=1.76\times$, med.\ $\CCC=89.0$~d & $1.9\times 10^{-99}$ \\
+J1c Japan $g>g^\star$ wall & $n=309$ yrs & Breach $8/19$ ($42.1\%$) neg.\ FCF vs.\ within $17/290$ ($5.9\%$): \textbf{$\mathrm{OR}=11.68$} (replicates US E7 $\mathrm{OR}=8.5$ cross-country) & $2.4\times 10^{-5}$ \\
+J2 Japan $y_{\mathrm{own}}$ floor & $n=373$ (1Y) & Calm rank correlation low (1Y $\rho=+0.062,\ p=0.23$; 2Y $+0.114,\ p=0.073$), yet \textbf{1Y drawdown $\le -20\%$: neg.\ $y_{\mathrm{own}}$ $20.3\%$ ($12/59$) vs.\ high $y_{\mathrm{own}}$ $5.8\%$ ($8/138$), $\mathrm{OR}=4.15$} & $3.7\times 10^{-3}$ \\
+J3a Post-reform 3Y return & Tr.\ $38$ vs.\ Ct.\ $85$ & Mar-2023 $\mathrm{PBR}_0<1\times$ treated med.\ \textbf{$+70.9\%$} vs.\ control \textbf{$+31.5\%$} ($+39.4$~pp spread); continuous $\mathrm{PBR}_0$ vs.\ post-3Y $\rho=-0.2868$ ($p=1.3\times 10^{-3}$) & $0.0250$ \\
+J3b Pre/post DiD (3Y--3Y) & $n=123$ firms & Within-firm (Post$-$Pre) med.: treated $+12.3\%$ vs.\ control $-14.4\%$ ($+26.7$~pp med.\ DiD, $+5.3$~pp mean; high dispersion yields non-sig.\ $p$) & $0.368$ \\
+J3c Audited buyback unlock & FY22 $\to$ FY25 & Share-count change $\Delta S/S$ med.: \textbf{treated $-4.34\%$ ($73.7\%$ shrank) vs.\ control $-2.11\%$ ($58.8\%$)}; payout yield $+1.33$~pp vs.\ $+0.75$~pp ($p=0.097$); PBR re-rating $+12.8\%$ vs.\ $+2.1\%$ ($13/38=34.2\%$ escaped $\ge 1\times$) & $7.1\times 10^{-3}$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Cross-country validation on 124 TSE Prime firms (J1--J2) and the March~2023 TSE PBR-below-$1\times$ reform quasi-experiment (J3).}
+\label{tab:emp-japan-j123}
+\end{center}
+
+Table~\ref{tab:emp-japan-j123} establishes two cross-country conclusions. First, \textbf{accounting
+physics travels while governance distortions are local}: FCF-bridge fidelity ($\rho=+0.8548$), the
+$g>g^\star$ self-funding growth wall ($\mathrm{OR}=11.68$, $p=2.4\times 10^{-5}$), and the
+calm-noise / tail-defense pattern of the Owner-FCF floor ($-20\%$ drawdown $\mathrm{OR}=4.15$,
+$p=0.0037$) replicate cleanly in Japan, whereas US-style SBC illusion is virtually absent (Japanese
+median $\mathrm{SBC}/\text{Rev}=0.000\%$). Second, the 2023 TSE reform empirically demonstrates
+\textbf{institutional activation of the absorption floor (Proposition~\ref{prop:market-buyback-floor})}:
+Japanese firms historically hoarded $+57\%$ more cash per sales dollar ($17.9\%$ vs.\ $11.4\%$),
+leaving the buyback floor dormant; once regulatory pressure compelled $\mathrm{PBR}<1\times$ firms to
+accelerate audited share retirements ($\Delta S/S=-4.34\%$ vs.\ $-2.11\%$, $p=0.0071$), treated
+stocks outperformed $+70.9\%$ vs.\ $+31.5\%$ over the ensuing three years ($p=0.025$; continuous
+$\mathrm{PBR}_0$ $\rho=-0.2868$, $p=0.0013$), although within-firm pre/post DiD remains noisy
+($p=0.368$) due to post-COVID cross-sector dispersion.
+
+%------------------------------------------------------------
+\section{Horizon 3 stranding calibration (H3) and first empirical tests of Sections~\ref{sec:ext-indep-cap} and~\ref{sec:ext-screening-option} (U1--U3)}
+\label{sec:ext-emp-h3u}
+%------------------------------------------------------------
+
+Finally, we bridge two previously purely deductive frontiers with real-world data: (1)~calibrating
+the coupled stranding horizon $t^\star_{\mathrm{strand}}$ and impairment threshold $\theta^\star$ of
+Proposition~\ref{prop:coupled-margin-compression} against audited AI hyperscaler CapEx and cloud
+GPU price-decay schedules (H3), and (2)~conducting the first empirical tests of the previously
+untested propositions in Sections~\ref{sec:ext-indep-cap} and~\ref{sec:ext-screening-option}
+(Propositions~\ref{prop:pooling-endogenous}, \ref{prop:cap-time-varying}, and
+\ref{prop:real-option-switching}; U1--U3).
+
+\subsection{Hyperscaler CapEx surge, GPU rental price decay, and coupled stranding calibration (H3-1, H3-2)}
+
+Across audited SEC 10-K filings (\texttt{sec\_large\_panel.tsv},
+\texttt{analyze\_horizon3\_stranding.py}), combined Big-5 hyperscaler CapEx (MSFT, AMZN, GOOGL,
+META, ORCL) climbed $15.5$-fold over a decade from $\$24.4\text{B}$ in FY2015 ($\text{CapEx}/\text{Rev}=7.4\%$,
+$\text{CapEx}/\text{OCF}=26.2\%$) and $\$148.8\text{B}$ in FY2023 ($11.6\%$) to \textbf{$\$378.7\text{B}$
+in FY2025 ($\text{CapEx}/\text{Rev}=22.8\%$, $\text{CapEx}/\text{OCF}=65.6\%$; ORCL $37.0\%$, META
+$34.7\%$, MSFT $22.9\%$, GOOGL $22.7\%$, AMZN $18.4\%$)}, entering a capital-intensity regime
+comparable to the 1999--2003 telecom dark-fiber bubble (where DWDM capacity multiplication left
+$2.7\text{--}5\%$ lit utilization, TeleGeography reported $50\text{--}80\%/\text{yr}$ wholesale
+bandwidth deflation, and WorldCom/Global Crossing collapsed; H3-1).
+
+Using published cloud GPU hourly rate schedules
+(\texttt{data/raw/horizon3/}\allowbreak\texttt{infra\_gpu\_decay.tsv}: AWS EC2 On-Demand V100
+\texttt{p3} 2017 $\$3.06/\text{hr}$, A100 \texttt{p4d} 2020 $\$4.10\to$ June~2025 $-33\%$ cut
+$\$2.75/\text{hr}$, H100 \texttt{p5} 2023 $\$12.29\to$ June~2025 $-44\%$ cut $\$6.88/\text{hr}$,
+B200 \texttt{p6-b200} 2025 $\$14.24/\text{hr}$, plus neocloud H100 $\$8.00\to\$2.99/\text{hr}$), we
+estimate cross-generational compute deflation ($\$/1000\text{ FP16-TFLOPS-hr}$) at
+\textbf{$\lambda_{\mathrm{trend}}=16.1\%/\text{yr}$} ($R^2=0.921,\ p=0.010$) and within-generation
+competitive rental decay at \textbf{$\gamma=30.2\%/\text{yr}$ (AWS H100) to $49.2\%/\text{yr}$
+(neocloud H100)}. Plugging these empirical rates into closed-form
+equation~\eqref{eq:coupled-stranding-time} yields Table~\ref{tab:emp-h3-stranding} (H3-2).
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrrr@{}}
+\toprule
+Infrastructure regime & $\lambda$ & $\gamma$ & $r_{\mathrm{eff}}$ & $s_{\mathrm{req}}$ & $s_0\to s_\infty$ & Strand $t^\star$ & Write-down \\
+\midrule
+Dedicated AI neocloud (AWS) & $16.1\%$ & $30.2\%$ & $23.7\%$ & $42.6\%$ & $72\to 25\%$ & \textbf{$3.25$~yr} & $-41.4\%$ ($0.59$) \\
+Dedicated AI neocloud (spot) & $25.0\%$ & $49.2\%$ & $34.5\%$ & $62.1\%$ & $72\to 20\%$ & \textbf{$0.43$~yr} & $-67.8\%$ ($0.32$) \\
+Bundled hyperscaler cloud & $16.1\%$ & $30.2\%$ & $19.3\%$ & $23.1\%$ & $68\to 35\%$ & \textbf{never} & $0.0\%$ (slack) \\
+1999--2003 dark-fiber carrier & $35.0\%$ & $70.0\%$ & $43.2\%$ & $151.4\%$ & $65\to 15\%$ & \textbf{$0.00$~yr} & $-90.1\%$ ($0.10$) \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Closed-form calibration of coupled stranding horizon $t^\star_{\mathrm{strand}}$ and recovery write-down threshold $\theta^\star$ (Proposition~\ref{prop:coupled-margin-compression}) from observed GPU rental deflation and dark-fiber benchmarks (H3-2; neocloud $k_A=1.80,\ \zeta=0.10\text{--}0.15$; hyperscaler $k_A=1.20,\ \zeta=0.30$; dark fiber $k_A=3.50,\ \zeta=0.05$).}
+\label{tab:emp-h3-stranding}
+\end{center}
+
+Table~\ref{tab:emp-h3-stranding} explains cleanly why identical GPU price deflation
+($-44\%\text{--}-63\%$) leaves software-bundled hyperscalers solvent while stranding unbundled
+dedicated GPU neoclouds within $0.43\text{--}3.25$~years (requiring $41\%\text{--}68\%$ asset
+write-downs), and reproduces the $>90\%$ impairment reality of the 1999--2003 telecom bust.
+
+\subsection{Endogenous correlation floor (U1), JEPX 30-minute capacity bottleneck (U2), and real-option inertia (U3)}
+
+Table~\ref{tab:emp-u123-tests} reports the first direct empirical tests of
+Propositions~\ref{prop:pooling-endogenous}, \ref{prop:cap-time-varying}, and
+\ref{prop:real-option-switching}: U1 on the 359--404-firm US monthly return matrix (2017--2025,
+\texttt{analyze\_market\_advanced.py}), U2 on official Japan Electric Power Exchange (JEPX) FY2025
+day-ahead 30-minute wholesale spot market data across all 17,520 half-hour slots / 365 days
+(\texttt{spot\_2025.csv}, compact summary \texttt{data/raw/horizon3/}\allowbreak\texttt{jepx\_fy2025\_slots.tsv},
+\texttt{analyze\_jepx\_capacity.py}), and U3 on 423 US firms comparing smooth annual CapEx
+elasticity against lumpy CapEx jump ($g_{\mathrm{capex}}\ge +40\%$) revenue-growth triggers.
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Test \& proposition & Real-world sample & Key empirical finding & Verdict \\
+\midrule
+U1 Endogenous correlation floor (Prop.~\ref{prop:pooling-endogenous}) & US 359--404 firms monthly (2017--2025) & Pairwise floor $\rho_{\mathrm{floor}}$ surges from $0.180$ (2017--19) and $0.143$ (2023--25) to \textbf{$0.326$ ($+81\%$, COVID~2020) and $0.342$ ($+90\%$, Fed~2022)}; 100-stock $\mathrm{Var}(100)/\bar\sigma^2$ hits an irreducible crisis floor of \textbf{$0.334\text{--}0.351$} vs.\ $0.150\text{--}0.189$ in calm years & \textbf{Strongly supported} \\
+U2 Time-varying effective capacity (Prop.~\ref{prop:cap-time-varying}) & JEPX FY2025 all $17{,}520$ half-hour slots (365d) & Mean daily sell-bid capacity $1{,}233.8$~GWh vs.\ $\mathrm{Cap}_{\mathrm{eff}}=\min_k(\mathrm{Cap}_k/q_k)=1{,}040.2$~GWh ($84.3\%$, \textbf{$15.7\%$ structural idle slack}; day-by-day mean $19.2\%$, evening 16--21h binding on $58.6\%$ of days). Reserve ratio vs.\ system price \textbf{$\rho=-0.8109$}; tightest decile $17.01$ vs.\ loosest $5.04$~JPY/kWh ($3.37\times$); Kyushu $0.01$~JPY/kWh solar floor $23.0\%$ midday vs.\ $0.0\%$ evening & \textbf{Strongly supported} \\
+U3 Real-option switching inertia (Prop.~\ref{prop:real-option-switching}) & US 423 firms ($3{,}661$ yrs / $614$ jumps) & \textbf{Smooth elasticity null}: $\beta(g_{\mathrm{capex}}\sim g_{\mathrm{rev}})$ low-$\sigma$ $0.521$ vs.\ high-$\sigma$ $0.519$ ($p=0.964$). Yet \textbf{lumpy CapEx jump ($\ge +40\%$) revenue-growth trigger more than doubles} for high-$\sigma$ firms ($+24.19\%$ vs.\ $+11.26\%$, $p=4.5\times 10^{-11}$; unconditional jump rate in $[5\%,20\%]$ growth remains $17.4\%$ vs.\ $12.0\%$, noting growth-firm confounding) & \textbf{Partial} (confounder noted) \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{First direct empirical tests of Section~\ref{sec:ext-indep-cap} (Propositions~\ref{prop:pooling-endogenous} and~\ref{prop:cap-time-varying}) and Section~\ref{sec:ext-screening-option} (Proposition~\ref{prop:real-option-switching}) (U1--U3).}
+\label{tab:emp-u123-tests}
+\end{center}
+
+Table~\ref{tab:emp-u123-tests} empirically confirms two of the three Section~\ref{sec:ext-indep-cap}
+propositions (U1 endogenous crisis correlation floor and U2 JEPX 30-minute peak bottleneck
+coexisting with $23.0\%$ midday solar curtailment at $0.01$~JPY/kWh), while U3 reveals a sharp
+distinction between routine continuous CapEx (null, $p=0.964$) and lumpy irreversible investment
+jumps (trigger markup $>2\times$, $p=4.5\times 10^{-11}$, subject to firm-growth confounding).
 
 %------------------------------------------------------------
 \section{Evolutionary and credit-network selection experiments in \texorpdfstring{$\Phi$}{Phi}-space}

@@ -101,7 +101,10 @@ AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課�
 破綻前ヘッドルーム（E8） & Ch.11 24 社の流動性劣位と破綻前推移 & \textbf{部分的支持}。横断面逼迫 OR $=6.02$（$p=1.8\times 10^{-23}$）；年次推移非有意だが四半期 10-Q で有意劣化（第\ref{sec:ext-emp-large}節） \\
 AI 4 層循環網・10-K 有向網（E9） & 層2 CapEx 急増対層1 FCF 集中、信用保存則、38 社 10-K 砂時計網 $K_{ij}$ 清算 & \textbf{支持}。層2 CapEx $+8.6$ pt 対 層1 FCF $2.48$ 倍；399 社 AP/AR $=101.5\%$；38 社上流集中 $75\%$ vs $0\%$（$p=0.0013$、第\ref{sec:ext-emp-network}節） \\
 座礁資産・利益率減衰（E10） & ブーム反動高 $k_A$ FCF・減損・競争マージン減衰 & \textbf{部分的支持}。反動高 $k_A$ FCF $-23.1\%$ vs $+7.2\%$、全社減損 OR $=2.35$、$\rho=-0.226$；反動群内減損差非有意（第\ref{sec:ext-emp-network}節） \\
-市場物理壁・希薄化・利上げ（M1--M4） & SEC 423 社＋株価履歴による株主 FCF 吸収床、希薄化壁、2022 利上げ、Ch.11 希薄化 & \textbf{境界・危機分離を実証}。平時 1 年 $\rho^2=0.23\%$ だが $-50\%$ 暴落 OR $=6.28$、翌年希薄化 OR $=8.25$、2022 暴落 OR $=14.72$、Ch.11 OR $=4.79$（第\ref{sec:ext-emp-market}節） \\
+市場物理壁・運用・ケリー（M1--M7） & SEC 423 社＋株価履歴による吸収床、希薄化壁、9 年ポートフォリオ、バリュートラップ、ケリー・MoS & \textbf{境界・危機分離を実証}。$-50\%$ 暴落 OR $=6.28$（MoS 調整 $7.73$）、希薄化 OR $=8.25$、2022 P2 $-1.27\%$・Ch.11 $0$ 件（P3 $9$ 件）、ケリー $6\times$ 全損；M6 期間交差（第\ref{sec:ext-emp-market}節） \\
+日本 124 社・2023 東証改革（J1--J3） & 東証プライム 124 社の日米比較、$g>g^\star$・吸収床再現、PBR 1 倍割れ改革自然準実験 & \textbf{外的妥当性・改革効果を確認}。日本 $g>g^\star$ OR $=11.68$、$-20\%$ 下落 OR $=4.15$；改革後 PBR$<1\times$ 株数縮小 $-4.34\%$（$p=0.007$）・3 年 $+70.9\%$ vs $+31.5\%$（$p=0.025$；DiD 非有意、第\ref{sec:ext-emp-japan}節） \\
+第 3 地平線座礁較正（H3） & 大手 5 社 CapEx 推移と AWS/ネオクラウド GPU 価格減衰による $t^\star_{\mathrm{strand}}$・$\theta^\star$ 較正 & \textbf{較正完了}。Big-5 CapEx/売上 $7.4\%\to 22.8\%$；GPU $\lambda=16.1\%,\ \gamma=30\text{--}49\%$ より専業ネオクラウド座礁 $0.43\text{--}3.25$ 年（$-41\text{--}68\%$ 減損）対統合クラウド非座礁（第\ref{sec:ext-emp-h3u}節） \\
+内生相関・時間容量・切替慣性（U1--U3） & 第\ref{sec:ext-indep-cap}・\ref{sec:ext-screening-option}節の初実証（米国 404 社相関、JEPX 17,520 コマ、423 社 CapEx） & \textbf{U1・U2 強く支持、U3 部分的}。危機相関床 $0.33\text{--}0.34$（平時 $0.14\text{--}0.18$）；JEPX $\mathrm{Cap}_{\mathrm{eff}}/\mathrm{Cap}=84.3\%$・$\rho=-0.811$；大型投資発火閾値 $2\times$（連続弾力性は帰無、第\ref{sec:ext-emp-h3u}節） \\
 \midrule
 無人継続期間 & $1/\lambda_{\mathrm{novel}}$ の水準と成分分解 & 13.5 年以下（観測窓内の攻撃 233 件・非攻撃停止 125 件を成分分解、第\ref{sec:lambda-decomp}節） \\
 手続きの継続期間 & 全数での測定 & 停止 8.3\%、中央値 1.62 年（第\ref{sec:protocol-byproducts}節） \\
@@ -424,8 +427,10 @@ $\Delta\CCC$ の相関は 0.882、未調整率 $1-\beta$ は 0.160 から 0.172 
 
 基礎体系（第\ref{sec:phi}章〜第\ref{sec:surplus}章）の各命題に置いた六組の独立性仮定は、
 第\ref{ch:extensions}章（第\ref{sec:ext-bilateral}節〜第\ref{sec:ext-indep-cap}節）ですべて演繹上の拡張を得た。
-ただしこのうち第\ref{sec:ext-indep-cap}節の三命題（命題\ref{prop:pooling-endogenous}・\ref{prop:menu-selection-breakage}・\ref{prop:cap-time-varying}）は
-直接の実証検定を経ておらず、今後の課題として残る。
+さらに第\ref{sec:ext-indep-cap}節の三命題のうち二命題（命題\ref{prop:pooling-endogenous}の内生相関床と
+命題\ref{prop:cap-time-varying}の時間依存実効容量）は、第\ref{sec:ext-emp-h3u}節（U1・U2）で米国 404 社月次パネルおよび
+JEPX FY2025 30 分コマ全 17,520 コマにより初めて直接実証され強く支持された。
+未実証として残るのは顧客メニュー選択個票を要する命題\ref{prop:menu-selection-breakage}の 1 件のみである。
 
 事前に固定した含意のうち四件が、この弱点に由来して棄却・検証不能・部分的支持にとどまった（F・K は棄却、B は検証不能、A は部分的支持）。
 
@@ -462,7 +467,8 @@ $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 \item \textbf{不確実性下の切り替えタイミング（実物オプション）。}
 第\ref{sec:ext-transition}節の決定論的な移行期の現金の谷と $C_{\mathrm{sw}}$（命題\ref{prop:transition-valley}）に加え、
 第\ref{sec:ext-screening-option}節（命題\ref{prop:real-option-switching}）で特性根 $\beta>1$ による実物オプション慣性帯 $(\rho C_{\mathrm{sw}},\,\frac{\beta}{\beta-1}\rho C_{\mathrm{sw}})$ を導入し、
-理論接続は完了した。残るのは企業個別の不確実性 $\beta$ の実証推定である。
+第\ref{sec:ext-emp-h3u}節（U3）で米国 423 社に対する初の実証を行った（連続維持投資の弾力性は帰無だが、離散大型投資ジャンプの発火売上成長閾値は高ボラティリティ群で $2$ 倍超へ拡大）。
+残るのは高成長企業の交絡を除いた企業内構造推定である。
 
 \item \textbf{制度層の外生性。}
 制度を外生的制約としてのみ扱った。

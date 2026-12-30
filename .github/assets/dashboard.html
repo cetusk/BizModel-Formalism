@@ -99,7 +99,7 @@ footer a{color:var(--primary);text-decoration:none}
 
   <div class="top-bar">
     <h1 class="top-title">BizModel-Formalism 実証・形式検証ダッシュボード</h1>
-    <div class="top-meta mono">v0.30.0 (Stage 49) &middot; SEC 423社＋株価検証(M1&ndash;M4)＋38社10-K有向網 &middot; Lean 4: 12モジュール・124定理 (sorry 0)</div>
+    <div class="top-meta mono">v0.31.0 (Stage 50) &middot; 米国423社(M1&ndash;M7)＋東証124社(J1&ndash;J3)＋GPU座礁(H3)＋JEPX 17,520コマ(U1&ndash;U3) &middot; Lean 4: 124定理</div>
   </div>
 
   <div class="kpi-grid">
@@ -275,23 +275,44 @@ footer a{color:var(--primary);text-decoration:none}
       </div>
       <a class="cta" href="simulator.html">シミュレータ（タブ3・タブ4）で 38社実測網清算＆株価物理壁・ケリー診断を試す &rarr;</a>
 
-      <div class="p-title" style="margin-top:16px">キャッシュフロー軸の株式市場物理壁・希薄化・2022 利上げショック実証（M1&ndash;M4、423 社）</div>
-      <div class="p-sub">第17.9節（sec_market_panel.tsv / analyze_market_theory.py）&mdash; 分割調整・先読みゼロ（10-K公表後時価総額）</div>
+      <div class="p-title" style="margin-top:16px">キャッシュフロー軸の株式市場物理壁・9年運用・ケリー実測（M1&ndash;M7、米国 423 社）</div>
+      <div class="p-sub">第17.9節（sec_market_panel.tsv / analyze_market_theory.py / analyze_market_advanced.py）&mdash; 分割調整・生存バイアス補正済・先読みゼロ</div>
       <div class="duo">
         <div class="card-in">
-          <div class="card-h"><span>M1 無機質吸収床 &amp; SBC 錯覚</span><span class="badge b-sup">暴落 OR=6.28</span></div>
+          <div class="card-h"><span>M1&ndash;M4 無機質吸収床・希薄化壁・2022利上げ</span><span class="badge b-sup">2022 OR=14.72</span></div>
           <ul class="card-ul">
-            <li><strong>株主キャッシュ利回り y<sub>own</sub>=(FCF&minus;SBC)/P</strong>：吸収床(&ge;6%) vs 負群(&lt;0%)で 3年中央リターン <strong>+43.0% vs +26.1%</strong> (p=2.3e-4)、1年&minus;50%暴落 <strong>1.6% vs 9.3% (OR=6.28, p=6.6e-12)</strong>。</li>
-            <li><strong>SBC 錯覚群</strong>（FCF&gt;0 かつ FCF&minus;SBC&lt;0, n=139）：暴落率 <strong>7.9% vs 1.7% (OR=5.12, p=4.9e-5)</strong>。</li>
-            <li><strong>平時ノイズの正直な限界</strong>：1年横断相関 &rho;=+0.0484（&rho;<sup>2</sup>=0.23%）。短期一点予測ではなく暴落回避・希薄化壁のフィルタ。</li>
+            <li><strong>M1 株主FCF吸収床</strong>：y<sub>own</sub>&ge;6% vs &lt;0%で 3年 <strong>+43.0% vs +26.1%</strong>、1年&minus;50%暴落 <strong>1.6% vs 9.3% (OR=6.28)</strong>；SBC錯覚群 7.9% (OR=5.12)。</li>
+            <li><strong>M2 翌年希薄化 &amp; M4 Ch.11</strong>：FCF<sub>own</sub>&lt;0 で &gt;5%希薄化 <strong>OR=8.25 (p=2.5e-169)</strong>；Ch.11 破綻前10%超希薄化 <strong>OR=4.79</strong>。</li>
+            <li><strong>M3 2022 FRB 利上げ</strong>：FY21 y<sub>own</sub> のみで <strong>&rho;=+0.3547</strong>、&minus;40%暴落 <strong>6.1% vs 49.0% (OR=14.72)</strong>。</li>
           </ul>
         </div>
         <div class="card-in">
-          <div class="card-h"><span>M2 希薄化壁・M3 2022利上げ・M4 Ch.11</span><span class="badge b-sup">2022 OR=14.72</span></div>
+          <div class="card-h"><span>M5 9年運用・M6 期間交差・M7 ケリー＆MoS</span><span class="badge b-sup">Ch.11 0件 vs 9件</span></div>
           <ul class="card-ul">
-            <li><strong>M2 翌年希薄化 (n=3,873)</strong>：FCF<sub>own</sub>&lt;0 群中央 <strong>+3.38% vs &minus;1.00%</strong> (p=2.5e-169)、&gt;5%希薄化 <strong>OR=8.25</strong>；純縮小群は2年リターン +29.1% vs +17.3%。</li>
-            <li><strong>M3 2022 FRB 利上げ (n=390)</strong>：FY21 y<sub>own</sub> だけで <strong>&rho;=+0.3547</strong> (p=5.3e-13)；安全床 <strong>&minus;5.4% vs 脆弱群 &minus;39.3%</strong>、&minus;40%暴落 <strong>OR=14.72</strong>。</li>
-            <li><strong>M4 Ch.11 再帰スパイラル</strong>：破綻前3年の年10%超希薄化 <strong>30.0% vs 8.2% (OR=4.79)</strong>（WEQ 5.42倍・EVAQ 2.78倍）。</li>
+            <li><strong>M5 9年ポートフォリオ (2016&ndash;25)</strong>：P2 高利回り床 <strong>CAGR +15.79%</strong> (SPY +13.67%)・<strong>2022年 &minus;1.27%</strong>・<strong>Ch.11 0件</strong>；脆弱群 P3 は 2022年 &minus;36.60%・<strong>Ch.11 9件</strong>。</li>
+            <li><strong>M7 ケリー厚尾破産 &amp; MoS(&sigma;)</strong>：P1 実測は f=6.0&times; &lt; 2f*=7.64&times; で全損；MoS調整利回りで &minus;50%暴落 <strong>OR=7.73 (p=5.1e-15)</strong>。</li>
+            <li><strong>M6 バリュートラップ</strong>：1年はトラップ反発(+19.7% vs +11.7%)、3年で&Phi;健全群逆転(+49.5% vs +42.2%)・暴落半減。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-title" style="margin-top:16px">東証プライム 124 社・2023 PBR改革（J1&ndash;J3）、第3地平線 GPU 座礁（H3）、未検証命題初実証（U1&ndash;U3）</div>
+      <div class="p-sub">第17.10&ndash;17.11節（jp_tse_panel.tsv / infra_gpu_decay.tsv / jepx_fy2025_slots.tsv）&mdash; 日米外的妥当性・実データ較正・第6.6/6.9節の初実証</div>
+      <div class="duo">
+        <div class="card-in">
+          <div class="card-h"><span>J1&ndash;J3 東証プライム 124 社 &amp; 2023 PBR 1倍割れ改革</span><span class="badge b-sup">株数縮小 p=0.007</span></div>
+          <ul class="card-ul">
+            <li><strong>J1 日本再現 &amp; 日米構造差</strong>：FCF橋渡し <strong>&rho;=+0.8548</strong>、g&gt;g* 成長の罠 <strong>OR=11.68 (p=2.4e-5)</strong>；日本は現金/売上 17.9% (米11.4%)・SBC 0.000% (米0.85%)。</li>
+            <li><strong>J2 日本吸収床</strong>：1年&minus;20%下落 <strong>5.8% vs 20.3% (OR=4.15, p=0.0037)</strong>（平時相関は低調 &rho;=+0.062）。</li>
+            <li><strong>J3 2023 東証改革準実験</strong>：PBR&lt;1&times; 処置群(38社)は株数 <strong>&minus;4.34% vs &minus;2.11% (p=0.0071)</strong>、改革後3年 <strong>+70.9% vs +31.5% (p=0.025)</strong>、連続PBR相関 &rho;=&minus;0.287 (p=0.0013)（企業内DiDは p=0.368）。</li>
+          </ul>
+        </div>
+        <div class="card-in">
+          <div class="card-h"><span>H3 GPU 座礁較正 &amp; U1&ndash;U3 第6.6/6.9節初実証</span><span class="badge b-sup">JEPX &rho;=&minus;0.811</span></div>
+          <ul class="card-ul">
+            <li><strong>H3 GPU 座礁較正</strong>：Big-5 CapEx/売上 <strong>7.4%&rarr;22.8% ($378.7B)</strong>；AWS/ネオクラウド減衰(&lambda;=16.1%, &gamma;=30&ndash;49%)より専業ネオクラウド座礁 <strong>0.43&ndash;3.25年 (&minus;41&ndash;68%減損)</strong> 対 統合クラウド非座礁。</li>
+            <li><strong>U1 内生相関床 (404社)</strong>：危機時相関床が平時 <strong>0.14&ndash;0.18 &rarr; COVID 0.326 / FRB 2022 0.342 (+81&ndash;90%)</strong> へ上昇。</li>
+            <li><strong>U2 JEPX 17,520コマ &amp; U3 慣性</strong>：実効容量 <strong>84.3% (遊休15.7%)</strong>・予備率&times;価格 <strong>&rho;=&minus;0.8109</strong>・九州昼0.01円 <strong>23.0%</strong>；U3 連続CapEx帰無(p=0.96)対 大型投資発火閾値 <strong>2倍超 (p=4.5e-11)</strong>。</li>
           </ul>
         </div>
       </div>
@@ -387,7 +408,7 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <footer>
-    <div>v0.30.0（2026年12月31日）&middot; <a href="simulator.html">構造診断・実測網・株価物理壁シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>v0.31.0（2026年12月31日）&middot; <a href="simulator.html">構造診断・実測網・株価物理壁シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
     <div>本文 CC BY 4.0 ／ コード MIT</div>
   </footer>
 </div>

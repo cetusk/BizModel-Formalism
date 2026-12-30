@@ -686,6 +686,7 @@ $\Phi$ の類型カタログ（第\ref{part:catalog}部） & 本稿の整理 \\
 商用 AI 料金表 & 主要商用 AI 30 サービスの公開料金表（\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv}） & 第\ref{sec:ext-emp-e6}節 \\
 有名企業 10 社決算 & 監査済有価証券報告書・SEC Form 10-K・公開報道（\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}） & 第\ref{sec:ext-emp-famous}節 \\
 SEC 個社パネル・10-K 顧客網・株価 & 米国 SEC EDGAR XBRL（66 社 \texttt{sec\_firm\_panel.tsv}；423 社 \texttt{sec\_large\_panel.tsv}；Ch.11 10-Q \texttt{sec\_quarterly\_ch11.tsv}；AI 38 社 10-K 網 \texttt{sec\_10k\_customer\_concentration.tsv}）および 423 社 XBRL 株式数＋Yahoo 月次株価（\texttt{sec\_market\_panel.tsv}） & 第\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-market}節 \\
+東証プライム 124 社・GPU 価格・JEPX 30 分値 & 東証プライム 124 社監査済財務・11 年月次株価（\texttt{jp\_tse\_panel.tsv}）、AWS/ネオクラウド GPU 時間単価履歴（\texttt{infra\_gpu\_decay.tsv}）、および JEPX 公式 FY2025 一日前市場 30 分コマ全 17,520 コマ（\texttt{spot\_2025.csv}／\texttt{jepx\_fy2025\_slots.tsv}） & 第\ref{sec:ext-emp-japan}--\ref{sec:ext-emp-h3u}節 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{実証に用いたデータ源の一覧。}
@@ -700,7 +701,7 @@ SEC 個社パネル・10-K 顧客網・株価 & 米国 SEC EDGAR XBRL（66 社 \
 第\ref{part:industry}章の算出は \texttt{ccc.py}、\texttt{e1.py}、\texttt{elast.py}、\texttt{w\_decomp.py} ほか、
 第\ref{sec:predY-result}節・第\ref{sec:predZ-result}節の検定は \texttt{parse\_jinzai.py}、\texttt{predY.py}、\texttt{predZ.py}（返戻金書面の判読細目は \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md}）、
 第\ref{sec:lambda-decomp}節の攻撃・停止分解は \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py}、
-第\ref{ch:ext-emp}章の拡張命題検定（E1--E10）、有名企業 10 社点検、SEC EDGAR 個社・四半期パネル・10-K 有向グラフ清算・株価物理壁検証（M1--M4）、および $\Phi$ 空間進化実験は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、\texttt{famous\_cases.py}、\texttt{fetch\_sec\_panel.py}、\texttt{analyze\_firm\_panel.py}、\texttt{fetch\_sec\_large\_panel.py}、\texttt{fetch\_sec\_quarterly\_ch11.py}、\texttt{analyze\_horizons\_123.py}、\texttt{fetch\_sec\_10k\_customers.py}、\texttt{fetch\_ecosystem\_xbrl\_latest.py}、\texttt{analyze\_network\_kij.py}、\texttt{fetch\_market\_panel.py}、\texttt{analyze\_market\_theory.py}、\texttt{build\_sec\_presets.py}、および \texttt{evolve\_phi\_sim.py} による。
+第\ref{ch:ext-emp}章の拡張命題検定（E1--E10）、有名企業 10 社点検、SEC EDGAR 個社・四半期パネル・10-K 有向グラフ清算・株価物理壁および 9 年運用・ケリー検証（M1--M7）、東証プライム 124 社・PBR 改革準実験（J1--J3）、第 3 地平線座礁較正（H3）、第\ref{sec:ext-indep-cap}・\ref{sec:ext-screening-option}節初実証（U1--U3）、ならびに $\Phi$ 空間進化実験は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、\texttt{famous\_cases.py}、\texttt{fetch\_sec\_panel.py}、\texttt{analyze\_firm\_panel.py}、\texttt{fetch\_sec\_large\_panel.py}、\texttt{fetch\_sec\_quarterly\_ch11.py}、\texttt{analyze\_horizons\_123.py}、\texttt{fetch\_sec\_10k\_customers.py}、\texttt{fetch\_ecosystem\_xbrl\_latest.py}、\texttt{analyze\_network\_kij.py}、\texttt{fetch\_market\_panel.py}、\texttt{analyze\_market\_theory.py}、\texttt{analyze\_market\_advanced.py}、\texttt{fetch\_japan\_panel.py}、\texttt{analyze\_japan\_panel.py}、\texttt{analyze\_horizon3\_stranding.py}、\texttt{analyze\_jepx\_capacity.py}、\texttt{build\_sec\_presets.py}、および \texttt{evolve\_phi\_sim.py} による。
 対応の一覧は \texttt{data/README.md} にある。
 
 \paragraph{取り扱いについて。}

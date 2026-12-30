@@ -101,7 +101,10 @@ Large-panel $g>g^\star$ boundary (E7) & out-of-sample growth breach vs.\ negativ
 Pre-filing headroom (E8) & Ch.\ 11 (24 firms) liquidity deficit and pre-filing deterioration & \textbf{partly supported}; cross-sectional stress $\mathrm{OR}=6.02$ ($p=1.8\times 10^{-23}$); annual path non-sig.\ but quarterly 10-Q collapses (Section~\ref{sec:ext-emp-large}) \\
 AI 4-layer network \& 10-K graph (E9) & Layer~2 capex surge vs.\ Layer~1 FCF capture, 11-stratum conservation, and 38-firm 10-K hourglass graph $K_{ij}$ & \textbf{supported}; Layer~2 CapEx $+8.6$~pp vs.\ Layer~1 FCF $2.48\times$; 399-firm AP/AR $=101.5\%$; 38-firm upstream conc.\ $75\%$ vs.\ $0\%$ ($p=0.0013$, Section~\ref{sec:ext-emp-network}) \\
 Stranded assets and margin decay (E10) & post-boom high-$k_A$ FCF, impairments, and competitive margin reversion & \textbf{partly supported}; high-$k_A$ FCF $-23.1\%$ vs.\ $+7.2\%$, full impairment $\mathrm{OR}=2.35$, $\rho=-0.226$; subset impair.\ non-sig.\ (Section~\ref{sec:ext-emp-network}) \\
-Market walls, dilution \& 2022 shock (M1--M4) & 423-firm SEC + stock-return tests of Owner-FCF floor, dilution wall, 2022 rate shock, and Ch.\ 11 spirals & \textbf{boundaries confirmed}; calm 1Y $\rho^2=0.23\%$ yet $-50\%$ crash $\mathrm{OR}=6.28$, dilution $\mathrm{OR}=8.25$, 2022 crash $\mathrm{OR}=14.72$, Ch.\ 11 $\mathrm{OR}=4.79$ (Section~\ref{sec:ext-emp-market}) \\
+Market walls, backtest \& Kelly (M1--M7) & 423-firm SEC + stock-return tests of Owner-FCF floor, dilution wall, 9Y portfolio, value traps, Kelly \& MoS & \textbf{boundaries confirmed}; $-50\%$ crash $\mathrm{OR}=6.28$ (MoS-adj.\ $7.73$), dilution $\mathrm{OR}=8.25$, 2022 P2 $-1.27\%$ \& 0 Ch.\ 11 (P3 9), Kelly $6\times$ ruin; M6 crossover (Section~\ref{sec:ext-emp-market}) \\
+Japan 124 firms \& 2023 TSE reform (J1--J3) & TSE Prime US--Japan comparison, $g>g^\star$ \& floor replication, and 2023 PBR$<1\times$ quasi-experiment & \textbf{external validity confirmed}; JP $g>g^\star$ $\mathrm{OR}=11.68$, $-20\%$ DD $\mathrm{OR}=4.15$; post-reform PBR$<1\times$ share shrink $-4.34\%$ ($p=0.007$) \& 3Y $+70.9\%$ vs.\ $+31.5\%$ ($p=0.025$; DiD non-sig., Section~\ref{sec:ext-emp-japan}) \\
+Horizon 3 stranding calibration (H3) & Big-5 CapEx surge and AWS/neocloud GPU deflation calibrated into $t^\star_{\mathrm{strand}}$ and $\theta^\star$ & \textbf{calibrated}; Big-5 CapEx/Rev $7.4\%\to 22.8\%$; GPU $\lambda=16.1\%,\ \gamma=30\text{--}49\%$ yields neocloud stranding $0.43\text{--}3.25$~yr ($-41\text{--}68\%$ write-down) vs.\ bundled cloud never (Section~\ref{sec:ext-emp-h3u}) \\
+Correlation, time-cap \& inertia (U1--U3) & First empirical tests of Sections~\ref{sec:ext-indep-cap} and~\ref{sec:ext-screening-option} (US 404 firms, JEPX 17,520 slots, 423-firm CapEx) & \textbf{U1--U2 strongly supported, U3 partial}; crisis $\rho_{\mathrm{floor}}=0.33\text{--}0.34$ vs.\ $0.14\text{--}0.18$; JEPX $\mathrm{Cap}_{\mathrm{eff}}/\mathrm{Cap}=84.3\%$, $\rho=-0.811$; lumpy trigger $>2\times$ (smooth null, Section~\ref{sec:ext-emp-h3u}) \\
 \midrule
 Unmanned duration & level and decomposition of $1/\lambda_{\mathrm{novel}}$ & at most 13.5 years (233 in-window attacks + 125 economic exits decomposed, Section~\ref{sec:lambda-decomp}) \\
 Duration of procedures & measured on the full population & 8.3\% ceased, median 1.62 years (Section~\ref{sec:protocol-byproducts}) \\
@@ -446,10 +449,13 @@ Proposition~\ref{prop:substitution} substitution & $E$ and $\kappa$ & with capit
 All six independence assumptions imposed in the baseline system
 (Chapters~\ref{sec:phi}--\ref{sec:surplus}) now have explicit deductive extensions in
 Chapter~\ref{ch:extensions} (Sections~\ref{sec:ext-bilateral}--\ref{sec:ext-indep-cap}).
-The three propositions added in Section~\ref{sec:ext-indep-cap}
-(Propositions~\ref{prop:pooling-endogenous}, \ref{prop:menu-selection-breakage},
-and~\ref{prop:cap-time-varying}), however, have not yet undergone direct empirical testing and
-remain open for future work.
+Furthermore, two of the three propositions added in Section~\ref{sec:ext-indep-cap}
+(Proposition~\ref{prop:pooling-endogenous} on endogenous crisis correlation floors and
+Proposition~\ref{prop:cap-time-varying} on time-varying effective capacity) now have direct
+empirical confirmations in Section~\ref{sec:ext-emp-h3u} (U1 on 404 US firms and U2 on all
+17,520 half-hour JEPX FY2025 power slots), leaving only
+Proposition~\ref{prop:menu-selection-breakage} (which requires customer-level menu-choice
+microdata) untested.
 
 Four of the implications fixed in advance were constrained by this weakness (F and K were
 rejected, B proved untestable, and A reached only partial support).
@@ -491,9 +497,12 @@ the definition of $\phi_{\mathrm{cog}}$ depends on it.
 \item \textbf{Dynamic switching timing under uncertainty (real options).}
 Alongside the deterministic cash valley of Section~\ref{sec:ext-transition}
 (Proposition~\ref{prop:transition-valley}), Section~\ref{sec:ext-screening-option}
-(Proposition~\ref{prop:real-option-switching}) now formalizes the Dixit--Pindyck inertia
+(Proposition~\ref{prop:real-option-switching}) formalizes the Dixit--Pindyck inertia
 band $(\rho C_{\mathrm{sw}},\,\frac{\beta}{\beta-1}\rho C_{\mathrm{sw}})$ for $\beta>1$,
-closing the theoretical gap; empirical estimation of firm-level $\beta$ remains open.
+and Section~\ref{sec:ext-emp-h3u} (U3) supplies the first 423-firm empirical check (null for
+smooth maintenance CapEx elasticity, but a $>2\times$ revenue-growth trigger markup for lumpy
+CapEx jumps); within-firm structural estimation controlling for growth-firm confounding remains
+open.
 
 \item \textbf{Exogeneity of the institutional layer.}
 Institutions were treated only as an exogenous constraint. In fact they change endogenously in

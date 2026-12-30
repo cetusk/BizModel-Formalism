@@ -1091,6 +1091,19 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 \texttt{.github/assets/figures.js} のファクタリング臨界図を 360 日換算へ統一し、非対称破綻図・AI 成立領域図（族2-2・境界式・エージェント点）を TikZ 版と一致させた。\texttt{README.md} の重複 Lean 節を削除し、日英 README・\texttt{data/README.md}・\texttt{index.html}・\texttt{.github/workflows/lean.yml}（80 定理下限）を \texttt{v0.29.12} の最新状態へ統一した。
 \end{enumerate}
 
+\section{第50段階の包括実証拡張（M5--M7・日本 124 社 J1--J3・第 3 地平線座礁 H3・未検証命題 U1--U3）}
+
+第49段階（\texttt{v0.30.0}）で構築した株式市場物理壁理論および Lean 4 全 124 定理の体系に対し、
+第50段階（\texttt{v0.31.0}）では四系統の実データ検証を一括完了して第\ref{ch:ext-emp}章・第\ref{ch:conclusion}章へ統合した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{米国 9 年運用バックテスト・バリュートラップ・ケリー実測（M5--M7、第\ref{sec:ext-emp-market}節）。}
+生存バイアス補正済 407 社月次リターン（2016/04--2025/03）上で、高利回り床 P2 が CAGR $+15.79\%$・2022 年 $-1.27\%$・Ch.11 被弾 0 件（脆弱群 P3 は 2022 年 $-36.60\%$・Ch.11 被弾 9 件）、実測ケリー曲線で厚尾破産壁（$f=6.0\times < 2f^\star=7.64\times$）、実物オプション安全域 $\mathrm{MoS}^\star(\sigma_i)$ で $-50\%$ 暴落 OR $=7.73$（$p=5.1\times 10^{-15}$）を確証し、M6 の 1 年反発対 3 年健全逆転の期間交差も明記した。
+\item \textbf{東証プライム 124 社パネルと 2023 年 PBR 1 倍割れ改革（J1--J3、第\ref{sec:ext-emp-japan}節）。}
+日本 124 社（483 社年）で FCF 橋渡し（$\rho=+0.8548$）、$g>g^\star$ 成長の罠（OR $=11.68$）、および吸収床下落防御（$-20\%$ OR $=4.15$）を再現しつつ SBC 錯覚の不在を確認。さらに 2023 年 3 月の東証改革を契機に $\mathrm{PBR}<1\times$ 処置群が株数縮小（$-4.34\%$ vs $-2.11\%$、$p=0.0071$）と改革後 3 年超過収益（$+70.9\%$ vs $+31.5\%$、$p=0.025$）を実現した過程を検証した。
+\item \textbf{第 3 地平線座礁キャリブレーションと未検証命題の初実証（H3・U1--U3、第\ref{sec:ext-emp-h3u}節）。}
+大手 5 社の CapEx/売上急騰（$7.4\%\to 22.8\%$）および AWS/ネオクラウド GPU 価格減衰（$\lambda=16.1\%,\ \gamma=30.2\text{--}49.2\%$）を命題\ref{prop:coupled-margin-compression}へ代入し、専業ネオクラウドの座礁時間 $0.43\text{--}3.25$ 年対統合クラウドの非座礁を較正。さらに第\ref{sec:ext-indep-cap}・\ref{sec:ext-screening-option}節の初実証として、U1 内生相関床（平時 $0.14\text{--}0.18\to$ 危機 $0.33\text{--}0.34$）、U2 JEPX FY2025 全 17,520 コマ実効容量（$84.3\%$、$\rho=-0.8109$、九州昼 0.01 円床 $23.0\%$）、および U3 連続 CapEx 弾力性の帰無対離散大型投資ジャンプ発火閾値 $2$ 倍超（$p=4.5\times 10^{-11}$）を確定させた。
+\end{enumerate}
+
 \section{構成の変更}
 
 内容の訂正とは別に、構成を二度変更した。
