@@ -4,7 +4,7 @@
 
 🌐 **English** ・ [日本語](README.md)
 
-> **v0.29.19** (31 December 2026) — **This text is under construction.**
+> **v0.30.0** (31 December 2026) — **This text is under construction.**
 > The structure of the theory, the propositions, and the empirical conclusions may all change.
 > Please cite the version.
 
@@ -15,7 +15,7 @@ three-way decomposition of surplus are derived.
 📖 **[Read in HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html)** ・
 📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)** (352 pages) ・
 📊 **[Empirical Dashboard](https://cetusk.github.io/BizModel-Formalism/dashboard.html)** ・
-🔬 **[Diagnostic, Evolution & 38-Firm Network Clearing App](https://cetusk.github.io/BizModel-Formalism/simulator.html)** ・
+🔬 **[Diagnostic, Network Clearing & Market-Wall App](https://cetusk.github.io/BizModel-Formalism/simulator.html)** ・
 🗺️ **[Roadmap](ROADMAP.md)**
 
 > The English edition is a complete translation of the Japanese one and is kept in step with
@@ -57,9 +57,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex        # Japanese PD
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # English PDF
 ./build-figures.sh                                                 # figures to SVG
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.19 ja
+python3 inject-sidebar.py ../docs/book v0.30.0 ja
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.19 en
+python3 inject-sidebar.py ../docs/book-en v0.30.0 en
 ```
 
 Requirements: TeX Live (luatexja, unicode-math), Noto CJK, Latin Modern, make4ht, dvisvgm,
@@ -94,7 +94,7 @@ pages, and over-long tables. Every one of these was missed at some point.
 
 ## Formal Verification (Lean 4)
 
-The principal propositions and corollaries of Part I (Chapters 2–6) and Part II (Chapters 8–12) are machine-checked in Lean 4 (`v4.18.0`) + Mathlib under `lean/` (11 modules, 114 theorems, 0 `sorry`, standard axioms only; verified automatically in GitHub Actions).
+The principal propositions and corollaries of Part I (Chapters 2–6) and Part II (Chapters 8–12) are machine-checked in Lean 4 (`v4.18.0`) + Mathlib under `lean/` (12 modules, 124 theorems, 0 `sorry`, standard axioms only; verified automatically in GitHub Actions).
 
 ```bash
 cd lean

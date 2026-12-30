@@ -112,6 +112,18 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_uncertainty_widens
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_deterministic_gap
 
+-- Chapter 6 (Section 6.10: Cash-Flow-Anchored Market Valuation, Signal Filtering & Capital Allocation — 10 theorems)
+#print axioms BizModelFormalism.Ch06Market.prop_market_dilution_wall
+#print axioms BizModelFormalism.Ch06Market.prop_market_reflexive_spiral
+#print axioms BizModelFormalism.Ch06Market.prop_market_buyback_floor
+#print axioms BizModelFormalism.Ch06Market.prop_market_retire_horizon
+#print axioms BizModelFormalism.Ch06Market.prop_market_sbc_floor_drag
+#print axioms BizModelFormalism.Ch06Market.prop_market_boundary_sensitivity_explosion
+#print axioms BizModelFormalism.Ch06Market.prop_market_sentiment_orthogonality
+#print axioms BizModelFormalism.Ch06Market.prop_market_mos_real_option
+#print axioms BizModelFormalism.Ch06Market.prop_market_kelly_optimal_growth
+#print axioms BizModelFormalism.Ch06Market.prop_market_overbet_ruin_zone
+
 -- Part II
 #print axioms BizModelFormalism.Part2.prop_binding_switch
 #print axioms BizModelFormalism.Part2.prop_allocation

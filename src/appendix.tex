@@ -333,7 +333,7 @@ $\kappa<0$ は消費されず、履行によって解消される。
 第\ref{part:theory}部（第2--6章）および第\ref{part:catalog}部（第8--12章）の主要な演繹命題・系について、
 定理証明支援系 Lean 4（\texttt{v4.18.0}）および Mathlib を用いた機械検証を実施し、
 証明コード一式をリポジトリの \texttt{lean/BizModelFormalism/} に収録した（表\ref{tab:lean-verification}）。
-全 11 モジュール・114 定理について \texttt{sorry} を一切含まず、
+全 12 モジュール・124 定理について \texttt{sorry} を一切含まず、
 \texttt{AxiomCheck.lean} による \texttt{\#print axioms} 監査で
 Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）のみに依存することを確認済みである。
 
@@ -350,11 +350,12 @@ Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.
 \texttt{Ch06\_PhaseTransition} & 第6章 & 臨界線相転移・沈没資産ヒステリシス再復活・ライフサイクル座礁・競争減衰連立座礁時間と減損再生・開放境界決定不能性 & 10 \\
 \texttt{Ch06\_Network} & 第6章 & ネットワーク信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界・ハブ増幅・10-K 集中度閾値・共通買手増幅・Eisenberg--Noe 単調清算・上流営業レバレッジ & 16 \\
 \texttt{Ch06\_ScreeningOption} & 第6章 & 逆選択スクリーニング分離帯・単一交差・監視費用条件・実物オプション切替倍率・慣性帯・不確実性拡大・決定論的極限 & 8 \\
+\texttt{Ch06\_MarketValuation} & 第6章 & 期待成長希薄化壁・再帰的崩壊価格・無機質吸収床と回収期間・SBC 控除・境界感度爆発・センチメント直交・実物オプション安全域・ケリー最適と過剰破産帯 & 10 \\
 \texttt{Part2\_Subspaces} & 第8--10章 & $\CCC^\dagger$・一人事業配分・無人期間 $1/\lambda$・粒度・同時性・受益者同定不能・無資産排除・前受資本要件 & 8 \\
 \texttt{Ch11\_AIBusiness} & 第11章 & 非ゼロ推論費用下の定額制重尾破綻・設備投資罠 $g^{\min}$・API 仕入型 $\CCC_{\mathrm{AI}}$・人手検証境界と自動オラクル・ジェボンズ動学と動的クレジット枠 & 10 \\
 \texttt{Ch12\_ModernCases} & 第12章 & BNPL デフォルト上限と証券化条件・データセンター拡張上限とレバレッジ/PPA 圧縮・クリエイター重尾反転とプラットフォーム非対称性 & 7 \\
 \midrule
-合計 & 第2--12章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 114 \\
+合計 & 第2--12章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 124 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Lean 4 + Mathlib による形式検証の対象モジュールと検証済み定理数。}
@@ -503,6 +504,7 @@ $\lambda_{\mathrm{trend}},\ \zeta,\ s_{\mathrm{ebitda}}$ & トレンド陳腐化
 $t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & 競争減衰連立座礁時刻、利益率減衰率、減損再生閾値 & 命題\ref{prop:coupled-margin-compression} \\
 $K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & 企業間反対称信用行列、流動性余力、層間内部支出、損失伝播行列、比例クリアリング行列 & 定義\ref{def:cf-network}・命題\ref{prop:network-general-cascade}・\ref{prop:network-concentration-en} \\
 $F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & 固定・成果連動報酬、監視費用、実物オプション最適切替臨界値 & 命題\ref{prop:adverse-selection-screening}・\ref{prop:real-option-switching} \\
+$P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{floor}},\ \FCF_{\mathrm{own}},\ y_{\mathrm{own}},\ \mathrm{MoS}^\star,\ f^\star$ & 臨界再帰価格、無機質吸収床、株主帰属 FCF・利回り、実物オプション安全域、ケリー最適配分 & 命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly} \\
 \end{longtable}
 
 \subsection*{章限定で再利用される記号の適用範囲}
@@ -626,6 +628,7 @@ $\Phi$ の切り替え費用と待機の価値（注\ref{rem:switching-cost}） 
 命題\ref{prop:menu-selection-breakage}（二択メニューの自己選択と負荷弾力性） & メカニズムデザイン、自己選択と価格差別 \cite{dellavigna2006} \\
 命題\ref{prop:network-conservation}--\ref{prop:network-concentration-en}（多主体信用網・連鎖破綻・Eisenberg--Noe 清算） & 金融・取引信用ネットワークとシステミック・クリアリング均衡 \cite{eisenberg2001} \\
 命題\ref{prop:adverse-selection-screening}・\ref{prop:real-option-switching}（逆選択分離帯・実物オプション切替） & 契約理論のスクリーニング \cite{holmstrom1979} および不確実性下の実物オプション \cite{dixit1994} \\
+命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}（市場物理壁・安全域・ケリー上限） & 価値投資の安全域・再帰性・幾何成長配分および不確実性下の実物オプション \cite{dixit1994} \\
 \end{longtable}
 
 \begin{center}
@@ -682,7 +685,7 @@ $\Phi$ の類型カタログ（第\ref{part:catalog}部） & 本稿の整理 \\
 手続き記録 & Ethereum 公開 JSON-RPC、DefiLlama（TVL・手数料・Hacks DB）、Blockscout、Sourcify & 第\ref{ch:protocol-emp}章・第\ref{ch:ext-emp}章 \\
 商用 AI 料金表 & 主要商用 AI 30 サービスの公開料金表（\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv}） & 第\ref{sec:ext-emp-e6}節 \\
 有名企業 10 社決算 & 監査済有価証券報告書・SEC Form 10-K・公開報道（\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}） & 第\ref{sec:ext-emp-famous}節 \\
-SEC 個社パネル・10-K 顧客網 & 米国 SEC EDGAR XBRL（基礎 66 社 \texttt{sec\_firm\_panel.tsv}；大規模 423 社 \texttt{sec\_large\_panel.tsv}；Ch.11 四半期 10-Q \texttt{sec\_quarterly\_ch11.tsv}；AI 網 38 社 10-K/20-F 主要顧客開示 \texttt{sec\_10k\_customer\_concentration.tsv}・\texttt{sec\_ecosystem\_latest\_financials.tsv}） & 第\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-network}節 \\
+SEC 個社パネル・10-K 顧客網・株価 & 米国 SEC EDGAR XBRL（66 社 \texttt{sec\_firm\_panel.tsv}；423 社 \texttt{sec\_large\_panel.tsv}；Ch.11 10-Q \texttt{sec\_quarterly\_ch11.tsv}；AI 38 社 10-K 網 \texttt{sec\_10k\_customer\_concentration.tsv}）および 423 社 XBRL 株式数＋Yahoo 月次株価（\texttt{sec\_market\_panel.tsv}） & 第\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-market}節 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{実証に用いたデータ源の一覧。}
@@ -697,7 +700,7 @@ SEC 個社パネル・10-K 顧客網 & 米国 SEC EDGAR XBRL（基礎 66 社 \te
 第\ref{part:industry}章の算出は \texttt{ccc.py}、\texttt{e1.py}、\texttt{elast.py}、\texttt{w\_decomp.py} ほか、
 第\ref{sec:predY-result}節・第\ref{sec:predZ-result}節の検定は \texttt{parse\_jinzai.py}、\texttt{predY.py}、\texttt{predZ.py}（返戻金書面の判読細目は \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md}）、
 第\ref{sec:lambda-decomp}節の攻撃・停止分解は \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py}、
-第\ref{ch:ext-emp}章の拡張命題検定（E1--E10）、有名企業 10 社点検、SEC EDGAR 個社・四半期パネル・10-K 有向グラフ清算検証、および $\Phi$ 空間進化実験は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、\texttt{famous\_cases.py}、\texttt{fetch\_sec\_panel.py}、\texttt{analyze\_firm\_panel.py}、\texttt{fetch\_sec\_large\_panel.py}、\texttt{fetch\_sec\_quarterly\_ch11.py}、\texttt{analyze\_horizons\_123.py}、\texttt{fetch\_sec\_10k\_customers.py}、\texttt{fetch\_ecosystem\_xbrl\_latest.py}、\texttt{analyze\_network\_kij.py}、\texttt{build\_sec\_presets.py}、および \texttt{evolve\_phi\_sim.py} による。
+第\ref{ch:ext-emp}章の拡張命題検定（E1--E10）、有名企業 10 社点検、SEC EDGAR 個社・四半期パネル・10-K 有向グラフ清算・株価物理壁検証（M1--M4）、および $\Phi$ 空間進化実験は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、\texttt{famous\_cases.py}、\texttt{fetch\_sec\_panel.py}、\texttt{analyze\_firm\_panel.py}、\texttt{fetch\_sec\_large\_panel.py}、\texttt{fetch\_sec\_quarterly\_ch11.py}、\texttt{analyze\_horizons\_123.py}、\texttt{fetch\_sec\_10k\_customers.py}、\texttt{fetch\_ecosystem\_xbrl\_latest.py}、\texttt{analyze\_network\_kij.py}、\texttt{fetch\_market\_panel.py}、\texttt{analyze\_market\_theory.py}、\texttt{build\_sec\_presets.py}、および \texttt{evolve\_phi\_sim.py} による。
 対応の一覧は \texttt{data/README.md} にある。
 
 \paragraph{取り扱いについて。}

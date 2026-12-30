@@ -72,8 +72,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <div class="wrap">
 <header>
   <div>
-    <h1>BizModel-Formalism 構造診断器 &amp; &Phi;空間進化・実測網清算シミュレータ</h1>
-    <p class="sub">v0.29.19（第48段階・Horizon 2/4）&mdash; SEC 421社ティッカー診断・6類型淘汰・38社10-K実測有向網 K<sub>ij</sub> 清算</p>
+    <h1>BizModel-Formalism 構造診断器 &amp; &Phi;空間進化・実測網・株価物理壁シミュレータ</h1>
+    <p class="sub">v0.30.0（第49段階）&mdash; SEC 421社診断・6類型淘汰・38社10-K有向網清算・株価物理壁＆ケリー安全域</p>
   </div>
   <div class="nav">
     <a href="index.html">トップ</a>
@@ -84,9 +84,10 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 </header>
 
 <div class="tabs">
-  <button class="tab active" onclick="switchTab('diag', this)">1. 事業構造リアルタイム診断器 (421社)</button>
-  <button class="tab" onclick="switchTab('evo', this)">2. &Phi;空間 進化・淘汰シミュレータ</button>
-  <button class="tab" onclick="switchTab('net', this)">3. 実測 AI サプライチェーン網 K<sub>ij</sub> 清算 (38社・67辺)</button>
+  <button class="tab active" onclick="switchTab('diag', this)">1. 事業構造診断器 (421社)</button>
+  <button class="tab" onclick="switchTab('evo', this)">2. &Phi;空間 進化シミュレータ</button>
+  <button class="tab" onclick="switchTab('net', this)">3. 実測 AI 網 K<sub>ij</sub> 清算 (38社)</button>
+  <button class="tab" onclick="switchTab('mkt', this)">4. 株価物理壁・安全域・ケリー (第6.10節)</button>
 </div>
 
 <!-- ==================== TAB 1: DIAGNOSTIC ==================== -->
@@ -263,8 +264,58 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 </div>
 </div>
 
+<!-- ==================== TAB 4: MARKET VALUATION WALLS, MOS & KELLY ==================== -->
+<div id="tab-mkt" class="panel">
+<div class="grid2">
+  <div class="card">
+    <h2>キャッシュフロー物理壁・資本配分入力</h2>
+    <div class="presets">
+      <button class="chip" onclick="loadMktPreset('floor')">無機質吸収床 (割安高FCF)</button>
+      <button class="chip" onclick="loadMktPreset('sbc')">SBC錯覚SaaS (見かけ黒字)</button>
+      <button class="chip" onclick="loadMktPreset('spiral')">再帰的希薄化危機 (g&gt;g*)</button>
+      <button class="chip" onclick="loadMktPreset('compound')">高成長自己金融型</button>
+    </div>
+
+    <div class="ctrl"><label>現在時価総額 P ($B) <strong id="mv_p"></strong></label><input id="in_m_p" type="range" min="0.5" max="100" step="0.5" value="12" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>年間売上高 r ($B) <strong id="mv_r"></strong></label><input id="in_m_r" type="range" min="0.5" max="50" step="0.5" value="5" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>見かけ FCF ($B) <strong id="mv_fcf"></strong></label><input id="in_m_fcf" type="range" min="-3" max="10" step="0.1" value="1.2" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>株式報酬 SBC ($B) <strong id="mv_sbc"></strong></label><input id="in_m_sbc" type="range" min="0" max="4" step="0.05" value="0.2" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>予想年成長率 g <strong id="mv_g"></strong></label><input id="in_m_g" type="range" min="-10" max="50" step="1" value="5" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>自己金融可能成長率 g* <strong id="mv_gs"></strong></label><input id="in_m_gs" type="range" min="-10" max="50" step="1" value="15" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>資本強度 K<sub>cap</sub> (=CCC+k<sub>A</sub>) <strong id="mv_kcap"></strong></label><input id="in_m_kcap" type="range" min="0.1" max="2.5" step="0.05" value="0.5" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>要求利回り &rho; <strong id="mv_rho"></strong></label><input id="in_m_rho" type="range" min="5" max="18" step="0.5" value="10" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>株価ボラティリティ &sigma;<sub>P</sub> (安全域＆ケリー用) <strong id="mv_sig"></strong></label><input id="in_m_sig" type="range" min="15" max="80" step="1" value="30" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>期待超過収益 &mu; (ケリー用) <strong id="mv_mu"></strong></label><input id="in_m_mu" type="range" min="1" max="25" step="0.5" value="8" oninput="runMktCalc()"></div>
+    <div class="ctrl"><label>ポートフォリオ配分比率 f <strong id="mv_f"></strong></label><input id="in_m_f" type="range" min="0" max="3" step="0.05" value="0.8" oninput="runMktCalc()"></div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>市場物理壁＆資本配分診断 <span id="mkt-badge" class="badge ok">無機質吸収域</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">株主キャッシュ利回り y<sub>own</sub></div><div class="val" id="mk_yown"></div><div class="sub2" id="mk_yfcf"></div></div>
+        <div class="kpi"><div class="lbl">無機質吸収床 P*<sub>floor</sub></div><div class="val" id="mk_pfloor"></div><div class="sub2" id="mk_tret"></div></div>
+        <div class="kpi"><div class="lbl">希薄化率 &delta;<sub>dil</sub> / 臨界 P*<sub>ref</sub></div><div class="val" id="mk_dil"></div><div class="sub2" id="mk_pref"></div></div>
+        <div class="kpi"><div class="lbl">安全域 MoS* / ケリー上限 2f*</div><div class="val" id="mk_mos"></div><div class="sub2" id="mk_kelly"></div></div>
+      </div>
+      <div id="mkt-narrative" class="note"></div>
+    </div>
+
+    <div class="card">
+      <h2>時価総額 P vs 1株実質成長率 g<sub>ps</sub>(P)（吸収床と再帰的希薄化壁）</h2>
+      <svg id="svg-mkt-wall" class="chart" viewBox="0 0 720 230"></svg>
+    </div>
+
+    <div class="card">
+      <h2>非エルゴード・ケリー成長曲線 g<sub>geom</sub>(f)（過剰レバレッジ破産帯 f &gt; 2f*）</h2>
+      <svg id="svg-mkt-kelly" class="chart" viewBox="0 0 720 220"></svg>
+    </div>
+  </div>
+</div>
+</div>
+
 <footer>
-  <span>BizModel-Formalism v0.29.19 &mdash; 定式化・類型論・調査設計（Lean 4 114定理・SEC 421社＋38社10-K有向網連動）</span>
+  <span>BizModel-Formalism v0.30.0 &mdash; 定式化・類型論・調査設計（Lean 4 124定理・SEC 423社株価検証・38社10-K有向網連動）</span>
   <span><a href="https://github.com/cetusk/BizModel-Formalism" style="color:var(--accent)">GitHub Repository</a> / <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md" style="color:var(--accent)">ROADMAP.md</a></span>
 </footer>
 </div>
@@ -277,6 +328,7 @@ function switchTab(id, btn){
   btn.classList.add('active');
   if(id==='evo') runEvoSim();
   if(id==='net') runNetClear();
+  if(id==='mkt') runMktCalc();
 }
 
 const PRESETS = {
@@ -888,6 +940,171 @@ function runNetClear(){
       `<td class="${cls}"><strong>${(r.pr*100).toFixed(1)}%</strong></td>`+
       `<td class="${r.sf>0?'bad':''}">${r.sf>0?'$'+r.sf.toFixed(2)+'B':'$0.00B'}</td></tr>`;
   }).join('');
+}
+
+// ==================== TAB 4: MARKET VALUATION WALLS, MOS & KELLY ====================
+function loadMktPreset(k){
+  const m = {
+    floor:   {p:10, r:8,  fcf:1.3, sbc:0.15, g:4,  gs:18, kcap:0.35, rho:10, sig:26, mu:8,  f:0.8},
+    sbc:     {p:25, r:4,  fcf:0.8, sbc:1.10, g:18, gs:25, kcap:0.20, rho:10, sig:45, mu:6,  f:0.5},
+    spiral:  {p:2.5,r:3,  fcf:-0.6,sbc:0.25, g:35, gs:5,  kcap:0.65, rho:11, sig:65, mu:10, f:1.2},
+    compound:{p:40, r:12, fcf:3.6, sbc:0.40, g:14, gs:30, kcap:0.30, rho:10, sig:28, mu:10, f:1.0}
+  }[k];
+  for(const [id,v] of Object.entries(m)){
+    const el = document.getElementById('in_m_'+id);
+    if(el) el.value = v;
+  }
+  runMktCalc();
+}
+
+function runMktCalc(){
+  const P = +document.getElementById('in_m_p').value;
+  const r = +document.getElementById('in_m_r').value;
+  const fcf = +document.getElementById('in_m_fcf').value;
+  const sbc = +document.getElementById('in_m_sbc').value;
+  const g = +document.getElementById('in_m_g').value / 100;
+  const gs = +document.getElementById('in_m_gs').value / 100;
+  const kcap = +document.getElementById('in_m_kcap').value;
+  const rho = +document.getElementById('in_m_rho').value / 100;
+  const sig = +document.getElementById('in_m_sig').value / 100;
+  const mu = +document.getElementById('in_m_mu').value / 100;
+  const f = +document.getElementById('in_m_f').value;
+
+  document.getElementById('mv_p').textContent = '$'+P.toFixed(1)+'B';
+  document.getElementById('mv_r').textContent = '$'+r.toFixed(1)+'B';
+  document.getElementById('mv_fcf').textContent = (fcf>=0?'+':'')+'$'+fcf.toFixed(1)+'B';
+  document.getElementById('mv_sbc').textContent = '$'+sbc.toFixed(2)+'B';
+  document.getElementById('mv_g').textContent = (g*100).toFixed(0)+'%';
+  document.getElementById('mv_gs').textContent = (gs*100).toFixed(0)+'%';
+  document.getElementById('mv_kcap').textContent = kcap.toFixed(2)+'年';
+  document.getElementById('mv_rho').textContent = (rho*100).toFixed(1)+'%';
+  document.getElementById('mv_sig').textContent = (sig*100).toFixed(0)+'%';
+  document.getElementById('mv_mu').textContent = (mu*100).toFixed(1)+'%';
+  document.getElementById('mv_f').textContent = f.toFixed(2)+'x';
+
+  const fcfOwn = fcf - sbc;
+  const yOwn = fcfOwn / P;
+  const yFcf = fcf / P;
+  const spread = Math.max(0.015, rho - g);
+  const pFloor = fcfOwn > 0 ? fcfOwn / spread : 0;
+  const tRet = fcfOwn > 0 ? P / fcfOwn : Infinity;
+
+  // Financing gap if g > g* or fcfOwn < 0
+  const fEq = Math.max(0, g > gs ? kcap * r * (g - gs) : 0, fcfOwn < 0 ? -fcfOwn : 0);
+  const dil = fEq / P;
+  const pRef = (fEq > 0 && g > 0.005) ? (fEq / g) : 0;
+  const gPs = fcfOwn >= 0 ? (g + yOwn - (g > gs ? dil : 0)) : (g - dil);
+
+  // Real-option root beta from standard Dixit-Pindyck quadratic: 0.5*sig^2*b*(b-1) - rho = 0 (zero drift conservative)
+  const s2 = sig * sig;
+  const beta = 0.5 + Math.sqrt(0.25 + 2 * rho / s2);
+  const mosStar = 1.0 / beta;
+  const fStar = mu / s2;
+
+  document.getElementById('mk_yown').textContent = (yOwn>=0?'+':'')+(yOwn*100).toFixed(1)+'%';
+  document.getElementById('mk_yown').className = 'val '+(yOwn>=0.06?'ok':(yOwn>=0?'warn':'bad'));
+  document.getElementById('mk_yfcf').textContent = `見かけ FCF利回り ${(yFcf*100).toFixed(1)}% (SBC控除前)`;
+
+  document.getElementById('mk_pfloor').textContent = pFloor > 0 ? '$'+pFloor.toFixed(1)+'B' : '存在せず (赤字)';
+  document.getElementById('mk_pfloor').className = 'val '+(pFloor>0 && P<=pFloor?'ok':'warn');
+  document.getElementById('mk_tret').textContent = isFinite(tRet) ? `全株回収期間 ${tRet.toFixed(1)}年` : 'FCF_own ≤ 0 のため回収不能';
+
+  document.getElementById('mk_dil').textContent = dil > 0 ? '+'+(dil*100).toFixed(1)+'%/年' : '0.0%';
+  document.getElementById('mk_dil').className = 'val '+(dil>0.05?'bad':(dil>0?'warn':'ok'));
+  document.getElementById('mk_pref').textContent = pRef > 0 ? `臨界再帰価格 P*_ref = $${pRef.toFixed(2)}B` : '希薄化壁なし (自己金融)';
+
+  document.getElementById('mk_mos').textContent = `MoS ${(mosStar*100).toFixed(0)}% / 2f* ${(2*fStar).toFixed(2)}x`;
+  document.getElementById('mk_mos').className = 'val '+(f > 2*fStar ? 'bad' : (f <= fStar ? 'ok' : 'warn'));
+  document.getElementById('mk_kelly').textContent = `β=${beta.toFixed(2)}, 最適ケリー f*=${fStar.toFixed(2)}x`;
+
+  const badge = document.getElementById('mkt-badge');
+  if(fcfOwn <= 0 && (pRef > 0 && P < pRef)){
+    badge.className='badge bad'; badge.textContent='再帰的希薄化スパイラル域 (g_ps < 0)';
+  } else if(fcfOwn <= 0 || dil > 0.05){
+    badge.className='badge bad'; badge.textContent='希薄化壁・SBC錯覚警戒域';
+  } else if(P <= pFloor * (1 - mosStar)){
+    badge.className='badge ok'; badge.textContent='安全域突破・無機質吸収床以下';
+  } else if(P <= pFloor){
+    badge.className='badge ok'; badge.textContent='無機質吸収域 (マルチプル不変で >ρ)';
+  } else {
+    badge.className='badge warn'; badge.textContent='マルチプル依存域 (P > P*_floor)';
+  }
+
+  document.getElementById('mkt-narrative').innerHTML =
+    `株主帰属キャッシュ <strong>FCF<sub>own</sub> = ${(fcfOwn>=0?'+':'')}$${fcfOwn.toFixed(2)}B</strong>。`+
+    (fcfOwn > 0
+      ? ` マルチプルが永久に回復しなくても 1株実質複利は <strong>${(gPs*100).toFixed(1)}%</strong>（要求利回り ${(rho*100).toFixed(1)}% 対比 ${gPs>=rho?'上回る':'下回る'}）。不確実性 &sigma;=${(sig*100).toFixed(0)}% での実物オプション安全域基準価格は <strong>$${(pFloor*(1-mosStar)).toFixed(1)}B</strong> です。`
+      : ` 見かけ FCF が ${(fcf>=0?'黒字':'赤字')} でも SBC 控除後は外部資金依存（年間不足 $${fEq.toFixed(2)}B）となり、現在時価総額 $${P.toFixed(1)}B では年率 <strong>${(dil*100).toFixed(1)}%</strong> の株式希薄化が発生します。`);
+
+  // SVG 1: P vs g_ps(P)
+  const svg1 = document.getElementById('svg-mkt-wall');
+  const W=720, H=230, pl=56, pr=22, pt=18, pb=34;
+  const pMax = Math.max(P*2.2, pFloor*1.6, pRef*2.5, 10);
+  const pMin = Math.max(0.3, pMax * 0.03);
+  const pts = [];
+  let yMin = -0.30, yMax = 0.35;
+  for(let i=0;i<=60;i++){
+    const pv = pMin + (pMax - pMin)*i/60;
+    const gv = fcfOwn >= 0 ? (g + fcfOwn/pv - (g>gs ? fEq/pv : 0)) : (g - fEq/pv);
+    const gc = Math.max(-0.8, Math.min(0.8, gv));
+    pts.push([pv, gc]);
+    if(gc < yMin) yMin = gc - 0.04;
+    if(gc > yMax) yMax = gc + 0.04;
+  }
+  const sx = x => pl + (x - pMin)/(pMax - pMin)*(W - pl - pr);
+  const sy = y => pt + (yMax - y)/(yMax - yMin)*(H - pt - pb);
+  const yRho = sy(rho), y0 = sy(0);
+  const path1 = pts.map((q,i)=>(i?'L':'M')+sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ');
+  const cx1 = sx(Math.max(pMin, Math.min(pMax, P)));
+  const cy1 = sy(Math.max(yMin, Math.min(yMax, gPs)));
+  svg1.innerHTML = `
+    <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Math.max(0, yRho-pt)}" fill="rgba(16,185,129,0.08)"/>
+    <rect x="${pl}" y="${y0}" width="${W-pl-pr}" height="${Math.max(0, H-pb-y0)}" fill="rgba(239,68,68,0.08)"/>
+    <line x1="${pl}" y1="${yRho}" x2="${W-pr}" y2="${yRho}" stroke="var(--ok)" stroke-dasharray="4,3" stroke-width="1.3"/>
+    <text x="${W-pr-4}" y="${yRho-5}" text-anchor="end" fill="var(--ok)" font-size="10.5">要求利回り ρ=${(rho*100).toFixed(1)}%</text>
+    <line x1="${pl}" y1="${y0}" x2="${W-pr}" y2="${y0}" stroke="var(--bad)" stroke-dasharray="3,3" stroke-width="1.1"/>
+    ${pFloor>pMin && pFloor<pMax ? `<line x1="${sx(pFloor)}" y1="${pt}" x2="${sx(pFloor)}" y2="${H-pb}" stroke="var(--ok)" stroke-width="1.5"/><text x="${sx(pFloor)+4}" y="${pt+13}" fill="var(--ok)" font-size="10.5" font-weight="700">吸収床 $${pFloor.toFixed(1)}B</text>` : ''}
+    ${pRef>pMin && pRef<pMax ? `<line x1="${sx(pRef)}" y1="${pt}" x2="${sx(pRef)}" y2="${H-pb}" stroke="var(--bad)" stroke-width="1.5"/><text x="${sx(pRef)+4}" y="${H-pb-6}" fill="var(--bad)" font-size="10.5" font-weight="700">臨界再帰 $${pRef.toFixed(1)}B</text>` : ''}
+    <path d="${path1}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <circle cx="${cx1}" cy="${cy1}" r="5.5" fill="${gPs>=rho?'var(--ok)':(gPs<0?'var(--bad)':'var(--warn)')}" stroke="#fff" stroke-width="2"/>
+    <text x="${pl-6}" y="${y0+4}" text-anchor="end" fill="var(--muted)" font-size="10">0%</text>
+    <text x="${pl-6}" y="${pt+10}" text-anchor="end" fill="var(--muted)" font-size="10">+${(yMax*100).toFixed(0)}%</text>
+    <text x="${pl-6}" y="${H-pb}" text-anchor="end" fill="var(--muted)" font-size="10">${(yMin*100).toFixed(0)}%</text>
+    <text x="${W/2}" y="${H-5}" text-anchor="middle" fill="var(--muted)" font-size="11">時価総額 P ($B) — 1株実質複利成長率 g_ps(P)</text>
+  `;
+
+  // SVG 2: Kelly Curve g_geom(f)
+  const svg2 = document.getElementById('svg-mkt-kelly');
+  const H2=220, rf=0.04;
+  const fMax = Math.max(3.0, 2.5*fStar);
+  const kPts = [];
+  let kyMin = -0.10, kyMax = Math.max(rf + 0.08, rf + mu*mu/(2*s2) + 0.03);
+  for(let i=0;i<=60;i++){
+    const fv = fMax*i/60;
+    const gv = rf + fv*mu - 0.5*fv*fv*s2;
+    kPts.push([fv, gv]);
+    if(gv < kyMin) kyMin = Math.max(-0.5, gv - 0.02);
+  }
+  const skx = x => pl + (x/fMax)*(W - pl - pr);
+  const sky = y => pt + (kyMax - y)/(kyMax - kyMin)*(H2 - pt - pb);
+  const yRf = sky(rf);
+  const x2f = skx(Math.min(fMax, 2*fStar));
+  const path2 = kPts.map((q,i)=>(i?'L':'M')+skx(q[0]).toFixed(1)+','+sky(Math.max(kyMin,q[1])).toFixed(1)).join(' ');
+  const curG = rf + f*mu - 0.5*f*f*s2;
+  svg2.innerHTML = `
+    <rect x="${x2f}" y="${pt}" width="${Math.max(0, W-pr-x2f)}" height="${H2-pt-pb}" fill="rgba(239,68,68,0.10)"/>
+    <line x1="${pl}" y1="${yRf}" x2="${W-pr}" y2="${yRf}" stroke="var(--muted)" stroke-dasharray="4,3" stroke-width="1.2"/>
+    <text x="${pl+6}" y="${yRf-5}" fill="var(--muted)" font-size="10">無リスク金利 r_f=4%</text>
+    <line x1="${skx(Math.min(fMax,fStar))}" y1="${pt}" x2="${skx(Math.min(fMax,fStar))}" y2="${H2-pb}" stroke="var(--ok)" stroke-dasharray="3,3" stroke-width="1.4"/>
+    <text x="${skx(Math.min(fMax,fStar))+4}" y="${pt+13}" fill="var(--ok)" font-size="10.5" font-weight="700">最適ケリー f*=${fStar.toFixed(2)}x</text>
+    <line x1="${x2f}" y1="${pt}" x2="${x2f}" y2="${H2-pb}" stroke="var(--bad)" stroke-width="1.5"/>
+    <text x="${Math.min(W-120, x2f+4)}" y="${pt+26}" fill="var(--bad)" font-size="10.5" font-weight="700">過剰破産帯 f&gt;${(2*fStar).toFixed(2)}x</text>
+    <path d="${path2}" fill="none" stroke="var(--purp)" stroke-width="2.5"/>
+    <circle cx="${skx(Math.min(fMax,f))}" cy="${sky(Math.max(kyMin,curG))}" r="5.5" fill="${curG<rf?'var(--bad)':'var(--ok)'}" stroke="#fff" stroke-width="2"/>
+    <text x="${pl-6}" y="${pt+10}" text-anchor="end" fill="var(--muted)" font-size="10">+${(kyMax*100).toFixed(0)}%</text>
+    <text x="${pl-6}" y="${H2-pb}" text-anchor="end" fill="var(--muted)" font-size="10">${(kyMin*100).toFixed(0)}%</text>
+    <text x="${W/2}" y="${H2-5}" text-anchor="middle" fill="var(--muted)" font-size="11">ポートフォリオ配分比率 f — 長期幾何成長率 g_geom(f) (現在 ${(curG*100).toFixed(1)}%)</text>
+  `;
 }
 </script>
 </body>

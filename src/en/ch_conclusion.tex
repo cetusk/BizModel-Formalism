@@ -52,6 +52,7 @@ Three modern use cases & BNPL default/securitization bounds, data-centre leverag
 Phase transitions, revival, stranded assets, open boundary & critical-line phase flip, sunk-asset hysteresis, stranded threshold and coupled stranding horizon $t^\star_{\mathrm{strand}}$, open-boundary undecidability & derived and Lean-verified (Section~\ref{sec:ext-phase-transition}) \\
 Multi-agent network dynamics & antisymmetric credit conservation, contagion and contraction bound $s_0/(1-\rho)$, hub amplification, circular-ecosystem floor, 10-K concentration thresholds, monotone Eisenberg--Noe clearing, upstream operating leverage & derived and Lean-verified (Section~\ref{sec:ext-network}) \\
 Screening and real-option switching & outcome-contingent IC separation band $[bq_L,bq_H]$ and monitoring bound; real-option trigger multiple $\beta/(\beta-1)$ and inertia band & derived and Lean-verified (Section~\ref{sec:ext-screening-option}) \\
+Market walls, signal filter \& Kelly & implied-growth dilution wall $P^\star_{\mathrm{ref}}$, Owner-FCF floor $P^\star_{\mathrm{floor}}$ and SBC drag, boundary-sensitivity filter, real-option $\mathrm{MoS}^\star$, Kelly ruin zone & derived and Lean-verified (Section~\ref{sec:ext-market-valuation}) \\
 \end{longtable}
 
 \subsection{Judged empirically}
@@ -100,6 +101,7 @@ Large-panel $g>g^\star$ boundary (E7) & out-of-sample growth breach vs.\ negativ
 Pre-filing headroom (E8) & Ch.\ 11 (24 firms) liquidity deficit and pre-filing deterioration & \textbf{partly supported}; cross-sectional stress $\mathrm{OR}=6.02$ ($p=1.8\times 10^{-23}$); annual path non-sig.\ but quarterly 10-Q collapses (Section~\ref{sec:ext-emp-large}) \\
 AI 4-layer network \& 10-K graph (E9) & Layer~2 capex surge vs.\ Layer~1 FCF capture, 11-stratum conservation, and 38-firm 10-K hourglass graph $K_{ij}$ & \textbf{supported}; Layer~2 CapEx $+8.6$~pp vs.\ Layer~1 FCF $2.48\times$; 399-firm AP/AR $=101.5\%$; 38-firm upstream conc.\ $75\%$ vs.\ $0\%$ ($p=0.0013$, Section~\ref{sec:ext-emp-network}) \\
 Stranded assets and margin decay (E10) & post-boom high-$k_A$ FCF, impairments, and competitive margin reversion & \textbf{partly supported}; high-$k_A$ FCF $-23.1\%$ vs.\ $+7.2\%$, full impairment $\mathrm{OR}=2.35$, $\rho=-0.226$; subset impair.\ non-sig.\ (Section~\ref{sec:ext-emp-network}) \\
+Market walls, dilution \& 2022 shock (M1--M4) & 423-firm SEC + stock-return tests of Owner-FCF floor, dilution wall, 2022 rate shock, and Ch.\ 11 spirals & \textbf{boundaries confirmed}; calm 1Y $\rho^2=0.23\%$ yet $-50\%$ crash $\mathrm{OR}=6.28$, dilution $\mathrm{OR}=8.25$, 2022 crash $\mathrm{OR}=14.72$, Ch.\ 11 $\mathrm{OR}=4.79$ (Section~\ref{sec:ext-emp-market}) \\
 \midrule
 Unmanned duration & level and decomposition of $1/\lambda_{\mathrm{novel}}$ & at most 13.5 years (233 in-window attacks + 125 economic exits decomposed, Section~\ref{sec:lambda-decomp}) \\
 Duration of procedures & measured on the full population & 8.3\% ceased, median 1.62 years (Section~\ref{sec:protocol-byproducts}) \\

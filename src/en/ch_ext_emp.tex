@@ -869,6 +869,94 @@ non-significant ($p=0.405$) owing to goodwill write-downs at asset-light M\&A ac
 Following the pre-registered criterion, \textbf{E10 is recorded as partially supported}.
 
 %------------------------------------------------------------
+\section{Empirical tests of cash-flow market walls, dilution spirals, and rate-shock filtering (M1--M4)}
+\label{sec:ext-emp-market}
+%------------------------------------------------------------
+
+To confront the market-valuation boundaries of Section~\ref{sec:ext-market-valuation}
+(Propositions~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}) with real equity
+markets, we joined our 423-firm audited panel (\texttt{sec\_large\_panel.tsv}) with SEC EDGAR XBRL
+annual share counts (421 firms) and split- and dividend-adjusted monthly total returns from Yahoo
+Finance (405 firms; 4,414 firm-years in \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_market\_panel.tsv},
+reproduced by \texttt{fetch\_market\_panel.py} and \texttt{analyze\_market\_theory.py}). To eliminate
+look-ahead bias, every FY~$t$ fundamental is matched strictly to market capitalization
+$P_{\mathrm{post}}$ three months after fiscal year-end (post-10-K filing), and all share counts and
+dilution rates $\Delta\ln N$ are adjusted forward across every stock-split event.
+
+Table~\ref{tab:emp-mkt-m1} reports forward 1--3-year total returns and catastrophic crash rates
+sorted by post-filing Owner-FCF yield $y_{\mathrm{own}}:=(\FCF-\mathrm{SBC})/P_{\mathrm{post}}$ (M1).
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Owner-FCF yield bucket ($y_{\mathrm{own}}$) & $n$ (1Y) & Med.\ 1Y & Med.\ 2Y & Med.\ 3Y & Crash ($<-50\%$) & Med.\ 1Y DD \\
+\midrule
+Neg.\ Owner-FCF ($y_{\mathrm{own}} < 0\%$) & $685$ & $+9.14\%$ & $+16.83\%$ & $+26.09\%$ & $64/685$ ($9.3\%$) & $-25.54\%$ \\
+Low yield ($0\text{--}3\%$) & $999$ & $+11.48\%$ & $+23.87\%$ & $+43.14\%$ & $22/999$ ($2.2\%$) & $-17.98\%$ \\
+Mid yield ($3\text{--}6\%$) & $1{,}284$ & $+11.54\%$ & $+25.34\%$ & $+39.61\%$ & $16/1{,}284$ ($1.2\%$) & $-14.82\%$ \\
+Inorganic floor ($y_{\mathrm{own}} \ge 6\%$) & $805$ & $+14.23\%$ & $+28.03\%$ & $+43.04\%$ & $13/805$ ($1.6\%$) & $-16.68\%$ \\
+\midrule
+SBC-illusion ($\FCF>0,\ \FCF_{\mathrm{own}}<0$) & $139$ & $+10.82\%$ & --- & --- & $11/139$ ($7.9\%$) & --- \\
+\bottomrule
+\end{tabular}
+}
+\captionof{table}{Post-filing Owner-FCF yield $y_{\mathrm{own}}=(\FCF-\mathrm{SBC})/P_{\mathrm{post}}$ vs.\ forward 1--3-year total returns and catastrophic crash incidence (M1, $n=3{,}773$ firm-years, zero look-ahead).}
+\label{tab:emp-mkt-m1}
+\end{center}
+
+As Table~\ref{tab:emp-mkt-m1} shows, the inorganic floor ($y_{\mathrm{own}}\ge 6\%$) outperforms
+negative Owner-FCF firms significantly across 1-, 2-, and 3-year horizons (3Y median $+43.04\%$ vs.\
+$+26.09\%$, $z=+3.68$, $p=2.3\times 10^{-4}$) and sharply separates \textbf{catastrophic 1-year
+crashes ($<-50\%$): $9.3\%$ vs.\ $1.6\%$ ($\mathrm{OR}=6.28$, $p=6.6\times 10^{-12}$)}. Moreover,
+the ``SBC-illusion'' cohort ($\FCF>0$ yet $\FCF-\mathrm{SBC}<0$, $n=139$) suffers a $7.9\%$ crash
+rate versus $1.7\%$ for truly Owner-FCF-positive firms ($\mathrm{OR}=5.12$, $p=4.9\times 10^{-5}$),
+confirming Proposition~\ref{prop:market-buyback-floor}(3). At the same time, raw 1-year
+cross-sectional rank correlation across all 3,773 firm-years is only $\rho=+0.0484$
+($\rho^2=0.23\%$; $0.40\%$ at 2Y, $0.41\%$ at 3Y), demonstrating transparently that over $99\%$ of
+calm-year return variance reflects sentiment and idiosyncratic noise.
+
+Table~\ref{tab:emp-mkt-m234} summarizes tests M2 (dilution wall), M3 (2022 Fed rate-hike regime
+filter), and M4 (pre-bankruptcy reflexive dilution spirals across the 24 Chapter~11 firms).
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Test component & Sample & Key empirical finding (split-adjusted, zero look-ahead) & $p$-value \\
+\midrule
+M2a Next-yr dilution ($\FCF_{\mathrm{own}}\lessgtr 0$) & $n=3{,}873$ pairs & Neg.\ med.\ $+3.38\%$ vs.\ non-neg.\ $-1.00\%$ ($>5\%$ dil.: $39.3\%$ vs.\ $7.3\%$, $\mathrm{OR}=8.25$); $50.1\%$ of non-neg.\ shrink shares & $2.5\times 10^{-169}$ \\
+M2b $g>g^\star$ breach vs.\ dilution & $n=2{,}203$ ($\CCC>0$) & Breach ($45$) next-yr med.\ $+0.60\%$ vs.\ within ($2{,}158$) $-0.99\%$ ($z=+4.52$) & $6.2\times 10^{-6}$ \\
+M2c Shrinkers vs.\ diluters & $1{,}636$ vs.\ $526$ & Net buyback ($<-1\%$) med.\ 1Y $+14.57\%$, 2Y $+29.05\%$ vs.\ diluters ($>+5\%$) $+5.67\%$, $+17.28\%$ & $5.4\times 10^{-5}$ \\
+M3 2022 Fed rate-hike shock & $n=390$ (FY21 state) & $\mathrm{Spearman}(y_{\mathrm{own},2021},r_{2022})=+0.3547$; safe floor $-5.44\%$ vs.\ fragile $-39.31\%$; $<-40\%$ crash $6.1\%$ vs.\ $49.0\%$ ($\mathrm{OR}=14.72$) & $6.7\times 10^{-15}$ \\
+M4 Ch.\ 11 reflexive dilution & $60$ vs.\ $4{,}139$ yrs & Pre-Ch.\ 11 med.\ $+2.05\%$ vs.\ surv.\ $-0.49\%$; $>10\%/\text{yr}$ dil.\ $30.0\%$ vs.\ $8.2\%$ ($\mathrm{OR}=4.79$; WEQ $5.42\times$, EVAQ $2.78\times$, NKLAQ $1.68\times$) & $1.2\times 10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Empirical tests of the dilution wall (M2), 2022 Federal Reserve rate-hike filter (M3), and Chapter~11 reflexive share-dilution spirals (M4).}
+\label{tab:emp-mkt-m234}
+\end{center}
+
+Tables~\ref{tab:emp-mkt-m1} and~\ref{tab:emp-mkt-m234} pin down the exact boundary between
+predictable structure and irreducible noise (Remark~\ref{rem:market-epistemology}).
+
+\begin{remark}[Exact scope of predictability in equity markets]
+\label{rem:market-epistemology}
+Tests M1--M4 resolve the false dichotomy between ``markets are purely random'' and ``short-term
+prices can be point-predicted''. Low calm-year rank variance ($\rho^2=0.23\%$) confirms that
+short-horizon cross-sectional returns are dominated by sentiment noise. Yet \textbf{(a)~forced
+equity dilution under cash deficits ($\mathrm{OR}=8.25$, $p=2.5\times 10^{-169}$) and pre-Ch.~11
+reflexive spirals ($\mathrm{OR}=4.79$)}, \textbf{(b)~catastrophic crash suppression below the
+Owner-FCF absorption floor ($\mathrm{OR}=6.28$)}, and \textbf{(c)~regime-shock sensitivity
+explosion during the 2022 rate surge ($\rho=+0.3547$, $-40\%$ crash $\mathrm{OR}=14.72$, $33.9$~pp
+median return spread)} operate as market-independent physical boundaries. Cash-flow formalism does
+not forecast tomorrow's tick; it supplies \textbf{an inorganic filter to avoid dilution walls,
+survive regime transitions, and allocate capital below multiple-independent absorption floors}.
+\end{remark}
+
+%------------------------------------------------------------
 \section{Evolutionary and credit-network selection experiments in \texorpdfstring{$\Phi$}{Phi}-space}
 \label{sec:ext-emp-sim}
 %------------------------------------------------------------

@@ -1541,20 +1541,168 @@ Example~\ref{ex:screening-real-option} illustrates both bounds numerically.
 \end{enumerate}
 \end{example}
 
+\section{Cash-flow-anchored market valuation walls, signal filtering, and capital allocation}
+\label{sec:ext-market-valuation}
+
+Equity market prices $P(t)$ fluctuate violently in the short run under investor sentiment,
+narrative shifts, and liquidity flows. Yet the underlying firm's cash-flow map $\Phi$ obeys
+price-independent, inorganic conservation laws. Coupling the two produces \textbf{two
+market-independent physical walls} (an upper dilution wall and a lower absorption floor),
+a \textbf{boundary-sensitivity news filter}, and \textbf{real-option / Kelly capital-allocation
+bounds}.
+
+\begin{proposition}[Implied-growth dilution wall and reflexive death-spiral price]
+\label{prop:market-dilution-wall}
+Suppose a firm with capital intensity $K_{\mathrm{cap}}:=\CCC+k_A>0$ and revenue $r>0$ grows
+above its self-financeable ceiling ($g>g^\star$) and finances the resulting cash gap
+$F_{\mathrm{eq}} := K_{\mathrm{cap}} r (g-g^\star) > 0$ by issuing equity at market
+capitalization $P>0$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Per-share growth ceiling}: Required dilution $\delta_{\mathrm{dil}}(P):=F_{\mathrm{eq}}/P > 0$
+  is strictly positive, forcing per-share growth $g_{\mathrm{ps}}:=g-\delta_{\mathrm{dil}}(P)$
+  strictly below headline revenue growth ($g_{\mathrm{ps}} < g$).
+\item \textbf{Reflexive dilution spiral and critical price}: Lower market cap ($0<P_1<P_2$)
+  strictly raises dilution ($\delta_{\mathrm{dil}}(P_2)<\delta_{\mathrm{dil}}(P_1)$), and
+  for $g>0$ there exists a critical reflexive price $P^\star_{\mathrm{ref}}:=F_{\mathrm{eq}}/g$
+  below which per-share growth turns strictly negative despite positive revenue growth:
+  \begin{equation}
+  g_{\mathrm{ps}}(P) \;<\; 0 \quad\Longleftrightarrow\quad P \;<\; P^\star_{\mathrm{ref}} := \frac{F_{\mathrm{eq}}}{g} .
+  \label{eq:market-reflexive-price}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $K_{\mathrm{cap}},r,P>0$ and $g>g^\star$, giving $F_{\mathrm{eq}}>0$ and
+$\delta_{\mathrm{dil}}>0$. Part~(2) follows from $F_{\mathrm{eq}}/P_2<F_{\mathrm{eq}}/P_1$ and
+$g - F_{\mathrm{eq}}/P < 0 \iff P < F_{\mathrm{eq}}/g$.
+\end{proof}
+
+\begin{proposition}[Inorganic Owner-FCF absorption floor and SBC drag]
+\label{prop:market-buyback-floor}
+Define Owner Free Cash Flow as $\FCF_{\mathrm{own}} := \FCF - \mathrm{SBC}$ and Owner-FCF yield
+as $y_{\mathrm{own}}(P) := \FCF_{\mathrm{own}}/P$. Under required return $\rho > g$, suppose a
+self-financing firm with $\FCF_{\mathrm{own}}>0$ distributes all Owner FCF via buybacks or
+dividends while its valuation multiple never recovers (fixed market cap $P>0$). Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Multiple-independent absorption floor}: Purely inorganic per-share compounding
+  $g + y_{\mathrm{own}}(P)$ strictly exceeds $\rho$ if and only if $P$ lies below the absorption
+  floor $P^\star_{\mathrm{floor}}$:
+  \begin{equation}
+  g + \frac{\FCF_{\mathrm{own}}}{P} \;>\; \rho
+  \quad\Longleftrightarrow\quad
+  P \;<\; P^\star_{\mathrm{floor}} := \frac{\FCF_{\mathrm{own}}}{\rho - g} .
+  \label{eq:market-buyback-floor}
+  \end{equation}
+\item \textbf{Finite retirement horizon}: The time to retire $100\%$ of market cap from internal
+  cash alone, $T_{\mathrm{retire}}(P):=P/\FCF_{\mathrm{own}}=1/y_{\mathrm{own}}(P)$, is strictly
+  finite and strictly shorter at lower prices ($0<P_1<P_2 \implies T_{\mathrm{retire}}(P_1)<T_{\mathrm{retire}}(P_2)$).
+\item \textbf{SBC drag}: Whenever $\mathrm{SBC}>0$, headline $\FCF$ strictly overstates both
+  true Owner-FCF yield $(\FCF-\mathrm{SBC})/P$ and the true absorption floor
+  $(\FCF-\mathrm{SBC})/(\rho-g)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) rearranges $g+\FCF_{\mathrm{own}}/P>\rho$ using $\rho-g>0$ and $P>0$. Part~(2) follows
+from $\FCF_{\mathrm{own}}>0$. Part~(3) divides $\FCF-\mathrm{SBC}<\FCF$ by $P>0$ and $\rho-g>0$.
+\end{proof}
+
+\begin{proposition}[Boundary-sensitivity news filter and sentiment orthogonality]
+\label{prop:market-signal-filter}
+Let intrinsic cash-flow value be $V(D)=C/D$ ($C>0$) as a function of distance $D:=\rho-g>0$
+to the critical boundary.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Boundary-sensitivity explosion}: As boundary distance shrinks ($0<D_1<D_2$),
+  both infinitesimal log-sensitivity $|\partial\ln V/\partial D|=1/D$ and the fractional value
+  swing $d/(D-d)$ under a finite exogenous shock $0<d<D_1$ increase strictly
+  ($1/D_2<1/D_1$ and $d/(D_2-d)<d/(D_1-d)$).
+\item \textbf{Sentiment orthogonality}: When market panic compresses price $P=mV$ ($0<m_1<m_2$)
+  while inorganic fundamentals ($V>0$, $\FCF_{\mathrm{own}}>0$) remain unchanged, both the
+  value-to-price ratio $V/P$ and Owner-FCF yield $\FCF_{\mathrm{own}}/P$ strictly increase.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both inequalities in~(1) follow from $0<D_1<D_2$ and $0<D_1-d<D_2-d$; (2) follows directly from
+$0<m_1 V<m_2 V$.
+\end{proof}
+
+\begin{proposition}[Real-option Margin of Safety and ergodic Kelly ruin ceiling]
+\label{prop:market-timing-kelly}
+For entry timing and portfolio sizing:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Real-option Margin of Safety}: Under characteristic root $\beta>1$ from
+  Section~\ref{sec:ext-screening-option}, the optimal entry rule $P \leq \frac{\beta-1}{\beta}V$
+  ($V,P>0$) is equivalent to $V/P \geq \frac{\beta}{\beta-1}$ and to the Margin-of-Safety bound
+  \begin{equation}
+  1 - \frac{P}{V} \;\geq\; \mathrm{MoS}^\star(\beta) := \frac{1}{\beta} ,
+  \label{eq:market-mos}
+  \end{equation}
+  which widens strictly as uncertainty lowers $\beta$ ($1<\beta_1<\beta_2 \implies 1/\beta_2<1/\beta_1$).
+\item \textbf{Kelly optimum and over-betting ruin zone}: For an asset with excess arithmetic
+  drift $\mu>0$, variance $\sigma^2>0$, and risk-free rate $r_f$, long-run geometric wealth
+  growth $g_{\mathrm{geom}}(f):=r_f + f\mu - \frac{1}{2}f^2\sigma^2$ satisfies
+  \begin{equation}
+  g_{\mathrm{geom}}(f) \;=\; \Bigl(r_f + \frac{\mu^2}{2\sigma^2}\Bigr) - \frac{\sigma^2}{2}\Bigl(f - f^\star\Bigr)^2 ,
+  \qquad f^\star := \frac{\mu}{\sigma^2} .
+  \label{eq:market-kelly}
+  \end{equation}
+  Hence $f^\star$ is the unique global maximizer, and even under strictly positive expected edge
+  $\mu>0$, over-betting beyond $2f^\star$ drives long-run geometric growth strictly below $r_f$
+  ($g_{\mathrm{geom}}(f)<r_f$; the portfolio counterpart of Chapter~\ref{sec:growth}'s pathwise
+  constraint $M(t)\geq 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) uses $(\beta-1)/\beta = 1-1/\beta$. Part~(2) expands~\eqref{eq:market-kelly} and factors
+$f\mu-\frac{1}{2}f^2\sigma^2 = \frac{\sigma^2}{2}f(2f^\star-f)$.
+\end{proof}
+
+All ten theorems of Propositions~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}
+are machine-checked in \texttt{Ch06\_MarketValuation.lean}. Example~\ref{ex:market-valuation-walls}
+illustrates their magnitudes, and Section~\ref{sec:ext-emp-market} tests them empirically (M1--M4)
+on the 423-firm SEC panel.
+
+\begin{example}[Dilution wall, inorganic absorption floor, Margin of Safety, and Kelly ceiling]
+\label{ex:market-valuation-walls}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Reflexive dilution spiral (Proposition~\ref{prop:market-dilution-wall}):}
+  A firm with $K_{\mathrm{cap}}=0.60$~yr, revenue $r=\$1.0\text{B}$, and $g^\star=5\%$ growing
+  at $g=35\%$ faces financing gap $F_{\mathrm{eq}}=\$0.18\text{B}/\text{yr}$. At bubble market
+  cap $P_2=\$6.0\text{B}$, dilution is only $3.0\%$ ($g_{\mathrm{ps}}=+32.0\%$); if sentiment
+  collapses to $P_1=\$0.40\text{B}$ (below $P^\star_{\mathrm{ref}}=\$0.514\text{B}$), dilution
+  explodes to $45.0\%$ and per-share growth flips to $-10.0\%$.
+\item \textbf{Absorption floor and SBC drag (Proposition~\ref{prop:market-buyback-floor}):}
+  With $\FCF=\$1.2\text{B}$, $\mathrm{SBC}=\$0.4\text{B}$ ($\FCF_{\mathrm{own}}=\$0.8\text{B}$),
+  $g=4\%$, and $\rho=10\%$, the true absorption floor is $P^\star_{\mathrm{floor}}=\$13.3\text{B}$
+  ($33\%$ below the $\$20.0\text{B}$ headline-FCF illusion). At $P=\$10.0\text{B}$, mechanical
+  buyback yield ($8.0\%$) plus growth ($4.0\%$) yields $12.0\%>\rho$ with zero multiple recovery
+  and retires $100\%$ of shares in $12.5$~years.
+\item \textbf{Margin of Safety and Kelly ceiling (Proposition~\ref{prop:market-timing-kelly}):}
+  At $\beta=2.5$, required Margin of Safety is $40\%$ ($P\leq 0.60V$). For $\mu=8\%$ and
+  $\sigma=25\%$ ($\sigma^2=0.0625$), optimal leverage is $f^\star=1.28$, while exceeding
+  $2f^\star=2.56$ (e.g.\ $3.0\times$) drives long-run geometric return below $r_f$.
+\end{enumerate}
+\end{example}
+
 \section{Connecting the baseline system and its extensions}
 \label{sec:ext-summary}
 
-Through the nine extensions in this chapter, the principal simplifying boundaries left open by
+Through the ten extensions in this chapter, the principal simplifying boundaries left open by
 the baseline system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics,
 transitions, transferability, bilateral equilibrium, endogenous cost and information,
 endogenous correlation, menu selection, and time-varying capacity, phase transitions,
 hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem, multi-agent
-cash-flow network dynamics, together with adverse-selection screening and real-option
-switching timing) are all closed directly atop the fundamental
+cash-flow network dynamics, adverse-selection screening and real-option switching timing,
+and cash-flow-anchored market valuation walls, signal filtering, and capital allocation) are all
+closed directly atop the fundamental
 inequality~\eqref{eq:fundamental}, the self-financeable growth rate~\eqref{eq:gstar}, and
 the surplus decomposition (all five propositions of Section~\ref{sec:ext-phase-transition},
-all four propositions of Section~\ref{sec:ext-network}, and both propositions of
-Section~\ref{sec:ext-screening-option} are also machine-checked in Lean~4;
+all five propositions of Section~\ref{sec:ext-network}, both propositions of
+Section~\ref{sec:ext-screening-option}, and all four propositions of
+Section~\ref{sec:ext-market-valuation} are also machine-checked in Lean~4;
 Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
 observation. Pre-registered empirical tests of five implications derived from Sections~\ref{sec:ext-stochastic}--\ref{sec:ext-endogenous}
 --- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows

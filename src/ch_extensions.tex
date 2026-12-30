@@ -1373,15 +1373,147 @@ $1-\rho>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
 \end{enumerate}
 \end{example}
 
+\section{キャッシュフロー軸の市場価格境界・情勢フィルタ・資本配分}
+\label{sec:ext-market-valuation}
+
+株式市場の価格 $P(t)$ は投資家の私情・需給・物語（外生センチメント）によって短期的に激しく変動する。
+しかし企業が生成するキャッシュフロー構造 $\Phi$ 自体は市場価格から独立した無機質な保存則に従うため、
+価格 $P(t)$ とキャッシュフロー $\Phi$ が接触する箇所には、市場心理に依らない\textbf{二枚の物理壁}（上限の希薄化壁と下限の吸収床）、
+外生情勢の\textbf{感度射影フィルタ}、および\textbf{安全域・ケリー上限による資本配分境界}が演繹される。
+
+\begin{proposition}[期待成長率の希薄化壁と再帰的崩壊価格]
+\label{prop:market-dilution-wall}
+資本強度 $K_{\mathrm{cap}}:=\CCC+k_A>0$・売上 $r>0$ を持つ企業が自己金融可能成長率 $g^\star$ を上回る速度 $g>g^\star$ で成長し、
+資金不足 $F_{\mathrm{eq}} := K_{\mathrm{cap}} r (g-g^\star) > 0$ を時価総額 $P>0$ での新株発行によって補填するとする。
+このとき次が成り立つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{1 株成長率の上限拘束}：必要希薄化率 $\delta_{\mathrm{dil}}(P):=F_{\mathrm{eq}}/P > 0$ は厳密に正であり、
+  1 株あたり成長率 $g_{\mathrm{ps}}:=g-\delta_{\mathrm{dil}}(P)$ は売上成長率 $g$ を厳密に下回る（$g_{\mathrm{ps}} < g$）。
+\item \textbf{再帰的希薄化スパイラルと臨界価格}：時価総額が $0<P_1<P_2$ へ下落すると必要希薄化率は狭義に急増し
+  （$\delta_{\mathrm{dil}}(P_2)<\delta_{\mathrm{dil}}(P_1)$）、$g>0$ に対する臨界再帰価格 $P^\star_{\mathrm{ref}}:=F_{\mathrm{eq}}/g$ を下回るとき
+  （$P < P^\star_{\mathrm{ref}}$）、売上成長が正であっても 1 株成長率は厳密に負（$g_{\mathrm{ps}}<0$）へ反転する：
+  \begin{equation}
+  g_{\mathrm{ps}}(P) \;<\; 0 \quad\Longleftrightarrow\quad P \;<\; P^\star_{\mathrm{ref}} := \frac{F_{\mathrm{eq}}}{g} .
+  \label{eq:market-reflexive-price}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $K_{\mathrm{cap}},r,P>0$ と $g>g^\star$ より $F_{\mathrm{eq}}>0$、$\delta_{\mathrm{dil}}=F_{\mathrm{eq}}/P>0$、ゆえに $g-\delta_{\mathrm{dil}}<g$。
+(2) は $0<P_1<P_2$ より $F_{\mathrm{eq}}/P_2<F_{\mathrm{eq}}/P_1$ であり、
+$g - F_{\mathrm{eq}}/P < 0 \iff g P < F_{\mathrm{eq}} \iff P < F_{\mathrm{eq}}/g$ が式\eqref{eq:market-reflexive-price}を与える。
+\end{proof}
+
+\begin{proposition}[無機質キャッシュ吸収床と SBC 控除の効き]
+\label{prop:market-buyback-floor}
+自己金融可能な企業の株主帰属フリーキャッシュフローを $\FCF_{\mathrm{own}} := \FCF - \mathrm{SBC}$、
+株主キャッシュ利回りを $y_{\mathrm{own}}(P) := \FCF_{\mathrm{own}}/P$ と定義する。
+要求利回り $\rho > g$ の下で市場評価倍率（マルチプル）が一切回復せず時価総額 $P>0$ が固定されたまま、
+企業が $\FCF_{\mathrm{own}}>0$ をすべて自社株買い・配当に充当するとする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{マルチプル回復不要の吸収床}：1 株あたりキャッシュフローの機械的複利成長率 $g + y_{\mathrm{own}}(P)$ が
+  要求利回り $\rho$ を厳密に上回るための必要十分条件は、時価総額が吸収床 $P^\star_{\mathrm{floor}}$ を下回ることである：
+  \begin{equation}
+  g + \frac{\FCF_{\mathrm{own}}}{P} \;>\; \rho
+  \quad\Longleftrightarrow\quad
+  P \;<\; P^\star_{\mathrm{floor}} := \frac{\FCF_{\mathrm{own}}}{\rho - g} .
+  \label{eq:market-buyback-floor}
+  \end{equation}
+\item \textbf{有限な時価総額回収期間}：内部キャッシュ単独で発行済株式の $100\%$ を買い戻す期間 $T_{\mathrm{retire}}(P):=P/\FCF_{\mathrm{own}}=1/y_{\mathrm{own}}(P)$ は
+  厳密に有限であり、$0<P_1<P_2$ に対して $T_{\mathrm{retire}}(P_1)<T_{\mathrm{retire}}(P_2)$（下落するほど回収が加速する）。
+\item \textbf{株式報酬（SBC）による吸収床の低下}：$\mathrm{SBC}>0$ のとき、見かけの $\FCF$ を用いた利回り・吸収床は
+  真の株主値 $(\FCF-\mathrm{SBC})/P$ および $(\FCF-\mathrm{SBC})/(\rho-g)$ を厳密に過大評価する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $\rho-g>0$ と $P>0$ より $g+\FCF_{\mathrm{own}}/P>\rho \iff \FCF_{\mathrm{own}}/P>\rho-g \iff P<\FCF_{\mathrm{own}}/(\rho-g)$。
+(2) は $\FCF_{\mathrm{own}}>0$ より自明で $y_{\mathrm{own}}T_{\mathrm{retire}}=1$。
+(3) は $\mathrm{SBC}>0$ ゆえ $\FCF-\mathrm{SBC}<\FCF$ を正数 $P,\ \rho-g$ で割れば従う。
+\end{proof}
+
+\begin{proposition}[境界感度による情勢取捨選択フィルタとセンチメント直交性]
+\label{prop:market-signal-filter}
+臨界境界からの距離 $D:=\rho-g>0$ に対し企業の本源的キャッシュフロー価値が $V(D)=C/D$（$C>0$）で表されるとする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{境界近傍での感度爆発}：境界距離が $0<D_1<D_2$ へ縮まるほど、微小な外生ショックに対する対数価値感度
+  $|\partial\ln V/\partial D|=1/D$ は狭義に増大し（$1/D_2<1/D_1$）、有限幅 $0<d<D_1$ のショックに対する相対価値変動
+  $d/(D-d)$ も狭義に増大する（$d/(D_2-d)<d/(D_1-d)$）。
+\item \textbf{センチメント直交性と価値乖離の拡大}：本源的価値 $V>0$ と $\FCF_{\mathrm{own}}>0$ が外生センチメントに依存せず、
+  市場価格のみが $P=m V$（$0<m_1<m_2$）へ圧縮されるとき、価値価格比 $V/P$ と株主キャッシュ利回り $\FCF_{\mathrm{own}}/P$ は
+  いずれも厳密に上昇する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $0<D_1<D_2$ より $1/D_2<1/D_1$、かつ $0<D_1-d<D_2-d$ と $d>0$ より $d/(D_2-d)<d/(D_1-d)$。
+(2) は $0<m_1 V < m_2 V$ より $V/(m_2 V)<V/(m_1 V)$ および $\FCF_{\mathrm{own}}/(m_2 V)<\FCF_{\mathrm{own}}/(m_1 V)$ を得る。
+\end{proof}
+
+\begin{proposition}[実物オプション安全域と非エルゴード・ケリー破産上限]
+\label{prop:market-timing-kelly}
+投資判断のタイミングと資金配分について次が成り立つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{実物オプション安全域（Margin of Safety）}：第\ref{sec:ext-screening-option}節の特性根 $\beta>1$ の下で、
+  不確実性を織り込んだ最適購入条件 $P \leq \frac{\beta-1}{\beta}V$（$V,P>0$）は、価値倍率条件 $V/P \geq \frac{\beta}{\beta-1}$ および
+  割引安全域条件
+  \begin{equation}
+  1 - \frac{P}{V} \;\geq\; \mathrm{MoS}^\star(\beta) := \frac{1}{\beta}
+  \label{eq:market-mos}
+  \end{equation}
+  と厳密に同値であり、不確実性増大（$1<\beta_1<\beta_2$）に伴い必要安全域 $1/\beta$ は狭義単調に拡大する。
+\item \textbf{ケリー最適配分と過剰レバレッジ破産帯}：無リスク金利 $r_f$・超過期待収益率 $\mu>0$・分散 $\sigma^2>0$ の資産への
+  投資比率 $f$ による長期幾何成長率 $g_{\mathrm{geom}}(f):=r_f + f\mu - \frac{1}{2}f^2\sigma^2$ は
+  \begin{equation}
+  g_{\mathrm{geom}}(f) \;=\; \Bigl(r_f + \frac{\mu^2}{2\sigma^2}\Bigr) - \frac{\sigma^2}{2}\Bigl(f - f^\star\Bigr)^2 ,
+  \qquad f^\star := \frac{\mu}{\sigma^2}
+  \label{eq:market-kelly}
+  \end{equation}
+  と平方完成される。したがって $f^\star$ が一意の大域最大を与え、期待超過収益 $\mu>0$ が正であっても
+  過剰配分 $f > 2 f^\star$ は長期幾何成長率を無リスク金利未満（$g_{\mathrm{geom}}(f) < r_f$）へ引き下げる
+  （第\ref{sec:growth}章の経路制約 $M(t)\geq 0$ の投資家ポートフォリオ版）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $(\beta-1)/\beta = 1 - 1/\beta$ より $P/V \leq 1-1/\beta \iff 1/\beta \leq 1-P/V$、および $1<\beta_1<\beta_2 \implies 1/\beta_2<1/\beta_1$。
+(2) は式\eqref{eq:market-kelly}を展開して直接確認でき、$f\mu - \frac{1}{2}f^2\sigma^2 = \frac{\sigma^2}{2}f(2f^\star - f)$ の符号より
+$f>2f^\star \implies g_{\mathrm{geom}}(f)<r_f$ および $0<f<2f^\star \implies g_{\mathrm{geom}}(f)>r_f$ を得る。
+\end{proof}
+
+命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}の 10 定理はすべて \texttt{Ch06\_MarketValuation.lean} で機械検証済みであり、
+具体値を例\ref{ex:market-valuation-walls}に、SEC 423 社パネルによる実証検定（M1--M4）を第\ref{sec:ext-emp-market}節に示す。
+
+\begin{example}[希薄化壁・無機質吸収床・安全域とケリー上限の数値例]
+\label{ex:market-valuation-walls}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{再帰的希薄化スパイラル（命題\ref{prop:market-dilution-wall}）：}
+  $K_{\mathrm{cap}}=0.60$ 年、年商 $r=\$1.0\text{B}$、$g^\star=5\%$ の企業が $g=35\%$ で高成長すると、
+  年間資金不足は $F_{\mathrm{eq}}=0.60\times 1.0\times 0.30=\$0.18\text{B}$ である。
+  バブル期時価総額 $P_2=\$6.0\text{B}$ では希薄化率は $\delta_{\mathrm{dil}}=3.0\%$（$g_{\mathrm{ps}}=+32.0\%$）に過ぎないが、
+  センチメント崩壊で $P_1=\$0.40\text{B}$ へ落ちると $\delta_{\mathrm{dil}}=45.0\%$ へ急膨張し、
+  臨界再帰価格 $P^\star_{\mathrm{ref}}=\$0.18\text{B}/0.35=\$0.514\text{B}$ を下回るため 1 株成長率は $g_{\mathrm{ps}}=-10.0\%$ へ反転する。
+\item \textbf{無機質吸収床と SBC 控除（命題\ref{prop:market-buyback-floor}）：}
+  $\FCF=\$1.2\text{B}$、$\mathrm{SBC}=\$0.4\text{B}$（$\FCF_{\mathrm{own}}=\$0.8\text{B}$）、$g=4\%$、要求利回り $\rho=10\%$ のとき、
+  真の無機質吸収床は式\eqref{eq:market-buyback-floor}より $P^\star_{\mathrm{floor}}=\$0.8\text{B}/0.06=\$13.3\text{B}$（見かけの $\FCF$ 基準 $\$20.0\text{B}$ より $33\%$ 低い）。
+  悲観で $P=\$10.0\text{B}$ まで売られれば、マルチプル不変のまま自社株買い利回り $8.0\%$＋成長 $4.0\%=12.0\%>\rho$ を機械的に達成し、$12.5$ 年で全株を回収できる。
+\item \textbf{安全域とケリー上限（命題\ref{prop:market-timing-kelly}）：}
+  特性根 $\beta=2.5$ のとき必要安全域は $\mathrm{MoS}^\star=40\%$（$P\leq 0.60V$）。また超過収益 $\mu=8\%$・ボラティリティ $\sigma=25\%$（$\sigma^2=0.0625$）の戦略では
+  最適ケリー比率 $f^\star=1.28$ だが、レバレッジを $2f^\star=2.56$ 超（例：$3.0\times$）へ引き上げると、正の期待収益にもかかわらず長期幾何成長率は無リスク金利を下回る。
+\end{enumerate}
+\end{example}
+
 \section{基礎体系と拡張の接続}
 \label{sec:ext-summary}
 
-本章の九つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
+本章の十の拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
 主要な簡略化境界（確率化、移行、流通、二面均衡、費用・情報の内生化、
 内生相関・自己選択・時間依存容量、相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界、
-多主体キャッシュフロー・ネットワーク動学、および逆選択スクリーニングと実物オプション切替）が
+多主体キャッシュフロー・ネットワーク動学、逆選択スクリーニングと実物オプション切替、
+およびキャッシュフロー軸の市場価格境界・情勢フィルタ・資本配分）が
 いずれも基本不等式\eqref{eq:fundamental}・自己金融可能成長率\eqref{eq:gstar}・余剰分解の
-延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の五命題、第\ref{sec:ext-network}節の四命題、および第\ref{sec:ext-screening-option}節の二命題もすべて Lean 4 で機械検証済み、付録\ref{app:proofs}）。
+延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の五命題、第\ref{sec:ext-network}節の五命題、第\ref{sec:ext-screening-option}節の二命題、および第\ref{sec:ext-market-valuation}節の四命題もすべて Lean 4 で機械検証済み、付録\ref{app:proofs}）。
 ただし本章の命題はいずれも演繹であり、その妥当性は観測によって別途検証される必要がある。
 このうち第\ref{sec:ext-stochastic}節〜第\ref{sec:ext-endogenous}節から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
 流動化の臨界割引率 $\eta^\star=g^\star(0)$、および $\mathcal{G}$ 拡張と成果連動強度の補完性）に対する事前登録検定は、
