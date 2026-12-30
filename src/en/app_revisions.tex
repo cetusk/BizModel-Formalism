@@ -1222,6 +1222,39 @@ floor $23.0\%$), and U3's split between null smooth CapEx elasticity ($p=0.964$)
 lumpy CapEx jump revenue-growth triggers ($p=4.5\times 10^{-11}$).
 \end{enumerate}
 
+\section{Unified theory architecture, nine new propositions, two-chapter split, and qualitative Lean 4 upgrade at stage 51 (157 theorems)}
+
+Feeding every empirical lesson through Stage~50 (\texttt{v0.31.0}) back into the deductive core,
+Stage~51 (\texttt{v0.32.0}) executed a structural upgrade of Part~\ref{part:theory} and the Lean~4
+formal verification suite:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Unified Master State-Space and clean two-chapter architecture (Chapters~\ref{ch:extensions} and~\ref{ch:ext-macro-markets}).}
+Refactored the 11-section Chapter~\ref{ch:extensions} atop the Master State-Space Dynamical System
+(Definition~\ref{def:master-state-space}) into two thematic chapters: firm-level and bilateral
+extensions (Chapter~\ref{ch:extensions}) and phase transitions, entry competition, credit networks,
+and governance-augmented capital markets (Chapter~\ref{ch:ext-macro-markets}).
+\item \textbf{Nine new deductive pillars.}
+Proved in closed form: jump-diffusion Lundberg degradation (Proposition~\ref{prop:jump-diffusion-ruin}),
+exact discrete FCF bridge $g/(1+g)$ and maintenance/growth CapEx bifurcation
+(Proposition~\ref{prop:discrete-fcf-bridge}), debt maturity walls and covenant discontinuity
+(Proposition~\ref{prop:debt-maturity-wall}), zero-real-growth inflation working-capital traps
+(Proposition~\ref{prop:inflation-nwc-trap}), heterogeneous buyer valuation $v(\delta;\theta)$
+(Proposition~\ref{prop:heterogeneous-valuation}), entry-competition micro-foundation of $\gamma$
+and moat survival (Proposition~\ref{prop:entry-competition-gamma}), governance-augmented absorption
+floors with payout coefficient $\psi$ unifying US SBC leakage and Japan cash hoarding
+(Proposition~\ref{prop:governance-floor-discount}), fat-tail discrete-jump Kelly ruin cliffs $1/J$
+(Proposition~\ref{prop:jump-kelly-ruin}), and endogenous institutional feedback
+(Proposition~\ref{prop:endogenous-institution}).
+\item \textbf{Qualitative Lean~4 upgrade (12 modules / 124 theorems $\to$ 15 modules / 157 theorems, 0 \texttt{sorry}).}
+Added \texttt{MasterSystem.lean} (shared \texttt{FirmState}, inductive \texttt{Nat} trajectories
+for finite-step insolvency/dilution/buybacks, \texttt{Finset} heavy-tail and pooling-variance
+formulas, strict Kelly concavity), \texttt{EisenbergNoeTarski.lean} (first-principles
+Knaster--Tarski \texttt{sSup} proof of Eisenberg--Noe greatest clearing fixed-point existence,
+cash monotonicity, and monotone Picard iteration), and \texttt{Ch07\_AdvancedPillars.lean} (14
+theorems covering all nine new propositions), audited under standard axioms via
+\texttt{AxiomCheck.lean}.
+\end{enumerate}
+
 \section{Changes of structure}
 
 Apart from corrections of content, the structure was changed twice.

@@ -1,0 +1,814 @@
+%============================================================
+\chapter{Phase Transitions, Entry Competition, Credit Networks, and Governance-Augmented Capital Markets}
+\label{ch:ext-macro-markets}
+%============================================================
+
+Chapter~\ref{ch:extensions} developed firm-level and bilateral extensions of the unified
+state-space system (Definition~\ref{def:master-state-space}). This chapter lifts the same
+state space to \textbf{industry-wide, multi-agent, and capital-market structure}:
+(1)~critical phase transitions, asset stranding, and a game-theoretic micro-foundation of
+competitive decay $\gamma$ and moat survival (Section~\ref{sec:ext-phase-transition}),
+(2)~multi-agent trade-credit conservation, contagion, 10-K concentration bounds, and monotone
+Eisenberg--Noe clearing (Section~\ref{sec:ext-network}), and
+(3)~equity dilution walls, governance-augmented absorption floors with payout coefficient $\psi$,
+fat-tail jump Kelly ruin cliffs, and endogenous institutional feedback
+(Section~\ref{sec:ext-market-valuation}).
+
+%------------------------------------------------------------
+\section{Phase transitions, hysteresis revival, lifecycle acceleration, and the open boundary}
+\label{sec:ext-phase-transition}
+%------------------------------------------------------------
+
+The six extensions above treat environments with stationary parameters or known transition
+paths. Real markets, however, experience abrupt boom--bust reversals driven by human desire,
+rivalry, and innovation, the revival of long-dormant business models decades later, and the
+compression of trend lifecycles as technology accelerates. This section formalizes four
+dynamical-boundary mechanisms atop the baseline system: (1)~discontinuous phase transitions
+across critical manifolds, (2)~hysteresis revival atop legacy sunk infrastructure,
+(3)~stranded-asset thresholds under accelerating lifecycle turnover, and (4)~internal
+undecidability over an open state space $\Omega\setminus\hat\Omega$.
+
+\subsection{Phase transitions and discontinuous shakeouts across critical manifolds}
+
+\begin{proposition}[Cash-flow phase transitions across critical growth thresholds]
+\label{prop:phase-transition-jump}
+For revenue rate $r>0$, net cash margin $s := m+d-I/r$, and cash conversion cycle $\CCC$,
+write $\FCF(g) = r\,(s - \CCC\,g)$ as a function of growth rate $g$.
+\begin{enumerate}[label=(\arabic*)]
+\item When $\CCC>0$, $\FCF(g)$ flips strictly from positive ($g<g^\star$) to negative
+  ($g>g^\star$) across $g^\star = s/\CCC$, and cash burn $-\FCF(g)$ increases strictly
+  with $g$ beyond the threshold.
+\item In the capex-trap prepaid regime ($s<0,\ \CCC<0$), $\FCF(g)$ flips strictly from
+  positive ($g>g^{\min}$) to negative ($g<g^{\min}$) across the strictly positive threshold
+  $g^{\min} = s/\CCC = (-s)/(-\CCC) > 0$.
+\end{enumerate}
+Thus an arbitrarily small smooth drift in $g$ across the critical boundary induces a
+discontinuous jump from indefinite self-financing ($\Tins=\infty$) to finite-time cash
+depletion ($\Tins<\infty$, Proposition~\ref{prop:depletion}).
+\end{proposition}
+
+\begin{proof}
+For~(1), $\CCC>0$ and $r>0$ give $s-\CCC g>0 \iff g<s/\CCC$, and $g_1<g_2$ implies
+$\CCC g_1<\CCC g_2$ and hence $\FCF(g_2)<\FCF(g_1)$. For~(2), $-\CCC>0$ and $-s>0$ give
+$g^{\min}=(-s)/(-\CCC)>0$ and $s-\CCC g = g(-\CCC)-(-s)>0 \iff g>g^{\min}$.
+\end{proof}
+
+Proposition~\ref{prop:phase-transition-jump} explains how a seemingly gradual cooling from a
+hot boom to moderate growth triggers an abrupt, industry-wide liquidity shakeout the moment
+$g$ crosses $g^{\min}$.
+
+\subsection{Hysteresis revival atop legacy sunk infrastructure}
+
+The return of a long-dormant business model decades after an initial bust can be formalized
+as hysteresis driven by legacy sunk assets (dark fibre, overbuilt compute clusters, or
+standardized verification rails) acquired at a distress discount.
+
+\begin{proposition}[Entry-capital drop and hysteresis revival atop legacy assets]
+\label{prop:hysteresis-revival}
+Consider a business model $\Phi$ requiring greenfield fixed infrastructure $A_0 = k_A r > 0$
+($k_A>0,\ r>0$) and earning operating margin $m>0$. If a failed prior boom leaves behind a
+reusable legacy asset share $\psi = A_{\mathrm{legacy}}/A_0 \in (0,1]$ acquirable at
+distress fraction $\xi \in [0,1)$, effective re-entry capital falls to
+$A_{\mathrm{re}} := A_0\bigl(1 - (1-\xi)\psi\bigr)$ with effective capital intensity
+$\tilde{k}_A := k_A\bigl(1 - (1-\xi)\psi\bigr)$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Hysteresis equity band}: $0 \leq A_{\mathrm{re}} < A_0$, so over the
+  non-empty interval $E(0) \in [A_{\mathrm{re}},\,A_0)$, greenfield entry is infeasible yet
+  revival atop legacy infrastructure is strictly feasible.
+\item \textbf{Strict growth-ceiling jump}: Whenever $\tilde{k}_A + \CCC > 0$,
+  \begin{equation}
+  g^\star_{\mathrm{init}} \;=\; \frac{m}{k_A + \CCC}
+  \ <\ \frac{m}{\tilde{k}_A + \CCC} \;=\; g^\star_{\mathrm{re}} .
+  \label{eq:hysteresis-gstar}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\psi\in(0,1]$ and $\xi\in[0,1)$, we have $0 < (1-\xi)\psi \leq 1$, hence
+$0 \leq 1-(1-\xi)\psi < 1$. Multiplying by $A_0>0$ yields $0 \leq A_{\mathrm{re}} < A_0$
+(with $E=A_{\mathrm{re}}$ witnessing the hysteresis band). Likewise $\tilde{k}_A < k_A$ and
+$0 < \tilde{k}_A+\CCC < k_A+\CCC$ immediately imply~\eqref{eq:hysteresis-gstar} for $m>0$.
+\end{proof}
+
+Proposition~\ref{prop:hysteresis-revival} shows why models that failed in an earlier wave
+can reignite rapidly years later once exogenous cost declines align with discounted legacy
+infrastructure $A_{\mathrm{legacy}}$.
+
+\subsection{Lifecycle acceleration and stranded-asset thresholds}
+
+Generalizing the stationary arrival rate $\lambda_{\mathrm{novel}}$ of
+Chapter~\ref{part:unmanned}, suppose technological and informational acceleration raises the
+regime-obsolescence rate $\lambda_{\mathrm{trend}} > 0$ (expected remaining regime lifetime
+$T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}}$).
+
+\begin{proposition}[Stranded-asset boundary under lifecycle acceleration]
+\label{prop:stranded-lifecycle}
+Consider a firm committing upfront fixed assets $A_0 = k_A r$ ($k_A>0,\ r>0$), earning cash
+EBITDA margin $s_{\mathrm{ebitda}} = m+d > 0$ while the regime survives (exponential lifetime
+$\mathrm{Exp}(\lambda_{\mathrm{trend}})$, $\lambda_{\mathrm{trend}}>0$), discounting at
+$\rho \geq 0$, and recovering salvage fraction $\zeta \in [0,1)$ upon obsolescence. Expected
+net present value per unit revenue,
+$\mathrm{NPV}/r := (s_{\mathrm{ebitda}} + \zeta\lambda_{\mathrm{trend}} k_A)/(\rho + \lambda_{\mathrm{trend}}) - k_A$,
+satisfies:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Stranded-asset condition}:
+  \begin{equation}
+  \frac{\mathrm{NPV}}{r}
+  \;=\; \frac{s_{\mathrm{ebitda}} - \bigl(\rho + (1-\zeta)\lambda_{\mathrm{trend}}\bigr)k_A}{\rho + \lambda_{\mathrm{trend}}} \ <\ 0
+  \quad\Longleftrightarrow\quad
+  \lambda_{\mathrm{trend}} \ >\ \lambda_{\mathrm{trend}}^\star \;:=\; \frac{s_{\mathrm{ebitda}}/k_A - \rho}{1 - \zeta} .
+  \label{eq:stranded-threshold}
+  \end{equation}
+  In the undiscounted zero-salvage limit ($\rho=0,\ \zeta=0$), assets are stranded if and
+  only if expected trend lifetime falls below cash payback:
+  $T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}} < k_A/s_{\mathrm{ebitda}}$.
+\item \textbf{Monotonicity in speed and reusability}: For any asset profitable under infinite
+  life ($s_{\mathrm{ebitda}} > \rho k_A$), faster obsolescence ($\lambda_0 < \lambda_1$)
+  strictly lowers $\mathrm{NPV}$, whereas higher salvage reusability ($\zeta_0 < \zeta_1 < 1$)
+  or lower capital intensity $k_A$ strictly raises the critical threshold
+  $\lambda_{\mathrm{trend}}^\star$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), putting over the common denominator $\rho+\lambda_{\mathrm{trend}}>0$ gives
+$(s_{\mathrm{ebitda}}+\zeta\lambda_{\mathrm{trend}}k_A)-k_A(\rho+\lambda_{\mathrm{trend}})
+= s_{\mathrm{ebitda}}-(\rho+(1-\zeta)\lambda_{\mathrm{trend}})k_A$; solving numerator $<0$
+using $k_A>0$ and $1-\zeta>0$ yields~\eqref{eq:stranded-threshold}. For~(2),
+$\mathrm{NPV}(\lambda_0)/r - \mathrm{NPV}(\lambda_1)/r
+= (\lambda_1-\lambda_0)(s_{\mathrm{ebitda}}-\zeta\rho k_A)/\bigl((\rho+\lambda_0)(\rho+\lambda_1)\bigr) > 0$
+since $\zeta\in[0,1)$, $\rho\geq 0$, and $s_{\mathrm{ebitda}}>\rho k_A$. Monotonicity of
+$\lambda_{\mathrm{trend}}^\star$ follows directly from $s_{\mathrm{ebitda}}/k_A-\rho>0$ and
+$1-\zeta>0$.
+\end{proof}
+
+Proposition~\ref{prop:stranded-lifecycle} explains why accelerating trend lifecycles push
+markets away from specialized, capital-heavy designs toward low-$k_A$ or reusable
+general-purpose platforms (high $\zeta$).
+
+In real booms, lifecycle compression operates simultaneously with \textbf{exponential erosion
+of cash margins from competitive entry}. Coupling both dynamics yields an exact finite
+stranding time and a restructuring write-down threshold in closed form.
+
+\begin{proposition}[Coupled competitive margin decay, stranding horizon, and write-down revival]
+\label{prop:coupled-margin-compression}
+For fixed-asset intensity $k_A>0$, discount rate $\rho\geq 0$, salvage fraction $\zeta\in[0,1)$,
+and obsolescence rate $\lambda_{\mathrm{trend}}>0$, set the effective capital cost rate
+$r_{\mathrm{eff}} := \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$ and required cash margin
+$s_{\mathrm{req}} := k_A r_{\mathrm{eff}}$. When competitive entry erodes cash EBITDA margin
+along $s(t) = s_\infty + (s_0 - s_\infty)e^{-\gamma t}$ ($\gamma>0,\ s_\infty < s_0$):
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Monotone decay}: $s(t)$ is strictly decreasing in $t\geq 0$ and satisfies
+  $s_\infty < s(t) \leq s_0$ for all $t\geq 0$.
+\item \textbf{Exact stranding horizon $t^\star_{\mathrm{strand}}$}: Whenever initial margin
+  exceeds the requirement while the competitive floor falls below it
+  ($s_\infty < s_{\mathrm{req}} < s_0$), there is a unique positive horizon
+  \begin{equation}
+  t^\star_{\mathrm{strand}}
+  \;=\; \frac{1}{\gamma}\ln\frac{s_0 - s_\infty}{s_{\mathrm{req}} - s_\infty} \ >\ 0
+  \label{eq:coupled-stranding-time}
+  \end{equation}
+  such that $s(t) > s_{\mathrm{req}}$ for $t < t^\star_{\mathrm{strand}}$,
+  $s(t^\star_{\mathrm{strand}})=s_{\mathrm{req}}$, and $s(t) < s_{\mathrm{req}}$ (asset
+  stranding) for all $t > t^\star_{\mathrm{strand}}$.
+\item \textbf{Dual compression}: Both faster obsolescence ($\lambda_0<\lambda_1$) and faster
+  competitive entry ($\gamma_0<\gamma_1$) strictly shorten $t^\star_{\mathrm{strand}}$.
+\item \textbf{Write-down revival condition}: An asset stranded at book intensity $k_A$
+  ($s_\infty < k_A r_{\mathrm{eff}}$) regains strict long-run viability
+  ($s_\infty - \theta k_A r_{\mathrm{eff}} > 0$) under balance-sheet write-down
+  $\tilde{k}_A = \theta k_A$ ($\theta>0$) if and only if
+  \begin{equation}
+  \theta \ <\ \theta^\star \;:=\; \frac{s_\infty}{k_A r_{\mathrm{eff}}} .
+  \label{eq:writedown-revival}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $s_0-s_\infty>0$, $\gamma>0$, and strict decay of $e^{-\gamma t}\in(0,1]$.
+For~(2), $(s_0-s_\infty)/(s_{\mathrm{req}}-s_\infty)>1$ gives $t^\star_{\mathrm{strand}}>0$,
+substituting $e^{-\gamma t^\star_{\mathrm{strand}}}=(s_{\mathrm{req}}-s_\infty)/(s_0-s_\infty)$
+gives $s(t^\star_{\mathrm{strand}})=s_{\mathrm{req}}$, and strict monotonicity yields the sign
+flip. Part~(3) follows because $\lambda_0<\lambda_1$ raises $s_{\mathrm{req}}$ (shrinking the
+log argument) and $\gamma_0<\gamma_1$ lowers $1/\gamma$. Part~(4) follows on dividing by
+$k_A r_{\mathrm{eff}}>0$.
+\end{proof}
+
+\subsection{Open state space \texorpdfstring{$\Omega\setminus\hat\Omega$}{Ω \textbackslash{} Ω̂} and internal undecidability}
+
+Because phase transitions, revivals, and lifecycle compression are driven by external
+controls (new technology, cultural re-evaluation, policy shocks), we close by stating the
+exact epistemic boundary of any closed cash-flow formalism.
+
+\begin{proposition}[Internal undecidability over an open state space]
+\label{prop:open-boundary-undecidability}
+Let viability $V(x,\theta_{\mathrm{ext}})\in\R$ depend on internal variables $x\in X$ and an
+exogenous control state $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$, with external
+novelty arrival rate $\lambda_{\mathrm{ext}}>0$ from $\Omega\setminus\hat\Omega$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Domain-exit probability}: For any finite horizons $0 < H_1 < H_2$, the
+  probability $P_{\mathrm{exit}}(H) = 1 - e^{-\lambda_{\mathrm{ext}}H}$ of encountering an
+  unmodeled state satisfies $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$ and
+  converges to $1$ as $H\to\infty$.
+\item \textbf{Internal undecidability of unconditional sign}: Whenever $\Theta_{\mathrm{ext}}$
+  contains two admissible states $\theta_{+},\ \theta_{-}$ straddling zero viability
+  ($V(x,\theta_{+}) > 0 > V(x,\theta_{-})$), no decision rule
+  $f:X\to\{\mathrm{true},\mathrm{false}\}$ depending solely on internal variables $x$ can
+  correctly decide $V(x,\theta_{\mathrm{ext}})>0$ for all $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $\lambda_{\mathrm{ext}}>0$ and $0<H_1<H_2$ give
+$-\lambda_{\mathrm{ext}}H_2 < -\lambda_{\mathrm{ext}}H_1 < 0$, so strict monotonicity of
+$\exp$ gives $0 < e^{-\lambda_{\mathrm{ext}}H_2} < e^{-\lambda_{\mathrm{ext}}H_1} < 1$ and
+hence $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$. For~(2), any such $f$
+would satisfy $f(x)=\mathrm{true}$ by $V(x,\theta_{+})>0$, which in turn implies
+$V(x,\theta_{-})>0$, contradicting $V(x,\theta_{-})<0$.
+\end{proof}
+
+Proposition~\ref{prop:open-boundary-undecidability} formalizes the exact boundary of
+predictability without conflating it with G\"odel's arithmetic incompleteness theorem:
+\textbf{unconditional future outcomes cannot be decided without external assumptions, yet
+conditional on exogenous control trajectories, phase transitions, shakeouts, and revivals are
+uniquely pinned down} (Example~\ref{ex:phase-revival-stranded} illustrates the numbers).
+
+\begin{example}[Hysteresis revival, stranded-asset compression, and open-boundary exit probability]
+\label{ex:phase-revival-stranded}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Hysteresis revival atop legacy infrastructure (Proposition~\ref{prop:hysteresis-revival}):}
+  Take a telecom/compute venture with greenfield assets $A_0=\$1{,}000\text{M}$, annual sales
+  $r=\$400\text{M}$ ($k_A=2.50$~yr), $m=20\%$, and $\CCC=0.10$~yr ($36$~days). Acquiring a
+  reusable legacy share $\psi=80\%$ ($\$800\text{M}$) after a bust at $\xi=20\%$ cuts required
+  capital by $64\%$ to $A_{\mathrm{re}}=\$360\text{M}$ (opening the hysteresis band
+  $[\$360\text{M},\,\$1{,}000\text{M})$), reduces $\tilde{k}_A$ to $0.90$~yr, and lifts
+  self-financeable growth $2.60$-fold from $g^\star_{\mathrm{init}}=7.69\%/\text{yr}$ to
+  $g^\star_{\mathrm{re}}=20.00\%/\text{yr}$.
+\item \textbf{Stranded assets under lifecycle acceleration (Proposition~\ref{prop:stranded-lifecycle}):}
+  With $k_A=2.5$~yr, cash EBITDA margin $s_{\mathrm{ebitda}}=40\%$, and $\rho=8\%$, a
+  specialized asset ($\zeta=0$) has critical obsolescence rate
+  $\lambda_{\mathrm{trend}}^\star=8.00\%/\text{yr}$ ($T_{\mathrm{life}}^\star=12.5$~yr;
+  undiscounted payback $6.25$~yr). At $T_{\mathrm{life}}=15$~yr, $\mathrm{NPV}/r=+0.227>0$,
+  but compressing the lifecycle to $4$~yr ($\lambda=25\%$) plunges $\mathrm{NPV}/r$ to
+  $-1.288<0$ (stranded). Raising reusability to $\zeta=50\%$ doubles the critical rate to
+  $16.00\%/\text{yr}$ ($T_{\mathrm{life}}^\star=6.25$~yr), keeping an $8$-year regime
+  profitable ($+0.213$) where the specialized asset loses ($-0.549$).
+\item \textbf{Open-boundary exit probability (Proposition~\ref{prop:open-boundary-undecidability}):}
+  Even at the conservative Chapter~\ref{ch:protocol-emp} lower bound
+  $\lambda_{\mathrm{ext}}=0.0742/\text{yr}$, the probability $1-e^{-\lambda_{\mathrm{ext}}H}$
+  of encountering an unmodeled external state rises from $7.2\%$ at $1$~yr to $31.0\%$ at
+  $5$~yr, $52.4\%$ at $10$~yr, and $89.2\%$ at $30$~yr.
+\item \textbf{Coupled margin decay, stranding horizon, and write-down revival (Proposition~\ref{prop:coupled-margin-compression}):}
+  Take $s_0=45\%$, competitive floor $s_\infty=15\%$, entry rate $\gamma=0.25/\text{yr}$,
+  $k_A=2.0$~yr, $\rho=6\%$, and $\zeta=20\%$. At $\lambda=5\%/\text{yr}$, required margin is
+  $s_{\mathrm{req}}=20.0\%$ and~\eqref{eq:coupled-stranding-time} gives
+  $t^\star_{\mathrm{strand}}=7.17$~yr; accelerating obsolescence to $\lambda=15\%/\text{yr}$
+  raises $s_{\mathrm{req}}$ to $36.0\%$ and compresses $t^\star_{\mathrm{strand}}$ to
+  $1.43$~yr (or to $4.48$~yr if $\gamma$ rises to $0.40$ at $\lambda=5\%$). Once stranded at
+  $\lambda=15\%$, revival at $s_\infty=15\%$ requires $\theta < \theta^\star = 15/36 = 41.67\%$
+  by~\eqref{eq:writedown-revival} (a book write-down of at least $58.33\%$).
+\end{enumerate}
+\end{example}
+
+\subsection{Micro-foundation of competitive decay \texorpdfstring{$\gamma$}{gamma} and moat survival via entry competition}
+
+Proposition~\ref{prop:coupled-margin-compression} treated competitive margin decay $\gamma$ and
+long-run floor $s_\infty$ as exogenous parameters. Proposition~\ref{prop:entry-competition-gamma}
+endogenizes both from capital barriers $k_A$ and customer switching costs $\sigma_{\mathrm{sw}}$,
+supplying the micro-foundation for the bundled-hyperscaler vs.\ unbundled-neocloud bifurcation
+calibrated in Section~\ref{sec:ext-emp-h3u} (H3).
+
+\begin{proposition}[Entry-competition micro-foundation of $\gamma$ and the moat survival boundary]
+\label{prop:entry-competition-gamma}
+Under baseline entry speed $\chi_0>0$, capital-barrier sensitivity $\eta_k\geq 0$, switching-cost
+barrier $\eta_s>0$, competitive baseline margin $s_{\mathrm{comp}}\geq 0$, and revenue-normalized
+customer lock-in $\sigma_{\mathrm{sw}}\in[0,1)$, free-entry competition sets the long-run cash
+margin floor $s_\infty(\sigma_{\mathrm{sw}}) := s_{\mathrm{comp}} + \sigma_{\mathrm{sw}}$ and
+effective decay rate $\gamma(k_A,\sigma_{\mathrm{sw}}) := \chi_0 / (1 + \eta_k k_A + \eta_s \sigma_{\mathrm{sw}})$.
+Against effective capital cost $r_{\mathrm{eff}} = \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$
+(required margin $s_{\mathrm{req}} = k_A r_{\mathrm{eff}}$):
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Dual moat protection}: Higher switching costs ($\sigma_{\mathrm{sw},1} < \sigma_{\mathrm{sw},2}$)
+  strictly raise the long-run margin floor $s_\infty$ while strictly slowing competitive decay $\gamma$.
+\item \textbf{Exact moat survival condition}: Permanent non-stranding ($s_\infty(\sigma_{\mathrm{sw}}) > s_{\mathrm{req}}$,
+  hence $t^\star_{\mathrm{strand}}=\infty$) holds if and only if customer switching costs exceed
+  the critical moat threshold
+  \begin{equation}
+  \sigma_{\mathrm{sw}} \;>\; \sigma_{\mathrm{sw}}^\star \;:=\; k_A\,r_{\mathrm{eff}} - s_{\mathrm{comp}} .
+  \label{eq:moat-survival-cond}
+  \end{equation}
+  Unbundled commodity providers ($\sigma_{\mathrm{sw}}=0$ with $s_{\mathrm{comp}} < k_A r_{\mathrm{eff}}$)
+  necessarily strand in finite time $t^\star_{\mathrm{strand}}<\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $s_\infty(\sigma_{\mathrm{sw}})=s_{\mathrm{comp}}+\sigma_{\mathrm{sw}}$ is strictly increasing
+in $\sigma_{\mathrm{sw}}$, while $1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}}>0$ increases strictly for
+$\eta_s>0$, making $\gamma$ strictly decreasing.
+(2) $s_{\mathrm{comp}}+\sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} \iff \sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} - s_{\mathrm{comp}}$,
+which is the exact negation of the stranding regime $s_\infty < s_{\mathrm{req}}$ in
+Proposition~\ref{prop:coupled-margin-compression}.
+\end{proof}
+
+%------------------------------------------------------------
+\section{Multi-agent cash-flow network dynamics: conservation, contagion, and circular ecosystems}
+\label{sec:ext-network}
+%------------------------------------------------------------
+
+The preceding sections examined a single firm or bilateral bargaining between two parties.
+In real markets, however, liquidity freezes, cascading bankruptcies, and massive vertical
+capex loops (as in the contemporary AI stack) are \textbf{network phenomena} linking many
+agents through antisymmetric credit positions and internal transfers. Lifting the
+antisymmetry of Chapter~\ref{sec:kappa} (Proposition~\ref{prop:kappa-antisym}) to a finite
+directed graph yields three results: (1)~network credit conservation, (2)~contagion and
+term-tightening cascade thresholds, and (3)~the external financing floor of circular
+multi-layer ecosystems.
+
+\begin{definition}[Cash-flow network]
+\label{def:cf-network}
+Consider a finite set of corporate agents $\mathcal{N}=\{1,\dots,N\}$ interacting with an
+external sector $0$ (households, capital markets, and banks). Write $K_{ij}\in\R$ for firm
+$i$'s net credit position against firm $j\in\mathcal{N}$ (satisfying $K_{ij}+K_{ji}=0$),
+$K_{i,0}\in\R$ for its position against sector $0$, and $\mathrm{Inv}_i\geq 0$ for its
+inventory. Firm $i$'s working capital is
+$W_i := \sum_{j\in\mathcal{N}} K_{ij} + K_{i,0} + \mathrm{Inv}_i$, and its liquidity
+headroom is $H_i := E_i + K_{\mathrm{debt},i} - A_i - W_i \geq 0$ (the slack in
+inequality~\eqref{eq:fundamental}). Let $S_{ij}\geq 0$ denote period cash payments from firm
+$j$ to firm $i$ (whether booked as operating cost or capex), $R_i^{\mathrm{ext}}$ firm $i$'s
+revenue from external sector $0$, $C_i^{\mathrm{ext}}$ its cash payments to sector $0$
+(labour, power, external procurement, taxes), and $\dot{W}_i^{\mathrm{ext}}$ its external
+working-capital expansion.
+\end{definition}
+
+\begin{proposition}[Network credit conservation]
+\label{prop:network-conservation}
+In any finite network $\mathcal{N}=\{1,\dots,N\}$ of Definition~\ref{def:cf-network} with
+antisymmetric inter-firm credit matrix $K_{ij}+K_{ji}=0$ ($\forall i,j\in\mathcal{N}$):
+\begin{enumerate}[label=(\arabic*)]
+\item Internal inter-firm credit sums identically to zero:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} K_{ij} \;=\; 0 .
+  \label{eq:network-antisym-sum}
+  \end{equation}
+\item Aggregate corporate working capital cancels every internal link, leaving external
+  positions plus aggregate inventory:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K_{i,0} \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
+  \label{eq:network-agg-W}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Exchanging summation indices gives
+$2\sum_i\sum_j K_{ij} = \sum_i\sum_j K_{ij} + \sum_j\sum_i K_{ij} = \sum_i\sum_j(K_{ij}+K_{ji})=0$,
+yielding~\eqref{eq:network-antisym-sum}. Summing $W_i$ over $i\in\mathcal{N}$ and applying
+\eqref{eq:network-antisym-sum} gives~\eqref{eq:network-agg-W}.
+\end{proof}
+
+Proposition~\ref{prop:network-conservation} generalizes Corollary~\ref{cor:kappa-nets-out}
+to arbitrary directed corporate networks: no web of internal trade credit can relax the
+sector's aggregate liquidity constraint without shifting positions against the outside sector $0$.
+
+\begin{proposition}[Contagion, payment-term tightening, and domino cascades]
+\label{prop:network-contagion}
+In Definition~\ref{def:cf-network}, suppose firm $i$ holds liquidity headroom $H_i>0$ and
+net receivable $K_{ij}>0$ from firm $j$, while firm $j$ holds headroom $H_j\geq 0$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Default contagion}: If firm $j$ defaults and wipes out fraction
+  $\ell\in(0,1]$ of $K_{ij}$, firm $i$ suffers secondary insolvency ($H_i-\ell K_{ij}<0$)
+  if and only if
+  \begin{equation}
+  \ell\,K_{ij} \ >\ H_i \quad\Longleftrightarrow\quad \frac{K_{ij}}{H_i} \ >\ \frac{1}{\ell} .
+  \label{eq:network-contagion-default}
+  \end{equation}
+\item \textbf{Term-tightening propagation}: If liquidity-strained supplier $i$ shortens
+  payment terms to buyer $j$ by $\Delta\tau_{ij}>0$ on flow $r_{ij}>0$, buyer $j$'s working
+  capital jumps by $\Delta W_j = r_{ij}\Delta\tau_{ij}$, triggering insolvency at $j$
+  whenever $r_{ij}\Delta\tau_{ij} > H_j$.
+\item \textbf{Domino cascade ratio}: On a credit chain with uniform link exposure
+  $K_{\mathrm{link}}>0$ and node headroom ratio $h := H/K_{\mathrm{link}}$, a full credit
+  freeze ($\ell=1$ or full term cancellation) cascades across every downstream node if and
+  only if $h < 1$ (whereas $h \geq 1$ absorbs the shock at the first link).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), divide $H_i-\ell K_{ij}<0 \iff H_i<\ell K_{ij}$ by $\ell H_i>0$ to
+obtain~\eqref{eq:network-contagion-default}. Part~(2) is immediate from
+$H_j - r_{ij}\Delta\tau_{ij}<0$. Part~(3) follows from dividing $H - K_{\mathrm{link}}<0$
+and $0\leq H-K_{\mathrm{link}}$ by $K_{\mathrm{link}}>0$.
+\end{proof}
+
+Proposition~\ref{prop:network-contagion} pins down exact, observable concentration ratios
+($K_{ij}/H_i$ and $h$) separating shock absorption from cascading liquidity crises.
+
+\begin{proposition}[Circular-ecosystem cash conservation and external financing floor]
+\label{prop:network-circular-ecosystem}
+In an $N$-layer ecosystem of Definition~\ref{def:cf-network} where layer $i$'s free cash
+flow is
+$\FCF_i := R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}} + \sum_{j\in\mathcal{N}} S_{ij} - \sum_{j\in\mathcal{N}} S_{ji}$:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Exact cancellation of internal spend}: Aggregate ecosystem free cash flow is
+  completely independent of every internal transfer $S_{ij}$:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} \FCF_i
+  \;=\; \sum_{i\in\mathcal{N}} \bigl(R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}}\bigr) .
+  \label{eq:network-circular-sum}
+  \end{equation}
+\item \textbf{Circular-funding illusion and external capital floor}: Whenever aggregate
+  external end-user revenues fall short of aggregate external costs and working-capital
+  expansion ($\sum_i R_i^{\mathrm{ext}} < \sum_i C_i^{\mathrm{ext}} + \sum_i \dot{W}_i^{\mathrm{ext}}$),
+  aggregate ecosystem FCF is strictly negative even if an upstream layer $k$ books massive
+  positive $\FCF_k \gg 0$ from downstream capex, and sustaining non-negative aggregate cash
+  requires continuous external capital inflows satisfying
+  \begin{equation}
+  F_{\mathrm{ext}} \ \geq\ \sum_{i\in\mathcal{N}} \bigl(C_i^{\mathrm{ext}} + \dot{W}_i^{\mathrm{ext}} - R_i^{\mathrm{ext}}\bigr) \ >\ 0 .
+  \label{eq:network-ext-floor}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), swapping indices yields $\sum_i\sum_j S_{ij} = \sum_j\sum_i S_{ij} = \sum_i\sum_j S_{ji}$,
+cancelling the internal transfers identically to give~\eqref{eq:network-circular-sum}. For~(2),
+\eqref{eq:network-circular-sum} implies $\sum_i\FCF_i < 0$, and rearranging
+$\sum_i\FCF_i + F_{\mathrm{ext}}\geq 0$ yields~\eqref{eq:network-ext-floor}.
+\end{proof}
+
+Proposition~\ref{prop:network-circular-ecosystem} eliminates the circular-funding illusion
+in vertical capex ecosystems where downstream outlays appear as upstream cash profits.
+Extending contagion (Proposition~\ref{prop:network-contagion}) from a linear chain to general
+directed graphs, hub-and-spoke topologies, and proportional clearing matrices
+(\cite{eisenberg2001}) yields the following general bounds
+(Example~\ref{ex:ai-network-5layer} works out the numbers).
+
+\begin{proposition}[General-graph cascade contraction bound, hub amplification, and clearing conservation]
+\label{prop:network-general-cascade}
+Consider a finite network $\mathcal{N}=\{1,\dots,N\}$ ($N\geq 1$) with non-negative
+loss-transmission matrix $A=(A_{ij})_{i,j\in\mathcal{N}}$ ($A_{ij}\geq 0$) and cumulative
+node losses $L_i\geq 0$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Single-round row-sum contraction}: If $\max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho < 1$
+  ($\rho\geq 0$), then for any shock vector $0\leq x_j\leq B$, the propagated shock
+  $(Ax)_i=\sum_j A_{ij}x_j$ satisfies $0\leq (Ax)_i \leq \rho B$.
+\item \textbf{Geometric upper bound on cumulative cascades}: If cumulative losses satisfy the
+  fixed-point inequality $L_i \leq s_0 + \sum_{j\in\mathcal{N}} A_{ij} L_j$ under $\rho < 1$,
+  every node's cumulative loss is uniformly bounded by
+  \begin{equation}
+  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho} .
+  \label{eq:network-geom-bound}
+  \end{equation}
+\item \textbf{Hub-and-spoke amplification}: When a central hub connects to $m\geq 1$ spokes
+  each holding exposure $K_{\mathrm{link}}>0$ and headroom $H_s < K_{\mathrm{link}}$, hub
+  collapse causes $m$ simultaneous secondary insolvencies with aggregate shortfall
+  $m(K_{\mathrm{link}}-H_s)>0$, strictly increasing in hub degree $m$.
+\item \textbf{Proportional clearing conservation}: Under any column-stochastic clearing matrix
+  $\Pi$ ($\sum_{i\in\mathcal{N}}\Pi_{ij}=1$) distributing firm $j$'s clearing payment $p_j$,
+  aggregate inter-firm payments received equal aggregate payments disbursed:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} \Pi_{ij}\,p_j \;=\; \sum_{j\in\mathcal{N}} p_j .
+  \label{eq:network-clearing-cons}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $A_{ij}\geq 0$ and $x_j\leq B$ give $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho B$.
+For~(2), choosing $i^\star\in\arg\max_i L_i$ on finite $\mathcal{N}$ yields
+$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + \rho L_{i^\star}$, and dividing by
+$1-\rho>0$ gives~\eqref{eq:network-geom-bound}. Part~(3) follows from $K_{\mathrm{link}}-H_s>0$.
+Part~(4) follows by exchanging summation order and substituting $\sum_i\Pi_{ij}=1$.
+\end{proof}
+
+To connect the network clearing formalism directly to statutory customer-concentration disclosures
+(SEC Form~10-K ASC~280 / ASC~275) and comparative statics of Eisenberg--Noe clearing equilibria,
+we establish five additional bounds in Proposition~\ref{prop:network-concentration-en}.
+
+\begin{proposition}[Customer concentration threshold, common-buyer pooling, monotone Eisenberg--Noe clearing, and upstream operating leverage]
+\label{prop:network-concentration-en}
+In the cash-flow network of Definition~\ref{def:cf-network}:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Receivable concentration and payment-stretch thresholds}: For supplier $i$ with
+  gross receivables $\mathrm{AR}_i>0$, liquidity headroom $H_i>0$, cash-to-revenue ratio
+  $h_i:=H_i/r_i$, and credit-to-cash ratio $a_i:=\mathrm{AR}_i/H_i$, exposure $K_{ij}=w_{ij}\mathrm{AR}_i$
+  to a customer representing share $w_{ij}$ of receivables satisfies $K_{ij}/H_i = w_{ij}a_i$,
+  so default loss $\ell>0$ breaches headroom ($H_i-\ell K_{ij}<0$) if and only if
+  $w_{ij} > w_i^\star := 1/(\ell a_i)$. Likewise, a payment-term stretch of $\Delta\tau$ years
+  by a customer representing revenue share $s_{ij}>0$ exhausts headroom ($H_i - s_{ij}r_i\Delta\tau < 0$)
+  if and only if $\Delta\tau > \Delta\tau_i^\star := h_i/s_{ij}$.
+\item \textbf{Common-buyer pooling dominance}: When $N$ suppliers hold major-customer receivables
+  $K_i$ against headrooms $H_i$, aggregate shortfall under simultaneous default of a common hub buyer,
+  $\sum_i\max(0,\ell K_i-H_i)$, weakly dominates any disjoint single-buyer shortfall
+  $\max(0,\ell K_{i_0}-H_{i_0})$, and strictly dominates it whenever another supplier $i_1\neq i_0$
+  also breaches ($H_{i_1}<\ell K_{i_1}$).
+\item \textbf{Monotonicity and shock comparative statics of Eisenberg--Noe clearing}: For obligations
+  $\bar p_i\geq 0$, non-negative proportional liability matrix $\Pi_{ij}\geq 0$, and operating liquidity
+  $e_i$, the clearing operator $\Phi_{\mathrm{EN}}(e;p)_i := \min\bigl(\bar p_i,\ \max(0,\,e_i+\sum_j \Pi_{ij}p_j)\bigr)$
+  maps into $[0,\bar p]$ and is order-preserving in both payments and cash inflows:
+  $p'\leq p$ and $e'\leq e$ imply $\Phi_{\mathrm{EN}}(e';p')\leq\Phi_{\mathrm{EN}}(e;p)$
+  (so Picard iteration from $\bar p$ converges monotonically to the greatest clearing equilibrium,
+  and negative cash shocks reduce clearing payments monotonically across the entire network).
+\item \textbf{Upstream operating-leverage amplification}: For an upstream supplier with revenue $r>0$,
+  contribution margin $c_m>0$, and fixed cash cost $F>0$ yielding positive baseline cash flow
+  $C_0:=c_m r - F > 0$, a downstream demand/capex contraction $\Delta r>0$ cuts cash flow by
+  $\Delta C = c_m\Delta r$ at a strictly higher percentage rate than revenue
+  ($\Delta C/C_0 > \Delta r/r$), amplified by operating-leverage factor $(c_m r)/C_0 > 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $K_{ij}/H_i = w_{ij}(\mathrm{AR}_i/H_i) = w_{ij}a_i$, $\ell K_{ij}>H_i \iff w_{ij}>1/(\ell a_i)$,
+and $s_{ij}r_i\Delta\tau>H_i \iff \Delta\tau > (H_i/r_i)/s_{ij}$.
+Part~(2) follows from non-negativity of $\max(0,\ell K_i-H_i)$ over $\{i_0,i_1\}\subseteq\mathcal{N}$.
+Part~(3) follows from $\Pi_{ij}\geq 0$ and monotonicity of summation, $\max$, and $\min$.
+Part~(4) holds because $(\Delta r/r)<(c_m\Delta r)/(c_m r-F) \iff 0<\Delta r\cdot F$.
+\end{proof}
+
+All six theorems of Proposition~\ref{prop:network-concentration-en} are machine-checked in
+\texttt{Ch06\_Network.lean}, and Section~\ref{sec:ext-emp-kij} evaluates these thresholds and
+clearing equilibria directly on an audited 38-firm SEC Form~10-K/20-F directed trade-credit graph.
+
+\begin{example}[Four-layer AI ecosystem conservation and three-firm term-tightening contagion]
+\label{ex:ai-network-5layer}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Circular-spend cancellation in a 4-layer AI stack (Proposition~\ref{prop:network-circular-ecosystem}):}
+  Consider four vertical layers---Layer~1 (fabless chips), Layer~2 (cloud/data centres),
+  Layer~3 (foundation models), and Layer~4 (API SaaS)---with $\dot{W}^{\mathrm{ext}}=0$
+  (in billions of dollars per year). Internal transfers consist of $\$60\text{B}$ of GPU
+  capex ($2\to 1$), $\$45\text{B}$ of compute leases ($3\to 2$), and $\$15\text{B}$ of API
+  fees ($4\to 3$), totalling $\$120\text{B}$. External end-customer revenues are
+  $R^{\mathrm{ext}}=(0,\,10,\,20,\,30)$ (total $\$60\text{B}$), while external outflows
+  (foundry, power, land, staff) are $C^{\mathrm{ext}}=(25,\,35,\,30,\,10)$ (total
+  $\$100\text{B}$). Layer-level FCFs diverge sharply: Layer~1 earns $+\$35\text{B}$,
+  Layer~2 burns $-\$40\text{B}$, Layer~3 burns $-\$40\text{B}$, and Layer~4 earns
+  $+\$5\text{B}$. Summing across all four layers cancels the $\$120\text{B}$ internal loop
+  identically, yielding aggregate $\FCF = +35-40-40+5 = -\$40\text{B} = \$60\text{B}-\$100\text{B}$:
+  despite massive upstream chip cash generation, the ecosystem requires at least
+  $\$40\text{B}/\text{yr}$ of external capital inflows.
+\item \textbf{Term tightening and default contagion (Proposition~\ref{prop:network-contagion}):}
+  On a 360-day-year supply chain with annual flow $r_{12}=120$~million yen and 60-day terms
+  ($K_{12}=20$~million yen), suppose wholesaler~2 holds headroom $H_2=8$~million yen.
+  If supplier~1 tightens terms by $\Delta\tau_{12}=30$~days (60d to 30d), wholesaler~2's
+  working capital jumps by $\Delta W_2 = 120\times(30/360) = 10$~million yen $> H_2$,
+  pushing cash to $-2$~million yen (insolvency). Likewise, a $50\%$ default loss on
+  $K_{23}=20$~million yen ($10$~million yen $> H_2$) triggers secondary insolvency.
+\item \textbf{General-graph contraction bound and hub collapse (Proposition~\ref{prop:network-general-cascade}):}
+  With maximum row sum $\rho=0.60$ and initial shock $s_0=\$10\text{M}$, first- and
+  second-round spillovers decay to at most $\$6.00\text{M}$ and $\$3.60\text{M}$, and
+  cumulative losses are capped at $s_0/(1-\rho)=\$25.00\text{M}$ by~\eqref{eq:network-geom-bound}.
+  By contrast, in a hub-and-spoke network of $m=8$ spokes each holding
+  $K_{\mathrm{link}}=\$12\text{M}$ against headroom $H_s=\$8\text{M}$, hub collapse triggers
+  8 simultaneous failures with aggregate shortfall $8\times(\$12\text{M}-\$8\text{M})=\$32.00\text{M}$.
+\end{enumerate}
+\end{example}
+
+\section{Cash-flow-anchored market valuation walls, signal filtering, and capital allocation}
+\label{sec:ext-market-valuation}
+
+Equity market prices $P(t)$ fluctuate violently in the short run under investor sentiment,
+narrative shifts, and liquidity flows. Yet the underlying firm's cash-flow map $\Phi$ obeys
+price-independent, inorganic conservation laws. Coupling the two produces \textbf{two
+market-independent physical walls} (an upper dilution wall and a lower absorption floor),
+a \textbf{boundary-sensitivity news filter}, and \textbf{real-option / Kelly capital-allocation
+bounds}.
+
+\begin{proposition}[Implied-growth dilution wall and reflexive death-spiral price]
+\label{prop:market-dilution-wall}
+Suppose a firm with capital intensity $K_{\mathrm{cap}}:=\CCC+k_A>0$ and revenue $r>0$ grows
+above its self-financeable ceiling ($g>g^\star$) and finances the resulting cash gap
+$F_{\mathrm{eq}} := K_{\mathrm{cap}} r (g-g^\star) > 0$ by issuing equity at market
+capitalization $P>0$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Per-share growth ceiling}: Required dilution $\delta_{\mathrm{dil}}(P):=F_{\mathrm{eq}}/P > 0$
+  is strictly positive, forcing per-share growth $g_{\mathrm{ps}}:=g-\delta_{\mathrm{dil}}(P)$
+  strictly below headline revenue growth ($g_{\mathrm{ps}} < g$).
+\item \textbf{Reflexive dilution spiral and critical price}: Lower market cap ($0<P_1<P_2$)
+  strictly raises dilution ($\delta_{\mathrm{dil}}(P_2)<\delta_{\mathrm{dil}}(P_1)$), and
+  for $g>0$ there exists a critical reflexive price $P^\star_{\mathrm{ref}}:=F_{\mathrm{eq}}/g$
+  below which per-share growth turns strictly negative despite positive revenue growth:
+  \begin{equation}
+  g_{\mathrm{ps}}(P) \;<\; 0 \quad\Longleftrightarrow\quad P \;<\; P^\star_{\mathrm{ref}} := \frac{F_{\mathrm{eq}}}{g} .
+  \label{eq:market-reflexive-price}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $K_{\mathrm{cap}},r,P>0$ and $g>g^\star$, giving $F_{\mathrm{eq}}>0$ and
+$\delta_{\mathrm{dil}}>0$. Part~(2) follows from $F_{\mathrm{eq}}/P_2<F_{\mathrm{eq}}/P_1$ and
+$g - F_{\mathrm{eq}}/P < 0 \iff P < F_{\mathrm{eq}}/g$.
+\end{proof}
+
+\begin{proposition}[Inorganic Owner-FCF absorption floor and SBC drag]
+\label{prop:market-buyback-floor}
+Define Owner Free Cash Flow as $\FCF_{\mathrm{own}} := \FCF - \mathrm{SBC}$ and Owner-FCF yield
+as $y_{\mathrm{own}}(P) := \FCF_{\mathrm{own}}/P$. Under required return $\rho > g$, suppose a
+self-financing firm with $\FCF_{\mathrm{own}}>0$ distributes all Owner FCF via buybacks or
+dividends while its valuation multiple never recovers (fixed market cap $P>0$). Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Multiple-independent absorption floor}: Purely inorganic per-share compounding
+  $g + y_{\mathrm{own}}(P)$ strictly exceeds $\rho$ if and only if $P$ lies below the absorption
+  floor $P^\star_{\mathrm{floor}}$:
+  \begin{equation}
+  g + \frac{\FCF_{\mathrm{own}}}{P} \;>\; \rho
+  \quad\Longleftrightarrow\quad
+  P \;<\; P^\star_{\mathrm{floor}} := \frac{\FCF_{\mathrm{own}}}{\rho - g} .
+  \label{eq:market-buyback-floor}
+  \end{equation}
+\item \textbf{Finite retirement horizon}: The time to retire $100\%$ of market cap from internal
+  cash alone, $T_{\mathrm{retire}}(P):=P/\FCF_{\mathrm{own}}=1/y_{\mathrm{own}}(P)$, is strictly
+  finite and strictly shorter at lower prices ($0<P_1<P_2 \implies T_{\mathrm{retire}}(P_1)<T_{\mathrm{retire}}(P_2)$).
+\item \textbf{SBC drag}: Whenever $\mathrm{SBC}>0$, headline $\FCF$ strictly overstates both
+  true Owner-FCF yield $(\FCF-\mathrm{SBC})/P$ and the true absorption floor
+  $(\FCF-\mathrm{SBC})/(\rho-g)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) rearranges $g+\FCF_{\mathrm{own}}/P>\rho$ using $\rho-g>0$ and $P>0$. Part~(2) follows
+from $\FCF_{\mathrm{own}}>0$. Part~(3) divides $\FCF-\mathrm{SBC}<\FCF$ by $P>0$ and $\rho-g>0$.
+\end{proof}
+
+\begin{proposition}[Boundary-sensitivity news filter and sentiment orthogonality]
+\label{prop:market-signal-filter}
+Let intrinsic cash-flow value be $V(D)=C/D$ ($C>0$) as a function of distance $D:=\rho-g>0$
+to the critical boundary.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Boundary-sensitivity explosion}: As boundary distance shrinks ($0<D_1<D_2$),
+  both infinitesimal log-sensitivity $|\partial\ln V/\partial D|=1/D$ and the fractional value
+  swing $d/(D-d)$ under a finite exogenous shock $0<d<D_1$ increase strictly
+  ($1/D_2<1/D_1$ and $d/(D_2-d)<d/(D_1-d)$).
+\item \textbf{Sentiment orthogonality}: When market panic compresses price $P=mV$ ($0<m_1<m_2$)
+  while inorganic fundamentals ($V>0$, $\FCF_{\mathrm{own}}>0$) remain unchanged, both the
+  value-to-price ratio $V/P$ and Owner-FCF yield $\FCF_{\mathrm{own}}/P$ strictly increase.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both inequalities in~(1) follow from $0<D_1<D_2$ and $0<D_1-d<D_2-d$; (2) follows directly from
+$0<m_1 V<m_2 V$.
+\end{proof}
+
+\begin{proposition}[Real-option Margin of Safety and ergodic Kelly ruin ceiling]
+\label{prop:market-timing-kelly}
+For entry timing and portfolio sizing:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Real-option Margin of Safety}: Under characteristic root $\beta>1$ from
+  Section~\ref{sec:ext-screening-option}, the optimal entry rule $P \leq \frac{\beta-1}{\beta}V$
+  ($V,P>0$) is equivalent to $V/P \geq \frac{\beta}{\beta-1}$ and to the Margin-of-Safety bound
+  \begin{equation}
+  1 - \frac{P}{V} \;\geq\; \mathrm{MoS}^\star(\beta) := \frac{1}{\beta} ,
+  \label{eq:market-mos}
+  \end{equation}
+  which widens strictly as uncertainty lowers $\beta$ ($1<\beta_1<\beta_2 \implies 1/\beta_2<1/\beta_1$).
+\item \textbf{Kelly optimum and over-betting ruin zone}: For an asset with excess arithmetic
+  drift $\mu>0$, variance $\sigma^2>0$, and risk-free rate $r_f$, long-run geometric wealth
+  growth $g_{\mathrm{geom}}(f):=r_f + f\mu - \frac{1}{2}f^2\sigma^2$ satisfies
+  \begin{equation}
+  g_{\mathrm{geom}}(f) \;=\; \Bigl(r_f + \frac{\mu^2}{2\sigma^2}\Bigr) - \frac{\sigma^2}{2}\Bigl(f - f^\star\Bigr)^2 ,
+  \qquad f^\star := \frac{\mu}{\sigma^2} .
+  \label{eq:market-kelly}
+  \end{equation}
+  Hence $f^\star$ is the unique global maximizer, and even under strictly positive expected edge
+  $\mu>0$, over-betting beyond $2f^\star$ drives long-run geometric growth strictly below $r_f$
+  ($g_{\mathrm{geom}}(f)<r_f$; the portfolio counterpart of Chapter~\ref{sec:growth}'s pathwise
+  constraint $M(t)\geq 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) uses $(\beta-1)/\beta = 1-1/\beta$. Part~(2) expands~\eqref{eq:market-kelly} and factors
+$f\mu-\frac{1}{2}f^2\sigma^2 = \frac{\sigma^2}{2}f(2f^\star-f)$.
+\end{proof}
+
+All ten theorems of Propositions~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}
+are machine-checked in \texttt{Ch06\_MarketValuation.lean}. Example~\ref{ex:market-valuation-walls}
+illustrates their magnitudes, and Section~\ref{sec:ext-emp-market} tests them empirically (M1--M4)
+on the 423-firm SEC panel.
+
+\begin{example}[Dilution wall, inorganic absorption floor, Margin of Safety, and Kelly ceiling]
+\label{ex:market-valuation-walls}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Reflexive dilution spiral (Proposition~\ref{prop:market-dilution-wall}):}
+  A firm with $K_{\mathrm{cap}}=0.60$~yr, revenue $r=\$1.0\text{B}$, and $g^\star=5\%$ growing
+  at $g=35\%$ faces financing gap $F_{\mathrm{eq}}=\$0.18\text{B}/\text{yr}$. At bubble market
+  cap $P_2=\$6.0\text{B}$, dilution is only $3.0\%$ ($g_{\mathrm{ps}}=+32.0\%$); if sentiment
+  collapses to $P_1=\$0.40\text{B}$ (below $P^\star_{\mathrm{ref}}=\$0.514\text{B}$), dilution
+  explodes to $45.0\%$ and per-share growth flips to $-10.0\%$.
+\item \textbf{Absorption floor and SBC drag (Proposition~\ref{prop:market-buyback-floor}):}
+  With $\FCF=\$1.2\text{B}$, $\mathrm{SBC}=\$0.4\text{B}$ ($\FCF_{\mathrm{own}}=\$0.8\text{B}$),
+  $g=4\%$, and $\rho=10\%$, the true absorption floor is $P^\star_{\mathrm{floor}}=\$13.3\text{B}$
+  ($33\%$ below the $\$20.0\text{B}$ headline-FCF illusion). At $P=\$10.0\text{B}$, mechanical
+  buyback yield ($8.0\%$) plus growth ($4.0\%$) yields $12.0\%>\rho$ with zero multiple recovery
+  and retires $100\%$ of shares in $12.5$~years.
+\item \textbf{Margin of Safety and Kelly ceiling (Proposition~\ref{prop:market-timing-kelly}):}
+  At $\beta=2.5$, required Margin of Safety is $40\%$ ($P\leq 0.60V$). For $\mu=8\%$ and
+  $\sigma=25\%$ ($\sigma^2=0.0625$), optimal leverage is $f^\star=1.28$, while exceeding
+  $2f^\star=2.56$ (e.g.\ $3.0\times$) drives long-run geometric return below $r_f$.
+\end{enumerate}
+\end{example}
+
+\subsection{Governance coefficient \texorpdfstring{$\psi$}{psi}, fat-tail jump Kelly, and endogenous institutions}
+
+Three empirical realities uncovered in Sections~\ref{sec:ext-emp-market} (M7) and
+\ref{sec:ext-emp-japan} (J1--J3)---(1)~the duality between US SBC leakage and Japanese cash
+hoarding below $\mathrm{PBR}=1\times$, (2)~fat-tail compression of the Kelly ruin cliff below
+Gaussian $2f^\star$, and (3)~endogenous institutional reaction such as the 2023 TSE reform and
+platform antitrust enforcement (Chapter~\ref{ch:conclusion}, weakness~(B)(3))---are formalized in
+Propositions~\ref{prop:governance-floor-discount}--\ref{prop:endogenous-institution}.
+
+\begin{proposition}[Governance-augmented absorption floor, US--Japan agency duality, and reform re-rating]
+\label{prop:governance-floor-discount}
+Let a firm generate Owner-FCF $\FCF_{\mathrm{own}}=\FCF-\mathrm{SBC}>0$ at growth $g<\rho$, and
+let management distribute only fraction $\psi\in(0,1]$ via buybacks or dividends while retaining
+$1-\psi$ as idle cash or value-destroying investment. Define the effective absorption floor
+$P^\star_{\mathrm{eff}}(\psi) := \frac{\psi\,\FCF_{\mathrm{own}}}{\rho-g} = \psi\,P^\star_{\mathrm{floor}}$.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Cash-hoarding agency discount}: $\psi_1 < \psi_2$ implies
+  $P^\star_{\mathrm{eff}}(\psi_1) < P^\star_{\mathrm{eff}}(\psi_2)$, with structural valuation
+  discount $1 - P^\star_{\mathrm{eff}}(\psi)/P^\star_{\mathrm{floor}} = 1-\psi$ (explaining
+  persistent $\mathrm{PBR}<1\times$ cash discounts when $\psi\ll 1$).
+\item \textbf{US--Japan agency duality}: Whenever $\mathrm{SBC}>0$ and $\psi<1$, effective owner
+  payout shrinks strictly:
+  \begin{equation}
+  \psi(\FCF - \mathrm{SBC}) \;<\; \FCF ,
+  \label{eq:governance-eff-floor}
+  \end{equation}
+  showing that US SBC dilution ($\mathrm{SBC}>0$) and Japanese cash hoarding ($\psi<1$) act as
+  dual distortions on the same cash-return numerator.
+\item \textbf{Institutional reform re-rating}: An exogenous governance reform raising payout from
+  $\psi_0$ to $\psi_1$ ($\Delta\psi=\psi_1-\psi_0>0$, as in the 2023 TSE reform) lifts the
+  effective floor strictly by fractional gain
+  $\bigl(P^\star_{\mathrm{eff}}(\psi_1)-P^\star_{\mathrm{eff}}(\psi_0)\bigr)/P^\star_{\mathrm{eff}}(\psi_0) = \Delta\psi/\psi_0 > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $P^\star_{\mathrm{floor}}>0$, $\psi_1<\psi_2$ yields $\psi_1 P^\star_{\mathrm{floor}} < \psi_2 P^\star_{\mathrm{floor}}$
+with discount $1-\psi$. (2) $\FCF-\mathrm{SBC}<\FCF$ and $0<\psi<1$ give $\psi(\FCF-\mathrm{SBC})<\FCF-\mathrm{SBC}<\FCF$.
+(3) Cancelling $P^\star_{\mathrm{floor}}>0$ gives $(\psi_1-\psi_0)/\psi_0=\Delta\psi/\psi_0>0$.
+\end{proof}
+
+\begin{proposition}[Fat-tail discrete-jump Kelly ruin cliff and leftward leverage shift]
+\label{prop:jump-kelly-ruin}
+Extend the portfolio of Proposition~\ref{prop:market-timing-kelly} (excess drift $\mu>0$, diffusion
+variance $\sigma^2>0$, Gaussian Kelly $f^\star_{\mathrm{Gauss}}=\mu/\sigma^2$) with a discrete
+crash jump of fractional loss $J\in(0,1)$ occurring with probability $q\in(0,1)$. Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Hard solvency cliff}: Any leverage $f\geq 1/J$ satisfies $1-fJ\leq 0$ (instantaneous
+  $-100\%$ wipeout on a single jump). Whenever $1/J < 2f^\star_{\mathrm{Gauss}}$, fat-tail ruin
+  occurs strictly inside the Gaussian over-betting threshold $2f^\star_{\mathrm{Gauss}}$.
+\item \textbf{Strict leftward shift of optimal leverage}: Accounting for expected jump drag $qJ>0$
+  and jump variance $qJ^2>0$, the jump-adjusted Kelly fraction
+  \begin{equation}
+  f^\star_{\mathrm{jump}} \;:=\; \frac{\mu - qJ}{\sigma^2 + qJ^2} \;<\; \frac{\mu}{\sigma^2} \;=\; f^\star_{\mathrm{Gauss}}
+  \label{eq:jump-kelly-opt}
+  \end{equation}
+  lies strictly below the Gaussian optimum (and strictly positive when $\mu>qJ$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $J>0$, $f\geq 1/J \iff fJ\geq 1 \iff 1-fJ\leq 0$.
+(2) With $qJ>0$ and $qJ^2>0$, reducing the numerator and raising the denominator strictly decreases
+the ratio below $\mu/\sigma^2$.
+\end{proof}
+
+\begin{proposition}[Endogenous institutional feedback and geometric rent moderation]
+\label{prop:endogenous-institution}
+Suppose corporate cash hoarding or platform fee extraction $x_0$ exceeds a regulatory/exchange
+tolerance cap $x_{\mathrm{cap}}$ ($x_0 > x_{\mathrm{cap}}$), and institutional intervention reacts
+with responsiveness $\lambda_{\mathrm{reg}}\in(0,1)$ via
+\begin{equation}
+x_{t+1} \;=\; x_t - \lambda_{\mathrm{reg}}(x_t - x_{\mathrm{cap}}) \;=\; (1-\lambda_{\mathrm{reg}})\,x_t + \lambda_{\mathrm{reg}}\,x_{\mathrm{cap}} .
+\label{eq:institution-feedback}
+\end{equation}
+Then every round strictly moderates excess extraction ($x_{\mathrm{cap}} < x_{t+1} < x_t$), and the
+residual gap contracts geometrically as $x_k - x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})^k(x_0 - x_{\mathrm{cap}}) > 0$.
+\end{proposition}
+
+\begin{proof}
+From $x_t - x_{\mathrm{cap}}>0$ and $0<\lambda_{\mathrm{reg}}<1$, we have
+$x_{t+1}-x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})(x_t-x_{\mathrm{cap}})\in(0,\,x_t-x_{\mathrm{cap}})$,
+and induction on $k$ yields $x_k - x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})^k(x_0 - x_{\mathrm{cap}})$.
+\end{proof}
+
+\section{Synthesis of Part~\ref{part:theory}: from the Master State-Space to catalogue, method, and empirics}
+\label{sec:ext-summary}
+
+Together, Chapters~\ref{ch:extensions} and~\ref{ch:ext-macro-markets} unify every major extension
+of the baseline system (Chapters~\ref{sec:phi}--\ref{sec:surplus}) on top of the Master
+State-Space Dynamical System (Definition~\ref{def:master-state-space}): jump-diffusion ruin,
+exact discrete FCF bridging and CapEx bifurcation, debt maturity walls, inflation working-capital
+traps, bilateral equilibrium, endogenous costs and information structures, endogenous correlation
+and time-varying capacity, screening, real-option switching, heterogeneous buyer valuation, phase
+transitions with game-theoretic moat micro-foundations, multi-agent Eisenberg--Noe fixed-point
+networks, and governance-augmented, fat-tail-adjusted, institutionally coupled capital markets
+(all machine-verified in Lean~4 + Mathlib; Appendix~\ref{app:proofs}). These deductive boundaries
+carry directly into Part~\ref{part:catalog} (catalogue and modern use cases) and are confronted
+systematically with data in Part~\ref{part:results} (especially Chapter~\ref{ch:ext-emp}:
+E1--E10, M1--M7, J1--J3, H3, and U1--U3).

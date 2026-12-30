@@ -1104,6 +1104,18 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 大手 5 社の CapEx/売上急騰（$7.4\%\to 22.8\%$）および AWS/ネオクラウド GPU 価格減衰（$\lambda=16.1\%,\ \gamma=30.2\text{--}49.2\%$）を命題\ref{prop:coupled-margin-compression}へ代入し、専業ネオクラウドの座礁時間 $0.43\text{--}3.25$ 年対統合クラウドの非座礁を較正。さらに第\ref{sec:ext-indep-cap}・\ref{sec:ext-screening-option}節の初実証として、U1 内生相関床（平時 $0.14\text{--}0.18\to$ 危機 $0.33\text{--}0.34$）、U2 JEPX FY2025 全 17,520 コマ実効容量（$84.3\%$、$\rho=-0.8109$、九州昼 0.01 円床 $23.0\%$）、および U3 連続 CapEx 弾力性の帰無対離散大型投資ジャンプ発火閾値 $2$ 倍超（$p=4.5\times 10^{-11}$）を確定させた。
 \end{enumerate}
 
+\section{第51段階の理論体系刷新・4大新柱の構築・第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章分割・Lean 4 質的強化（157定理）}
+
+第50段階（\texttt{v0.31.0}）までの全実証フィードバックを理論本体へ還流し、第51段階（\texttt{v0.32.0}）として理論体系の構造刷新と Lean 4 の質的強化を一括完了した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{統一状態空間の導入と 2 章分割（第\ref{ch:extensions}章・第\ref{ch:ext-macro-markets}章）。}
+肥大化していた旧第 6 章（11 節）を、共通基盤となる統一状態空間力学系（定義\ref{def:master-state-space}）の上で「個社・二面動学拡張（第\ref{ch:extensions}章）」と「相転移・参入競争・多主体信用網・ガバナンス付き株式市場境界（第\ref{ch:ext-macro-markets}章）」の二章へ再構成した。
+\item \textbf{実証フィードバック由来の 9 新命題の追加。}
+ジャンプ拡散 Lundberg 指数低下（命題\ref{prop:jump-diffusion-ruin}）、離散 FCF 橋渡し $g/(1+g)$ と投資二分解 $I_{\mathrm{maint}}+I_{\mathrm{growth}}$（命題\ref{prop:discrete-fcf-bridge}）、債務満期壁・ロールオーバー上限金利とコベナンツ不連続破綻（命題\ref{prop:debt-maturity-wall}）、零実質成長インフレ運転資本罠（命題\ref{prop:inflation-nwc-trap}）、買い手異質評価 $v(\delta;\theta)$（命題\ref{prop:heterogeneous-valuation}）、参入競争ゲームによる $\gamma$ 内生化と堀の生存境界（命題\ref{prop:entry-competition-gamma}）、ガバナンス係数 $\psi$ 付き吸収床と日米エージェンシー双対性（命題\ref{prop:governance-floor-discount}）、厚尾ジャンプケリー破産崖 $1/J$（命題\ref{prop:jump-kelly-ruin}）、および内生制度フィードバック（命題\ref{prop:endogenous-institution}）を閉形式で証明した。
+\item \textbf{Lean 4 の質的強化（12 モジュール・124 定理 $\to$ 15 モジュール・157 定理、\texttt{sorry} 0 件）。}
+\texttt{MasterSystem.lean}（統一型 \texttt{FirmState}・\texttt{Nat} 帰納軌道破綻/希薄化/自社株買い・\texttt{Finset} 有限和重尾損失および相関分散公式・ケリー厳密凹性）、\texttt{EisenbergNoeTarski.lean}（\texttt{sSup} による Knaster--Tarski 最大不動点存在・現金単調性・Picard 反復降下の第一原理証明）、および \texttt{Ch07\_AdvancedPillars.lean}（新 9 命題全 14 定理）を新設し、\texttt{AxiomCheck.lean} で全 157 定理の標準公理のみ依存を確認した。
+\end{enumerate}
+
 \section{構成の変更}
 
 内容の訂正とは別に、構成を二度変更した。

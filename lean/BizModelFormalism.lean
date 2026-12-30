@@ -1,3 +1,5 @@
+import BizModelFormalism.MasterSystem
+import BizModelFormalism.EisenbergNoeTarski
 import BizModelFormalism.Ch02_Framework
 import BizModelFormalism.Ch03_CreditCash
 import BizModelFormalism.Ch04_GrowthLimits
@@ -7,6 +9,7 @@ import BizModelFormalism.Ch06_PhaseTransition
 import BizModelFormalism.Ch06_Network
 import BizModelFormalism.Ch06_ScreeningOption
 import BizModelFormalism.Ch06_MarketValuation
+import BizModelFormalism.Ch07_AdvancedPillars
 import BizModelFormalism.Part2_Subspaces
 import BizModelFormalism.Ch11_AIBusiness
 import BizModelFormalism.Ch12_ModernCases

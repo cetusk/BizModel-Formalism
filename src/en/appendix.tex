@@ -315,10 +315,10 @@ through time differs.
 \section{Formal verification in Lean 4}
 \label{sec:lean-verification}
 
-The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--6)
-and Part~\ref{part:catalog} (Chapters~8--12) have been machine-checked in Lean~4
+The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--7)
+and Part~\ref{part:catalog} (Chapters~8--13) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all twelve modules and 124 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all 15 modules and 157 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -339,9 +339,12 @@ Module & Chapters & Principal results verified & Theorems \\
 \texttt{Ch06\_MarketValuation} & Ch.\ 6 & Implied-growth dilution wall, reflexive price, Owner-FCF absorption floor, retirement horizon, SBC drag, boundary sensitivity filter, sentiment orthogonality, real-option Margin of Safety, Kelly optimum \& over-betting ruin zone & 10 \\
 \texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
 \texttt{Ch11\_AIBusiness} & Ch.\ 11 & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
-\texttt{Ch12\_ModernCases} & Ch.\ 12 & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
+\texttt{Ch12\_ModernCases} & Ch.~\ref{ch:modern-cases} & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
+\texttt{MasterSystem} & Ch.~\ref{ch:extensions} & Unified \texttt{FirmState} structure, exact discrete FCF bridge \& CapEx split, inductive \texttt{Nat} trajectories (insolvency/dilution/buybacks), \texttt{Finset} heavy-tail \& pooling variance, strict Kelly concavity & 11 \\
+\texttt{EisenbergNoeTarski} & Ch.~\ref{ch:ext-macro-markets} & First-principles Knaster--Tarski (\texttt{sSup}) existence of Eisenberg--Noe greatest clearing fixed point, cash monotonicity, and monotone Picard iteration bounds & 8 \\
+\texttt{Ch07\_AdvancedPillars} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Jump-diffusion ruin, debt maturity wall, inflation NWC trap, heterogeneous valuation, entry-competition moat, governance $\psi$ floor, jump Kelly cliff, endogenous institutions & 14 \\
 \midrule
-Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 124 \\
+Total & Parts~\ref{part:theory}--\ref{part:catalog} & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 157 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}

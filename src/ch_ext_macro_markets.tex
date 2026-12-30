@@ -1,0 +1,678 @@
+%============================================================
+\chapter{相転移・参入競争・多主体信用網・ガバナンス付き株式市場境界}
+\label{ch:ext-macro-markets}
+%============================================================
+
+前章（第\ref{ch:extensions}章）では統一状態空間（定義\ref{def:master-state-space}）の個社・二面レベルにおける拡張を展開した。
+本章では同一の状態空間を\textbf{市場・産業・資本市場のマクロ構造}へ接続し、
+(1) パラメータ変化に伴う臨界相転移・座礁資産化および参入競争ゲームによるマージン減衰率 $\gamma$ の内生化（第\ref{sec:ext-phase-transition}節）、
+(2) 多主体間の信用保存則・連鎖破綻・10-K 集中度閾値と Eisenberg--Noe 単調清算（第\ref{sec:ext-network}節）、および
+(3) 希薄化壁・ガバナンス係数 $\psi$ 付き吸収床・厚尾ジャンプ下ケリー破産崖・内生制度フィードバックを含む株式市場境界（第\ref{sec:ext-market-valuation}節）を演繹する。
+
+%------------------------------------------------------------
+\section{相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界}
+\label{sec:ext-phase-transition}
+%------------------------------------------------------------
+
+前節までの六つの拡張は、環境パラメータが定常または既知の軌道上にある状況を扱った。
+しかし現実の市場では、人間の欲望・競争・技術革新によってブームが突如過熱・冷却し、
+かつて消滅したビジネスモデルが何十年後に再復活したり、技術発展に伴ってトレンドの寿命そのものが短縮したりする。
+本節では、これら四つの動学現象――(1) 臨界線での不連続な相転移、(2) 沈没資産上のヒステリシス再復活、
+(3) ライフサイクル高速化による座礁資産化、(4) 非閉鎖状態空間 $\Omega\setminus\hat\Omega$ におけるモデル内決定不能性――を、
+基礎体系の延長上に定式化する。
+
+\subsection{臨界多様体での相転移と不連続淘汰}
+
+\begin{proposition}[臨界多様体でのキャッシュフロー相転移]
+\label{prop:phase-transition-jump}
+売上速度 $r>0$、正味現金利益率 $s := m+d-I/r$、運転資本回転期間 $\CCC$ に対し、
+成長率 $g$ の関数として $\FCF(g) = r\,(s - \CCC\,g)$ を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item $\CCC>0$ のとき、臨界値 $g^\star = s/\CCC$ を境に $g<g^\star$ では $\FCF(g)>0$、
+  $g>g^\star$ では $\FCF(g)<0$ へ厳密に符号反転し、超過領域では成長率が高いほど資金流出 $-\FCF(g)$ が狭義単調増加する。
+\item 設備投資超過かつ前受型（$s<0,\ \CCC<0$）のとき、正の臨界値 $g^{\min} = s/\CCC = (-s)/(-\CCC)>0$ を境に
+  $g>g^{\min}$ では $\FCF(g)>0$、$g<g^{\min}$ では $\FCF(g)<0$ へ厳密に符号反転する。
+\end{enumerate}
+したがって制御パラメータ $g$ が連続的に微動するだけでも、臨界線を跨いだ瞬間に自己金融可能状態（$\Tins=\infty$）から
+有限時間枯渇状態（$\Tins<\infty$、命題\ref{prop:depletion}）への不連続な相転移が生じる。
+\end{proposition}
+
+\begin{proof}
+(1) $\CCC>0,\ r>0$ より $s-\CCC g > 0 \iff g < s/\CCC$ であり、$g_1<g_2$ なら $\CCC g_1<\CCC g_2$ より $\FCF(g_2)<\FCF(g_1)$。
+(2) $\CCC<0,\ s<0$ より $-\CCC>0,\ -s>0$ ゆえ $g^{\min}=(-s)/(-\CCC)>0$ であり、
+$s-\CCC g = g(-\CCC)-(-s) > 0 \iff g > g^{\min}$ を得る。
+\end{proof}
+
+命題\ref{prop:phase-transition-jump}は、ブームの「ホット $\to$ コールド」転換が緩やかな成長減速に見えても、
+$g$ が $g^{\min}$ を下回った瞬間に業界全体が一斉に資金枯渇相へ落ち込む不連続性を与える。
+
+\subsection{沈没資産上のヒステリシス再復活}
+
+過ぎ去ったブームが長い時を経て復活する現象は、過去の破綻が残した沈没インフラ資産（ダークファイバー、過剰計算基盤、標準化された検証機構等）が
+割引価格で再利用される構造（ヒステリシス）として記述できる。
+
+\begin{proposition}[沈没資産下の参入障壁低下とヒステリシス再復活]
+\label{prop:hysteresis-revival}
+新規参入に固定資産 $A_0 = k_A r > 0$（$k_A>0,\ r>0$）および営業利益率 $m>0$ を要するビジネスモデル $\Phi$ を考える。
+先行ブームの破綻後、再利用可能な沈没資産割合 $\psi = A_{\mathrm{legacy}}/A_0 \in (0,1]$ が
+割引取得比率 $\xi \in [0,1)$ で承継できるとき、再参入時の実効固定資産は
+$A_{\mathrm{re}} := A_0\bigl(1 - (1-\xi)\psi\bigr)$、実効資本係数は
+$\tilde{k}_A := k_A\bigl(1 - (1-\xi)\psi\bigr)$ となる。このとき次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{ヒステリシス帯の存在}：$0 \leq A_{\mathrm{re}} < A_0$ であり、
+  初期自己資本 $E(0) \in [A_{\mathrm{re}},\,A_0)$ の領域では、ゼロからの新規参入は不可能だが
+  沈没資産上の再復活は厳密に実行可能である。
+\item \textbf{自己金融可能成長率の厳密上昇}：$\tilde{k}_A + \CCC > 0$ のとき、
+  \begin{equation}
+  g^\star_{\mathrm{init}} \;=\; \frac{m}{k_A + \CCC}
+  \ <\ \frac{m}{\tilde{k}_A + \CCC} \;=\; g^\star_{\mathrm{re}}
+  \label{eq:hysteresis-gstar}
+  \end{equation}
+  が厳密に成り立つ。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\psi\in(0,1]$ と $\xi\in[0,1)$ より $0 < (1-\xi)\psi \leq 1$ であるから、
+$0 \leq 1-(1-\xi)\psi < 1$ が従い、$A_0>0$ を掛けて $0 \leq A_{\mathrm{re}} < A_0$ および区間 $[A_{\mathrm{re}}, A_0)$ の非空性（例：$E=A_{\mathrm{re}}$）を得る。
+同様に $\tilde{k}_A < k_A$ かつ $0 < \tilde{k}_A+\CCC < k_A+\CCC$ より、$m>0$ で割った式\eqref{eq:hysteresis-gstar}が従う。
+\end{proof}
+
+命題\ref{prop:hysteresis-revival}により、初回のブーム時に高い初期資本 $A_0$ や未成熟な技術原価のため不成立だった $\Phi$ が、
+外生的な原価低下と過去の沈没インフラ $A_{\mathrm{legacy}}$ の重なりによって、はるかに低い資本閾値から急速に再復活する非対称性が導かれる。
+
+\subsection{技術発展によるライフサイクル高速化と座礁資産化}
+
+次に、第\ref{part:unmanned}章の定常到来率 $\lambda_{\mathrm{novel}}$ を一般化し、
+技術革新・情報伝播の高速化に伴ってトレンドや技術世代の終焉率 $\lambda_{\mathrm{trend}} > 0$
+（期待残存寿命 $T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}}$）が上昇する局面を分析する。
+
+\begin{proposition}[ライフサイクル高速化下の座礁資産化条件]
+\label{prop:stranded-lifecycle}
+期首に固定資産 $A_0 = k_A r$（$k_A>0,\ r>0$）を投じ、トレンド継続中（指数寿命 $\mathrm{Exp}(\lambda_{\mathrm{trend}})$、$\lambda_{\mathrm{trend}}>0$）は
+現金営業利益率（EBITDA 率）$s_{\mathrm{ebitda}} = m+d > 0$ を得て、割引率 $\rho \geq 0$ で評価し、
+トレンド終焉時に残存転用価値率 $\zeta \in [0,1)$ を回収する事業を考える。
+売上高あたりの期待純現在価値 $\mathrm{NPV}/r := (s_{\mathrm{ebitda}} + \zeta\lambda_{\mathrm{trend}} k_A)/(\rho + \lambda_{\mathrm{trend}}) - k_A$ は次を満たす。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{座礁資産化の必要十分条件}：
+  \begin{equation}
+  \frac{\mathrm{NPV}}{r}
+  \;=\; \frac{s_{\mathrm{ebitda}} - \bigl(\rho + (1-\zeta)\lambda_{\mathrm{trend}}\bigr)k_A}{\rho + \lambda_{\mathrm{trend}}} \ <\ 0
+  \quad\Longleftrightarrow\quad
+  \lambda_{\mathrm{trend}} \ >\ \lambda_{\mathrm{trend}}^\star \;:=\; \frac{s_{\mathrm{ebitda}}/k_A - \rho}{1 - \zeta}
+  \label{eq:stranded-threshold}
+  \end{equation}
+  である。とくに無割引・転用価値ゼロ（$\rho=0,\ \zeta=0$）では、期待寿命が現金回収期間を下回る条件
+  $T_{\mathrm{life}} = 1/\lambda_{\mathrm{trend}} < k_A/s_{\mathrm{ebitda}}$ に帰着する。
+\item \textbf{高速化による単調悪化と転用性による回避}：
+  無限寿命なら黒字となる事業（$s_{\mathrm{ebitda}} > \rho k_A$）について、
+  ライフサイクルの高速化（$\lambda_0 < \lambda_1$）は $\mathrm{NPV}$ を狭義単調に悪化させる。
+  一方、資産の汎用・転用性 $\zeta$ の引き上げ（$\zeta_0 < \zeta_1 < 1$）または資本係数 $k_A$ の圧縮は、
+  臨界陳腐化率 $\lambda_{\mathrm{trend}}^\star$ を狭義単調に引き上げる。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 通分すると $(s_{\mathrm{ebitda}} + \zeta\lambda_{\mathrm{trend}} k_A) - k_A(\rho + \lambda_{\mathrm{trend}})
+= s_{\mathrm{ebitda}} - (\rho + (1-\zeta)\lambda_{\mathrm{trend}})k_A$ である。
+$\rho+\lambda_{\mathrm{trend}}>0,\ k_A>0,\ 1-\zeta>0$ を用いて分子 $<0$ を $\lambda_{\mathrm{trend}}$ について解けば式\eqref{eq:stranded-threshold}を得る。
+(2) $\mathrm{NPV}(\lambda_0)/r - \mathrm{NPV}(\lambda_1)/r
+= (\lambda_1-\lambda_0)(s_{\mathrm{ebitda}}-\zeta\rho k_A)/\bigl((\rho+\lambda_0)(\rho+\lambda_1)\bigr)$ である。
+$\zeta\in[0,1)$ と $\rho\geq 0,\ s_{\mathrm{ebitda}}>\rho k_A$ より $s_{\mathrm{ebitda}}-\zeta\rho k_A > 0$ ゆえ狭義に正となる。
+$\lambda_{\mathrm{trend}}^\star$ の単調性は分子 $s_{\mathrm{ebitda}}/k_A-\rho>0$ と分母 $1-\zeta>0$ の減少から直ちに従う。
+\end{proof}
+
+命題\ref{prop:stranded-lifecycle}は、技術発展によってトレンドの寿命 $T_{\mathrm{life}}$ が短縮するほど、
+専用固定資産 $k_A$ を抱えるモデルが回収前に座礁資産化し、市場全体が低 $k_A$ あるいは汎用転用可能（高 $\zeta$）な $\Phi$ へと強制的に相転移する力学を与える。
+
+さらに現実のブームでは、トレンド寿命の短縮だけでなく\textbf{競争参入による現金利益率の指数減衰}が同時に進行する。
+両者を連立させると、資産が座礁化する厳密な有限時刻と、破綻後に再生するための減損閾値が閉じた形で求まる。
+
+\begin{proposition}[競争参入による利益率減衰とライフサイクル圧縮の連立座礁時間]
+\label{prop:coupled-margin-compression}
+固定資産強度 $k_A>0$、割引率 $\rho\geq 0$、転用率 $\zeta\in[0,1)$、トレンド陳腐化率 $\lambda_{\mathrm{trend}}>0$ に対し、
+実効資本コスト率を $r_{\mathrm{eff}} := \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$、
+必要現金マージンを $s_{\mathrm{req}} := k_A r_{\mathrm{eff}}$ とおく。
+競争参入により現金 EBITDA 率が $s(t) = s_\infty + (s_0 - s_\infty)e^{-\gamma t}$（$\gamma>0,\ s_\infty < s_0$）で減衰するとき、次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{単調減衰}：$s(t)$ は $t\geq 0$ について狭義単調減少し、すべての $t\geq 0$ で $s_\infty < s(t) \leq s_0$ を満たす。
+\item \textbf{厳密な座礁時刻 $t^\star_{\mathrm{strand}}$}：初期には採算が合うが長期均衡では下回る（$s_\infty < s_{\mathrm{req}} < s_0$）とき、
+  一意な正の臨界時刻
+  \begin{equation}
+  t^\star_{\mathrm{strand}}
+  \;=\; \frac{1}{\gamma}\ln\frac{s_0 - s_\infty}{s_{\mathrm{req}} - s_\infty} \ >\ 0
+  \label{eq:coupled-stranding-time}
+  \end{equation}
+  が存在し、$t < t^\star_{\mathrm{strand}}$ では $s(t) > s_{\mathrm{req}}$、$t = t^\star_{\mathrm{strand}}$ で $s(t)=s_{\mathrm{req}}$、
+  $t > t^\star_{\mathrm{strand}}$ では $s(t) < s_{\mathrm{req}}$（座礁資産化）となる。
+\item \textbf{二重圧縮}：ライフサイクル高速化（$\lambda_0<\lambda_1$）または参入加速（$\gamma_0<\gamma_1$）はいずれも
+  座礁時刻 $t^\star_{\mathrm{strand}}$ を狭義に短縮する。
+\item \textbf{減損再生の必要十分条件}：簿価 $k_A$ で座礁した資産（$s_\infty < k_A r_{\mathrm{eff}}$）を
+  事業再生・減損により $\tilde{k}_A = \theta k_A$（$\theta>0$）へ切り下げたとき、長期収益性が回復する
+  （$s_\infty - \theta k_A r_{\mathrm{eff}} > 0$）必要十分条件は
+  \begin{equation}
+  \theta \ <\ \theta^\star \;:=\; \frac{s_\infty}{k_A r_{\mathrm{eff}}}
+  \label{eq:writedown-revival}
+  \end{equation}
+  である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $s_0-s_\infty>0$ と $\gamma>0$ より $e^{-\gamma t}$ は狭義単調減少かつ $(0,1]$ に属する。
+(2) $(s_0-s_\infty)/(s_{\mathrm{req}}-s_\infty)>1$ ゆえ $t^\star_{\mathrm{strand}}>0$ であり、
+$e^{-\gamma t^\star_{\mathrm{strand}}}=(s_{\mathrm{req}}-s_\infty)/(s_0-s_\infty)$ を代入すれば $s(t^\star_{\mathrm{strand}})=s_{\mathrm{req}}$ を得る。単調性から前後の符号反転が従う。
+(3) $\lambda_0<\lambda_1$ は $s_{\mathrm{req}}$ を上げ対数引数を減らすため、また $\gamma_0<\gamma_1$ は係数 $1/\gamma$ を減らすため、いずれも $t^\star_{\mathrm{strand}}$ を狭義短縮する。
+(4) $k_A r_{\mathrm{eff}}>0$ で両辺を割れば式\eqref{eq:writedown-revival}と同値である。
+\end{proof}
+
+\subsection{開放状態空間 \texorpdfstring{$\Omega\setminus\hat\Omega$}{Ω \textbackslash{} Ω̂} とモデル内決定不能性}
+
+以上の相転移・再復活・ライフサイクル高速化はいずれも、外部からの制御変数（新技術・文化的再評価・金利・制度ショック）によって駆動される。
+最後に、閉じたキャッシュフロー体系が原理的に越えられない認識論的境界をメタ命題として明記する。
+
+\begin{proposition}[開放状態空間におけるモデル内決定不能性]
+\label{prop:open-boundary-undecidability}
+内部変数 $x\in X$ と外生制御状態 $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$ に依存する存続評価 $V(x,\theta_{\mathrm{ext}})\in\R$、
+および想定空間 $\hat\Omega$ 外からの新事象到来率 $\lambda_{\mathrm{ext}}>0$ を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{開放領域への脱出確率}：任意の有限予測期間 $0 < H_1 < H_2$ に対し、
+  想定外状態 $\Omega\setminus\hat\Omega$ に遭遇する確率 $P_{\mathrm{exit}}(H) = 1 - e^{-\lambda_{\mathrm{ext}}H}$ は
+  $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$ を満たし、$H\to\infty$ で $1$ に収束する。
+\item \textbf{無条件予測のモデル内決定不能性}：外生空間 $\Theta_{\mathrm{ext}}$ に臨界境界を跨ぐ二つの許容状態
+  $\theta_{+},\ \theta_{-}$ が存在し $V(x,\theta_{+}) > 0 > V(x,\theta_{-})$ を満たすとき、
+  内部変数 $x$ のみに依存するいかなる判定規則 $f:X\to\{\mathrm{true},\mathrm{false}\}$ も、
+  すべての $\theta_{\mathrm{ext}}\in\Theta_{\mathrm{ext}}$ に対して存続符号 $V(x,\theta_{\mathrm{ext}})>0$ を正しく決定できない。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\lambda_{\mathrm{ext}}>0$ と $0<H_1<H_2$ より $-\lambda_{\mathrm{ext}}H_2 < -\lambda_{\mathrm{ext}}H_1 < 0$ であり、
+指数関数の狭義単調性から $0 < e^{-\lambda_{\mathrm{ext}}H_2} < e^{-\lambda_{\mathrm{ext}}H_1} < 1$、したがって $0 < P_{\mathrm{exit}}(H_1) < P_{\mathrm{exit}}(H_2) < 1$ を得る。
+(2) そのような $f$ が存在すると仮定すると、$V(x,\theta_{+})>0$ より $f(x)=\mathrm{true}$ が導かれるが、
+$f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{-})<0$ に矛盾する。
+\end{proof}
+
+命題\ref{prop:open-boundary-undecidability}が画定する線引きは明快である。
+厳密な算術形式体系のゲーデル不完全性定理の比喩ではなく、非閉鎖状態空間 $\Omega\setminus\hat\Omega$ 上の演繹制約として、
+\textbf{「外生要因の仮定なしに無条件の未来は決まらないが、外生制御パラメータの位置を条件づけた瞬間に相転移・淘汰・再復活の境界は一意に決まる」}
+という本理論の予測可能性の正確な射程が定まる（本節の三命題の数値例を例\ref{ex:phase-revival-stranded}に示す）。
+
+\begin{example}[沈没インフラ上の再復活・技術加速による座礁資産化・開放境界の数値例]
+\label{ex:phase-revival-stranded}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{沈没インフラ上のヒステリシス再復活（命題\ref{prop:hysteresis-revival}）：}
+  初期固定資産 $A_0=\$1{,}000\text{M}$、年商 $r=\$400\text{M}$（$k_A=2.50$ 年）、$m=20\%$、$\CCC=0.10$ 年（$36$ 日）の通信・計算インフラ事業を考える。
+  先行ブーム破綻後に資産の $\psi=80\%$（$\$800\text{M}$）を割引比率 $\xi=20\%$ で承継すると、
+  再参入資本は $A_{\mathrm{re}}=\$360\text{M}$（$64\%$ 削減）へ低下してヒステリシス帯 $[\$360\text{M},\,\$1{,}000\text{M})$ が開き、
+  実効資本係数は $\tilde{k}_A=0.90$ 年、自己金融可能成長率は $g^\star_{\mathrm{init}}=7.69\%/\text{年}$ から
+  $g^\star_{\mathrm{re}}=20.00\%/\text{年}$（$2.60$ 倍）へ跳ね上がる。
+\item \textbf{ライフサイクル高速化による座礁資産化（命題\ref{prop:stranded-lifecycle}）：}
+  $k_A=2.5$ 年、現金 EBITDA 率 $s_{\mathrm{ebitda}}=40\%$、割引率 $\rho=8\%$ の設備投資を考える。
+  専用資産（$\zeta=0$）の臨界陳腐化率は式\eqref{eq:stranded-threshold}より $\lambda_{\mathrm{trend}}^\star=8.00\%/\text{年}$
+  （臨界寿命 $T_{\mathrm{life}}^\star=12.5$ 年；無割引回収期間 $6.25$ 年）である。
+  トレンド寿命が $15$ 年なら $\mathrm{NPV}/r=+0.227>0$ で成立するが、技術加速により $4$ 年（$\lambda=25\%$）へ縮むと
+  $\mathrm{NPV}/r=-1.288<0$ へ急落して座礁資産化する。
+  一方、転用性 $\zeta=50\%$ を備えた汎用資産では臨界率が $\lambda_{\mathrm{trend}}^\star=16.00\%/\text{年}$（臨界寿命 $6.25$ 年）へ倍増し、
+  寿命 $8$ 年の環境でも専用資産が赤字（$-0.549$）に沈むなかで黒字（$+0.213$）を維持する。
+\item \textbf{開放境界の脱出確率（命題\ref{prop:open-boundary-undecidability}）：}
+  第\ref{ch:protocol-emp}章の公開台帳下限 $\lambda_{\mathrm{ext}}=0.0742/\text{年}$ でも、
+  閉じたモデルの想定外事象に遭遇する確率 $1-e^{-\lambda_{\mathrm{ext}}H}$ は $1$ 年で $7.2\%$、$5$ 年で $31.0\%$、
+  $10$ 年で $52.4\%$、$30$ 年では $89.2\%$ に達する。
+\item \textbf{競争減衰と寿命圧縮の連立座礁時間と減損再生（命題\ref{prop:coupled-margin-compression}）：}
+  初期 EBITDA 率 $s_0=45\%$、長期均衡 $s_\infty=15\%$、参入減衰率 $\gamma=0.25/\text{年}$、$k_A=2.0$ 年、$\rho=6\%$、$\zeta=20\%$ とする。
+  陳腐化率 $\lambda=5\%/\text{年}$ では必要率 $s_{\mathrm{req}}=20.0\%$ で座礁時刻は式\eqref{eq:coupled-stranding-time}より $t^\star_{\mathrm{strand}}=7.17$ 年だが、
+  $\lambda=15\%/\text{年}$ へ加速すると $s_{\mathrm{req}}=36.0\%$ となり $t^\star_{\mathrm{strand}}=1.43$ 年へ急縮する
+  （また $\lambda=5\%$ のまま参入速度が $\gamma=0.40$ へ上がっても $4.48$ 年へ縮む）。
+  $\lambda=15\%$ で座礁した資産が $s_\infty=15\%$ 下で再生するには、式\eqref{eq:writedown-revival}より
+  $\theta < \theta^\star = 15/36 = 41.67\%$（簿価の $58.33\%$ 以上の減損切下げ）を要する。
+\end{enumerate}
+\end{example}
+
+\subsection{参入競争ゲームによるマージン減衰率 \texorpdfstring{$\gamma$}{gamma} と堀（Moat）生存条件の内生化}
+
+命題\ref{prop:coupled-margin-compression}では競争による利益率減衰率 $\gamma$ と長期均衡マージン $s_\infty$ を外生パラメータとして置いた。
+しかし実市場では、資本参入障壁 $k_A$ と顧客切替費用（スイッチングコスト）$\sigma_{\mathrm{sw}}$ の大きさによって $\gamma$ と $s_\infty$ が内生的に決まり、
+第\ref{sec:ext-emp-h3u}節（H3）で観測された「専業 AI ネオクラウドの座礁 対 ソフト統合ハイパースケーラの非座礁」の分岐を生む（命題\ref{prop:entry-competition-gamma}）。
+
+\begin{proposition}[参入競争・切替費用による $\gamma$ 内生化と堀（Moat）の生存境界]
+\label{prop:entry-competition-gamma}
+基準参入速度 $\chi_0>0$、資本強度障壁係数 $\eta_k\geq 0$、切替費用障壁係数 $\eta_s>0$、完全競争下限マージン $s_{\mathrm{comp}}\geq 0$、および売上比切替費用（顧客ロックイン率）$\sigma_{\mathrm{sw}}\in[0,1)$ の下で、
+自由参入競争により定常均衡マージンが $s_\infty(\sigma_{\mathrm{sw}}) := s_{\mathrm{comp}} + \sigma_{\mathrm{sw}}$、
+実効減衰速度が $\gamma(k_A,\sigma_{\mathrm{sw}}) := \chi_0 / (1 + \eta_k k_A + \eta_s \sigma_{\mathrm{sw}})$ で与えられるとする。
+実効資本コスト率 $r_{\mathrm{eff}} = \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$（必要マージン $s_{\mathrm{req}} = k_A r_{\mathrm{eff}}$）に対し、次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{切替費用の二重保護効果}：ロックイン率の増加（$\sigma_{\mathrm{sw},1} < \sigma_{\mathrm{sw},2}$）は、長期マージン床 $s_\infty$ を狭義に引き上げると同時に、競争減衰速度 $\gamma$ を狭義に低下させる。
+\item \textbf{堀（Moat）の厳密生存条件}：長期均衡でも座礁せず存続する（$s_\infty(\sigma_{\mathrm{sw}}) > s_{\mathrm{req}}$、ゆえに $t^\star_{\mathrm{strand}}=\infty$）ための必要十分条件は、顧客切替費用が臨界堀閾値
+  \begin{equation}
+  \sigma_{\mathrm{sw}} \;>\; \sigma_{\mathrm{sw}}^\star \;:=\; k_A\,r_{\mathrm{eff}} - s_{\mathrm{comp}}
+  \label{eq:moat-survival-cond}
+  \end{equation}
+  を厳密に上回ることである。コモディティ提供者（$\sigma_{\mathrm{sw}}=0$ かつ $s_{\mathrm{comp}} < k_A r_{\mathrm{eff}}$）は必ず有限時間 $t^\star_{\mathrm{strand}}<\infty$ で座礁する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $s_\infty(\sigma_{\mathrm{sw}}) = s_{\mathrm{comp}}+\sigma_{\mathrm{sw}}$ は $\sigma_{\mathrm{sw}}$ について狭義増加。また分母 $1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}}>0$ は $\eta_s>0$ より狭義増加するため $\gamma=\chi_0/(1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}})$ は狭義減少する。
+(2) $s_{\mathrm{comp}}+\sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} \iff \sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} - s_{\mathrm{comp}}$ であり、命題\ref{prop:coupled-margin-compression}の座礁条件 $s_\infty < s_{\mathrm{req}}$ の否定に一致する。
+\end{proof}
+
+%------------------------------------------------------------
+\section{多主体キャッシュフロー・ネットワーク動学：保存則・連鎖破綻・産業循環}
+\label{sec:ext-network}
+%------------------------------------------------------------
+
+前節までの議論は単一企業または二社間の交渉を対象としてきた。
+しかし現実の市場における資金詰まり、連鎖倒産、あるいは AI 産業に見られる上流から下流への巨額な循環設備投資は、
+複数主体が反対称な信用ポジションと内部取引で結ばれた\textbf{ネットワーク上の現象}である。
+本節では、第\ref{sec:kappa}章の反対称性（命題\ref{prop:kappa-antisym}）を有限グラフ上の行列力学へ引き上げ、
+(1) ネットワーク信用保存則、(2) 連鎖破綻とサイト短縮の伝播条件、(3) 多層エコシステム循環取引の外部資金下限を導く。
+
+\begin{definition}[キャッシュフロー・ネットワーク]
+\label{def:cf-network}
+有限個の法人主体 $\mathcal{N}=\{1,\dots,N\}$ と外部部門 $0$（家計・資本市場・金融機関）からなる経済を考える。
+各主体 $i\in\mathcal{N}$ の主体 $j\in\mathcal{N}$ に対する正味信用ポジションを $K_{ij}\in\R$（$K_{ij}+K_{ji}=0$）、
+外部部門 $0$ に対する正味信用ポジションを $K_{i,0}\in\R$、在庫を $\mathrm{Inv}_i\geq 0$ とする。
+主体 $i$ の運転資本は $W_i := \sum_{j\in\mathcal{N}} K_{ij} + K_{i,0} + \mathrm{Inv}_i$ であり、
+流動性余力（ヘッドルーム）を $H_i := E_i + K_{\mathrm{debt},i} - A_i - W_i \geq 0$（式\eqref{eq:fundamental}の余裕）と定義する。
+また、主体 $j$ から主体 $i$ への期中キャッシュ支払（原価または設備投資を含む内部支出）を $S_{ij}\geq 0$、
+主体 $i$ の外部部門からの売上収入を $R_i^{\mathrm{ext}}$、外部部門への費用支出（賃金・電力・外部調達・税等）を $C_i^{\mathrm{ext}}$、
+外部運転資本増を $\dot{W}_i^{\mathrm{ext}}$ と書く。
+\end{definition}
+
+\begin{proposition}[ネットワーク信用保存則]
+\label{prop:network-conservation}
+定義\ref{def:cf-network}の任意の有限ネットワーク $\mathcal{N}=\{1,\dots,N\}$ において、
+企業間信用行列の反対称性 $K_{ij}+K_{ji}=0$（$\forall i,j\in\mathcal{N}$）から次が恒等的に成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item 企業間の内部信用ポジション総和は厳密にゼロである：
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} K_{ij} \;=\; 0 .
+  \label{eq:network-antisym-sum}
+  \end{equation}
+\item ネットワーク全体の集計運転資本は内部リンクを完全に相殺し、外部ポジションと在庫の和に等しい：
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K_{i,0} \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
+  \label{eq:network-agg-W}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+和の順序交換より $2\sum_i\sum_j K_{ij} = \sum_i\sum_j K_{ij} + \sum_j\sum_i K_{ij} = \sum_i\sum_j (K_{ij}+K_{ji}) = 0$ ゆえ式\eqref{eq:network-antisym-sum}を得る。
+各 $W_i$ を $i\in\mathcal{N}$ で足し合わせて式\eqref{eq:network-antisym-sum}を代入すれば式\eqref{eq:network-agg-W}が従う。
+\end{proof}
+
+命題\ref{prop:network-conservation}は系\ref{cor:kappa-nets-out}の行列一般化であり、
+ネットワーク内でどれほど複雑な取引信用網を張っても、部門全体の資金制約を緩めるのは外部部門とのポジション $K_{i,0}$ に限られることを示す。
+
+\begin{proposition}[連鎖破綻と決済サイト短縮の伝播条件]
+\label{prop:network-contagion}
+定義\ref{def:cf-network}において、主体 $i$ が流動性余力 $H_i>0$ と主体 $j$ への売掛ポジション $K_{ij}>0$ を持ち、
+主体 $j$ が流動性余力 $H_j\geq 0$ を持つとする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{デフォルト連鎖条件}：主体 $j$ の破綻により債権 $K_{ij}$ の割合 $\ell\in(0,1]$ が回収不能となるとき、
+  主体 $i$ が連鎖破綻（$H_i - \ell K_{ij} < 0$）するための必要十分条件は
+  \begin{equation}
+  \ell\,K_{ij} \ >\ H_i \quad\Longleftrightarrow\quad \frac{K_{ij}}{H_i} \ >\ \frac{1}{\ell}
+  \label{eq:network-contagion-default}
+  \end{equation}
+  である（単一取引先集中度の上限）。
+\item \textbf{サイト短縮による流動性凍結の伝播}：資金逼迫した上流 $i$ が下流 $j$ との決済サイトを
+  $\Delta\tau_{ij}>0$ だけ短縮すると（取引流量 $r_{ij}>0$）、下流 $j$ の運転資本は $\Delta W_j = r_{ij}\Delta\tau_{ij}$ だけ急増し、
+  $r_{ij}\Delta\tau_{ij} > H_j$ のとき下流 $j$ が流動性破綻する。
+\item \textbf{連鎖ドミノの臨界比率}：各リンクの与信残高が $K_{\mathrm{link}}>0$、各ノードの余力比率が $h := H/K_{\mathrm{link}}$ で一様な連鎖では、
+  完全信用凍結（$\ell=1$ または全額サイト短縮）が全下流ノードへ連鎖破綻として伝播する必要十分条件は $h < 1$ である
+  （$h \geq 1$ であれば衝撃は初段で吸収される）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $H_i-\ell K_{ij}<0 \iff H_i<\ell K_{ij}$ の両辺を正数 $\ell H_i$ で割れば式\eqref{eq:network-contagion-default}を得る。
+(2) は $H_j - r_{ij}\Delta\tau_{ij}<0 \iff H_j < r_{ij}\Delta\tau_{ij}$ より直ちに従う。
+(3) は $K_{\mathrm{link}}>0$ より $H - K_{\mathrm{link}} < 0 \iff H/K_{\mathrm{link}} < 1$、かつ $0\leq H-K_{\mathrm{link}} \iff 1\leq h$ である。
+\end{proof}
+
+命題\ref{prop:network-contagion}は、個別企業の破綻やサイト短縮が「単一取引先集中度 $K_{ij}/H_i$」と「余力比率 $h$」という
+直接観測可能な閾値を通じて市場全体へ波及する条件を与える。
+
+\begin{proposition}[多層エコシステム循環取引の保存則と外部資金下限]
+\label{prop:network-circular-ecosystem}
+定義\ref{def:cf-network}の $N$ 層エコシステムにおいて、各層 $i\in\mathcal{N}$ のフリーキャッシュフローが
+$\FCF_i := R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}} + \sum_{j\in\mathcal{N}} S_{ij} - \sum_{j\in\mathcal{N}} S_{ji}$
+で与えられるとする。このとき次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{内部循環支出の恒等相殺}：エコシステム全体の総フリーキャッシュフローはすべての内部取引行列 $S_{ij}$ に一切依存せず、
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} \FCF_i
+  \;=\; \sum_{i\in\mathcal{N}} \bigl(R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}}\bigr)
+  \label{eq:network-circular-sum}
+  \end{equation}
+  が恒等的に成り立つ。
+\item \textbf{循環投資の錯覚と外部資本調達下限}：外部最終需要からの収入総和が外部費用・外部運転資本増を下回る
+  （$\sum_i R_i^{\mathrm{ext}} < \sum_i C_i^{\mathrm{ext}} + \sum_i \dot{W}_i^{\mathrm{ext}}$）ならば、
+  たとえ上流の特定層 $k$ が下流の巨額設備投資によって大幅な黒字（$\FCF_k \gg 0$）を計上していても、
+  系全体の総 $\FCF$ は厳密に負であり、全体の現金非負を維持するために外部資本市場から
+  \begin{equation}
+  F_{\mathrm{ext}} \ \geq\ \sum_{i\in\mathcal{N}} \bigl(C_i^{\mathrm{ext}} + \dot{W}_i^{\mathrm{ext}} - R_i^{\mathrm{ext}}\bigr) \ >\ 0
+  \label{eq:network-ext-floor}
+  \end{equation}
+  の純資金流入を継続的に要する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は二重和の添字交換により $\sum_i\sum_j S_{ij} = \sum_j\sum_i S_{ij} = \sum_i\sum_j S_{ji}$ となるため内部項が恒等的に消去され、式\eqref{eq:network-circular-sum}を得る。
+(2) は式\eqref{eq:network-circular-sum}より $\sum_i\FCF_i < 0$ であり、$\sum_i\FCF_i + F_{\mathrm{ext}}\geq 0$ を整理すれば式\eqref{eq:network-ext-floor}が従う。
+\end{proof}
+
+命題\ref{prop:network-circular-ecosystem}は、一社の設備投資が上流企業の売上・黒字として現れる垂直エコシステムにおいて、
+個社決算だけを見て「産業全体が自己金融している」と誤認する循環投資の錯覚を排除する。
+さらに、連鎖破綻（命題\ref{prop:network-contagion}）を単純な直列チェーンから任意の有向グラフ・ハブ集中トポロジー・比例クリアリング均衡（\cite{eisenberg2001}型決済清算）へ拡張すると、次の一般限界が得られる（具体値を例\ref{ex:ai-network-5layer}に示す）。
+
+\begin{proposition}[一般グラフ上の波及収縮限界・ハブ増幅・クリアリング保存則]
+\label{prop:network-general-cascade}
+有限ネットワーク $\mathcal{N}=\{1,\dots,N\}$（$N\geq 1$）上の非負損失伝播行列 $A=(A_{ij})_{i,j\in\mathcal{N}}$（$A_{ij}\geq 0$）と、
+各ノードの累積損失 $L_i\geq 0$ を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{行和収縮による単段減衰}：最大行和条件 $\max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho < 1$（$\rho\geq 0$）が成り立つとき、
+  任意の非負ショック $0\leq x_j\leq B$ に対し、次段伝播ショック $(Ax)_i=\sum_j A_{ij}x_j$ は $0\leq (Ax)_i \leq \rho B$ を満たす。
+\item \textbf{累積連鎖の幾何上界}：累積損失が不動点不等式 $L_i \leq s_0 + \sum_{j\in\mathcal{N}} A_{ij} L_j$ を満たすとき、
+  最大行和 $\rho < 1$ の下で全ノードの累積損失は
+  \begin{equation}
+  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho}
+  \label{eq:network-geom-bound}
+  \end{equation}
+  によって一様に抑えられる。
+\item \textbf{ハブ集中ネットワークの同時増幅}：中心ハブに次数 $m\geq 1$ の下流スポークが接続し、各スポークが売掛 $K_{\mathrm{link}}>0$ と
+  不足余力 $H_s < K_{\mathrm{link}}$ を抱えるとき、ハブ破綻は全 $m$ 社の同時流動性破綻を引き起こし、
+  系全体の資金不足総額 $m(K_{\mathrm{link}}-H_s)>0$ は次数 $m$ について狭義単調増加する。
+\item \textbf{比例クリアリング支払の保存則}：各主体 $j$ の支払総額 $p_j$ を債権者 $i$ へ配分する列確率行列 $\Pi$
+  （$\sum_{i\in\mathcal{N}}\Pi_{ij}=1$）の下で、ネットワーク全体の受取清算額と支払清算額は恒等的に一致する：
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} \Pi_{ij}\,p_j \;=\; \sum_{j\in\mathcal{N}} p_j .
+  \label{eq:network-clearing-cons}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $A_{ij}\geq 0$ と $x_j\leq B$ より $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho B$。
+(2) 有限集合 $\mathcal{N}$ 上で最大値を与えるノード $i^\star\in\arg\max_i L_i$ をとれば、
+$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + (\sum_j A_{i^\star j})L_{i^\star} \leq s_0 + \rho L_{i^\star}$。
+$1-\rho>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
+(3) $K_{\mathrm{link}}-H_s>0$ より $m_1<m_2 \implies m_1(K_{\mathrm{link}}-H_s)<m_2(K_{\mathrm{link}}-H_s)$。
+(4) 和の順序交換と $\sum_i \Pi_{ij}=1$ より $\sum_i\sum_j \Pi_{ij}p_j = \sum_j(\sum_i\Pi_{ij})p_j = \sum_j p_j$ を得る。
+\end{proof}
+
+実務の財務開示（SEC Form 10-K の ASC 280／ASC 275 主要顧客開示）および Eisenberg--Noe 清算演算子の比較静学へ接続するため、
+単一顧客集中度・サイト延長・共通買手集約・清算単調性・上流営業レバレッジの五条件を次の命題にまとめる。
+
+\begin{proposition}[顧客集中度閾値・共通買手増幅・Eisenberg--Noe 単調清算・上流営業レバレッジ]
+\label{prop:network-concentration-en}
+定義\ref{def:cf-network}のネットワークにおいて次が成り立つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{売掛集中度閾値とサイト延長限界}：主体 $i$ の売掛総額 $\mathrm{AR}_i>0$、現金余力 $H_i>0$、対売上現金比 $h_i:=H_i/r_i$、
+  売掛対現金比 $a_i:=\mathrm{AR}_i/H_i$ に対し、単一顧客 $j$ の売掛構成比 $w_{ij}$ による信用残高 $K_{ij}=w_{ij}\mathrm{AR}_i$ の
+  脆弱度比は $K_{ij}/H_i = w_{ij}a_i$ と因数分解され、貸倒率 $\ell>0$ による破綻条件 $H_i-\ell K_{ij}<0$ は
+  $w_{ij} > w_i^\star := 1/(\ell a_i)$ と同値である。また売上構成比 $s_{ij}>0$ の顧客が支払サイトを $\Delta\tau$ 年延長したときの
+  現金枯渇条件 $H_i - s_{ij}r_i\Delta\tau < 0$ は $\Delta\tau > \Delta\tau_i^\star := h_i/s_{ij}$ と同値である。
+\item \textbf{共通買手集約の劣位支配}：$N$ 社の供給者が各々主要顧客債権 $K_i$ と余力 $H_i$ を持つとき、
+  共通のハブ買手が同時に破綻する際の総不足額 $\sum_i \max(0,\ell K_i - H_i)$ は独立買手 $i_0$ 単独の不足額を常に下回らず、
+  別の供給者 $i_1\neq i_0$ でも $H_{i_1}<\ell K_{i_1}$ が生じるならば狭義に上回る。
+\item \textbf{Eisenberg--Noe 清算演算子の単調性と比較静学}：義務ベクトル $\bar p_i\geq 0$、非負の比例配分行列 $\Pi_{ij}\geq 0$、
+  営業流動性 $e_i$ に対する清算写像 $\Phi_{\mathrm{EN}}(e;p)_i := \min\bigl(\bar p_i,\ \max(0,\,e_i+\sum_j \Pi_{ij}p_j)\bigr)$ は
+  $[0,\bar p]$ 内への写像であり、$p\leq q$ かつ $e'\leq e$ に対し $\Phi_{\mathrm{EN}}(e';p') \leq \Phi_{\mathrm{EN}}(e;p)$ を満たす
+  （したがって $\bar p$ からのピカール反復は最大清算均衡へ単調収束し、下流からの現金ショックは清算支払を全域で単調低下させる）。
+\item \textbf{上流営業レバレッジ増幅}：売上 $r>0$・限界利益率 $c_m>0$・正の固定現金費用 $F>0$ を持ち基準キャッシュフロー
+  $C_0:=c_m r - F > 0$ の上流企業に下流投資縮小 $\Delta r>0$ が生じると、キャッシュフロー減少率 $\Delta C/C_0 = c_m\Delta r/C_0$ は
+  売上減少率 $\Delta r/r$ を狭義に上回り、営業レバレッジ倍率 $(c_m r)/C_0 > 1$ で増幅される。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $K_{ij}/H_i = (w_{ij}\mathrm{AR}_i)/H_i = w_{ij}a_i$ と $\ell K_{ij}>H_i \iff w_{ij}>1/(\ell a_i)$、
+および $s_{ij}r_i\Delta\tau>H_i \iff \Delta\tau > (H_i/r_i)/s_{ij}$ より従う。
+(2) は各項 $\max(0,\ell K_i-H_i)\geq 0$ ゆえ部分和 $\{i_0,i_1\}\subseteq\mathcal{N}$ の非負性から直ちに従う。
+(3) は $\Pi_{ij}\geq 0$ による和の単調性と $\min,\ \max$ の単調合成による。
+(4) は $(\Delta r/r)<(c_m\Delta r)/(c_m r-F) \iff \Delta r(c_m r-F)<c_m\Delta r\cdot r \iff 0<\Delta r\cdot F$ より成立する。
+\end{proof}
+
+命題\ref{prop:network-concentration-en}の 6 定理はいずれも \texttt{Ch06\_Network.lean} で機械検証されており、
+第\ref{sec:ext-emp-network}節では SEC Form 10-K/20-F の実測有向グラフ $K_{ij}$ 上でこれらの閾値と清算均衡を直接評価する。
+
+\begin{example}[AI 4 層垂直エコシステムの循環収支と 3 社連鎖のサイト短縮破綻]
+\label{ex:ai-network-5layer}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{AI 4 層エコシステムの循環相殺（命題\ref{prop:network-circular-ecosystem}）：}
+  層 1（半導体ファブレス）、層 2（クラウド／DC）、層 3（基盤モデル）、層 4（API SaaS）の 4 層からなる年間収支（$\dot{W}^{\mathrm{ext}}=0$、単位：$\$10\text{億}$）を考える。
+  内部取引として層 2$\to$層 1 の GPU 設備投資 $\$60\text{B}$、層 3$\to$層 2 の計算基盤賃借 $\$45\text{B}$、層 4$\to$層 3 の API 支払 $\$15\text{B}$（内部循環計 $\$120\text{B}$）が流れ、
+  外部最終顧客からの収入は各層順に $R^{\mathrm{ext}}=(0,\,10,\,20,\,30)$（計 $\$60\text{B}$）、
+  外部費用（ファウンドリ・電力・土地・人件費等）は $C^{\mathrm{ext}}=(25,\,35,\,30,\,10)$（計 $\$100\text{B}$）とする。
+  各層の単体 $\FCF$ は次のとおり明暗が分かれる：
+  層 1（半導体）$=+\$35\text{B}$、層 2（クラウド／DC）$=-\$40\text{B}$、層 3（基盤モデル）$=-\$40\text{B}$、層 4（API SaaS）$=+\$5\text{B}$。
+  しかし 4 層を合算すると内部循環 $\$120\text{B}$ は厳密に消滅し、総 $\FCF = +35-40-40+5 = -\$40\text{B} = \$60\text{B}-\$100\text{B}$ となる。
+  半導体層が巨額の黒字を計上していても、系全体では毎年最低 $\$40\text{B}$ の外部資本流入が不可欠である。
+\item \textbf{サイト短縮とデフォルトによる連鎖破綻（命題\ref{prop:network-contagion}）：}
+  年商 $r_{12}=1.2$ 億円（$1$ 年 $=360$ 日）・$60$ 日サイト（$K_{12}=2{,}000$ 万円）の取引連鎖で、
+  中間卸（主体 2）の流動性余力が $H_2=800$ 万円であるとする。
+  上流（主体 1）が支払サイトを $60$ 日から $30$ 日へ $\Delta\tau_{12}=30$ 日短縮すると、
+  主体 2 の必要運転資本は $\Delta W_2 = 1.2\text{億円}\times(30/360)=1{,}000$ 万円増え、現金残高が $-200$ 万円となって流動性破綻する。
+  同様に下流（主体 3）が売掛 $K_{23}=2{,}000$ 万円の $50\%$（$1{,}000$ 万円 $>H_2$）を貸倒れさせても主体 2 は連鎖破綻する。
+\item \textbf{一般グラフ収縮上界とハブ同時破綻（命題\ref{prop:network-general-cascade}）：}
+  最大行和 $\rho=0.60$ の信用伝播網に初期ショック $s_0=\$10\text{M}$ が加わると、1 次波及は最大 $\$6.00\text{M}$、2 次波及は $\$3.60\text{M}$ へ減衰し、
+  全段累積損失は式\eqref{eq:network-geom-bound}により $s_0/(1-\rho)=\$25.00\text{M}$ 以下に収まる。
+  一方、$m=8$ 社のスポークが各 $K_{\mathrm{link}}=\$12\text{M}$・余力 $H_s=\$8\text{M}$ で単一ハブに集中する星型網では、
+  ハブ破綻で 8 社が同時破綻し、総資金不足は $8\times(\$12\text{M}-\$8\text{M})=\$32.00\text{M}$ に増幅する。
+\end{enumerate}
+\end{example}
+
+\section{キャッシュフロー軸の市場価格境界・情勢フィルタ・資本配分}
+\label{sec:ext-market-valuation}
+
+株式市場の価格 $P(t)$ は投資家の私情・需給・物語（外生センチメント）によって短期的に激しく変動する。
+しかし企業が生成するキャッシュフロー構造 $\Phi$ 自体は市場価格から独立した無機質な保存則に従うため、
+価格 $P(t)$ とキャッシュフロー $\Phi$ が接触する箇所には、市場心理に依らない\textbf{二枚の物理壁}（上限の希薄化壁と下限の吸収床）、
+外生情勢の\textbf{感度射影フィルタ}、および\textbf{安全域・ケリー上限による資本配分境界}が演繹される。
+
+\begin{proposition}[期待成長率の希薄化壁と再帰的崩壊価格]
+\label{prop:market-dilution-wall}
+資本強度 $K_{\mathrm{cap}}:=\CCC+k_A>0$・売上 $r>0$ を持つ企業が自己金融可能成長率 $g^\star$ を上回る速度 $g>g^\star$ で成長し、
+資金不足 $F_{\mathrm{eq}} := K_{\mathrm{cap}} r (g-g^\star) > 0$ を時価総額 $P>0$ での新株発行によって補填するとする。
+このとき次が成り立つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{1 株成長率の上限拘束}：必要希薄化率 $\delta_{\mathrm{dil}}(P):=F_{\mathrm{eq}}/P > 0$ は厳密に正であり、
+  1 株あたり成長率 $g_{\mathrm{ps}}:=g-\delta_{\mathrm{dil}}(P)$ は売上成長率 $g$ を厳密に下回る（$g_{\mathrm{ps}} < g$）。
+\item \textbf{再帰的希薄化スパイラルと臨界価格}：時価総額が $0<P_1<P_2$ へ下落すると必要希薄化率は狭義に急増し
+  （$\delta_{\mathrm{dil}}(P_2)<\delta_{\mathrm{dil}}(P_1)$）、$g>0$ に対する臨界再帰価格 $P^\star_{\mathrm{ref}}:=F_{\mathrm{eq}}/g$ を下回るとき
+  （$P < P^\star_{\mathrm{ref}}$）、売上成長が正であっても 1 株成長率は厳密に負（$g_{\mathrm{ps}}<0$）へ反転する：
+  \begin{equation}
+  g_{\mathrm{ps}}(P) \;<\; 0 \quad\Longleftrightarrow\quad P \;<\; P^\star_{\mathrm{ref}} := \frac{F_{\mathrm{eq}}}{g} .
+  \label{eq:market-reflexive-price}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $K_{\mathrm{cap}},r,P>0$ と $g>g^\star$ より $F_{\mathrm{eq}}>0$、$\delta_{\mathrm{dil}}=F_{\mathrm{eq}}/P>0$、ゆえに $g-\delta_{\mathrm{dil}}<g$。
+(2) は $0<P_1<P_2$ より $F_{\mathrm{eq}}/P_2<F_{\mathrm{eq}}/P_1$ であり、
+$g - F_{\mathrm{eq}}/P < 0 \iff g P < F_{\mathrm{eq}} \iff P < F_{\mathrm{eq}}/g$ が式\eqref{eq:market-reflexive-price}を与える。
+\end{proof}
+
+\begin{proposition}[無機質キャッシュ吸収床と SBC 控除の効き]
+\label{prop:market-buyback-floor}
+自己金融可能な企業の株主帰属フリーキャッシュフローを $\FCF_{\mathrm{own}} := \FCF - \mathrm{SBC}$、
+株主キャッシュ利回りを $y_{\mathrm{own}}(P) := \FCF_{\mathrm{own}}/P$ と定義する。
+要求利回り $\rho > g$ の下で市場評価倍率（マルチプル）が一切回復せず時価総額 $P>0$ が固定されたまま、
+企業が $\FCF_{\mathrm{own}}>0$ をすべて自社株買い・配当に充当するとする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{マルチプル回復不要の吸収床}：1 株あたりキャッシュフローの機械的複利成長率 $g + y_{\mathrm{own}}(P)$ が
+  要求利回り $\rho$ を厳密に上回るための必要十分条件は、時価総額が吸収床 $P^\star_{\mathrm{floor}}$ を下回ることである：
+  \begin{equation}
+  g + \frac{\FCF_{\mathrm{own}}}{P} \;>\; \rho
+  \quad\Longleftrightarrow\quad
+  P \;<\; P^\star_{\mathrm{floor}} := \frac{\FCF_{\mathrm{own}}}{\rho - g} .
+  \label{eq:market-buyback-floor}
+  \end{equation}
+\item \textbf{有限な時価総額回収期間}：内部キャッシュ単独で発行済株式の $100\%$ を買い戻す期間 $T_{\mathrm{retire}}(P):=P/\FCF_{\mathrm{own}}=1/y_{\mathrm{own}}(P)$ は
+  厳密に有限であり、$0<P_1<P_2$ に対して $T_{\mathrm{retire}}(P_1)<T_{\mathrm{retire}}(P_2)$（下落するほど回収が加速する）。
+\item \textbf{株式報酬（SBC）による吸収床の低下}：$\mathrm{SBC}>0$ のとき、見かけの $\FCF$ を用いた利回り・吸収床は
+  真の株主値 $(\FCF-\mathrm{SBC})/P$ および $(\FCF-\mathrm{SBC})/(\rho-g)$ を厳密に過大評価する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $\rho-g>0$ と $P>0$ より $g+\FCF_{\mathrm{own}}/P>\rho \iff \FCF_{\mathrm{own}}/P>\rho-g \iff P<\FCF_{\mathrm{own}}/(\rho-g)$。
+(2) は $\FCF_{\mathrm{own}}>0$ より自明で $y_{\mathrm{own}}T_{\mathrm{retire}}=1$。
+(3) は $\mathrm{SBC}>0$ ゆえ $\FCF-\mathrm{SBC}<\FCF$ を正数 $P,\ \rho-g$ で割れば従う。
+\end{proof}
+
+\begin{proposition}[境界感度による情勢取捨選択フィルタとセンチメント直交性]
+\label{prop:market-signal-filter}
+臨界境界からの距離 $D:=\rho-g>0$ に対し企業の本源的キャッシュフロー価値が $V(D)=C/D$（$C>0$）で表されるとする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{境界近傍での感度爆発}：境界距離が $0<D_1<D_2$ へ縮まるほど、微小な外生ショックに対する対数価値感度
+  $|\partial\ln V/\partial D|=1/D$ は狭義に増大し（$1/D_2<1/D_1$）、有限幅 $0<d<D_1$ のショックに対する相対価値変動
+  $d/(D-d)$ も狭義に増大する（$d/(D_2-d)<d/(D_1-d)$）。
+\item \textbf{センチメント直交性と価値乖離の拡大}：本源的価値 $V>0$ と $\FCF_{\mathrm{own}}>0$ が外生センチメントに依存せず、
+  市場価格のみが $P=m V$（$0<m_1<m_2$）へ圧縮されるとき、価値価格比 $V/P$ と株主キャッシュ利回り $\FCF_{\mathrm{own}}/P$ は
+  いずれも厳密に上昇する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $0<D_1<D_2$ より $1/D_2<1/D_1$、かつ $0<D_1-d<D_2-d$ と $d>0$ より $d/(D_2-d)<d/(D_1-d)$。
+(2) は $0<m_1 V < m_2 V$ より $V/(m_2 V)<V/(m_1 V)$ および $\FCF_{\mathrm{own}}/(m_2 V)<\FCF_{\mathrm{own}}/(m_1 V)$ を得る。
+\end{proof}
+
+\begin{proposition}[実物オプション安全域と非エルゴード・ケリー破産上限]
+\label{prop:market-timing-kelly}
+投資判断のタイミングと資金配分について次が成り立つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{実物オプション安全域（Margin of Safety）}：第\ref{sec:ext-screening-option}節の特性根 $\beta>1$ の下で、
+  不確実性を織り込んだ最適購入条件 $P \leq \frac{\beta-1}{\beta}V$（$V,P>0$）は、価値倍率条件 $V/P \geq \frac{\beta}{\beta-1}$ および
+  割引安全域条件
+  \begin{equation}
+  1 - \frac{P}{V} \;\geq\; \mathrm{MoS}^\star(\beta) := \frac{1}{\beta}
+  \label{eq:market-mos}
+  \end{equation}
+  と厳密に同値であり、不確実性増大（$1<\beta_1<\beta_2$）に伴い必要安全域 $1/\beta$ は狭義単調に拡大する。
+\item \textbf{ケリー最適配分と過剰レバレッジ破産帯}：無リスク金利 $r_f$・超過期待収益率 $\mu>0$・分散 $\sigma^2>0$ の資産への
+  投資比率 $f$ による長期幾何成長率 $g_{\mathrm{geom}}(f):=r_f + f\mu - \frac{1}{2}f^2\sigma^2$ は
+  \begin{equation}
+  g_{\mathrm{geom}}(f) \;=\; \Bigl(r_f + \frac{\mu^2}{2\sigma^2}\Bigr) - \frac{\sigma^2}{2}\Bigl(f - f^\star\Bigr)^2 ,
+  \qquad f^\star := \frac{\mu}{\sigma^2}
+  \label{eq:market-kelly}
+  \end{equation}
+  と平方完成される。したがって $f^\star$ が一意の大域最大を与え、期待超過収益 $\mu>0$ が正であっても
+  過剰配分 $f > 2 f^\star$ は長期幾何成長率を無リスク金利未満（$g_{\mathrm{geom}}(f) < r_f$）へ引き下げる
+  （第\ref{sec:growth}章の経路制約 $M(t)\geq 0$ の投資家ポートフォリオ版）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $(\beta-1)/\beta = 1 - 1/\beta$ より $P/V \leq 1-1/\beta \iff 1/\beta \leq 1-P/V$、および $1<\beta_1<\beta_2 \implies 1/\beta_2<1/\beta_1$。
+(2) は式\eqref{eq:market-kelly}を展開して直接確認でき、$f\mu - \frac{1}{2}f^2\sigma^2 = \frac{\sigma^2}{2}f(2f^\star - f)$ の符号より
+$f>2f^\star \implies g_{\mathrm{geom}}(f)<r_f$ および $0<f<2f^\star \implies g_{\mathrm{geom}}(f)>r_f$ を得る。
+\end{proof}
+
+命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}の 10 定理はすべて \texttt{Ch06\_MarketValuation.lean} で機械検証済みであり、
+具体値を例\ref{ex:market-valuation-walls}に、SEC 423 社パネルによる実証検定（M1--M4）を第\ref{sec:ext-emp-market}節に示す。
+
+\begin{example}[希薄化壁・無機質吸収床・安全域とケリー上限の数値例]
+\label{ex:market-valuation-walls}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{再帰的希薄化スパイラル（命題\ref{prop:market-dilution-wall}）：}
+  $K_{\mathrm{cap}}=0.60$ 年、年商 $r=\$1.0\text{B}$、$g^\star=5\%$ の企業が $g=35\%$ で高成長すると、
+  年間資金不足は $F_{\mathrm{eq}}=0.60\times 1.0\times 0.30=\$0.18\text{B}$ である。
+  バブル期時価総額 $P_2=\$6.0\text{B}$ では希薄化率は $\delta_{\mathrm{dil}}=3.0\%$（$g_{\mathrm{ps}}=+32.0\%$）に過ぎないが、
+  センチメント崩壊で $P_1=\$0.40\text{B}$ へ落ちると $\delta_{\mathrm{dil}}=45.0\%$ へ急膨張し、
+  臨界再帰価格 $P^\star_{\mathrm{ref}}=\$0.18\text{B}/0.35=\$0.514\text{B}$ を下回るため 1 株成長率は $g_{\mathrm{ps}}=-10.0\%$ へ反転する。
+\item \textbf{無機質吸収床と SBC 控除（命題\ref{prop:market-buyback-floor}）：}
+  $\FCF=\$1.2\text{B}$、$\mathrm{SBC}=\$0.4\text{B}$（$\FCF_{\mathrm{own}}=\$0.8\text{B}$）、$g=4\%$、要求利回り $\rho=10\%$ のとき、
+  真の無機質吸収床は式\eqref{eq:market-buyback-floor}より $P^\star_{\mathrm{floor}}=\$0.8\text{B}/0.06=\$13.3\text{B}$（見かけの $\FCF$ 基準 $\$20.0\text{B}$ より $33\%$ 低い）。
+  悲観で $P=\$10.0\text{B}$ まで売られれば、マルチプル不変のまま自社株買い利回り $8.0\%$＋成長 $4.0\%=12.0\%>\rho$ を機械的に達成し、$12.5$ 年で全株を回収できる。
+\item \textbf{安全域とケリー上限（命題\ref{prop:market-timing-kelly}）：}
+  特性根 $\beta=2.5$ のとき必要安全域は $\mathrm{MoS}^\star=40\%$（$P\leq 0.60V$）。また超過収益 $\mu=8\%$・ボラティリティ $\sigma=25\%$（$\sigma^2=0.0625$）の戦略では
+  最適ケリー比率 $f^\star=1.28$ だが、レバレッジを $2f^\star=2.56$ 超（例：$3.0\times$）へ引き上げると、正の期待収益にもかかわらず長期幾何成長率は無リスク金利を下回る。
+\end{enumerate}
+\end{example}
+
+\subsection{ガバナンス係数 \texorpdfstring{$\psi$}{psi}・厚尾ジャンプケリー・内生制度フィードバック}
+
+第\ref{sec:ext-emp-market}節（M7）および第\ref{sec:ext-emp-japan}節（J1--J3）の実証が明らかにした三つの構造――
+(1) 米国型 SBC 漏出と日本型過剰現金死蔵（PBR $1$ 倍割れ）の双対性、
+(2) 離散厚尾ショック下でのケリー破産壁の手前移動（$f=6.0\times < 2f^\star=7.64\times$）、および
+(3) 2023 年東証改革や独禁法制に代表される制度層の内生的フィードバック（第\ref{ch:conclusion}章弱点 (B)(3)）――を
+三つの閉形式命題（命題\ref{prop:governance-floor-discount}--\ref{prop:endogenous-institution}）として統合する。
+
+\begin{proposition}[ガバナンス係数 $\psi$ 付き吸収床・日米エージェンシー双対性と制度改革再評価]
+\label{prop:governance-floor-discount}
+株主帰属フリーキャッシュフロー $\FCF_{\mathrm{own}}=\FCF-\mathrm{SBC}>0$、成長率 $g<\rho$ を持つ企業において、
+経営者が $\FCF_{\mathrm{own}}$ のうち比率 $\psi\in(0,1]$ のみを自社株買い・配当として株主へ還元し、残余 $1-\psi$ を低収益保蔵・非効率投資へ滞留させるとする。
+実効無機質吸収床を $P^\star_{\mathrm{eff}}(\psi) := \frac{\psi\,\FCF_{\mathrm{own}}}{\rho-g} = \psi\,P^\star_{\mathrm{floor}}$ とおくと次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{現金死蔵ディスカウント}：$\psi_1 < \psi_2$ ならば $P^\star_{\mathrm{eff}}(\psi_1) < P^\star_{\mathrm{eff}}(\psi_2)$ であり、
+  完全還元床に対する構造的割引率は $1 - P^\star_{\mathrm{eff}}(\psi)/P^\star_{\mathrm{floor}} = 1-\psi$ である（$\psi\ll 1$ の企業では潤沢な $\FCF$ があっても PBR $1$ 倍割れディスカウントが永続する）。
+\item \textbf{米国 SBC 漏出と日本現金死蔵の双対性}：$\mathrm{SBC}>0$ かつ $\psi<1$ のとき、株主実効還元フローは
+  \begin{equation}
+  \psi(\FCF - \mathrm{SBC}) \;<\; \FCF
+  \label{eq:governance-eff-floor}
+  \end{equation}
+  と厳密に目減りする（米国では $\mathrm{SBC}>0$ が分子を削り、日本では $\psi<1$ が分子を圧縮する双対歪みである）。
+\item \textbf{ガバナンス改革による吸収床の再評価}：外生的な制度・ガバナンス改革により還元率が $\psi_0\to\psi_1$（$\Delta\psi=\psi_1-\psi_0>0$）へ引き上げられると、
+  実効吸収床は比率 $\bigl(P^\star_{\mathrm{eff}}(\psi_1)-P^\star_{\mathrm{eff}}(\psi_0)\bigr)/P^\star_{\mathrm{eff}}(\psi_0) = \Delta\psi/\psi_0 > 0$ だけ厳密に上昇する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\FCF_{\mathrm{own}}/(\rho-g)>0$ より $\psi_1<\psi_2 \implies \psi_1 P^\star_{\mathrm{floor}} < \psi_2 P^\star_{\mathrm{floor}}$、割引率は $1-\psi$。
+(2) $\FCF-\mathrm{SBC}<\FCF$ かつ $0<\psi<1$ より $\psi(\FCF-\mathrm{SBC}) < \FCF-\mathrm{SBC} < \FCF$。
+(3) $P^\star_{\mathrm{floor}}>0$ を約分すれば $(\psi_1-\psi_0)/\psi_0 = \Delta\psi/\psi_0 > 0$ を得る。
+\end{proof}
+
+\begin{proposition}[厚尾・離散ジャンプ下のケリー破産崖と最適レバレッジの左方移動]
+\label{prop:jump-kelly-ruin}
+命題\ref{prop:market-timing-kelly}の戦略（超過ドリフト $\mu>0$、通常分散 $\sigma^2>0$、ガウス最適 $f^\star_{\mathrm{Gauss}}=\mu/\sigma^2$）に、
+発生確率 $q\in(0,1)$・単回暴落幅 $J\in(0,1)$ の離散下方ジャンプ（クラッシュ）を加える。このとき次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{ハード破産崖の先行発火}：レバレッジ $f\geq 1/J$ では単回クラッシュで純資産倍率 $1 - fJ \leq 0$（即時全損 $-100\%$）となる。
+  とくに $1/J < 2f^\star_{\mathrm{Gauss}}$ のとき、実市場の破産崖はガウス過剰賭け境界 $2f^\star_{\mathrm{Gauss}}$ より厳密に手前で発火する。
+\item \textbf{最適ケリー比率の厳密左方移動}：ジャンプの期待損失 $qJ>0$ と二次分散 $qJ^2>0$ を織り込んだ修正最適レバレッジ
+  \begin{equation}
+  f^\star_{\mathrm{jump}} \;:=\; \frac{\mu - qJ}{\sigma^2 + qJ^2} \;<\; \frac{\mu}{\sigma^2} \;=\; f^\star_{\mathrm{Gauss}}
+  \label{eq:jump-kelly-opt}
+  \end{equation}
+  はガウス最適レバレッジを厳密に下回る（$\mu>qJ$ のとき $0 < f^\star_{\mathrm{jump}} < f^\star_{\mathrm{Gauss}}$）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $J>0$ より $f\geq 1/J \iff fJ\geq 1 \iff 1-fJ\leq 0$。
+(2) $qJ>0$ かつ $qJ^2>0$ より分子が減少し分母が増加するため $(\mu-qJ)/(\sigma^2+qJ^2) < \mu/\sigma^2$ である。
+\end{proof}
+
+\begin{proposition}[内生制度フィードバックによる超過レント・死蔵の収束抑制]
+\label{prop:endogenous-institution}
+企業またはプラットフォームのレント抽出・現金死蔵水準 $x_0$ が社会・市場の許容上限 $x_{\mathrm{cap}}$ を上回る（$x_0 > x_{\mathrm{cap}}$）とき、
+制度層（独禁規制・取引所改革・支払期日法制）が感応度 $\lambda_{\mathrm{reg}}\in(0,1)$ で内生介入し、次期均衡が
+\begin{equation}
+x_{t+1} \;=\; x_t - \lambda_{\mathrm{reg}}(x_t - x_{\mathrm{cap}}) \;=\; (1-\lambda_{\mathrm{reg}})\,x_t + \lambda_{\mathrm{reg}}\,x_{\mathrm{cap}}
+\label{eq:institution-feedback}
+\end{equation}
+に従うとする。このとき各期で $x_{\mathrm{cap}} < x_{t+1} < x_t$（超過分の厳密縮小）が成立し、
+$k$ 期後の乖離は $x_k - x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})^k (x_0 - x_{\mathrm{cap}}) > 0$ と幾何級数的に $0$ へ収束する。
+\end{proposition}
+
+\begin{proof}
+$x_t - x_{\mathrm{cap}} > 0$ と $0<\lambda_{\mathrm{reg}}<1$ より $x_{t+1} - x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})(x_t - x_{\mathrm{cap}}) \in (0,\,x_t - x_{\mathrm{cap}})$ であり、
+$k$ に関する数学的帰納法より $x_k - x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})^k(x_0 - x_{\mathrm{cap}})$ を得る。
+\end{proof}
+
+\section{第\ref{part:theory}部の統合：統一状態空間から類型・方法・実証へ}
+\label{sec:ext-summary}
+
+第\ref{ch:extensions}章と本章（第\ref{ch:ext-macro-markets}章）の二章構成により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していたすべての主要簡略化境界――
+統一状態空間（定義\ref{def:master-state-space}）、確率・ジャンプ拡散破産、移行と離散 FCF 橋渡し・投資二分解、債権流動化・債務満期壁・インフレ運転資本罠、二面均衡、内生費用・情報構造、内生相関・自己選択・時間依存容量、逆選択・実物オプション・異質評価、相転移・参入競争ゲームによる $\gamma$ 内生化、多主体信用網と Eisenberg--Noe 不動点清算、およびガバナンス係数 $\psi$・厚尾ジャンプケリー・内生制度フィードバックを含む株式市場境界――が
+単一の保存則・経路制約体系の上で閉じた形に統合された（すべて Lean 4 + Mathlib で機械検証済み、付録\ref{app:proofs}）。
+これらの演繹的境界の現実妥当性は、第\ref{part:catalog}部の類型論・現代ユースケース演繹を経て、第\ref{part:results}部（とりわけ第\ref{ch:ext-emp}章の E1--E10・M1--M7・J1--J3・H3・U1--U3）で体系的に検証される。

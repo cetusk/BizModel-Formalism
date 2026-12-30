@@ -53,6 +53,9 @@ AI 事業の成立範囲 & 定額重尾破綻 $\alpha>p/(p-c_{\mathrm{inf}})$、
 多主体ネットワーク動学 & 反対称信用保存則、連鎖破綻・一般グラフ収縮上界 $s_0/(1-\rho)$、ハブ増幅、多層循環相殺、10-K 集中度閾値・Eisenberg--Noe 単調清算・上流営業レバレッジ & 導出・Lean 検証済（第\ref{sec:ext-network}節） \\
 逆選択選別・実物オプション切替 & 成果連動の分離誘因整合帯 $[bq_L,bq_H]$ と監視費用境界、不確実性下の切替倍率 $\beta/(\beta-1)$ と慣性帯 & 導出・Lean 検証済（第\ref{sec:ext-screening-option}節） \\
 市場価格境界・情勢フィルタ・資本配分 & 希薄化壁と臨界再帰価格 $P^\star_{\mathrm{ref}}$、無機質吸収床 $P^\star_{\mathrm{floor}}$ と SBC 控除、境界感度フィルタ、安全域 $\mathrm{MoS}^\star$ とケリー破産帯 & 導出・Lean 検証済（第\ref{sec:ext-market-valuation}節） \\
+統一状態空間・ジャンプ破産・離散 FCF & 統一状態空間 $X_{i,t}$、ジャンプ拡散 Lundberg 指数低下、離散 FCF 橋渡し $g/(1+g)$ と投資二分解 $I_{\mathrm{maint}}+I_{\mathrm{growth}}$ & 導出・Lean 検証済（定義\ref{def:master-state-space}、命題\ref{prop:jump-diffusion-ruin}・\ref{prop:discrete-fcf-bridge}） \\
+債務満期壁・インフレ罠・異質評価 & ロールオーバー上限金利 $r_K^{\max}$ とコベナンツ不連続破綻、零実質成長インフレ罠、買い手異質評価 $v(\delta;\theta)$ のスキミングと二層メニュー & 導出・Lean 検証済（命題\ref{prop:debt-maturity-wall}・\ref{prop:inflation-nwc-trap}・\ref{prop:heterogeneous-valuation}） \\
+競争ゲーム・ガバナンス $\psi$・厚尾ケリー・内生制度 & 切替費用による $\gamma$ 内生化と堀生存条件 $\sigma_{\mathrm{sw}}>\sigma_{\mathrm{sw}}^\star$、ガバナンス吸収床 $P^\star_{\mathrm{eff}}(\psi)$、ジャンプケリー破産崖 $1/J$、内生制度フィードバック & 導出・Lean 検証済（命題\ref{prop:entry-competition-gamma}・\ref{prop:governance-floor-discount}・\ref{prop:jump-kelly-ruin}・\ref{prop:endogenous-institution}） \\
 \end{longtable}
 
 \subsection{実証で判定したもの}
@@ -461,8 +464,8 @@ $\Phi$ の二面交渉と切り替え費用 $C_{\mathrm{sw}}$ は第\ref{sec:ext
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{評価写像 $v$ の主観性。}
-履行を貨幣で測る $v$ を所与としたが、これ自体が主観的であり、
-$\phi_{\mathrm{cog}}$ の定義がこれに依存している。
+履行を貨幣で測る $v$ を所与としたが、これ自体が主観的であり $\phi_{\mathrm{cog}}$ の定義がこれに依存する。
+第\ref{sec:ext-screening-option}節（命題\ref{prop:heterogeneous-valuation}）で二類型の異質評価 $v(\delta;\theta)$ と二層価格差別条件を導入し、単一評価仮定の理論制約は一部解除したが、心理的選好の直接測定は依然として残る。
 
 \item \textbf{不確実性下の切り替えタイミング（実物オプション）。}
 第\ref{sec:ext-transition}節の決定論的な移行期の現金の谷と $C_{\mathrm{sw}}$（命題\ref{prop:transition-valley}）に加え、
@@ -471,9 +474,7 @@ $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 残るのは高成長企業の交絡を除いた企業内構造推定である。
 
 \item \textbf{制度層の外生性。}
-制度を外生的制約としてのみ扱った。
-実際には制度は企業行動に反応して内生的に変化する。
-第\ref{sec:platform-fee}章の反トラスト訴訟と料率引き下げの対応がその例である。
+基礎体系では制度を外生的制約としてのみ扱ったが、第\ref{sec:ext-market-valuation}節（命題\ref{prop:endogenous-institution}）で超過レント・現金死蔵に対する制度層の内生フィードバックと幾何収束を定式化し、第\ref{sec:platform-fee}章の反トラスト訴訟や第\ref{sec:ext-emp-japan}節の 2023 年東証 PBR 改革を理論内へ接続した（残るのは政治過程の感応度 $\lambda_{\mathrm{reg}}$ の事前予測である）。
 \end{enumerate}
 
 \subsection{（C）水準と変化の未分離}

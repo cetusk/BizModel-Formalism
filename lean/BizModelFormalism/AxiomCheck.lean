@@ -154,3 +154,42 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch12.prop_dc_ppa_variance_reduction
 #print axioms BizModelFormalism.Ch12.prop_creator_zero_mc_reversal
 #print axioms BizModelFormalism.Ch12.prop_creator_platform_asymmetry
+
+-- Unified Master State-Space System, Discrete Trajectories & Finite-Sum Theorems (11 theorems)
+#print axioms BizModelFormalism.MasterSystem.master_balance_sheet_identity
+#print axioms BizModelFormalism.MasterSystem.master_discrete_fcf_exact
+#print axioms BizModelFormalism.MasterSystem.master_maint_capex_unit_elasticity
+#print axioms BizModelFormalism.MasterSystem.master_trajectory_cash_closed_form
+#print axioms BizModelFormalism.MasterSystem.master_trajectory_finite_insolvency
+#print axioms BizModelFormalism.MasterSystem.master_trajectory_share_closed_form
+#print axioms BizModelFormalism.MasterSystem.master_trajectory_dilution_monotone
+#print axioms BizModelFormalism.MasterSystem.master_trajectory_buyback_shrink
+#print axioms BizModelFormalism.MasterSystem.master_finset_heavy_tail_loss
+#print axioms BizModelFormalism.MasterSystem.master_finset_pooling_variance
+#print axioms BizModelFormalism.MasterSystem.master_kelly_strict_concavity
+
+-- Knaster-Tarski Fixed-Point Existence & Picard Convergence for Eisenberg-Noe Clearing (8 theorems)
+#print axioms BizModelFormalism.EisenbergNoeTarski.enOp_in_box
+#print axioms BizModelFormalism.EisenbergNoeTarski.enOp_monotone
+#print axioms BizModelFormalism.EisenbergNoeTarski.en_pStar_mem_postFix
+#print axioms BizModelFormalism.EisenbergNoeTarski.en_greatest_fixed_point_exists
+#print axioms BizModelFormalism.EisenbergNoeTarski.en_pStar_is_greatest
+#print axioms BizModelFormalism.EisenbergNoeTarski.en_pStar_monotone_in_cash
+#print axioms BizModelFormalism.EisenbergNoeTarski.en_picard_antitone
+#print axioms BizModelFormalism.EisenbergNoeTarski.en_picard_ge_pStar
+
+-- Chapter 6 & 7 Advanced Theoretical Pillars (14 theorems)
+#print axioms BizModelFormalism.Ch07Advanced.prop_jump_diffusion_ruin_exponent
+#print axioms BizModelFormalism.Ch07Advanced.prop_jump_diffusion_buffer_larger
+#print axioms BizModelFormalism.Ch07Advanced.prop_debt_maturity_rollover_wall
+#print axioms BizModelFormalism.Ch07Advanced.prop_inflation_margin_compression
+#print axioms BizModelFormalism.Ch07Advanced.prop_inflation_nwc_trap
+#print axioms BizModelFormalism.Ch07Advanced.prop_heterogeneous_skimming_threshold
+#print axioms BizModelFormalism.Ch07Advanced.prop_heterogeneous_two_tier_dominance
+#print axioms BizModelFormalism.Ch07Advanced.prop_entry_competition_moat_dual
+#print axioms BizModelFormalism.Ch07Advanced.prop_entry_competition_moat_survival
+#print axioms BizModelFormalism.Ch07Advanced.prop_governance_floor_discount
+#print axioms BizModelFormalism.Ch07Advanced.prop_governance_duality_us_jp
+#print axioms BizModelFormalism.Ch07Advanced.prop_jump_kelly_hard_cliff
+#print axioms BizModelFormalism.Ch07Advanced.prop_jump_kelly_leftward_shift
+#print axioms BizModelFormalism.Ch07Advanced.prop_endogenous_institution_moderation

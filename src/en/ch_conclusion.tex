@@ -53,6 +53,9 @@ Phase transitions, revival, stranded assets, open boundary & critical-line phase
 Multi-agent network dynamics & antisymmetric credit conservation, contagion and contraction bound $s_0/(1-\rho)$, hub amplification, circular-ecosystem floor, 10-K concentration thresholds, monotone Eisenberg--Noe clearing, upstream operating leverage & derived and Lean-verified (Section~\ref{sec:ext-network}) \\
 Screening and real-option switching & outcome-contingent IC separation band $[bq_L,bq_H]$ and monitoring bound; real-option trigger multiple $\beta/(\beta-1)$ and inertia band & derived and Lean-verified (Section~\ref{sec:ext-screening-option}) \\
 Market walls, signal filter \& Kelly & implied-growth dilution wall $P^\star_{\mathrm{ref}}$, Owner-FCF floor $P^\star_{\mathrm{floor}}$ and SBC drag, boundary-sensitivity filter, real-option $\mathrm{MoS}^\star$, Kelly ruin zone & derived and Lean-verified (Section~\ref{sec:ext-market-valuation}) \\
+Master state-space, jump ruin \& discrete FCF & unified state-space $X_{i,t}$, jump-diffusion Lundberg degradation, exact discrete FCF bridge $g/(1+g)$ and CapEx split $I_{\mathrm{maint}}+I_{\mathrm{growth}}$ & derived and Lean-verified (Def.~\ref{def:master-state-space}, Props.~\ref{prop:jump-diffusion-ruin} and~\ref{prop:discrete-fcf-bridge}) \\
+Debt wall, inflation trap \& heterogeneous $v$ & rollover ceiling $r_K^{\max}$ and covenant discontinuity, zero-real-growth inflation cash trap, heterogeneous buyer valuation $v(\delta;\theta)$ skimming and two-tier menus & derived and Lean-verified (Props.~\ref{prop:debt-maturity-wall}, \ref{prop:inflation-nwc-trap}, and~\ref{prop:heterogeneous-valuation}) \\
+Entry moat, governance $\psi$, jump Kelly \& institutions & switching-cost micro-foundation of $\gamma$ and moat survival $\sigma_{\mathrm{sw}}>\sigma_{\mathrm{sw}}^\star$, governance floor $P^\star_{\mathrm{eff}}(\psi)$, jump-Kelly cliff $1/J$, endogenous institutional feedback & derived and Lean-verified (Props.~\ref{prop:entry-competition-gamma}, \ref{prop:governance-floor-discount}, \ref{prop:jump-kelly-ruin}, and~\ref{prop:endogenous-institution}) \\
 \end{longtable}
 
 \subsection{Judged empirically}
@@ -491,8 +494,10 @@ partitioning is formalized in Section~\ref{sec:ext-indep-cap}
 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{Subjectivity of the valuation map $v$.}
-The $v$ that measures delivery in money was taken as given, but it is itself subjective, and
-the definition of $\phi_{\mathrm{cog}}$ depends on it.
+The map $v$ measuring delivery in money was taken as given, and $\phi_{\mathrm{cog}}$ depends on it.
+Section~\ref{sec:ext-screening-option} (Proposition~\ref{prop:heterogeneous-valuation}) lifts the
+single-valuation restriction via two-type heterogeneous valuation $v(\delta;\theta)$ and two-tier
+menu screening, though direct measurement of subjective preferences remains open.
 
 \item \textbf{Dynamic switching timing under uncertainty (real options).}
 Alongside the deterministic cash valley of Section~\ref{sec:ext-transition}
@@ -505,9 +510,11 @@ CapEx jumps); within-firm structural estimation controlling for growth-firm conf
 open.
 
 \item \textbf{Exogeneity of the institutional layer.}
-Institutions were treated only as an exogenous constraint. In fact they change endogenously in
-response to firm behaviour. The correspondence between antitrust litigation and rate
-reductions in Chapter~\ref{sec:platform-fee} is an example.
+Whereas the baseline treated institutions purely as exogenous constraints,
+Section~\ref{sec:ext-market-valuation} (Proposition~\ref{prop:endogenous-institution}) now
+formalizes endogenous institutional feedback and geometric rent moderation, unifying the antitrust
+fee cuts of Chapter~\ref{sec:platform-fee} and the 2023 TSE reform of Section~\ref{sec:ext-emp-japan}
+(leaving ex-ante forecasting of regulatory responsiveness $\lambda_{\mathrm{reg}}$ open).
 \end{enumerate}
 
 \subsection{(C) Level and change are not separated}
