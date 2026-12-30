@@ -4,7 +4,7 @@
 
 🌐 **日本語** ・ [English](README.en.md)
 
-> **v0.29.16**（2026年12月30日）— **本稿は建設中です。**
+> **v0.29.17**（2026年12月30日）— **本稿は建設中です。**
 > 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 > 引用される場合は版を明記してください。
 
@@ -12,13 +12,14 @@
 信用ポジション κ、自己金融可能成長率 g*、余剰の三分解を導く。
 
 📖 **[HTML で読む](https://cetusk.github.io/BizModel-Formalism/book/book.html)** ・
-📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（284ページ） ・
+📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（291ページ） ・
 📊 **[実証ダッシュボード](https://cetusk.github.io/BizModel-Formalism/dashboard.html)** ・
+🔬 **[構造診断＆進化シミュレータ](https://cetusk.github.io/BizModel-Formalism/simulator.html)** ・
 🗺️ **[ロードマップ](ROADMAP.md)**
 
 English edition（全訳）:
 [HTML](https://cetusk.github.io/BizModel-Formalism/book-en/book-en.html) ・
-[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（341 pages）
+[PDF](https://cetusk.github.io/BizModel-Formalism/book-en.pdf)（348 pages）
 
 ## 構成
 
@@ -27,7 +28,7 @@ English edition（全訳）:
 | 第I部 | 理論 — 定義、命題、証明 |
 | 第II部 | 写像の空間 — 28類型、制約下の部分空間、無人化、手続きによる決済、AI・現代的ユースケースの演繹 |
 | 第III部 | 方法論 — 調査設計、選択バイアス、検証障害の分類 |
-| 第IV部 | 実証 — 理論量の測定対応、族2・族5、法人企業統計、手数料、手続き記録、拡張命題・AI 演繹検定（E1–E6） |
+| 第IV部 | 実証 — 理論量の測定対応、族2・族5、法人企業統計、手数料、手続き記録、拡張命題・AI・ネットワーク・相転移検定（E1–E10）、進化数値実験 |
 | 第V部 | 総括 — 到達点と未解決問題 |
 | 付録 | 証明の補遺、記号一覧、既存理論との対応、事前登録一覧、改訂履歴、データ源 |
 
@@ -55,9 +56,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex   # 日本語 PDF
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # 英語 PDF
 ./build-figures.sh                                            # 図を SVG 化
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.16 ja             # 目次サイドバー
+python3 inject-sidebar.py ../docs/book v0.29.17 ja             # 目次サイドバー
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.16 en
+python3 inject-sidebar.py ../docs/book-en v0.29.17 en
 ```
 
 必要なもの: TeX Live（luatexja, unicode-math）、Noto CJK、Latin Modern、
@@ -92,7 +93,7 @@ python3 scripts/check.py       # 整合性の検査（内容変更のたびに�
 
 ## 形式検証（Lean 4）
 
-第I部（第2–6章）および第II部（第8–12章）の主要命題・系（10モジュール・92定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
+第I部（第2–6章）および第II部（第8–12章）の主要命題・系（10モジュール・100定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
 
 ```bash
 cd lean
@@ -118,7 +119,7 @@ python3 gstar4.py     # g* の算出
 - Ethereum 公開 JSON-RPC・DefiLlama（TVL・手数料・Hacks DB）・Blockscout・Sourcify
 - 主要商用 AI 30 サービスの公開料金表（`data/raw/ai_pricing/ai_pricing_panel.tsv`）
 - 日米有名企業 10 社の監査済決算・公開報道パネル（`data/raw/famous_cases/famous_cases_panel.tsv`）
-- 米国 SEC EDGAR XBRL 個社財務パネル（66 社・FY2015–2025・682 社年、`data/raw/firm_panel/sec_firm_panel.tsv`）
+- 米国 SEC EDGAR XBRL 個社財務パネル（基礎 66 社・682 社年 `sec_firm_panel.tsv` および大規模 423 社・4,414 社年・Ch.11 破綻再生 24 社含む `data/raw/firm_panel/sec_large_panel.tsv`）
 
 ## 版
 
@@ -129,7 +130,7 @@ python3 gstar4.py     # g* の算出
 | 第二桁 | 構成の変更、命題の追加・撤回、新たな実証 |
 | 第三桁 | 誤記の修正、体裁の調整、参照の整合 |
 
-現在は v0.29.16（付録Eの第45段階）。
+現在は v0.29.17（付録Eの第46段階）。
 
 ## ライセンス
 

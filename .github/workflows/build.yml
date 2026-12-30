@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERSION: v0.29.16
+  VERSION: v0.29.17
 
 jobs:
   build:
@@ -150,6 +150,7 @@ jobs:
           cp src/book-en.pdf docs/
           cp .github/assets/index.html docs/index.html
           cp .github/assets/dashboard.html docs/dashboard.html
+          cp .github/assets/simulator.html docs/simulator.html
           for d in book book-en; do
             cp .github/assets/style.css  docs/$d/custom.css
             cp .github/assets/toc.js     docs/$d/toc.js

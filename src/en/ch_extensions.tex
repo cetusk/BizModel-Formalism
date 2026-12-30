@@ -1070,6 +1070,54 @@ Proposition~\ref{prop:stranded-lifecycle} explains why accelerating trend lifecy
 markets away from specialized, capital-heavy designs toward low-$k_A$ or reusable
 general-purpose platforms (high $\zeta$).
 
+In real booms, lifecycle compression operates simultaneously with \textbf{exponential erosion
+of cash margins from competitive entry}. Coupling both dynamics yields an exact finite
+stranding time and a restructuring write-down threshold in closed form.
+
+\begin{proposition}[Coupled competitive margin decay, stranding horizon, and write-down revival]
+\label{prop:coupled-margin-compression}
+For fixed-asset intensity $k_A>0$, discount rate $\rho\geq 0$, salvage fraction $\zeta\in[0,1)$,
+and obsolescence rate $\lambda_{\mathrm{trend}}>0$, set the effective capital cost rate
+$r_{\mathrm{eff}} := \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$ and required cash margin
+$s_{\mathrm{req}} := k_A r_{\mathrm{eff}}$. When competitive entry erodes cash EBITDA margin
+along $s(t) = s_\infty + (s_0 - s_\infty)e^{-\gamma t}$ ($\gamma>0,\ s_\infty < s_0$):
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Monotone decay}: $s(t)$ is strictly decreasing in $t\geq 0$ and satisfies
+  $s_\infty < s(t) \leq s_0$ for all $t\geq 0$.
+\item \textbf{Exact stranding horizon $t^\star_{\mathrm{strand}}$}: Whenever initial margin
+  exceeds the requirement while the competitive floor falls below it
+  ($s_\infty < s_{\mathrm{req}} < s_0$), there is a unique positive horizon
+  \begin{equation}
+  t^\star_{\mathrm{strand}}
+  \;=\; \frac{1}{\gamma}\ln\frac{s_0 - s_\infty}{s_{\mathrm{req}} - s_\infty} \ >\ 0
+  \label{eq:coupled-stranding-time}
+  \end{equation}
+  such that $s(t) > s_{\mathrm{req}}$ for $t < t^\star_{\mathrm{strand}}$,
+  $s(t^\star_{\mathrm{strand}})=s_{\mathrm{req}}$, and $s(t) < s_{\mathrm{req}}$ (asset
+  stranding) for all $t > t^\star_{\mathrm{strand}}$.
+\item \textbf{Dual compression}: Both faster obsolescence ($\lambda_0<\lambda_1$) and faster
+  competitive entry ($\gamma_0<\gamma_1$) strictly shorten $t^\star_{\mathrm{strand}}$.
+\item \textbf{Write-down revival condition}: An asset stranded at book intensity $k_A$
+  ($s_\infty < k_A r_{\mathrm{eff}}$) regains strict long-run viability
+  ($s_\infty - \theta k_A r_{\mathrm{eff}} > 0$) under balance-sheet write-down
+  $\tilde{k}_A = \theta k_A$ ($\theta>0$) if and only if
+  \begin{equation}
+  \theta \ <\ \theta^\star \;:=\; \frac{s_\infty}{k_A r_{\mathrm{eff}}} .
+  \label{eq:writedown-revival}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from $s_0-s_\infty>0$, $\gamma>0$, and strict decay of $e^{-\gamma t}\in(0,1]$.
+For~(2), $(s_0-s_\infty)/(s_{\mathrm{req}}-s_\infty)>1$ gives $t^\star_{\mathrm{strand}}>0$,
+substituting $e^{-\gamma t^\star_{\mathrm{strand}}}=(s_{\mathrm{req}}-s_\infty)/(s_0-s_\infty)$
+gives $s(t^\star_{\mathrm{strand}})=s_{\mathrm{req}}$, and strict monotonicity yields the sign
+flip. Part~(3) follows because $\lambda_0<\lambda_1$ raises $s_{\mathrm{req}}$ (shrinking the
+log argument) and $\gamma_0<\gamma_1$ lowers $1/\gamma$. Part~(4) follows on dividing by
+$k_A r_{\mathrm{eff}}>0$.
+\end{proof}
+
 \subsection{Open state space \texorpdfstring{$\Omega\setminus\hat\Omega$}{Ω \textbackslash{} Ω̂} and internal undecidability}
 
 Because phase transitions, revivals, and lifecycle compression are driven by external
@@ -1134,6 +1182,15 @@ uniquely pinned down} (Example~\ref{ex:phase-revival-stranded} illustrates the n
   $\lambda_{\mathrm{ext}}=0.0742/\text{yr}$, the probability $1-e^{-\lambda_{\mathrm{ext}}H}$
   of encountering an unmodeled external state rises from $7.2\%$ at $1$~yr to $31.0\%$ at
   $5$~yr, $52.4\%$ at $10$~yr, and $89.2\%$ at $30$~yr.
+\item \textbf{Coupled margin decay, stranding horizon, and write-down revival (Proposition~\ref{prop:coupled-margin-compression}):}
+  Take $s_0=45\%$, competitive floor $s_\infty=15\%$, entry rate $\gamma=0.25/\text{yr}$,
+  $k_A=2.0$~yr, $\rho=6\%$, and $\zeta=20\%$. At $\lambda=5\%/\text{yr}$, required margin is
+  $s_{\mathrm{req}}=20.0\%$ and~\eqref{eq:coupled-stranding-time} gives
+  $t^\star_{\mathrm{strand}}=7.17$~yr; accelerating obsolescence to $\lambda=15\%/\text{yr}$
+  raises $s_{\mathrm{req}}$ to $36.0\%$ and compresses $t^\star_{\mathrm{strand}}$ to
+  $1.43$~yr (or to $4.48$~yr if $\gamma$ rises to $0.40$ at $\lambda=5\%$). Once stranded at
+  $\lambda=15\%$, revival at $s_\infty=15\%$ requires $\theta < \theta^\star = 15/36 = 41.67\%$
+  by~\eqref{eq:writedown-revival} (a book write-down of at least $58.33\%$).
 \end{enumerate}
 \end{example}
 
@@ -1264,8 +1321,49 @@ $\sum_i\FCF_i + F_{\mathrm{ext}}\geq 0$ yields~\eqref{eq:network-ext-floor}.
 \end{proof}
 
 Proposition~\ref{prop:network-circular-ecosystem} eliminates the circular-funding illusion
-in vertical capex ecosystems where downstream outlays appear as upstream cash profits
+in vertical capex ecosystems where downstream outlays appear as upstream cash profits.
+Extending contagion (Proposition~\ref{prop:network-contagion}) from a linear chain to general
+directed graphs, hub-and-spoke topologies, and proportional clearing matrices
+(\cite{eisenberg2001}) yields the following general bounds
 (Example~\ref{ex:ai-network-5layer} works out the numbers).
+
+\begin{proposition}[General-graph cascade contraction bound, hub amplification, and clearing conservation]
+\label{prop:network-general-cascade}
+Consider a finite network $\mathcal{N}=\{1,\dots,N\}$ ($N\geq 1$) with non-negative
+loss-transmission matrix $A=(A_{ij})_{i,j\in\mathcal{N}}$ ($A_{ij}\geq 0$) and cumulative
+node losses $L_i\geq 0$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Single-round row-sum contraction}: If $\max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho < 1$
+  ($\rho\geq 0$), then for any shock vector $0\leq x_j\leq B$, the propagated shock
+  $(Ax)_i=\sum_j A_{ij}x_j$ satisfies $0\leq (Ax)_i \leq \rho B$.
+\item \textbf{Geometric upper bound on cumulative cascades}: If cumulative losses satisfy the
+  fixed-point inequality $L_i \leq s_0 + \sum_{j\in\mathcal{N}} A_{ij} L_j$ under $\rho < 1$,
+  every node's cumulative loss is uniformly bounded by
+  \begin{equation}
+  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho} .
+  \label{eq:network-geom-bound}
+  \end{equation}
+\item \textbf{Hub-and-spoke amplification}: When a central hub connects to $m\geq 1$ spokes
+  each holding exposure $K_{\mathrm{link}}>0$ and headroom $H_s < K_{\mathrm{link}}$, hub
+  collapse causes $m$ simultaneous secondary insolvencies with aggregate shortfall
+  $m(K_{\mathrm{link}}-H_s)>0$, strictly increasing in hub degree $m$.
+\item \textbf{Proportional clearing conservation}: Under any column-stochastic clearing matrix
+  $\Pi$ ($\sum_{i\in\mathcal{N}}\Pi_{ij}=1$) distributing firm $j$'s clearing payment $p_j$,
+  aggregate inter-firm payments received equal aggregate payments disbursed:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} \Pi_{ij}\,p_j \;=\; \sum_{j\in\mathcal{N}} p_j .
+  \label{eq:network-clearing-cons}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $A_{ij}\geq 0$ and $x_j\leq B$ give $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho B$.
+For~(2), choosing $i^\star\in\arg\max_i L_i$ on finite $\mathcal{N}$ yields
+$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + \rho L_{i^\star}$, and dividing by
+$1-\rho>0$ gives~\eqref{eq:network-geom-bound}. Part~(3) follows from $K_{\mathrm{link}}-H_s>0$.
+Part~(4) follows by exchanging summation order and substituting $\sum_i\Pi_{ij}=1$.
+\end{proof}
 
 \begin{example}[Four-layer AI ecosystem conservation and three-firm term-tightening contagion]
 \label{ex:ai-network-5layer}
@@ -1291,6 +1389,13 @@ in vertical capex ecosystems where downstream outlays appear as upstream cash pr
   working capital jumps by $\Delta W_2 = 120\times(30/360) = 10$~million yen $> H_2$,
   pushing cash to $-2$~million yen (insolvency). Likewise, a $50\%$ default loss on
   $K_{23}=20$~million yen ($10$~million yen $> H_2$) triggers secondary insolvency.
+\item \textbf{General-graph contraction bound and hub collapse (Proposition~\ref{prop:network-general-cascade}):}
+  With maximum row sum $\rho=0.60$ and initial shock $s_0=\$10\text{M}$, first- and
+  second-round spillovers decay to at most $\$6.00\text{M}$ and $\$3.60\text{M}$, and
+  cumulative losses are capped at $s_0/(1-\rho)=\$25.00\text{M}$ by~\eqref{eq:network-geom-bound}.
+  By contrast, in a hub-and-spoke network of $m=8$ spokes each holding
+  $K_{\mathrm{link}}=\$12\text{M}$ against headroom $H_s=\$8\text{M}$, hub collapse triggers
+  8 simultaneous failures with aggregate shortfall $8\times(\$12\text{M}-\$8\text{M})=\$32.00\text{M}$.
 \end{enumerate}
 \end{example}
 
@@ -1304,8 +1409,8 @@ endogenous correlation, menu selection, and time-varying capacity, phase transit
 hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem, together
 with multi-agent cash-flow network dynamics) are all closed directly atop the fundamental
 inequality~\eqref{eq:fundamental}, the self-financeable growth rate~\eqref{eq:gstar}, and
-the surplus decomposition (all four propositions of Section~\ref{sec:ext-phase-transition}
-and all three propositions of Section~\ref{sec:ext-network} are also machine-checked in
+the surplus decomposition (all five propositions of Section~\ref{sec:ext-phase-transition}
+and all four propositions of Section~\ref{sec:ext-network} are also machine-checked in
 Lean~4; Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
 observation. Pre-registered empirical tests of five implications derived from Sections~\ref{sec:ext-stochastic}--\ref{sec:ext-endogenous}
 --- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows

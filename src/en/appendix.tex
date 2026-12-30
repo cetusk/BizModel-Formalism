@@ -318,7 +318,7 @@ through time differs.
 The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--6)
 and Part~\ref{part:catalog} (Chapters~8--12) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all ten modules and 92 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all ten modules and 100 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -333,13 +333,13 @@ Module & Chapters & Principal results verified & Theorems \\
 \texttt{Ch04\_GrowthLimits} & Ch.\ 4 & Pathwise constraint, profitable insolvency, $\CCC$ structure, fundamental inequality, $r^{\max}$, peak, $\FCF$, $g^\star$, $\Tins$, MRS & 14 \\
 \texttt{Ch05\_SurplusRisk} & Ch.\ 5 & Pooling variance and limit, membership capacity, discount rescheduling, three-way split, decay/half-life, cash neutrality, bounded equity & 8 \\
 \texttt{Ch06\_Extensions} & Ch.\ 6 & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
-\texttt{Ch06\_PhaseTransition} & Ch.\ 6 & Critical-boundary phase flip, legacy-asset hysteresis revival, stranded-asset lifecycle threshold, open-boundary undecidability & 6 \\
-\texttt{Ch06\_Network} & Ch.\ 6 & Network credit conservation, default/tightening contagion and domino cascade, circular-ecosystem cancellation and external funding floor & 6 \\
+\texttt{Ch06\_PhaseTransition} & Ch.\ 6 & Critical-boundary phase flip, hysteresis revival, stranded-asset threshold, coupled margin-decay stranding horizon and write-down revival, open-boundary undecidability & 10 \\
+\texttt{Ch06\_Network} & Ch.\ 6 & Network credit conservation, default/tightening contagion, circular-ecosystem cancellation, general-graph contraction bound, hub amplification, clearing conservation & 10 \\
 \texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
 \texttt{Ch11\_AIBusiness} & Ch.\ 11 & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
 \texttt{Ch12\_ModernCases} & Ch.\ 12 & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
 \midrule
-Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 92 \\
+Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 100 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
@@ -765,6 +765,12 @@ L.~Einav, B.~Klopack, and N.~Mahoney,
 \newblock Selling subscriptions,
 \newblock \emph{American Economic Review}, 115(5):1650--1671, 2025.
 \doilink{10.1257/aer.20231612}
+
+\biblink{https://doi.org/10.1287/mnsc.47.2.236.9835}\bibitem{eisenberg2001}
+L.~Eisenberg and T.~H. Noe,
+\newblock Systemic risk in financial systems,
+\newblock \emph{Management Science}, 47(2):236--249, 2001.
+\doilink{10.1287/mnsc.47.2.236.9835}
 
 \biblink{https://doi.org/10.1086/261404}\bibitem{grossman1986}
 S.~J. Grossman and O.~D. Hart,

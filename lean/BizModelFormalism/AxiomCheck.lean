@@ -72,21 +72,29 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06.prop_menu_load_elasticity
 #print axioms BizModelFormalism.Ch06.prop_cap_time_varying
 
--- Chapter 6 (Section 6.7: Phase Transitions, Hysteresis, Stranded Assets & Open Boundary)
+-- Chapter 6 (Section 6.7: Phase Transitions, Hysteresis, Stranded Assets & Open Boundary — 10 theorems)
 #print axioms BizModelFormalism.Ch06Phase.prop_phase_transition_sign_flip
 #print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_entry_drop
 #print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_growth_boost
 #print axioms BizModelFormalism.Ch06Phase.prop_stranded_asset_npv
 #print axioms BizModelFormalism.Ch06Phase.prop_stranded_accel_monotonic
 #print axioms BizModelFormalism.Ch06Phase.prop_open_boundary_undecidable
+#print axioms BizModelFormalism.Ch06Phase.prop_coupled_margin_decay_monotonic
+#print axioms BizModelFormalism.Ch06Phase.prop_coupled_stranding_horizon
+#print axioms BizModelFormalism.Ch06Phase.prop_coupled_stranding_compression
+#print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_writedown_revival
 
--- Chapter 6 (Section 6.8: Multi-Agent Cash-Flow Network Dynamics)
+-- Chapter 6 (Section 6.8: Multi-Agent Cash-Flow Network Dynamics — 10 theorems)
 #print axioms BizModelFormalism.Ch06Network.prop_network_antisym_sum_zero
 #print axioms BizModelFormalism.Ch06Network.prop_network_aggregate_W
 #print axioms BizModelFormalism.Ch06Network.prop_network_contagion_default
 #print axioms BizModelFormalism.Ch06Network.prop_network_domino_cascade
 #print axioms BizModelFormalism.Ch06Network.prop_network_circular_conservation
 #print axioms BizModelFormalism.Ch06Network.prop_network_external_funding_floor
+#print axioms BizModelFormalism.Ch06Network.prop_network_row_sum_attenuation
+#print axioms BizModelFormalism.Ch06Network.prop_network_clearing_fixed_bound
+#print axioms BizModelFormalism.Ch06Network.prop_network_hub_collapse_amplification
+#print axioms BizModelFormalism.Ch06Network.prop_network_clearing_conservation
 
 -- Part II
 #print axioms BizModelFormalism.Part2.prop_binding_switch

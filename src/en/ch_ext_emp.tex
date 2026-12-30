@@ -625,12 +625,195 @@ ROE $+9.6\%$ vs.\ $+1.3\%$)---separate real firms with overwhelming statistical 
 \end{remark}
 
 %------------------------------------------------------------
+\section{Large-scale SEC EDGAR firm panel (423 firms, 4,414 firm-years) and pre-registered tests E7--E8}
+\label{sec:ext-emp-large}
+%------------------------------------------------------------
+
+To verify that the boundary separations in the 66-firm panel of Section~\ref{sec:ext-emp-panel}
+are neither artefacts of the convenience sample nor distorted by survivorship bias, we
+expanded the SEC EDGAR XBRL panel to 423 US non-financial operating companies over
+FY2015--FY2025, combining the original 66 firms with 357 strictly out-of-sample S\&P~500 and
+sector peers plus 24 Chapter~11 bankrupt or restructured companies retrieved directly via
+historical CIKs (4,414 firm-years; \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_large\_panel.tsv},
+reproduced by \texttt{fetch\_sec\_large\_panel.py} and \texttt{analyze\_horizons\_123.py}).
+
+On this expanded panel we first replicated Q1 (FCF accounting-bridge fidelity) and Q5
+(infrastructure leverage reversal), and then executed pre-registered tests E7 (out-of-sample
+$g>g^\star$ boundary separation) and E8 (pre-filing liquidity-headroom deterioration among
+Chapter~11 firms), summarized in Table~\ref{tab:sec-large-e7e8}.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Test / check & Sample & Key finding (423-firm, 4,414 firm-year panel) & $p$-value \\
+\midrule
+Q1 replication (FCF bridge) & $n=4{,}187$ & Raw MedAE $4.73$~pp $\to$ bridge $3.00$~pp ($+$int.\ $2.58$~pp), Spearman $\rho=+0.856$ & $<10^{-300}$ \\
+Q5 replication ($r_K\lessgtr g^\star_{\mathrm{infra}}$) & $n=563$ (heavy, $m>0$) & Positive-leverage ($483$) median FCF $+8.02\%$ vs.\ reverse ($80$) $+0.40\%$ ($z=+4.65$) & $3.3\times 10^{-6}$ \\
+\textbf{E7 full panel} ($g>g^\star$) & $n=2{,}447$ (306 firms) & Breach ($52$) vs.\ within ($2{,}395$): neg.\ FCF $30.8\%$ vs.\ $4.8\%$ ($\mathrm{OR}=8.7$); ext.\ fin.\ $48.1\%$ vs.\ $18.4\%$ ($\mathrm{OR}=4.1$) & $4.1\times 10^{-9}$ \\
+\textbf{E7 out-of-sample only} & $n=2{,}189$ (271 new) & Breach ($48$) vs.\ within ($2{,}141$): neg.\ FCF $31.2\%$ vs.\ $5.1\%$ ($\mathrm{OR}=8.5$); ext.\ fin.\ $50.0\%$ vs.\ $18.5\%$ ($\mathrm{OR}=4.4$) & $1.9\times 10^{-8}$ \\
+\textbf{E8 cross-section} (Ch.\ 11 vs.\ surv.) & $153$ pre-Ch.\ 11 vs.\ $4{,}213$ & Cash/Rev med.\ $7.28\%$ vs.\ $11.18\%$ ($p=4.1\times 10^{-5}$); FCF/Rev $+0.24\%$ vs.\ $+10.52\%$; stress $79.1\%$ vs.\ $38.6\%$ ($\mathrm{OR}=6.02$) & $1.8\times 10^{-23}$ \\
+\textbf{E8 pre-filing path} ($t_{-3}\to t_{-1}$) & $n=19$ Ch.\ 11 pairs & Cash/Rev $9.03\%\to 8.85\%$ (Wilcoxon $p=0.104$), FCF/Rev $-2.21\%\to -7.99\%$ ($p=0.304$); annual drop not significant & $0.104$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Large-panel replications (Q1, Q5) and pre-registered tests E7 and E8 across 423 SEC EDGAR firms.}
+\label{tab:sec-large-e7e8}
+\end{center}
+
+As Table~\ref{tab:sec-large-e7e8} shows, \textbf{E7 is supported}: even on the strictly
+out-of-sample 271 newly added firms ($n=2{,}189$), breaching $g>g^\star$ raises negative-FCF
+odds by $\mathrm{OR}=8.5$ ($p=1.9\times 10^{-8}$) and net external financing odds by
+$\mathrm{OR}=4.4$ ($p=1.1\times 10^{-6}$), clearing every pre-registered threshold
+($p<0.001,\ \mathrm{OR}>3.0$). By contrast, \textbf{E8 is partially supported}: the 24
+Chapter~11 firms trail surviving peers sharply on cash headroom, FCF margin, and composite
+stress ($\mathrm{OR}=6.02$, $p=1.8\times 10^{-23}$), yet their within-firm annual trajectory
+from $t_{-3}$ to $t_{-1}$ ($n=19$), while directionally worsening, misses $5\%$ significance
+($p=0.104$) because distressed firms often draw emergency revolvers or halt capex just before
+filing.
+
+%------------------------------------------------------------
+\section{Audited AI four-layer network flows (E9) and phase-transition / stranded-asset tests (E10)}
+\label{sec:ext-emp-network}
+%------------------------------------------------------------
+
+Using the same 423-firm audited SEC panel, we next tested pre-registered implications E9
+(upstream cash capture vs.\ downstream capex compression in Proposition~\ref{prop:network-circular-ecosystem})
+and E10 (stranded-asset FCF/impairment divergence and competitive margin decay in
+Propositions~\ref{prop:stranded-lifecycle} and~\ref{prop:coupled-margin-compression}).
+
+\subsection{Audited cash-flow circulation across the AI value chain and credit concentration (E9)}
+
+Table~\ref{tab:emp-ai-network} aggregates audited FY2022--FY2025 filings across 67 listed US
+firms in three AI value-chain layers: Layer~1 (18 semiconductor/equipment firms), Layer~2 (19
+hyperscalers, data-centre REITs, and power-infrastructure providers, with the Big-5
+hyperscalers MSFT/AMZN/GOOGL/META/ORCL also shown separately), and Layer~3/4 (30 enterprise
+SaaS and AI application firms).
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Layer (firms) \& fiscal year & Rev (\$B) & OCF (\$B) & CapEx (\$B) & CapEx/Rev & FCF (\$B) & FCF/OCF \\
+\midrule
+Layer~1 Semis (18), FY2022 & $350.2$ & $104.6$ & $48.9$ & $14.0\%$ & $55.7$ & $53.2\%$ \\
+Layer~1 Semis (18), FY2023 & $326.0$ & $92.2$ & $49.2$ & $15.1\%$ & $43.1$ & $46.7\%$ \\
+Layer~1 Semis (18), FY2025 & $513.4$ & $184.8$ & $46.5$ & $9.1\%$ & $138.2$ & $74.8\%$ \\
+\midrule
+Layer~2 Cloud/DC (19), FY2022 & $1{,}351.7$ & $313.4$ & $169.7$ & $12.6\%$ & $143.7$ & $45.9\%$ \\
+Layer~2 Cloud/DC (19), FY2025 & $1{,}885.4$ & $626.6$ & $400.5$ & $21.2\%$ & $226.1$ & $36.1\%$ \\
+(Big-5 hyperscalers, FY2022) & $1{,}154.1$ & $287.3$ & $154.7$ & $13.4\%$ & $132.6$ & $46.1\%$ \\
+(Big-5 hyperscalers, FY2025) & $1{,}659.8$ & $577.0$ & $378.7$ & $22.8\%$ & $198.3$ & $34.4\%$ \\
+\midrule
+Layer~3/4 SaaS/AI (30), FY2022 & $122.2$ & $34.9$ & $3.5$ & $2.9\%$ & $31.4$ & $89.9\%$ \\
+Layer~3/4 SaaS/AI (30), FY2025 & $193.5$ & $64.2$ & $4.1$ & $2.1\%$ & $60.0$ & $93.6\%$ \\
+\bottomrule
+\end{tabular}
+}
+\captionof{table}{Audited SEC cash-flow trajectories across three AI ecosystem layers (67 firms, FY2022--FY2025, E9).}
+\label{tab:emp-ai-network}
+\end{center}
+
+Table~\ref{tab:emp-ai-network} confirms the vertical asymmetry predicted by
+Proposition~\ref{prop:network-circular-ecosystem} (\textbf{E9: supported}). From FY2022 to
+FY2025, Layer~2 CapEx/Rev surged $+8.6$~pp ($12.6\%\to 21.2\%$; Big-5 hyperscalers
+$\$154.7\text{B}\to \$378.7\text{B}$, $+9.4$~pp), compressing FCF/OCF conversion from
+$45.9\%$ to $36.1\%$ (Big-5: $59.0\%$ in FY2023 to $34.4\%$ in FY2025). Upstream Layer~1
+simultaneously expanded FCF $2.48$-fold ($\$55.7\text{B}\to \$138.2\text{B}$, $+11.0$~pp FCF
+margin, $74.8\%$ FCF/OCF), and across the generative-AI buildout (FY2023--FY2025) outpaced
+Layer~3/4 sharply in both revenue ($+57.5\%$ vs.\ $+32.3\%$) and FCF ($+220.6\%$ vs.\
+$+57.9\%$); notably, Layer~3/4 aggregate FY2025 FCF ($\$60.0\text{B}$) represents just
+$15.8\%$ of Big-5 hyperscaler CapEx ($\$378.7\text{B}$). Across the full panel, aggregate
+receivable-to-cash concentration ($\mathrm{AR}/\mathrm{Cash}>2.0$, proxying $K_{ij}/H_i$ in
+Proposition~\ref{prop:network-contagion}) is also positively associated with Chapter~11
+membership ($4.69\%$ vs.\ $3.16\%$, $\mathrm{OR}=1.51$, $p=0.0207$).
+
+\subsection{Post-boom stranded assets, competitive margin decay, and hysteresis revival (E10)}
+
+Table~\ref{tab:emp-phase-e10} summarizes E10 across boom--bust cohorts (pandemic pull-forward,
+EV/clean-tech hardware, crypto/HPC mining, legacy telecom/media; FY2021--FY2025, $n=178$),
+full-panel impairments, competitive margin dynamics, and Chapter~11 restructuring emergences.
+
+\begin{center}
+{\small
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+E10 component & Sample & Key empirical finding & $p$-value \\
+\midrule
+Boom--bust FCF by $k_A$ & $n=178$ (med.\ $k_A=0.39$) & High-$k_A$ median FCF $-23.10\%$ vs.\ low-$k_A$ $+7.18\%$ ($z=-4.75$) & $2.0\times 10^{-6}$ \\
+Full-panel impairment ($>1\%$) & $n=4{,}200+$ (med.\ $k_A=0.20$) & High-$k_A$ incidence $20.7\%$ vs.\ low-$k_A$ $10.0\%$ ($\mathrm{OR}=2.35$) & $1.5\times 10^{-22}$ \\
+Boom--bust impairment ($>1\%$) & $n=178$ & High-$k_A$ $31.5\%$ vs.\ low-$k_A$ $24.7\%$ ($\mathrm{OR}=1.40$; low-$k_A$ M\&A goodwill write-downs blur gap) & $0.405$ \\
+Competitive margin decay & $n=3{,}829$ firm-yr pairs & $\mathrm{Spearman}(m_{t-1},\Delta m)=-0.2264$; top quartile ($m\geq 21.0\%$) med.\ $\Delta m=-0.26$~pp vs.\ rest $+0.39$~pp & $1.0\times 10^{-45}$ \\
+Ch.\ 11 hysteresis revival & 6 emerged cases & Write-down turnarounds (BTU: $k_A 1.76\to 0.85$, FCF $-3.2\%\to +7.8\%$; EXE: $m -28.7\%\to +26.3\%$) vs.\ heavy post-capex (FYBR, PCG: FCF $-23\%$) & descriptive \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Empirical tests of stranded-asset FCF divergence, XBRL impairments, competitive margin decay, and Ch.\ 11 revival (E10).}
+\label{tab:emp-phase-e10}
+\end{center}
+
+Boom--bust FCF separation ($-23.10\%$ vs.\ $+7.18\%$), full-panel impairment odds
+($\mathrm{OR}=2.35$), and competitive margin decay ($\rho=-0.2264$) are overwhelmingly
+confirmed, whereas within the 178-observation boom--bust subset alone the impairment gap is
+non-significant ($p=0.405$) owing to goodwill write-downs at asset-light M\&A acquirers.
+Following the pre-registered criterion, \textbf{E10 is recorded as partially supported}.
+
+%------------------------------------------------------------
+\section{Evolutionary and credit-network selection experiments in \texorpdfstring{$\Phi$}{Phi}-space}
+\label{sec:ext-emp-sim}
+%------------------------------------------------------------
+
+To complement the empirical panels and examine how exogenous shocks reshape the distribution
+of surviving business models, we constructed a reproducible simulation platform
+(\texttt{data/scripts/}\allowbreak\texttt{evolve\_phi\_sim.py} and the interactive browser
+app \texttt{simulator.html}) tracking 120 firms across six archetypes (20 firms each:
+prepaid/negative-$\CCC$ SaaS, high-margin fabless, positive-$\CCC$ manufacturing,
+capital-intensive infra/DC, flat-rate AI wrappers, and leveraged inventory retail) over 40
+quarters (10 years) on a coupled credit network, applying four exogenous shocks at $t=12$
+(Table~\ref{tab:phi-evolution-sim}).
+
+\begin{center}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}lrrrrrX@{}}
+\toprule
+Scenario (120 firms, 40Q) & Orig. & Incl.\ rev. & Rev. & Casc. & Light sh. & Heavy/pos-$\CCC$ orig.\ surv. \\
+\midrule
+S0 Base ($\rho=3\%,\ \lambda=6\%$) & $83.3\%$ & $83.3\%$ & $0$ & $0$ & $71.1\%$ & $100\%$ (AI wrap $0\%$) \\
+S1 Rate ($\rho\to 12\%$) & $61.7\%$ & $70.8\%$ & $11$ & $5$ & $77.1\%$ & DC $60\%$, Ret.\ $45\%$, Mfg.\ $65\%$ \\
+S2 Life ($\lambda\to 28\%$) & $33.3\%$ & $72.5\%$ & $47$ & $19$ & $77.3\%$ & DC/Mfg/Ret $0\%$ (rev.\ $50\text{--}100\%$) \\
+S3 Net ($\Delta\tau=60\text{d},\ \ell=80\%$) & $65.0\%$ & $80.8\%$ & $19$ & $4$ & $73.8\%$ & Mfg.\ $0\%$, Ret.\ $90\%$, DC $100\%$ \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Comparative outcomes across four shock regimes in the $\Phi$-space evolutionary network simulator (seed 42).}
+\label{tab:phi-evolution-sim}
+\end{center}
+
+Table~\ref{tab:phi-evolution-sim} illustrates how distinct exogenous shocks selectively
+eliminate different subspaces of $\Phi$ (Remark~\ref{rem:sim-interpretation}).
+
+\begin{remark}[Scope and structural differentiation of the evolutionary experiments]
+\label{rem:sim-interpretation}
+Table~\ref{tab:phi-evolution-sim} reports numerical experiments of the theoretical equations
+rather than empirical data. Under S0 only flat-rate AI wrappers fail as non-zero inference
+costs and competitive decay drive margins negative; under S1 ($\rho\to 12\%$) leveraged
+retail and DC infrastructure cross into reverse leverage; under S2 ($\lambda\to 28\%$) all
+three capital-intensive/inventory archetypes fail before 47 assets revive via discounted
+re-entry ($\xi=25\%$); and under S3 credit contagion selectively wipes out high-receivable
+manufacturing. Across every shock regime, prepaid negative-$\CCC$ SaaS and high-margin
+fabless models survive at $100\%$, lifting their combined revenue share from $71.1\%$ to
+$77.3\%$.
+\end{remark}
+
+%------------------------------------------------------------
 \section{Limitations of this chapter}
 \label{sec:ext-emp-limits}
 %------------------------------------------------------------
 
-The outcome of two supports, one partial support, and three rejections maps directly onto
-the taxonomy of verification obstacles in Chapter~\ref{part:obstacles}:
+Across the ten pre-registered implications in this chapter (E1--E10), four are supported
+(E5, E6, E7, E9), three are partially supported (E3, E8, E10), and three are rejected
+(E1, E2, E4). This split maps directly onto the taxonomy of verification obstacles in
+Chapter~\ref{part:obstacles}:
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{Aggregates versus firm-level tails (E1, E2, E4)}:
 The propositions of Chapter~\ref{ch:extensions} govern firm-level financing constraints
@@ -647,9 +830,9 @@ technology, and E6 rests on a 30-service convenience sample in which verificatio
 $c_{\mathrm{qa}}$ cannot be separated from legal liability rules in law and medicine
 (Remark~\ref{rem:e6-caveats}).
 \end{enumerate}
-All six pre-registered outcomes are incorporated into the pre-registration list
-(Appendix~\ref{app:prereg})---while the ten-firm calibration in Section~\ref{sec:ext-emp-famous}
-and the 66-firm SEC EDGAR panel in Section~\ref{sec:ext-emp-panel} serve as post-hoc
-descriptive-fidelity, boundary-falsifiability, and firm-level resolution checks rather than
-pre-registered causal tests---and
+All ten pre-registered outcomes (E1--E10) are incorporated into the pre-registration list
+(Appendix~\ref{app:prereg})---while the ten-firm calibration in Section~\ref{sec:ext-emp-famous},
+the 66-firm SEC EDGAR baseline panel in Section~\ref{sec:ext-emp-panel}, and the evolutionary
+experiments in Section~\ref{sec:ext-emp-sim} serve as supplementary descriptive-fidelity,
+boundary-falsifiability, and structural checks---and
 synthesized in Chapter~\ref{ch:conclusion}.

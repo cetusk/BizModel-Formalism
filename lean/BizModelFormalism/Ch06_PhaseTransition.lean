@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -240,5 +241,121 @@ theorem prop_open_boundary_undecidable {X Θ : Type*}
       have hgt : 0 < V x θ_neg := (hdec θ_neg).mp htrue
       linarith
     exact hf ht
+
+/-! ## Proposition 5: Coupled Competitive Margin Decay & Lifecycle Compression -/
+
+/-- **Proposition `prop:coupled-margin-compression` (Part 1: Monotone competitive margin decay)**:
+Under competitive entry eroding cash EBITDA margin along `s(t) = s_inf + (s_0 - s_inf) * exp(-γ * t)`
+with `γ > 0` and `s_inf < s_0`, `s(t)` is strictly decreasing in `t`, stays strictly above `s_inf`,
+and stays at or below `s_0` for all `t ≥ 0`. -/
+theorem prop_coupled_margin_decay_monotonic (s₀ s_inf γ t₁ t₂ : ℝ)
+    (hγ : 0 < γ) (hgap : s_inf < s₀) (ht1 : 0 ≤ t₁) (ht12 : t₁ < t₂) :
+    let s := fun t => s_inf + (s₀ - s_inf) * Real.exp (-γ * t)
+    s_inf < s t₂ ∧ s t₂ < s t₁ ∧ s t₁ ≤ s₀ := by
+  dsimp only
+  have hd : 0 < s₀ - s_inf := by linarith
+  have hexp2 : 0 < Real.exp (-γ * t₂) := Real.exp_pos _
+  have harg : -γ * t₂ < -γ * t₁ := by nlinarith
+  have hexp12 : Real.exp (-γ * t₂) < Real.exp (-γ * t₁) := Real.exp_lt_exp.mpr harg
+  have hexp1 : Real.exp (-γ * t₁) ≤ 1 := by
+    rw [Real.exp_le_one_iff]
+    nlinarith
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+
+/-- **Proposition `prop:coupled-margin-compression` (Part 2: Exact coupled stranding horizon)**:
+Let required cash-flow margin be `s_req = k_A * (ρ + (1 - ζ) * lam_trend)`.
+When initial cash margin exceeds the requirement (`s_req < s_0`) while long-run competitive margin
+falls below it (`s_inf < s_req`), the exact stranding horizon
+`t_star = (1 / γ) * Real.log ((s_0 - s_inf) / (s_req - s_inf))` is strictly positive,
+satisfies `s(t_star) = s_req`, and separates viability (`s(t) > s_req` for `t < t_star`)
+from asset stranding (`s(t) < s_req` for `t > t_star`). -/
+theorem prop_coupled_stranding_horizon (s₀ s_inf s_req γ : ℝ)
+    (hγ : 0 < γ) (hlow : s_inf < s_req) (hhigh : s_req < s₀) :
+    let s := fun t => s_inf + (s₀ - s_inf) * Real.exp (-γ * t)
+    let t_star := (1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf))
+    0 < t_star ∧
+    s t_star = s_req ∧
+    (∀ t, t < t_star → s_req < s t) ∧
+    (∀ t, t_star < t → s t < s_req) := by
+  dsimp only
+  have hnum : 0 < s₀ - s_inf := by linarith
+  have hden : 0 < s_req - s_inf := by linarith
+  have hratio_gt1 : 1 < (s₀ - s_inf) / (s_req - s_inf) := by
+    rw [one_lt_div hden]
+    linarith
+  have hlog_pos : 0 < Real.log ((s₀ - s_inf) / (s_req - s_inf)) := Real.log_pos hratio_gt1
+  have ht_pos : 0 < (1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf)) :=
+    mul_pos (div_pos one_pos hγ) hlog_pos
+  have harg_eq : -γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf))) =
+      -Real.log ((s₀ - s_inf) / (s_req - s_inf)) := by
+    field_simp [ne_of_gt hγ]
+    ring
+  have hexp_star : Real.exp (-γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf)))) =
+      (s_req - s_inf) / (s₀ - s_inf) := by
+    rw [harg_eq, Real.exp_neg, Real.exp_log (div_pos hnum hden), inv_div]
+  have hs_star : s_inf + (s₀ - s_inf) * Real.exp (-γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf)))) = s_req := by
+    rw [hexp_star]
+    field_simp [ne_of_gt hnum]
+  refine ⟨ht_pos, hs_star, ?_, ?_⟩
+  · intro t ht
+    have hlt : -γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf))) < -γ * t := by nlinarith
+    have hexp : Real.exp (-γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf)))) < Real.exp (-γ * t) :=
+      Real.exp_lt_exp.mpr hlt
+    rw [← hs_star]
+    nlinarith
+  · intro t ht
+    have hlt : -γ * t < -γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf))) := by nlinarith
+    have hexp : Real.exp (-γ * t) < Real.exp (-γ * ((1 / γ) * Real.log ((s₀ - s_inf) / (s_req - s_inf)))) :=
+      Real.exp_lt_exp.mpr hlt
+    rw [← hs_star]
+    nlinarith
+
+/-- **Proposition `prop:coupled-margin-compression` (Part 3: Horizon compression under faster obsolescence or entry)**:
+Both higher lifecycle obsolescence (`lam₀ < lam₁`, raising `s_req`) and faster competitive entry
+(`γ₀ < γ₁`) strictly shorten the stranding horizon `t_star`. -/
+theorem prop_coupled_stranding_compression (s₀ s_inf k_A ρ ζ lam₀ lam₁ γ₀ γ₁ : ℝ)
+    (hkA : 0 < k_A) (hζ1 : ζ < 1)
+    (hlam01 : lam₀ < lam₁) (hγ0 : 0 < γ₀) (hγ01 : γ₀ < γ₁)
+    (hlow0 : s_inf < k_A * (ρ + (1 - ζ) * lam₀))
+    (hhigh1 : k_A * (ρ + (1 - ζ) * lam₁) < s₀) :
+    let s_req := fun lam => k_A * (ρ + (1 - ζ) * lam)
+    let t_star := fun lam γ => (1 / γ) * Real.log ((s₀ - s_inf) / (s_req lam - s_inf))
+    t_star lam₁ γ₀ < t_star lam₀ γ₀ ∧ t_star lam₀ γ₁ < t_star lam₀ γ₀ := by
+  dsimp only
+  have h1ζ : 0 < 1 - ζ := by linarith
+  have hinner : ρ + (1 - ζ) * lam₀ < ρ + (1 - ζ) * lam₁ := by nlinarith
+  have hreq01 : k_A * (ρ + (1 - ζ) * lam₀) < k_A * (ρ + (1 - ζ) * lam₁) :=
+    mul_lt_mul_of_pos_left hinner hkA
+  have hnum : 0 < s₀ - s_inf := by linarith
+  have hden0 : 0 < k_A * (ρ + (1 - ζ) * lam₀) - s_inf := by linarith
+  have hden1 : 0 < k_A * (ρ + (1 - ζ) * lam₁) - s_inf := by linarith
+  have hratio_lt : (s₀ - s_inf) / (k_A * (ρ + (1 - ζ) * lam₁) - s_inf) <
+      (s₀ - s_inf) / (k_A * (ρ + (1 - ζ) * lam₀) - s_inf) := by
+    rw [div_lt_div_iff₀ hden1 hden0]
+    nlinarith
+  have hlog_lt : Real.log ((s₀ - s_inf) / (k_A * (ρ + (1 - ζ) * lam₁) - s_inf)) <
+      Real.log ((s₀ - s_inf) / (k_A * (ρ + (1 - ζ) * lam₀) - s_inf)) :=
+    Real.log_lt_log (div_pos hnum hden1) hratio_lt
+  have hlog0_pos : 0 < Real.log ((s₀ - s_inf) / (k_A * (ρ + (1 - ζ) * lam₀) - s_inf)) := by
+    apply Real.log_pos
+    rw [one_lt_div hden0]
+    linarith
+  constructor
+  · exact mul_lt_mul_of_pos_left hlog_lt (div_pos one_pos hγ0)
+  · have hinv : 1 / γ₁ < 1 / γ₀ := by
+      rw [div_lt_div_iff₀ (by linarith) hγ0]
+      linarith
+    exact mul_lt_mul_of_pos_right hinv hlog0_pos
+
+/-- **Proposition `prop:coupled-margin-compression` (Part 4: Restructuring write-down revival threshold)**:
+An asset stranded at book intensity `k_A > 0` (`s_inf < k_A * r_eff` where `r_eff = ρ + (1 - ζ) * lam > 0`)
+returns to positive viability (`0 < s_inf - (θ * k_A) * r_eff`) under write-down ratio `θ > 0`
+iff `θ < s_inf / (k_A * r_eff)`. -/
+theorem prop_hysteresis_writedown_revival (s_inf k_A r_eff θ : ℝ)
+    (hkA : 0 < k_A) (hr : 0 < r_eff) :
+    0 < s_inf - (θ * k_A) * r_eff ↔ θ < s_inf / (k_A * r_eff) := by
+  have hkr : 0 < k_A * r_eff := mul_pos hkA hr
+  rw [lt_div_iff₀ hkr]
+  constructor <;> intro h <;> nlinarith
 
 end BizModelFormalism.Ch06Phase

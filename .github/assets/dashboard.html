@@ -105,6 +105,7 @@ footer a{color:var(--primary);text-decoration:none}
   <div class="nav">
     <a href="index.html">&larr; トップページ（HTML / PDF）へ戻る</a>
     <div>
+      <a href="simulator.html">構造診断＆進化シミュレータ</a> &middot;
       <a href="book/book.html">日本語 HTML</a> &middot;
       <a href="book.pdf">日本語 PDF</a> &middot;
       <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md">ROADMAP</a>
@@ -113,54 +114,54 @@ footer a{color:var(--primary);text-decoration:none}
 
   <div class="top-bar">
     <h1 class="top-title">BizModel-Formalism 推論 vs 実測 ダッシュボード</h1>
-    <div class="top-meta mono">v0.29.16 (Stage 45) &middot; Lean 4: 10モジュール・92定理 (sorry 0)</div>
+    <div class="top-meta mono">v0.29.17 (Stage 46) &middot; Lean 4: 10モジュール・100定理 (sorry 0)</div>
   </div>
 
   <div class="kpi-grid">
     <div class="kpi">
       <div class="kpi-label">事前登録（相異なる含意）</div>
-      <div class="kpi-val mono">27 件</div>
-      <div class="kpi-sub">延べ28件（D=&Phi;1重複）／取下6件</div>
+      <div class="kpi-val mono">31 件</div>
+      <div class="kpi-sub">延べ32件（D=&Phi;1重複）／取下6件</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">支持＋部分的支持</div>
-      <div class="kpi-val mono" style="color:var(--success)">9 / 22</div>
-      <div class="kpi-sub">検証可能22件中 40.9%（支持5・部分4）</div>
+      <div class="kpi-val mono" style="color:var(--success)">13 / 26</div>
+      <div class="kpi-sub">検証可能26件中 50.0%（支持7・部分6）</div>
     </div>
     <div class="kpi">
-      <div class="kpi-label">SEC 個社パネル（66社）</div>
-      <div class="kpi-val mono" style="color:var(--info)">682 社年</div>
-      <div class="kpi-sub">橋渡しFCF R<sup>2</sup><sub>id</sub>=0.965 / g&gt;g* OR=79.5</div>
+      <div class="kpi-label">SEC 大規模パネル（423社）</div>
+      <div class="kpi-val mono" style="color:var(--info)">4,414 社年</div>
+      <div class="kpi-sub">標本外 g&gt;g* OR=8.5 / Ch.11 24社収録</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Lean 4 形式検証</div>
-      <div class="kpi-val mono" style="color:var(--primary)">92 定理</div>
-      <div class="kpi-sub">10モジュール（相転移・ネットワーク含む）</div>
+      <div class="kpi-val mono" style="color:var(--primary)">100 定理</div>
+      <div class="kpi-sub">10モジュール（相転移10・ネットワーク10）</div>
     </div>
   </div>
 
   <div class="verdict-box">
     <div class="v-head">
-      <span class="v-title">事前登録 27 件（相異なる含意）の判定内訳</span>
+      <span class="v-title">事前登録 31 件（相異なる含意）の判定内訳</span>
       <div class="v-legend">
-        <span class="leg-i"><span class="sw" style="background:var(--success)"></span>支持 5 (18.5%)</span>
-        <span class="leg-i"><span class="sw" style="background:var(--info)"></span>部分的支持 4 (14.8%)</span>
-        <span class="leg-i"><span class="sw" style="background:var(--destructive)"></span>棄却 13 (48.1%)</span>
-        <span class="leg-i"><span class="sw" style="background:var(--muted)"></span>検証不能 5 (18.5%)</span>
+        <span class="leg-i"><span class="sw" style="background:var(--success)"></span>支持 7 (22.6%)</span>
+        <span class="leg-i"><span class="sw" style="background:var(--info)"></span>部分的支持 6 (19.4%)</span>
+        <span class="leg-i"><span class="sw" style="background:var(--destructive)"></span>棄却 13 (41.9%)</span>
+        <span class="leg-i"><span class="sw" style="background:var(--muted)"></span>検証不能 5 (16.1%)</span>
       </div>
     </div>
     <div class="v-bar">
-      <div class="v-seg" style="width:18.5%;background:var(--success)">5</div>
-      <div class="v-seg" style="width:14.8%;background:var(--info)">4</div>
-      <div class="v-seg" style="width:48.1%;background:var(--destructive)">13</div>
-      <div class="v-seg" style="width:18.5%;background:var(--muted)">5</div>
+      <div class="v-seg" style="width:22.6%;background:var(--success)">7</div>
+      <div class="v-seg" style="width:19.4%;background:var(--info)">6</div>
+      <div class="v-seg" style="width:41.9%;background:var(--destructive)">13</div>
+      <div class="v-seg" style="width:16.1%;background:var(--muted)">5</div>
     </div>
   </div>
 
   <div class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="overview">1. 全体サマリー</button>
-    <button class="tab-btn" data-tab="prereg">2. 事前登録 全28件</button>
-    <button class="tab-btn" data-tab="panel">3. SEC 66社パネル &amp; 有名10社</button>
+    <button class="tab-btn" data-tab="prereg">2. 事前登録 全32件</button>
+    <button class="tab-btn" data-tab="panel">3. SEC 423社パネル &amp; 有名10社</button>
     <button class="tab-btn" data-tab="diagnosis">4. 棄却原因・拡張理論・到達点</button>
   </div>
 
@@ -345,15 +346,15 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 4 -->
   <div class="pane" id="pane-diagnosis">
     <div class="panel">
-      <div class="p-title">最新理論拡張（v0.29.15&ndash;v0.29.16・Lean 4 機械検証 92 定理）</div>
+      <div class="p-title">最新理論拡張（v0.29.15&ndash;v0.29.17・Lean 4 機械検証 100 定理）</div>
       <div class="duo">
         <div class="card-in">
-          <div class="card-h"><span>第6.7節：相転移・再復活・座礁資産・開放境界</span><span class="badge b-sup">Lean +6定理</span></div>
-          <p class="card-p">臨界線での不連続淘汰（g* / g<sup>min</sup>）、沈没資産 A<sub>legacy</sub> 上のヒステリシス再復活（g*<sub>re</sub> &gt; g*<sub>init</sub>）、技術加速による座礁資産化 &lambda;<sub>trend</sub> &gt; (s<sub>eb</sub>/k<sub>A</sub>&minus;&rho;)/(1&minus;&zeta;)、開放状態空間 &Omega;\&Omega;&#770; のモデル内決定不能性を証明。</p>
+          <div class="card-h"><span>第6.7節：相転移・再復活・座礁資産・競争減衰・開放境界</span><span class="badge b-sup">Lean 10定理</span></div>
+          <p class="card-p">臨界線での不連続淘汰（g* / g<sup>min</sup>）、沈没資産 A<sub>legacy</sub> 上のヒステリシス再復活、座礁資産化 &lambda;<sub>trend</sub> &gt; &lambda;*<sub>trend</sub>、競争減衰との連立座礁時間 t*<sub>strand</sub> と減損再生 &theta;*、開放状態空間 &Omega;\&Omega;&#770; の決定不能性を証明。</p>
         </div>
         <div class="card-in">
-          <div class="card-h"><span>第6.8節：多主体キャッシュフロー・ネットワーク動学</span><span class="badge b-sup">Lean +6定理</span></div>
-          <p class="card-p">反対称行列 K<sub>ij</sub>+K<sub>ji</sub>=0 の内部相殺、デフォルト集中度（K<sub>ij</sub>/H<sub>i</sub> &gt; 1/&ell;）とサイト短縮の連鎖ドミノ（h &lt; 1）、多層エコシステム（AI 4層）における内部循環支出の恒等消去と外部資金下限を証明。</p>
+          <div class="card-h"><span>第6.8節：多主体キャッシュフロー・ネットワーク動学</span><span class="badge b-sup">Lean 10定理</span></div>
+          <p class="card-p">反対称行列 K<sub>ij</sub>+K<sub>ji</sub>=0 の内部相殺、デフォルト集中度（K<sub>ij</sub>/H<sub>i</sub> &gt; 1/&ell;）とサイト短縮ドミノ、多層エコシステム（AI 4層）循環相殺、一般グラフ行和収縮上界 s<sub>0</sub>/(1&minus;&rho;)、ハブ同時破綻増幅、Eisenberg&ndash;Noe クリアリング保存則を証明。</p>
         </div>
       </div>
     </div>
@@ -383,7 +384,7 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <footer>
-    <div>v0.29.16（2026年12月30日）&middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>v0.29.17（2026年12月30日）&middot; <a href="simulator.html">構造診断器＆進化シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
     <div>本文 CC BY 4.0 ／ コード MIT</div>
   </footer>
 </div>
@@ -417,7 +418,11 @@ const PREREG = [
   {id:"E3", dom:"手続き・無人化", tag:"拡張(台帳)", text:"負のCCC逆回転流出。減少月流出は有意（p=2.9e-54）、非対称加速は未検出（p=0.378）", v:"部分的支持"},
   {id:"E4", dom:"法人・個人", tag:"拡張(法人)", text:"流動化臨界率 g*(0) 分布。業種集計>24%が75%で棄却（なおSEC個社では規模差 p=0.0023 出現）", v:"棄却"},
   {id:"E5", dom:"族2・族5・手数料", tag:"拡張(族5)", text:"G拡張（離職把握率）と返戻金強度の補完性。ρ=+0.0889（p=0.018）、二値 p=0.0098", v:"支持"},
-  {id:"E6", dom:"AI", tag:"AI料金表", text:"層B 上限・従量収斂 18/18（p=3.8e-6）；層C 自動オラクル 6/6 vs 専門家 0/6（p=0.0022）", v:"支持"}
+  {id:"E6", dom:"AI", tag:"AI料金表", text:"層B 上限・従量収斂 18/18（p=3.8e-6）；層C 自動オラクル 6/6 vs 専門家 0/6（p=0.0022）", v:"支持"},
+  {id:"E7", dom:"法人・個人", tag:"SEC 423社", text:"標本外を含む g>g* 境界分離。新規271社（n=2,189）で赤字FCF OR=8.5（p=1.9e-8）、外部調達 OR=4.4", v:"支持"},
+  {id:"E8", dom:"法人・個人", tag:"Ch.11 24社", text:"破綻前ヘッドルーム劣位（逼迫率 79.1% vs 38.6%, OR=6.02, p=1.8e-23）；年次推移は非有意（p=0.104）", v:"部分的支持"},
+  {id:"E9", dom:"AI", tag:"AI 67社網", text:"層2 CapEx/売上 +8.6pt（大手5社 +9.4pt, FCF/OCF 59→34%）対 層1 FCF 2.48倍（+11.0pt）；AR/Cash OR=1.51", v:"支持"},
+  {id:"E10", dom:"法人・個人", tag:"相転移423社", text:"ブーム反動高k_A FCF -23.1% vs +7.2%（p=2.0e-6）、全社減損 OR=2.35、利益率減衰 ρ=-0.226；反動群内減損差は非有意（p=0.405）", v:"部分的支持"}
 ];
 function badgeClass(v){return v==="支持"?"b-sup":v==="部分的支持"?"b-par":v==="棄却"?"b-rej":"b-unt";}
 let curV="ALL",curDom="ALL";

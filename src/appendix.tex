@@ -333,7 +333,7 @@ $\kappa<0$ は消費されず、履行によって解消される。
 第\ref{part:theory}部（第2--6章）および第\ref{part:catalog}部（第8--12章）の主要な演繹命題・系について、
 定理証明支援系 Lean 4（\texttt{v4.18.0}）および Mathlib を用いた機械検証を実施し、
 証明コード一式をリポジトリの \texttt{lean/BizModelFormalism/} に収録した（表\ref{tab:lean-verification}）。
-全 10 モジュール・92 定理について \texttt{sorry} を一切含まず、
+全 10 モジュール・100 定理について \texttt{sorry} を一切含まず、
 \texttt{AxiomCheck.lean} による \texttt{\#print axioms} 監査で
 Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）のみに依存することを確認済みである。
 
@@ -347,13 +347,13 @@ Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.
 \texttt{Ch04\_GrowthLimits} & 第4章 & 経路制約・黒字倒産・$\CCC$ 構造・基本不等式・$r^{\max}$・尖頭・$\FCF$・$g^\star$・$\Tins$・限界代替率 & 14 \\
 \texttt{Ch05\_SurplusRisk} & 第5章 & 集約分散低減と極限・会員制容量・割引組替・三分解・減衰と半減期・現金中立性・累積上限 & 8 \\
 \texttt{Ch06\_Extensions} & 第6章 & 破産指数・バッファ・$r^{\min}$・一般化 $\FCF$・移行の谷・$\eta^\star$・二面均衡と $m$--$\CCC$・$C_{\mathrm{admin}}$・$\mathcal{G}$ 補完性・内生 $\rho(n)$・自己選択負荷弾力性・$\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
-\texttt{Ch06\_PhaseTransition} & 第6章 & 臨界線相転移・沈没資産ヒステリシス再復活・ライフサイクル座礁資産化・開放境界決定不能性 & 6 \\
-\texttt{Ch06\_Network} & 第6章 & ネットワーク信用保存則・連鎖破綻とサイト短縮・多層エコシステム循環相殺と外部資金下限 & 6 \\
+\texttt{Ch06\_PhaseTransition} & 第6章 & 臨界線相転移・沈没資産ヒステリシス再復活・ライフサイクル座礁・競争減衰連立座礁時間と減損再生・開放境界決定不能性 & 10 \\
+\texttt{Ch06\_Network} & 第6章 & ネットワーク信用保存則・連鎖破綻とサイト短縮・多層循環相殺と外部資金下限・一般グラフ収縮上界・ハブ増幅・クリアリング保存則 & 10 \\
 \texttt{Part2\_Subspaces} & 第8--10章 & $\CCC^\dagger$・一人事業配分・無人期間 $1/\lambda$・粒度・同時性・受益者同定不能・無資産排除・前受資本要件 & 8 \\
 \texttt{Ch11\_AIBusiness} & 第11章 & 非ゼロ推論費用下の定額制重尾破綻・設備投資罠 $g^{\min}$・API 仕入型 $\CCC_{\mathrm{AI}}$・人手検証境界と自動オラクル・ジェボンズ動学と動的クレジット枠 & 10 \\
 \texttt{Ch12\_ModernCases} & 第12章 & BNPL デフォルト上限と証券化条件・データセンター拡張上限とレバレッジ/PPA 圧縮・クリエイター重尾反転とプラットフォーム非対称性 & 7 \\
 \midrule
-合計 & 第2--12章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 92 \\
+合計 & 第2--12章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 100 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Lean 4 + Mathlib による形式検証の対象モジュールと検証済み定理数。}
@@ -777,6 +777,12 @@ L.~Einav, B.~Klopack, and N.~Mahoney,
 \newblock Selling subscriptions,
 \newblock \emph{American Economic Review}, 115(5):1650--1671, 2025.
 \doilink{10.1257/aer.20231612}
+
+\biblink{https://doi.org/10.1287/mnsc.47.2.236.9835}\bibitem{eisenberg2001}
+L.~Eisenberg and T.~H. Noe,
+\newblock Systemic risk in financial systems,
+\newblock \emph{Management Science}, 47(2):236--249, 2001.
+\doilink{10.1287/mnsc.47.2.236.9835}
 
 \biblink{https://doi.org/10.1086/261404}\bibitem{grossman1986}
 S.~J. Grossman and O.~D. Hart,

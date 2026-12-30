@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BizModel-Formalism — 構造診断器 &amp; Φ空間進化シミュレータ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;
+  --accent:#0ea5e9;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--purp:#8b5cf6;
+  --chip:#f1f5f9;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1120;--card:#111827;--fg:#e5e7eb;--muted:#94a3b8;--line:#1f2937;
+    --accent:#38bdf8;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--purp:#a78bfa;
+    --chip:#1e293b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'M PLUS Rounded 1c',"Noto Sans CJK JP",system-ui,sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:1.8rem 1.2rem 4rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.4rem}
+h1{font-size:1.45rem;margin:0 0 .2rem}
+.sub{color:var(--muted);font-size:.88rem;margin:0}
+.nav{display:flex;gap:.5rem;flex-wrap:wrap}
+.nav a,.btn{display:inline-block;padding:.45rem .85rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);text-decoration:none;font-size:.85rem;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn:hover,.nav a:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:.6rem;margin-bottom:1.3rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;flex-wrap:wrap}
+.tab{padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);cursor:pointer;font-weight:700;font-size:.92rem;font-family:inherit}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:360px 1fr;gap:1.2rem}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.card h2{font-size:1rem;margin:0 0 .8rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.chip{padding:.28rem .65rem;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--fg);font-size:.78rem;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--accent)}
+.ctrl{margin-bottom:.7rem}
+.ctrl label{display:flex;justify-content:space-between;font-size:.83rem;color:var(--muted);margin-bottom:.2rem}
+.ctrl label strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1rem}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem}
+.kpi .lbl{font-size:.74rem;color:var(--muted)}
+.kpi .val{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.15rem}
+.kpi .sub2{font-size:.74rem;color:var(--muted);margin-top:.1rem}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.acc{color:var(--accent)}
+.badge{display:inline-block;padding:.2rem .65rem;border-radius:999px;font-size:.8rem;font-weight:700}
+.badge.ok{background:rgba(16,185,129,.15);color:var(--ok)}
+.badge.warn{background:rgba(245,158,11,.18);color:var(--warn)}
+.badge.bad{background:rgba(239,68,68,.16);color:var(--bad)}
+svg.chart{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:.45rem .55rem;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.note{font-size:.83rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.8rem;margin:.4rem 0 .6rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>BizModel-Formalism 構造診断器 &amp; &Phi;空間進化シミュレータ</h1>
+    <p class="sub">v0.29.17（第46段階・Horizon 4）&mdash; 事業計画のキャッシュフロー成立域診断と6類型のネットワーク淘汰実験</p>
+  </div>
+  <div class="nav">
+    <a href="index.html">トップ</a>
+    <a href="dashboard.html">実証ダッシュボード</a>
+    <a href="book/book.html">日本語 HTML</a>
+    <a href="book-en/book-en.html">English HTML</a>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('diag', this)">1. 事業構造リアルタイム診断器</button>
+  <button class="tab" onclick="switchTab('evo', this)">2. &Phi;空間 進化・淘汰ネットワークシミュレータ</button>
+</div>
+
+<!-- ==================== TAB 1: DIAGNOSTIC ==================== -->
+<div id="tab-diag" class="panel active">
+<div class="grid2">
+  <div class="card">
+    <h2>パラメータ入力（プリセット可）</h2>
+    <div class="presets">
+      <button class="chip" onclick="loadPreset('saas')">負CCC SaaS</button>
+      <button class="chip" onclick="loadPreset('nvda')">高利益ファブレス</button>
+      <button class="chip" onclick="loadPreset('dc')">DCインフラ</button>
+      <button class="chip" onclick="loadPreset('retail')">在庫小売</button>
+      <button class="chip" onclick="loadPreset('aiwrap')">AI定額ラッパー</button>
+      <button class="chip" onclick="loadPreset('peloton')">ブーム後座礁型</button>
+    </div>
+
+    <div class="ctrl"><label>営業利益率 m <strong id="v_m"></strong></label><input id="in_m" type="range" min="-40" max="65" step="1" value="22" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>減価償却率 d (対売上) <strong id="v_d"></strong></label><input id="in_d" type="range" min="0" max="25" step="0.5" value="4" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>設備投資率 I/r (対売上) <strong id="v_capex"></strong></label><input id="in_capex" type="range" min="0" max="50" step="0.5" value="5" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>売掛金日数 DSO <strong id="v_dso"></strong></label><input id="in_dso" type="range" min="0" max="150" step="1" value="45" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>在庫日数 DIO <strong id="v_dio"></strong></label><input id="in_dio" type="range" min="0" max="180" step="1" value="0" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>買掛＋前受日数 DPO+前受 <strong id="v_dpo"></strong></label><input id="in_dpo" type="range" min="0" max="240" step="1" value="110" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>目標年成長率 g <strong id="v_g"></strong></label><input id="in_g" type="range" min="-30" max="120" step="1" value="25" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>固定資産強度 k<sub>A</sub> (=PP&amp;E/売上) <strong id="v_ka"></strong></label><input id="in_ka" type="range" min="0.05" max="3.5" step="0.05" value="0.25" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>割引率 / 借入金利 &rho; <strong id="v_rho"></strong></label><input id="in_rho" type="range" min="1" max="15" step="0.5" value="6" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>トレンド陳腐化率 &lambda;<sub>trend</sub> (年率) <strong id="v_lam"></strong></label><input id="in_lam" type="range" min="1" max="40" step="1" value="8" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>資産転用率 &zeta; <strong id="v_zeta"></strong></label><input id="in_zeta" type="range" min="0" max="80" step="5" value="30" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>競争減衰速度 &gamma; / 長期下限 s<sub>&infin;</sub> <strong id="v_gamma"></strong></label><input id="in_gamma" type="range" min="0" max="60" step="2" value="20" oninput="updateDiag()"></div>
+    <div class="ctrl"><label>初期現金比率 M<sub>0</sub>/r <strong id="v_cash"></strong></label><input id="in_cash" type="range" min="2" max="80" step="1" value="25" oninput="updateDiag()"></div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>診断サマリー <span id="diag-badge" class="badge ok">自己金融可能域</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">運転資本回転期間 CCC</div><div class="val" id="k_ccc"></div><div class="sub2" id="k_ccc_sub"></div></div>
+        <div class="kpi"><div class="lbl">正味現金マージン s</div><div class="val" id="k_s"></div><div class="sub2">m + d &minus; I/r</div></div>
+        <div class="kpi"><div class="lbl">臨界成長率 g* / g<sub>min</sub></div><div class="val" id="k_gstar"></div><div class="sub2" id="k_gstar_sub"></div></div>
+        <div class="kpi"><div class="lbl">予測 FCF マージン</div><div class="val" id="k_fcf"></div><div class="sub2">離散補正 g/(1+g)</div></div>
+        <div class="kpi"><div class="lbl">インフラ限界 g*<sub>infra</sub></div><div class="val" id="k_ginfra"></div><div class="sub2" id="k_ginfra_sub"></div></div>
+        <div class="kpi"><div class="lbl">臨界陳腐化率 &lambda;*<sub>trend</sub></div><div class="val" id="k_lamstar"></div><div class="sub2" id="k_lam_sub"></div></div>
+        <div class="kpi"><div class="lbl">座礁資産化時間 t*<sub>strand</sub></div><div class="val" id="k_tstrand"></div><div class="sub2" id="k_tstrand_sub"></div></div>
+        <div class="kpi"><div class="lbl">再生減損上限 &theta;*</div><div class="val" id="k_theta"></div><div class="sub2">命題 6.7 減損再生</div></div>
+      </div>
+      <div id="diag-narrative" class="note"></div>
+    </div>
+
+    <div class="card">
+      <h2>成長率 g vs FCF マージン相図（臨界相転移境界）</h2>
+      <svg id="svg-phase" class="chart" viewBox="0 0 720 260"></svg>
+    </div>
+
+    <div class="card">
+      <h2>5年間キャッシュ残高 M(t)/r<sub>0</sub> ＆ 競争減衰による座礁軌道</h2>
+      <svg id="svg-traj" class="chart" viewBox="0 0 720 240"></svg>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== TAB 2: EVOLUTION SIMULATOR ==================== -->
+<div id="tab-evo" class="panel">
+<div class="grid2">
+  <div class="card">
+    <h2>外生ショック設定（120社・6類型・40四半期）</h2>
+    <div class="presets">
+      <button class="chip" onclick="loadEvoPreset('base')">S0: 平常運転</button>
+      <button class="chip" onclick="loadEvoPreset('rate')">S1: 金利急騰 (12%)</button>
+      <button class="chip" onclick="loadEvoPreset('life')">S2: 寿命圧縮 (28%)</button>
+      <button class="chip" onclick="loadEvoPreset('net')">S3: 信用連鎖ショック</button>
+    </div>
+
+    <div class="ctrl"><label>ショック後金利 &rho;<sub>post</sub> <strong id="ev_rho"></strong></label><input id="in_ev_rho" type="range" min="1" max="15" step="0.5" value="9" oninput="runEvoSim()"></div>
+    <div class="ctrl"><label>ショック後陳腐化率 &lambda;<sub>post</sub> <strong id="ev_lam"></strong></label><input id="in_ev_lam" type="range" min="2" max="40" step="1" value="6" oninput="runEvoSim()"></div>
+    <div class="ctrl"><label>サイト短縮ショック &Delta;&tau; (日) <strong id="ev_dtau"></strong></label><input id="in_ev_dtau" type="range" min="0" max="60" step="5" value="0" oninput="runEvoSim()"></div>
+    <div class="ctrl"><label>ハブ債権貸倒率 &ell; <strong id="ev_loss"></strong></label><input id="in_ev_loss" type="range" min="0" max="80" step="5" value="0" oninput="runEvoSim()"></div>
+    <div class="ctrl"><label>ヒステリシス再生割引 &xi; (破綻資産取得比) <strong id="ev_xi"></strong></label><input id="in_ev_xi" type="range" min="10" max="60" step="5" value="25" oninput="runEvoSim()"></div>
+    <div style="margin-top:.8rem;display:flex;gap:.5rem">
+      <button class="btn primary" onclick="runEvoSim(true)">乱数シード変更して再実行</button>
+    </div>
+    <p class="note" style="margin-top:.8rem">
+      第12四半期（3年目）に外生ショックが発生します。各類型20社（計120社）が基本不等式 M(t)&ge;0、競争マージン減衰、
+      陳腐化設備投資、および売掛ネットワーク連鎖伝播の下で進化・淘汰され、破綻した重資本資産は6四半期後に割引率 &xi; でヒステリシス再参入を試みます。
+    </p>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>市場シェア推移（6類型の淘汰と支配モデルの交替）</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">当初企業生存率</div><div class="val" id="e_surv"></div><div class="sub2">120社中</div></div>
+        <div class="kpi"><div class="lbl">再生込み稼働率</div><div class="val" id="e_alive"></div><div class="sub2">ヒステリシス再生含</div></div>
+        <div class="kpi"><div class="lbl">ヒステリシス再復活</div><div class="val acc" id="e_rev"></div><div class="sub2">割引取得による再稼働</div></div>
+        <div class="kpi"><div class="lbl">ネットワーク連鎖破綻</div><div class="val bad" id="e_casc"></div><div class="sub2">二次波及による破綻</div></div>
+      </div>
+      <div class="legend" id="evo-legend"></div>
+      <svg id="svg-evo" class="chart" viewBox="0 0 720 260"></svg>
+    </div>
+
+    <div class="card">
+      <h2>類型別の最終生存率・再復活数・売上シェア</h2>
+      <table>
+        <thead><tr><th>ビジネスモデル類型</th><th>当初生存率</th><th>再生込稼働率</th><th>再復活社数</th><th>最終売上シェア</th></tr></thead>
+        <tbody id="evo-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <span>BizModel-Formalism v0.29.17 &mdash; 定式化・類型論・調査設計（Lean 4 100定理検証済）</span>
+  <span><a href="https://github.com/cetusk/BizModel-Formalism" style="color:var(--accent)">GitHub Repository</a> / <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md" style="color:var(--accent)">ROADMAP.md</a></span>
+</footer>
+</div>
+
+<script>
+function switchTab(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='evo') runEvoSim();
+}
+
+const PRESETS = {
+  saas:    {m:22, d:4,  capex:4,  dso:45, dio:0,  dpo:110, g:25, ka:0.20, rho:6,  lam:8,  zeta:40, gamma:15, cash:30},
+  nvda:    {m:62, d:2,  capex:3,  dso:46, dio:75, dpo:46,  g:60, ka:0.15, rho:5,  lam:18, zeta:35, gamma:20, cash:33},
+  dc:      {m:24, d:16, capex:32, dso:38, dio:0,  dpo:42,  g:12, ka:2.20, rho:6,  lam:7,  zeta:25, gamma:10, cash:18},
+  retail:  {m:5,  d:2,  capex:3,  dso:12, dio:55, dpo:35,  g:15, ka:0.45, rho:6,  lam:6,  zeta:20, gamma:12, cash:10},
+  aiwrap:  {m:-18,d:1,  capex:2,  dso:15, dio:0,  dpo:45,  g:80, ka:0.08, rho:8,  lam:30, zeta:15, gamma:35, cash:20},
+  peloton: {m:12, d:5,  capex:8,  dso:15, dio:95, dpo:30,  g:-10,ka:0.95, rho:8,  lam:28, zeta:15, gamma:35, cash:15}
+};
+function loadPreset(k){
+  const p = PRESETS[k];
+  for(const [id,val] of Object.entries(p)){
+    const el = document.getElementById('in_'+id);
+    if(el) el.value = val;
+  }
+  updateDiag();
+}
+
+function updateDiag(){
+  const m = +document.getElementById('in_m').value / 100;
+  const d = +document.getElementById('in_d').value / 100;
+  const capex = +document.getElementById('in_capex').value / 100;
+  const dso = +document.getElementById('in_dso').value;
+  const dio = +document.getElementById('in_dio').value;
+  const dpo = +document.getElementById('in_dpo').value;
+  const g = +document.getElementById('in_g').value / 100;
+  const ka = +document.getElementById('in_ka').value;
+  const rho = +document.getElementById('in_rho').value / 100;
+  const lam = +document.getElementById('in_lam').value / 100;
+  const zeta = +document.getElementById('in_zeta').value / 100;
+  const gamma = +document.getElementById('in_gamma').value / 100;
+  const cash0 = +document.getElementById('in_cash').value / 100;
+
+  document.getElementById('v_m').textContent = (m*100).toFixed(0)+'%';
+  document.getElementById('v_d').textContent = (d*100).toFixed(1)+'%';
+  document.getElementById('v_capex').textContent = (capex*100).toFixed(1)+'%';
+  document.getElementById('v_dso').textContent = dso+'日';
+  document.getElementById('v_dio').textContent = dio+'日';
+  document.getElementById('v_dpo').textContent = dpo+'日';
+  document.getElementById('v_g').textContent = (g*100).toFixed(0)+'%';
+  document.getElementById('v_ka').textContent = ka.toFixed(2)+'年';
+  document.getElementById('v_rho').textContent = (rho*100).toFixed(1)+'%';
+  document.getElementById('v_lam').textContent = (lam*100).toFixed(0)+'% (寿命 '+(1/lam).toFixed(1)+'年)';
+  document.getElementById('v_zeta').textContent = (zeta*100).toFixed(0)+'%';
+  document.getElementById('v_gamma').textContent = 'γ='+(gamma*100).toFixed(0)+'%/年';
+  document.getElementById('v_cash').textContent = (cash0*100).toFixed(0)+'%';
+
+  const cccDays = dso + dio - dpo;
+  const ccc = cccDays / 365.0;
+  const s = m + d - capex;
+  const seb = m + d;
+  const gDisc = g / (1.0 + Math.max(-0.8, g));
+  const fcfR = s - ccc * gDisc;
+
+  document.getElementById('k_ccc').textContent = (cccDays>=0?'+':'')+cccDays.toFixed(0)+'日';
+  document.getElementById('k_ccc').className = 'val '+(cccDays<=0?'ok':'warn');
+  document.getElementById('k_ccc_sub').textContent = (ccc>=0?'+':'')+ccc.toFixed(3)+' 年';
+
+  document.getElementById('k_s').textContent = (s>=0?'+':'')+(s*100).toFixed(1)+'%';
+  document.getElementById('k_s').className = 'val '+(s>=0?'ok':'bad');
+
+  let gLabel='—', gSub='', gCls='ok';
+  if(ccc > 0.003 && s > 0){
+    const gs = s / ccc;
+    gLabel = (gs*100).toFixed(1)+'%';
+    gSub = g <= gs ? '上限内 (g ≤ g*)' : '上限超過 (g > g*)';
+    gCls = g <= gs ? 'ok' : 'bad';
+  } else if(ccc < -0.003 && s < 0){
+    const gmin = s / ccc;
+    gLabel = '下限 '+(gmin*100).toFixed(1)+'%';
+    gSub = g >= gmin ? '前受維持 (g ≥ g_min)' : '逆回転赤字 (g < g_min)';
+    gCls = g >= gmin ? 'warn' : 'bad';
+  } else if(ccc <= 0 && s >= 0){
+    gLabel = '∞ (無制約)';
+    gSub = '負CCC＋正s：成長するほど現金増';
+    gCls = 'ok';
+  } else {
+    gLabel = '不成立';
+    gSub = '正CCCかつs<0：全成長率で赤字';
+    gCls = 'bad';
+  }
+  document.getElementById('k_gstar').textContent = gLabel;
+  document.getElementById('k_gstar').className = 'val '+gCls;
+  document.getElementById('k_gstar_sub').textContent = gSub;
+
+  document.getElementById('k_fcf').textContent = (fcfR>=0?'+':'')+(fcfR*100).toFixed(1)+'%';
+  document.getElementById('k_fcf').className = 'val '+(fcfR>=0?'ok':'bad');
+
+  const gInfra = m / ka;
+  document.getElementById('k_ginfra').textContent = (gInfra*100).toFixed(1)+'%';
+  document.getElementById('k_ginfra').className = 'val '+(gInfra > rho ? 'ok' : 'bad');
+  document.getElementById('k_ginfra_sub').textContent = gInfra > rho ? '正レバレッジ (g*_infra > ρ)' : '逆レバレッジ (借入で悪化)';
+
+  const lamStar = (seb / ka - rho) / Math.max(0.05, 1.0 - zeta);
+  const stranded = lam > lamStar;
+  document.getElementById('k_lamstar').textContent = lamStar > 0 ? (lamStar*100).toFixed(1)+'%' : '≤ 0%';
+  document.getElementById('k_lamstar').className = 'val '+(stranded ? 'bad' : 'ok');
+  document.getElementById('k_lam_sub').textContent = stranded ? '座礁領域 (λ > λ*)' : '回収可能 (λ ≤ λ*)';
+
+  // Coupled stranding horizon (Prop 6.7 Part 2) assuming s_inf = max(-0.05, 0.45 * seb)
+  const sReq = ka * (rho + (1 - zeta) * lam);
+  const sInf = Math.min(seb - 0.02, Math.max(-0.05, 0.45 * seb));
+  let tStrandTxt = '∞ (維持)', tStrandSub = '長期下限でも必要収益を上回る', tCls = 'ok';
+  if(seb <= sReq){
+    tStrandTxt = '0.0年 (即座礁)';
+    tStrandSub = '現時点で s_ebitda ≤ k_A(ρ+(1-ζ)λ)';
+    tCls = 'bad';
+  } else if(sInf < sReq && gamma > 0){
+    const ts = (1/gamma) * Math.log((seb - sInf) / (sReq - sInf));
+    tStrandTxt = ts.toFixed(2)+'年';
+    tStrandSub = 's(t) が必要率 '+(sReq*100).toFixed(1)+'% を割る時点';
+    tCls = ts < 3 ? 'bad' : 'warn';
+  }
+  document.getElementById('k_tstrand').textContent = tStrandTxt;
+  document.getElementById('k_tstrand').className = 'val '+tCls;
+  document.getElementById('k_tstrand_sub').textContent = tStrandSub;
+
+  const thetaStar = sInf > 0 ? Math.min(1, sInf / sReq) : 0;
+  document.getElementById('k_theta').textContent = (thetaStar*100).toFixed(0)+'%';
+  document.getElementById('k_theta').className = 'val '+(thetaStar>=1?'ok':(thetaStar>0.3?'warn':'bad'));
+
+  const badge = document.getElementById('diag-badge');
+  if(fcfR >= 0 && !stranded){
+    badge.className = 'badge ok'; badge.textContent = '自己金融可能・非座礁域';
+  } else if(fcfR < 0 && stranded){
+    badge.className = 'badge bad'; badge.textContent = '資金流出＋座礁資産警戒域';
+  } else {
+    badge.className = 'badge warn'; badge.textContent = fcfR < 0 ? '成長境界超過（外部調達必須）' : '将来座礁リスク（高陳腐化）';
+  }
+
+  document.getElementById('diag-narrative').innerHTML =
+    `必要EBITDA収益率 k<sub>A</sub>(&rho;+(1&minus;&zeta;)&lambda;) = <strong>${(sReq*100).toFixed(1)}%</strong> に対し、現在EBITDA率は <strong>${(seb*100).toFixed(1)}%</strong>。`+
+    (fcfR < 0 ? ` 現状の成長率 ${(g*100).toFixed(0)}% では年間売上の <strong>${(-fcfR*100).toFixed(1)}%</strong> に相当する現金が流出し、初期現金 M<sub>0</sub>/r=${(cash0*100).toFixed(0)}% の単純枯渇時間は約 <strong>${(cash0/Math.max(1e-4,-fcfR)).toFixed(1)}年</strong> です。`
+              : ` 現状の成長率 ${(g*100).toFixed(0)}% で年間売上の <strong>+${(fcfR*100).toFixed(1)}%</strong> の純現金を自己生成しています。`);
+
+  drawPhaseSVG(s, ccc, g, fcfR);
+  drawTrajSVG(cash0, g, ccc, seb, sInf, gamma, capex, sReq);
+}
+
+function drawPhaseSVG(s, ccc, gCur, fcfCur){
+  const svg = document.getElementById('svg-phase');
+  const W=720, H=260, pl=58, pr=24, pt=20, pb=36;
+  const gMin=-0.3, gMax=1.2;
+  const pts=[];
+  let yMin=-0.35, yMax=0.45;
+  for(let i=0;i<=60;i++){
+    const gv = gMin + (gMax-gMin)*i/60;
+    const fv = s - ccc * (gv/(1+gv));
+    pts.push([gv, fv]);
+    if(fv < yMin) yMin = Math.max(-1.0, fv - 0.05);
+    if(fv > yMax) yMax = Math.min(1.0, fv + 0.05);
+  }
+  const sx = x => pl + (x - gMin)/(gMax - gMin)*(W - pl - pr);
+  const sy = y => pt + (yMax - y)/(yMax - yMin)*(H - pt - pb);
+  const y0 = sy(0);
+  const path = pts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join(' ');
+  const cx = sx(Math.max(gMin, Math.min(gMax, gCur)));
+  const cy = sy(Math.max(yMin, Math.min(yMax, fcfCur)));
+
+  let grid='';
+  for(let gv=-0.2; gv<=1.21; gv+=0.2){
+    const x=sx(gv);
+    grid+=`<line x1="${x}" y1="${pt}" x2="${x}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
+    grid+=`<text x="${x}" y="${H-pb+16}" text-anchor="middle" fill="var(--muted)" font-size="11">${(gv*100).toFixed(0)}%</text>`;
+  }
+  svg.innerHTML = `
+    <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Math.max(0, y0-pt)}" fill="rgba(16,185,129,0.07)"/>
+    <rect x="${pl}" y="${y0}" width="${W-pl-pr}" height="${Math.max(0, H-pb-y0)}" fill="rgba(239,68,68,0.07)"/>
+    ${grid}
+    <line x1="${pl}" y1="${y0}" x2="${W-pr}" y2="${y0}" stroke="var(--muted)" stroke-width="1.3"/>
+    <text x="${pl-8}" y="${y0+4}" text-anchor="end" fill="var(--muted)" font-size="11">0%</text>
+    <text x="${pl-8}" y="${pt+10}" text-anchor="end" fill="var(--ok)" font-size="11">+${(yMax*100).toFixed(0)}%</text>
+    <text x="${pl-8}" y="${H-pb}" text-anchor="end" fill="var(--bad)" font-size="11">${(yMin*100).toFixed(0)}%</text>
+    <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+    <circle cx="${cx}" cy="${cy}" r="6" fill="${fcfCur>=0?'var(--ok)':'var(--bad)'}" stroke="#fff" stroke-width="2"/>
+    <text x="${Math.min(W-130, cx+10)}" y="${Math.max(pt+16, cy-8)}" fill="var(--fg)" font-size="11.5" font-weight="700">現在値 (${(gCur*100).toFixed(0)}%, ${(fcfCur*100).toFixed(1)}%)</text>
+    <text x="${W/2}" y="${H-4}" text-anchor="middle" fill="var(--muted)" font-size="11">年売上成長率 g</text>
+  `;
+}
+
+function drawTrajSVG(cash0, g, ccc, seb, sInf, gamma, capex, sReq){
+  const svg = document.getElementById('svg-traj');
+  const W=720, H=240, pl=58, pr=24, pt=20, pb=34;
+  const steps = 20; // 5 years quarterly
+  let r = 1.0, M = cash0;
+  const mPts=[[0, M]], sPts=[[0, seb]];
+  for(let q=1; q<=steps; q++){
+    const t = q * 0.25;
+    const st = sInf + (seb - sInf)*Math.exp(-gamma*t);
+    const rPrev = r;
+    r = rPrev * (1 + g*0.25);
+    const dW = ccc * (r - rPrev);
+    const fcfQ = (st - capex)*r*0.25 - dW;
+    M += fcfQ;
+    mPts.push([t, M]);
+    sPts.push([t, st]);
+  }
+  let yMin = Math.min(-0.2, ...mPts.map(p=>p[1]));
+  let yMax = Math.max(0.5, ...mPts.map(p=>p[1]));
+  const sx = t => pl + (t/5.0)*(W-pl-pr);
+  const sy = y => pt + (yMax-y)/(yMax-yMin)*(H-pt-pb);
+  const y0 = sy(0);
+  const mPath = mPts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join(' ');
+  const hitZero = mPts.find(p=>p[1]<0);
+  svg.innerHTML = `
+    <rect x="${pl}" y="${y0}" width="${W-pl-pr}" height="${Math.max(0,H-pb-y0)}" fill="rgba(239,68,68,0.08)"/>
+    <line x1="${pl}" y1="${y0}" x2="${W-pr}" y2="${y0}" stroke="var(--bad)" stroke-dasharray="4,3" stroke-width="1.3"/>
+    <path d="${mPath}" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+    ${hitZero ? `<circle cx="${sx(hitZero[0])}" cy="${sy(hitZero[1])}" r="5.5" fill="var(--bad)"/><text x="${Math.min(W-160,sx(hitZero[0])+8)}" y="${sy(hitZero[1])-6}" fill="var(--bad)" font-size="11.5" font-weight="700">破綻点 T_ins ≈ ${hitZero[0].toFixed(2)}年</text>` : `<text x="${W-pr-8}" y="${pt+16}" text-anchor="end" fill="var(--ok)" font-size="11.5" font-weight="700">5年間 M(t) ≥ 0 維持</text>`}
+    <text x="${pl-8}" y="${y0+4}" text-anchor="end" fill="var(--bad)" font-size="11">M=0</text>
+    <text x="${pl-8}" y="${pt+10}" text-anchor="end" fill="var(--muted)" font-size="11">${yMax.toFixed(2)}</text>
+    <text x="${pl-8}" y="${H-pb}" text-anchor="end" fill="var(--muted)" font-size="11">${yMin.toFixed(2)}</text>
+    <text x="${W/2}" y="${H-4}" text-anchor="middle" fill="var(--muted)" font-size="11">経過年数 t（0〜5年・四半期ステップ）</text>
+  `;
+}
+
+// ==================== TAB 2: EVOLUTIONARY NETWORK SIMULATOR ====================
+const ARCHS = [
+  {name:"前受・負CCC SaaS",   color:"#0ea5e9", m0:0.24, minf:0.18, gam:0.08, ccc:-0.18, ka:0.15, zeta:0.50, g:0.18, debt:0.20, cash:0.35, net:0.10},
+  {name:"高利益ファブレス",   color:"#10b981", m0:0.45, minf:0.28, gam:0.12, ccc: 0.18, ka:0.22, zeta:0.40, g:0.22, debt:0.15, cash:0.30, net:0.35},
+  {name:"正CCC製造・卸",      color:"#f59e0b", m0:0.11, minf:0.08, gam:0.06, ccc: 0.22, ka:0.55, zeta:0.35, g:0.10, debt:0.45, cash:0.14, net:0.55},
+  {name:"重資本インフラ/DC",  color:"#8b5cf6", m0:0.24, minf:0.21, gam:0.04, ccc: 0.04, ka:2.20, zeta:0.25, g:0.055,debt:1.50, cash:0.22, net:0.25},
+  {name:"AI定額ラッパー",     color:"#ec4899", m0:0.04, minf:-0.05,gam:0.25, ccc:-0.05, ka:0.10, zeta:0.20, g:0.35, debt:0.10, cash:0.22, net:0.20},
+  {name:"高レバ在庫小売",     color:"#ef4444", m0:0.09, minf:0.07, gam:0.06, ccc: 0.14, ka:0.50, zeta:0.15, g:0.04, debt:0.85, cash:0.12, net:0.65}
+];
+
+let evoSeed = 42;
+function mulberry32(a){
+  return function(){
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function loadEvoPreset(k){
+  const m = {
+    base:{rho:3, lam:6,  dtau:0,  loss:0,  xi:25},
+    rate:{rho:12,lam:6,  dtau:0,  loss:0,  xi:25},
+    life:{rho:3, lam:28, dtau:0,  loss:0,  xi:25},
+    net: {rho:3, lam:6,  dtau:60, loss:80, xi:25}
+  }[k];
+  document.getElementById('in_ev_rho').value = m.rho;
+  document.getElementById('in_ev_lam').value = m.lam;
+  document.getElementById('in_ev_dtau').value = m.dtau;
+  document.getElementById('in_ev_loss').value = m.loss;
+  document.getElementById('in_ev_xi').value = m.xi;
+  runEvoSim();
+}
+
+function runEvoSim(newSeed=false){
+  if(newSeed) evoSeed += 17;
+  const rng = mulberry32(evoSeed);
+  const randn = ()=>{ let u=0,v=0; while(!u) u=rng(); while(!v) v=rng(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+
+  const rhoPost = +document.getElementById('in_ev_rho').value / 100;
+  const lamPost = +document.getElementById('in_ev_lam').value / 100;
+  const dtau = +document.getElementById('in_ev_dtau').value / 360.0;
+  const hubLoss = +document.getElementById('in_ev_loss').value / 100;
+  const xi = +document.getElementById('in_ev_xi').value / 100;
+
+  document.getElementById('ev_rho').textContent = (rhoPost*100).toFixed(1)+'%';
+  document.getElementById('ev_lam').textContent = (lamPost*100).toFixed(0)+'%/年';
+  document.getElementById('ev_dtau').textContent = Math.round(dtau*360)+'日';
+  document.getElementById('ev_loss').textContent = (hubLoss*100).toFixed(0)+'%';
+  document.getElementById('ev_xi').textContent = (xi*100).toFixed(0)+'%';
+
+  const T = 40, dt = 0.25, tShock = 12;
+  const firms = [];
+  ARCHS.forEach((a, ai)=>{
+    for(let k=0;k<20;k++){
+      const j = (b,s=0.12)=> b*(1+(rng()*2-1)*s);
+      const ka0 = Math.max(0.05, j(a.ka, 0.12));
+      firms.push({
+        ai, r:100, m:j(a.m0,0.10), minf:a.minf, gam:a.gam,
+        ccc:a.ccc+(rng()*2-1)*0.02, ka:ka0, ka0, zeta:a.zeta,
+        g:Math.max(0.02, j(a.g,0.15)), debtRatio:Math.max(0, j(a.debt,0.15)), debt:100*Math.max(0, j(a.debt,0.15)),
+        cash:100*Math.max(0.03, j(a.cash,0.15)), net:a.net,
+        alive:true, failedT:null, revived:false
+      });
+    }
+  });
+
+  let revivals=0, cascades=0;
+  const shares = [];
+  for(let t=0;t<T;t++){
+    const rho = t < tShock ? 0.03 : rhoPost;
+    const lam = t < tShock ? 0.06 : lamPost;
+    let newlyFailed = 0;
+    for(const f of firms){
+      if(!f.alive){
+        if(!f.revived && f.ka0 >= 0.50 && f.failedT !== null && t === f.failedT + 6){
+          const kre = xi * f.ka0;
+          const sreq = kre * (rho + (1 - f.zeta)*lam);
+          if(f.minf + 0.04 > sreq){
+            f.ka = kre; f.debtRatio *= 0.30; f.debt = f.debtRatio*f.r; f.cash = 0.18*f.r; f.m = Math.max(f.minf+0.03, 0.10);
+            f.alive = true; f.revived = true; revivals++;
+          }
+        }
+        continue;
+      }
+      f.m = f.minf + (f.m - f.minf)*Math.exp(-f.gam*dt);
+      const noise = randn()*0.015;
+      const rPrev = f.r;
+      f.r = rPrev * (1 + f.g*dt);
+      const dW = f.ccc*(f.r - rPrev);
+      f.debt = f.debtRatio * f.r;
+      const maint = (1 - f.zeta)*lam*f.ka*f.r*dt;
+      const gcap = f.ka*(f.r - rPrev);
+      const intr = rho*f.debt*dt;
+      const depAdd = 0.045 * f.ka + 0.025;
+      const fcfQ = (f.m + depAdd + noise)*f.r*dt - maint - gcap - dW - intr;
+      let shock = 0;
+      if(t === tShock){
+        if(dtau > 0) shock += f.r * dtau * f.net;
+        if(hubLoss > 0) shock += Math.max(0, f.ccc) * f.r * hubLoss;
+      }
+      f.cash += fcfQ - shock;
+      if(f.cash < 0){ f.alive = false; f.failedT = t; newlyFailed++; }
+    }
+    if(newlyFailed > 0){
+      const frac = newlyFailed / firms.length;
+      for(const f of firms){
+        if(!f.alive || f.ccc <= 0) continue;
+        f.cash -= f.r * f.ccc * f.net * frac * 2.5;
+        if(f.cash < 0){ f.alive = false; f.failedT = t; cascades++; }
+      }
+    }
+    const totR = firms.reduce((acc,f)=>acc+(f.alive?f.r:0), 0) || 1;
+    shares.push(ARCHS.map((_,ai)=> 100 * firms.filter(f=>f.ai===ai && f.alive).reduce((a,f)=>a+f.r,0) / totR));
+  }
+
+  const origAlive = firms.filter(f=>f.alive && !f.revived).length;
+  const totAlive = firms.filter(f=>f.alive).length;
+  document.getElementById('e_surv').textContent = (100*origAlive/firms.length).toFixed(1)+'%';
+  document.getElementById('e_alive').textContent = (100*totAlive/firms.length).toFixed(1)+'%';
+  document.getElementById('e_rev').textContent = revivals+'社';
+  document.getElementById('e_casc').textContent = cascades+'社';
+
+  document.getElementById('evo-legend').innerHTML = ARCHS.map(a=>`<span><i class="dot" style="background:${a.color}"></i>${a.name}</span>`).join('');
+
+  // Stacked area SVG
+  const svg = document.getElementById('svg-evo');
+  const W=720, H=260, pl=44, pr=18, pt=16, pb=30;
+  const sx = t => pl + (t/(T-1))*(W-pl-pr);
+  const sy = y => pt + (100-y)/100*(H-pt-pb);
+  let cum = Array(T).fill(0);
+  let areas = '';
+  ARCHS.forEach((a, ai)=>{
+    const top = shares.map((row,t)=> cum[t] + row[ai]);
+    const polyTop = top.map((v,t)=>`${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+    const polyBot = cum.map((v,t)=>`${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).reverse().join(' ');
+    areas += `<polygon points="${polyTop} ${polyBot}" fill="${a.color}" fill-opacity="0.72" stroke="${a.color}" stroke-width="0.6"/>`;
+    cum = top;
+  });
+  const xS = sx(tShock);
+  svg.innerHTML = areas + `
+    <line x1="${xS}" y1="${pt}" x2="${xS}" y2="${H-pb}" stroke="#fff" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="${xS+5}" y="${pt+14}" fill="#fff" font-size="11" font-weight="700">外生ショック (t=12)</text>
+    <text x="${pl-6}" y="${pt+10}" text-anchor="end" fill="var(--muted)" font-size="10">100%</text>
+    <text x="${pl-6}" y="${sy(50)+4}" text-anchor="end" fill="var(--muted)" font-size="10">50%</text>
+    <text x="${pl-6}" y="${H-pb}" text-anchor="end" fill="var(--muted)" font-size="10">0%</text>
+    <text x="${W/2}" y="${H-6}" text-anchor="middle" fill="var(--muted)" font-size="11">時間 t（0〜40 四半期＝10年間）</text>
+  `;
+
+  const totRFin = firms.reduce((acc,f)=>acc+(f.alive?f.r:0), 0) || 1;
+  document.getElementById('evo-tbody').innerHTML = ARCHS.map((a,ai)=>{
+    const sub = firms.filter(f=>f.ai===ai);
+    const sOrig = 100*sub.filter(f=>f.alive && !f.revived).length/sub.length;
+    const sTot = 100*sub.filter(f=>f.alive).length/sub.length;
+    const rCnt = sub.filter(f=>f.revived).length;
+    const sh = 100*sub.filter(f=>f.alive).reduce((acc,f)=>acc+f.r,0)/totRFin;
+    return `<tr><td><i class="dot" style="background:${a.color};margin-right:6px"></i>${a.name}</td>`+
+      `<td>${sOrig.toFixed(0)}%</td><td>${sTot.toFixed(0)}%</td><td>${rCnt}社</td><td><strong>${sh.toFixed(1)}%</strong></td></tr>`;
+  }).join('');
+}
+
+updateDiag();
+</script>
+</body>
+</html>

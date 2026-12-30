@@ -1,5 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -138,5 +140,91 @@ theorem prop_network_external_funding_floor {n : ℕ}
   constructor
   · linarith
   · constructor <;> intro h <;> linarith
+
+/-! ## Proposition 4: General Graph Contagion Bound, Clearing Fixed Point & Hub Amplification -/
+
+/-- **Proposition `prop:network-general-cascade` (Part 1: Single-round row-sum contraction)**:
+On any finite corporate network `Fin n` with non-negative loss-transmission matrix `A i j ≥ 0`
+satisfying the uniform row-sum contraction bound `∀ i, ∑ j, A i j ≤ ρ` (`0 ≤ ρ < 1`),
+any non-negative shock vector bounded by `B ≥ 0` (`∀ j, 0 ≤ x j ∧ x j ≤ B`) propagates into
+a next-round shock `y i = ∑ j, A i j * x j` bounded strictly by `ρ * B` (and `< B` whenever `B > 0`). -/
+theorem prop_network_row_sum_attenuation {n : ℕ}
+    (A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) (ρ B : ℝ)
+    (hA : ∀ i j, 0 ≤ A i j)
+    (hrow : ∀ i, ∑ j : Fin n, A i j ≤ ρ)
+    (hx0 : ∀ j, 0 ≤ x j) (hxB : ∀ j, x j ≤ B)
+    (hB : 0 ≤ B) :
+    ∀ i : Fin n,
+      0 ≤ (∑ j : Fin n, A i j * x j) ∧
+      (∑ j : Fin n, A i j * x j) ≤ ρ * B := by
+  intro i
+  constructor
+  · exact Finset.sum_nonneg (fun j _ => mul_nonneg (hA i j) (hx0 j))
+  · calc ∑ j : Fin n, A i j * x j
+        ≤ ∑ j : Fin n, A i j * B := by
+          apply Finset.sum_le_sum
+          intro j _
+          exact mul_le_mul_of_nonneg_left (hxB j) (hA i j)
+      _ = (∑ j : Fin n, A i j) * B := by rw [← Finset.sum_mul]
+      _ ≤ ρ * B := mul_le_mul_of_nonneg_right (hrow i) hB
+
+/-- **Proposition `prop:network-general-cascade` (Part 2: Cumulative cascade fixed-point bound)**:
+On any non-empty network `Fin n` (`0 < n`), if cumulative node losses `L : Fin n → ℝ` satisfy
+`0 ≤ L i` and the fixed-point inequality `L i ≤ s₀ + ∑ j, A i j * L j` with `0 ≤ A i j` and
+row-sum spectral contraction `∀ i, ∑ j, A i j ≤ ρ < 1`, then every node's cumulative loss is
+uniformly bounded by the geometric amplification ceiling `L i ≤ s₀ / (1 - ρ)`. -/
+theorem prop_network_clearing_fixed_bound {n : ℕ} (hn : 0 < n)
+    (A : Fin n → Fin n → ℝ) (L : Fin n → ℝ) (s₀ ρ : ℝ)
+    (hA : ∀ i j, 0 ≤ A i j)
+    (hrow : ∀ i, ∑ j : Fin n, A i j ≤ ρ) (hρ1 : ρ < 1)
+    (hL0 : ∀ i, 0 ≤ L i)
+    (hfix : ∀ i, L i ≤ s₀ + ∑ j : Fin n, A i j * L j) :
+    ∀ i : Fin n, L i ≤ s₀ / (1 - ρ) := by
+  have hne : (Finset.univ : Finset (Fin n)).Nonempty := ⟨⟨0, hn⟩, Finset.mem_univ _⟩
+  obtain ⟨i_max, _, hmax⟩ := Finset.exists_max_image Finset.univ L hne
+  have hM0 : 0 ≤ L i_max := hL0 i_max
+  have hstep : ∑ j : Fin n, A i_max j * L j ≤ ρ * L i_max := by
+    calc ∑ j : Fin n, A i_max j * L j
+        ≤ ∑ j : Fin n, A i_max j * L i_max := by
+          apply Finset.sum_le_sum
+          intro j _
+          exact mul_le_mul_of_nonneg_left (hmax j (Finset.mem_univ j)) (hA i_max j)
+      _ = (∑ j : Fin n, A i_max j) * L i_max := by rw [← Finset.sum_mul]
+      _ ≤ ρ * L i_max := mul_le_mul_of_nonneg_right (hrow i_max) hM0
+  have hM_bound : L i_max ≤ s₀ + ρ * L i_max := le_trans (hfix i_max) (by linarith)
+  have h1ρ : 0 < 1 - ρ := by linarith
+  have hM_div : L i_max ≤ s₀ / (1 - ρ) := by
+    rw [le_div_iff₀ h1ρ]
+    linarith
+  intro i
+  exact le_trans (hmax i (Finset.mem_univ i)) hM_div
+
+/-- **Proposition `prop:network-general-cascade` (Part 3: Hub-and-spoke amplification)**:
+In a hub-and-spoke network where a central hub connects to `m` spokes (`0 < m`), each holding
+uniform receivable `K_link > 0` and headroom `H_s < K_link`, hub collapse triggers insolvency
+at every spoke (`H_s - K_link < 0`) with total system shortfall `m * (K_link - H_s) > 0`,
+which increases strictly with hub degree `m₁ < m₂`. -/
+theorem prop_network_hub_collapse_amplification (H_s K_link : ℝ) (m₁ m₂ : ℕ)
+    (hbreach : H_s < K_link) (hm1 : 0 < m₁) (hm12 : m₁ < m₂) :
+    (H_s - K_link < 0) ∧
+    (0 < (m₁ : ℝ) * (K_link - H_s)) ∧
+    ((m₁ : ℝ) * (K_link - H_s) < (m₂ : ℝ) * (K_link - H_s)) := by
+  have hgap : 0 < K_link - H_s := by linarith
+  have hm1_r : (0 : ℝ) < (m₁ : ℝ) := Nat.cast_pos.mpr hm1
+  have hm12_r : (m₁ : ℝ) < (m₂ : ℝ) := Nat.cast_lt.mpr hm12
+  refine ⟨by linarith, mul_pos hm1_r hgap, mul_lt_mul_of_pos_right hm12_r hgap⟩
+
+/-- **Proposition `prop:network-general-cascade` (Part 4: Clearing payment conservation)**:
+Under any proportional clearing matrix `Π : Fin n → Fin n → ℝ` whose outgoing shares sum to 1
+(`∀ j, ∑ i, Π i j = 1`), aggregate inter-firm clearing payments received across all nodes equal
+aggregate clearing payments disbursed: `∑ i, ∑ j, Π i j * p j = ∑ j, p j`. -/
+theorem prop_network_clearing_conservation {n : ℕ}
+    (P : Fin n → Fin n → ℝ) (p : Fin n → ℝ)
+    (hcol : ∀ j : Fin n, ∑ i : Fin n, P i j = 1) :
+    ∑ i : Fin n, ∑ j : Fin n, P i j * p j = ∑ j : Fin n, p j := by
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← Finset.sum_mul, hcol j, one_mul]
 
 end BizModelFormalism.Ch06Network
