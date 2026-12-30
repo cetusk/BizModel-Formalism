@@ -103,7 +103,7 @@ theorem master_trajectory_cash_closed_form (M0 FCF : ℝ) (t : ℕ) :
 /-- **Finite-step insolvency theorem**: Under strictly negative cash flow `FCF < 0` and any
 finite initial cash `M0 > 0`, the discrete trajectory breaches solvency (`M_t ≤ 0`) in finitely
 many steps. -/
-theorem master_trajectory_finite_insolvency (M0 FCF : ℝ) (hM : 0 < M0) (hF : FCF < 0) :
+theorem master_trajectory_finite_insolvency (M0 FCF : ℝ) (_hM : 0 < M0) (hF : FCF < 0) :
     ∃ t : ℕ, cashTraj M0 FCF t ≤ 0 := by
   have hneg : 0 < -FCF := by linarith
   obtain ⟨t, ht⟩ := exists_nat_gt (M0 / (-FCF))
