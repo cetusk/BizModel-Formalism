@@ -49,6 +49,9 @@ $C_{\mathrm{admin}}$ と $\mathcal{G}$ の内生化 & 最適遅れ $-c'_{\mathrm
 時間依存実効容量 & $\mathrm{Cap}_{\mathrm{eff}}=\min_k(\mathrm{Cap}_k/q_k)$ とオフピーク余剰 $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ & 導出済（命題\ref{prop:cap-time-varying}） \\
 AI 事業の成立範囲 & 定額重尾破綻 $\alpha>p/(p-c_{\mathrm{inf}})$、層A 成長下限 $g^{\min}$、層B $\CCC_{\mathrm{AI}}$、層C 検証オラクル、ジェボンズ動学 & 導出・Lean 検証済（第\ref{ch:ai}章） \\
 現代的3ユースケース & BNPL のデフォルト上限と証券化、データセンターのレバレッジ/PPA 圧縮、クリエイターの重尾反転と非対称 $\kappa$ & 導出・Lean 検証済（第\ref{ch:modern-cases}章） \\
+相転移・再復活・座礁資産・開放境界 & 臨界相転移、沈没資産ヒステリシス、座礁条件・競争減衰連立座礁時間 $t^\star_{\mathrm{strand}}$、開放境界決定不能性 & 導出・Lean 検証済（第\ref{sec:ext-phase-transition}節） \\
+多主体ネットワーク動学 & 反対称信用保存則、連鎖破綻・一般グラフ収縮上界 $s_0/(1-\rho)$、ハブ増幅、多層循環相殺、クリアリング保存則 & 導出・Lean 検証済（第\ref{sec:ext-network}節） \\
+逆選択選別・実物オプション切替 & 成果連動の分離誘因整合帯 $[bq_L,bq_H]$ と監視費用境界、不確実性下の切替倍率 $\beta/(\beta-1)$ と慣性帯 & 導出・Lean 検証済（第\ref{sec:ext-screening-option}節） \\
 \end{longtable}
 
 \subsection{実証で判定したもの}
@@ -93,6 +96,10 @@ $m$--$\CCC$ 共変（E1） & 業種内の与信延長が $m$ を押し上げる�
 流動化の臨界率（E4） & $g^\star(0)$ の分布と小規模層の劣位 & \textbf{棄却}。業種集計の中央値は 24\% 超（第\ref{sec:ext-emp-e4}節） \\
 $\mathcal{G}$ と $b^\star$ の補完性（E5） & 離職把握率と返戻金強度の正相関 & \textbf{支持}。$\rho=+0.0889$（$p=0.0180$）、二値 $p=0.0098$（第\ref{sec:ext-emp-e5}節） \\
 AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課金 & \textbf{支持（便宜標本）}。層B $18/18$（$p=3.8\times 10^{-6}$）、層C $6/6$ vs $0/6$（$p=0.0022$、第\ref{sec:ext-emp-e6}節） \\
+大規模 $g>g^\star$ 境界（E7） & SEC 423社・標本外新規 271 社での成長超過と赤字 FCF・外部調達 & \textbf{支持}。標本外赤字 FCF OR $=8.5$（$p=1.9\times 10^{-8}$）、外部調達 OR $=4.4$（第\ref{sec:ext-emp-large}節） \\
+破綻前ヘッドルーム（E8） & Ch.11 24 社の流動性劣位と破綻前推移 & \textbf{部分的支持}。横断面逼迫 OR $=6.02$（$p=1.8\times 10^{-23}$）；年次推移非有意だが四半期 10-Q で有意劣化（第\ref{sec:ext-emp-large}節） \\
+AI 4 層循環網（E9） & 層2 CapEx 急増対層1 FCF 集中と信用網保存則 & \textbf{支持}。層2 CapEx $+8.6$ pt 対 層1 FCF $2.48$ 倍；399 社 AP/AR $=101.5\%$（第\ref{sec:ext-emp-network}節） \\
+座礁資産・利益率減衰（E10） & ブーム反動高 $k_A$ FCF・減損・競争マージン減衰 & \textbf{部分的支持}。反動高 $k_A$ FCF $-23.1\%$ vs $+7.2\%$、全社減損 OR $=2.35$、$\rho=-0.226$；反動群内減損差非有意（第\ref{sec:ext-emp-network}節） \\
 \midrule
 無人継続期間 & $1/\lambda_{\mathrm{novel}}$ の水準と成分分解 & 13.5 年以下（観測窓内の攻撃 233 件・非攻撃停止 125 件を成分分解、第\ref{sec:lambda-decomp}節） \\
 手続きの継続期間 & 全数での測定 & 停止 8.3\%、中央値 1.62 年（第\ref{sec:protocol-byproducts}節） \\
@@ -106,8 +113,8 @@ AI 料金設計（E6） & 層B 上限収斂と層C 自動オラクル成果課�
 
 本稿は理論から導いた含意を、観測にあたる前に文章として固定した。
 支持・棄却の別を後から選べないようにするためである。
-登録は28件で、支持9件（うち部分的支持4件）、棄却14件、検証不能5件であった
-（うち D と $\Phi$1 は同一含意の重複登録であり、相異なる含意は27件・棄却13件。
+登録は32件で、支持13件（うち部分的支持6件）、棄却14件、検証不能5件であった
+（うち D と $\Phi$1 は同一含意の重複登録であり、相異なる含意は31件・棄却13件。
 また設計段階または対象外により取り下げた G--I・Q--S の 6 件は付録\ref{app:prereg}の第\ref{sec:prereg-withdrawn}節に整理した）。
 登録の文言と判定の一覧は付録\ref{app:prereg}にある。
 
@@ -451,10 +458,9 @@ $\Phi$ の二面交渉と切り替え費用 $C_{\mathrm{sw}}$ は第\ref{sec:ext
 $\phi_{\mathrm{cog}}$ の定義がこれに依存している。
 
 \item \textbf{不確実性下の切り替えタイミング（実物オプション）。}
-第\ref{sec:ext-transition}節は決定論的な移行期の現金の谷と $C_{\mathrm{sw}}$（命題\ref{prop:transition-valley}）を、
-第\ref{sec:ext-bilateral}節は静学的な二面交渉均衡（命題\ref{prop:bilateral-sign}）を扱ったが、
-切り替え費用が余剰の増分と同程度で不確実性があるときに生じる待機の価値
-（いつ $\Phi$ を確定させるかという動学タイミング問題）は未扱いである。
+第\ref{sec:ext-transition}節の決定論的な移行期の現金の谷と $C_{\mathrm{sw}}$（命題\ref{prop:transition-valley}）に加え、
+第\ref{sec:ext-screening-option}節（命題\ref{prop:real-option-switching}）で特性根 $\beta>1$ による実物オプション慣性帯 $(\rho C_{\mathrm{sw}},\,\frac{\beta}{\beta-1}\rho C_{\mathrm{sw}})$ を導入し、
+理論接続は完了した。残るのは企業個別の不確実性 $\beta$ の実証推定である。
 
 \item \textbf{制度層の外生性。}
 制度を外生的制約としてのみ扱った。
@@ -518,8 +524,8 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 弱点 & 該当箇所 & 接続しうる理論 \\
 \midrule
 (A) $\bar\delta$ と $\delta$ & 注\ref{prop:breakage}、族2、フィットネス & メカニズムデザイン、自己選択と数量割引（第\ref{sec:ext-indep-cap}節で二択自己選択と負荷弾力性を接続済） \\
-(A) $b$ と $\sigma^2$ & 命題\ref{prop:implementable}、族5 & 契約の選別効果（未接続） \\
-(A) DSO と DPO & 命題\ref{prop:substitution}、第\ref{part:industry}章 & 取引信用（trade credit）の理論（第\ref{sec:ext-bilateral}節で \cite{petersen1997} と二面均衡接続済） \\
+(A) $b$ と $\sigma^2$ & 命題\ref{prop:implementable}、族5 & 契約の選別効果（第\ref{sec:ext-screening-option}節の命題\ref{prop:adverse-selection-screening}で二類型分離帯を接続済） \\
+(A) DSO と DPO & 命題\ref{prop:substitution}、第\ref{part:industry}章 & 取引信用（trade credit）の理論（第\ref{sec:ext-bilateral}節で \cite{petersen1997}、第\ref{sec:ext-network}節で \cite{eisenberg2001} と接続済） \\
 (C) 水準と変化 & 全実証章 & --- \\
 \bottomrule
 \end{tabularx}
@@ -528,7 +534,7 @@ $M\geq 0$ が水準を、$\dot M\geq 0$ が変化を抑える（注\ref{rem:leve
 \end{center}
 
 \textbf{基礎体系ではこれらを参照するにとどまっていた。}
-第\ref{ch:extensions}章で 1 行目・3 行目を演繹的に接続したが、2 行目（契約の選別効果）は未接続のまま残る。
+第\ref{ch:extensions}章の拡張により上表の (A) 三行はいずれも演繹的に既存理論へ接続された（残る課題は実証上の識別と一般多段階メニューへの拡張である）。
 第\ref{sec:verifiable}節で情報性原理を借りながら、
 第\ref{sec:predB-illposed}節で含意を立てる際にその論争状況を確認しなかったのは、
 同じ理論を参照するときと含意を立てるときで異なる深さで扱っていたためである。

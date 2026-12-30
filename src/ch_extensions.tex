@@ -1254,15 +1254,98 @@ $1-\rho>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
 \end{enumerate}
 \end{example}
 
+%------------------------------------------------------------
+\section{逆選択スクリーニングと不確実性下の切替実物オプション}
+\label{sec:ext-screening-option}
+%------------------------------------------------------------
+
+最後に、第\ref{ch:conclusion}章で弱点として残していた二つの理論境界――
+(1) 成果連動強度 $b$ とリスクの逆選択選別（契約のスクリーニング効果）、および
+(2) 切替費用 $C_{\mathrm{sw}}>0$ の下で不確実性があるときの「$\Phi$ をいつ切り替えるか」という実物オプション問題（\cite{dixit1994}）――を、
+簡潔な閉形式で定式化する。
+
+\begin{proposition}[契約メニューによる逆選択スクリーニングと分離帯]
+\label{prop:adverse-selection-screening}
+失敗確率が低い優良型 $q_L$ と高い劣位型 $q_H$（$q_L < q_H$）の二類型が、
+固定報酬契約 $(F_{\mathrm{fix}},\,b=0)$ と、失敗時返戻・ペナルティ強度 $b>0$ を伴う成果連動契約 $(F_{\mathrm{cont}},\,b)$
+（期待純受取 $F_{\mathrm{cont}} - b q$）の二者択一に直面するとする。このとき次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{分離誘因整合帯}：優良型が成果連動を選び（$F_{\mathrm{cont}}-bq_L\geq F_{\mathrm{fix}}$）、
+  劣位型が固定報酬を選ぶ（$F_{\mathrm{fix}}\geq F_{\mathrm{cont}}-bq_H$）ための必要十分条件は
+  \begin{equation}
+  b\,q_L \ \leq\ F_{\mathrm{cont}} - F_{\mathrm{fix}} \ \leq\ b\,q_H
+  \label{eq:screening-ic-band}
+  \end{equation}
+  である。
+\item \textbf{単一交差と非空性}：成果連動の相対利得 $G(q)=(F_{\mathrm{cont}}-bq)-F_{\mathrm{fix}}$ は $q$ について狭義単調減少し、
+  分離帯の幅は $b(q_H-q_L)>0$ であって厳密な内点分離契約が存在する。
+\item \textbf{監視費用の成立境界}：分離によって回避される逆選択損失を $\Delta V_{\mathrm{sep}}$、
+  成果検証の追加運営費用を $c_{\mathrm{mon}}$ とすると、分離契約がプーリング契約を厳密に上回る必要十分条件は
+  $c_{\mathrm{mon}} < \Delta V_{\mathrm{sep}}$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は二つの不等式を $F_{\mathrm{cont}}-F_{\mathrm{fix}}$ について移項するだけである。
+(2) は $b>0,\ q_L<q_H$ より $bq_L<bq_H$ ゆえ $G(q_H)<G(q_L)$ かつ中点 $(bq_L+bq_H)/2$ が内点を与える。
+(3) は $V_{\mathrm{pool}} < V_{\mathrm{pool}}+\Delta V_{\mathrm{sep}}-c_{\mathrm{mon}} \iff c_{\mathrm{mon}}<\Delta V_{\mathrm{sep}}$ より直ちに従う。
+\end{proof}
+
+\begin{proposition}[不確実性下の \texorpdfstring{$\Phi$}{Phi} 切替実物オプションと慣性帯]
+\label{prop:real-option-switching}
+第\ref{sec:ext-transition}節の不可逆な切替費用 $C_{\mathrm{sw}}>0$ と割引率 $\rho>0$ に加え、
+新写像 $\Phi_{\mathrm{new}}$ への移行で得られる余剰増分フロー $\Delta\phi$ が不確実性に晒され、
+実物オプションの特性根（弾力性）$\beta > 1$（\cite{dixit1994}）を持つとする。
+マーシャル型 NPV 臨界値を $\Delta\phi_{\mathrm{NPV}} := \rho C_{\mathrm{sw}}$、
+最適待機を織り込んだ切替臨界値を $\Delta\phi^\star_{\mathrm{opt}} := \frac{\beta}{\beta-1}\rho C_{\mathrm{sw}}$ とおくと次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{慣性帯（ヒステリシス待機領域）}：$\beta/(\beta-1) > 1$ ゆえ $\Delta\phi_{\mathrm{NPV}} < \Delta\phi^\star_{\mathrm{opt}}$ であり、
+  区間 $(\Delta\phi_{\mathrm{NPV}},\,\Delta\phi^\star_{\mathrm{opt}})$ では切替の現在価値が正であるにもかかわらず
+  待機が厳密に最適となる。
+\item \textbf{不確実性増大による待機帯の拡大}：ボラティリティ上昇に伴い特性根が低下すると（$1<\beta_1<\beta_0$）、
+  最適切替臨界値 $\Delta\phi^\star_{\mathrm{opt}}$ と慣性帯の幅 $\Delta\phi^\star_{\mathrm{opt}}-\Delta\phi_{\mathrm{NPV}}$ はいずれも狭義単調増加する。
+\item \textbf{決定論的極限への収束}：NPV 臨界値に対する相対上乗せ率は恒等的に
+  \begin{equation}
+  \frac{\Delta\phi^\star_{\mathrm{opt}} - \Delta\phi_{\mathrm{NPV}}}{\Delta\phi_{\mathrm{NPV}}}
+  \;=\; \frac{1}{\beta - 1}
+  \label{eq:real-option-markup}
+  \end{equation}
+  であり、不確実性が消える極限 $\beta\to\infty$ で $0$ に収束して第\ref{sec:ext-transition}節の決定論的切替基準へ一致する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\beta>1 \implies \beta-1>0 \implies \beta/(\beta-1) = 1 + 1/(\beta-1) > 1$ ゆえ $\rho C_{\mathrm{sw}}>0$ を掛けて慣性帯を得る。
+(2) $1<\beta_1<\beta_0$ より $\beta_0/(\beta_0-1) < \beta_1/(\beta_1-1)$ であるから臨界値と帯幅がともに狭義増加する。
+(3) $\rho C_{\mathrm{sw}}>0$ を約分して $\beta/(\beta-1)-1 = 1/(\beta-1)$ を得る。
+\end{proof}
+
+命題\ref{prop:adverse-selection-screening}および命題\ref{prop:real-option-switching}の具体値を例\ref{ex:screening-real-option}に示す。
+
+\begin{example}[成果連動分離帯と実物オプション切替慣性帯の数値例]
+\label{ex:screening-real-option}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{逆選択スクリーニング（命題\ref{prop:adverse-selection-screening}）：}
+  優良型 $q_L=5\%$、劣位型 $q_H=25\%$、返戻強度 $b=100$、固定報酬 $F_{\mathrm{fix}}=100$ とする。
+  式\eqref{eq:screening-ic-band}の分離帯は $[5.0,\,25.0]$（幅 $20.0$）であり、内点 $F_{\mathrm{cont}}=115$ を選ぶと
+  優良型は $115-5=110>100$ で成果連動を選択し、劣位型は $115-25=90<100$ で固定報酬へ分離する。
+\item \textbf{実物オプション切替慣性（命題\ref{prop:real-option-switching}）：}
+  切替費用 $C_{\mathrm{sw}}=\$50\text{M}$、割引率 $\rho=8\%$ ではマーシャル型 NPV 臨界値は $\Delta\phi_{\mathrm{NPV}}=\$4.00\text{M}/\text{年}$ である。
+  低不確実性（$\beta=3.0$）では倍率 $1.50$・最適臨界値 $\$6.00\text{M}/\text{年}$（式\eqref{eq:real-option-markup}より $+50.0\%$ の慣性帯）、
+  高不確実性（$\beta=1.8$）では倍率 $2.25$・$\$9.00\text{M}/\text{年}$（$+125.0\%$）へ拡大し、
+  年 $\$4\text{M}\text{--}\$9\text{M}$ の増益が見込めても旧 $\Phi$ に留まる経済的合理性を説明する。
+\end{enumerate}
+\end{example}
+
 \section{基礎体系と拡張の接続}
 \label{sec:ext-summary}
 
-本章の八つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
+本章の九つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
 主要な簡略化境界（確率化、移行、流通、二面均衡、費用・情報の内生化、
 内生相関・自己選択・時間依存容量、相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界、
-および多主体キャッシュフロー・ネットワーク動学）が
+多主体キャッシュフロー・ネットワーク動学、および逆選択スクリーニングと実物オプション切替）が
 いずれも基本不等式\eqref{eq:fundamental}・自己金融可能成長率\eqref{eq:gstar}・余剰分解の
-延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の五命題および第\ref{sec:ext-network}節の四命題も Lean 4 で機械検証済み、付録\ref{app:proofs}）。
+延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の五命題、第\ref{sec:ext-network}節の四命題、および第\ref{sec:ext-screening-option}節の二命題もすべて Lean 4 で機械検証済み、付録\ref{app:proofs}）。
 ただし本章の命題はいずれも演繹であり、その妥当性は観測によって別途検証される必要がある。
 このうち第\ref{sec:ext-stochastic}節〜第\ref{sec:ext-endogenous}節から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
 流動化の臨界割引率 $\eta^\star=g^\star(0)$、および $\mathcal{G}$ 拡張と成果連動強度の補完性）に対する事前登録検定は、

@@ -333,7 +333,7 @@ $\kappa<0$ は消費されず、履行によって解消される。
 第\ref{part:theory}部（第2--6章）および第\ref{part:catalog}部（第8--12章）の主要な演繹命題・系について、
 定理証明支援系 Lean 4（\texttt{v4.18.0}）および Mathlib を用いた機械検証を実施し、
 証明コード一式をリポジトリの \texttt{lean/BizModelFormalism/} に収録した（表\ref{tab:lean-verification}）。
-全 10 モジュール・100 定理について \texttt{sorry} を一切含まず、
+全 11 モジュール・108 定理について \texttt{sorry} を一切含まず、
 \texttt{AxiomCheck.lean} による \texttt{\#print axioms} 監査で
 Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）のみに依存することを確認済みである。
 
@@ -349,11 +349,12 @@ Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.
 \texttt{Ch06\_Extensions} & 第6章 & 破産指数・バッファ・$r^{\min}$・一般化 $\FCF$・移行の谷・$\eta^\star$・二面均衡と $m$--$\CCC$・$C_{\mathrm{admin}}$・$\mathcal{G}$ 補完性・内生 $\rho(n)$・自己選択負荷弾力性・$\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
 \texttt{Ch06\_PhaseTransition} & 第6章 & 臨界線相転移・沈没資産ヒステリシス再復活・ライフサイクル座礁・競争減衰連立座礁時間と減損再生・開放境界決定不能性 & 10 \\
 \texttt{Ch06\_Network} & 第6章 & ネットワーク信用保存則・連鎖破綻とサイト短縮・多層循環相殺と外部資金下限・一般グラフ収縮上界・ハブ増幅・クリアリング保存則 & 10 \\
+\texttt{Ch06\_ScreeningOption} & 第6章 & 逆選択スクリーニング分離帯・単一交差・監視費用条件・実物オプション切替倍率・慣性帯・不確実性拡大・決定論的極限 & 8 \\
 \texttt{Part2\_Subspaces} & 第8--10章 & $\CCC^\dagger$・一人事業配分・無人期間 $1/\lambda$・粒度・同時性・受益者同定不能・無資産排除・前受資本要件 & 8 \\
 \texttt{Ch11\_AIBusiness} & 第11章 & 非ゼロ推論費用下の定額制重尾破綻・設備投資罠 $g^{\min}$・API 仕入型 $\CCC_{\mathrm{AI}}$・人手検証境界と自動オラクル・ジェボンズ動学と動的クレジット枠 & 10 \\
 \texttt{Ch12\_ModernCases} & 第12章 & BNPL デフォルト上限と証券化条件・データセンター拡張上限とレバレッジ/PPA 圧縮・クリエイター重尾反転とプラットフォーム非対称性 & 7 \\
 \midrule
-合計 & 第2--12章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 100 \\
+合計 & 第2--12章 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 108 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Lean 4 + Mathlib による形式検証の対象モジュールと検証済み定理数。}
@@ -497,6 +498,11 @@ $f_{\mathrm{pf}},\ \tau_{\mathrm{pf}},\ r^{\min}_{\mathrm{cr}}$ & プラット�
 $p_{\mathrm{obs}}$ & 人材紹介事業所の就職後離職把握率 & 第\ref{sec:ext-emp-e5}節 \\
 $\lambda_{\mathrm{fix}},\ \lambda_{\mathrm{stop}}$ & 改修率、停止率（未想定状態応答の下界） & 第\ref{sec:protocol-byproducts}節 \\
 $\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & 攻撃到来率、非攻撃経済撤退率 & 第\ref{sec:lambda-decomp}節 \\
+$A_{\mathrm{legacy}},\ \psi,\ \xi$ & 沈没インフラ資産、再利用可能比率、割引取得比率 & 命題\ref{prop:hysteresis-revival} \\
+$\lambda_{\mathrm{trend}},\ \zeta,\ s_{\mathrm{ebitda}}$ & トレンド陳腐化率、残存転用価値率、現金 EBITDA 率 $m+d$ & 命題\ref{prop:stranded-lifecycle} \\
+$t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & 競争減衰連立座礁時刻、利益率減衰率、減損再生閾値 & 命題\ref{prop:coupled-margin-compression} \\
+$K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & 企業間反対称信用行列、流動性余力、層間内部支出、損失伝播行列、比例クリアリング行列 & 定義\ref{def:cf-network}・命題\ref{prop:network-general-cascade} \\
+$F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & 固定・成果連動報酬、監視費用、実物オプション最適切替臨界値 & 命題\ref{prop:adverse-selection-screening}・\ref{prop:real-option-switching} \\
 \end{longtable}
 
 \subsection*{章限定で再利用される記号の適用範囲}
@@ -510,12 +516,12 @@ $\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & 攻撃到来率、非
 \midrule
 $\alpha$ & 第\ref{sec:ext-transfer}節・第\ref{sec:modern-bnpl}節：債権流動化比率／第\ref{ch:ai}章・第\ref{sec:modern-creator}節：パレート裾指数 \\
 $\eta$ & 第\ref{sec:ext-transfer}節：債権流動化の年率換算割引率／第\ref{sec:ai-dynamics}節：推論単価の指数低下率 \\
-$\theta$ & 第\ref{sec:ext-stochastic}節：指数マルチンゲール係数／第\ref{sec:ext-bilateral}節（$\theta_0$）：売り手交渉力／第\ref{ch:solo}章：受託の公開信用変換効率 \\
-$q$ & 第\ref{sec:ext-indep-cap}節（$q_k$）：時間帯需要比率／第\ref{sec:modern-bnpl}節：BNPL デフォルト率／第\ref{sec:predZ-result}節（$q(t)$）：返戻率 \\
-$S$ & 第\ref{sec:phi}章：仕入先集合／第\ref{ch:method}章：生存・開示の指示変数 \\
-$K,\ L$ & 第\ref{sec:phi}章：資本提供者・労働者集合（有利子負債は $K_{\mathrm{debt}}$ と添字を付して区別） \\
+$\theta$ & 第\ref{sec:ext-stochastic}節：指数マルチンゲール係数／第\ref{sec:ext-bilateral}節（$\theta_0$）：売り手交渉力／第\ref{sec:ext-phase-transition}節：減損切下げ比率／第\ref{ch:solo}章：受託の公開信用変換効率 \\
+$q$ & 第\ref{sec:ext-indep-cap}節（$q_k$）：時間帯需要比率／第\ref{sec:ext-screening-option}節（$q_L,q_H$）：類型別失敗確率／第\ref{sec:modern-bnpl}節：BNPL デフォルト率／第\ref{sec:predZ-result}節（$q(t)$）：返戻率 \\
+$S$ & 第\ref{sec:phi}章：仕入先集合／第\ref{sec:ext-network}節（$S_{ij}$）：層間内部支出／第\ref{ch:method}章：生存・開示の指示変数 \\
+$K,\ L$ & 第\ref{sec:phi}章：資本提供者・労働者集合（有利子負債は $K_{\mathrm{debt}}$、企業間信用は $K_{ij}$ と区別） \\
 $V$ & 定義\ref{def:kappa-K}（$V_i$）：残余請求権価値／第\ref{sec:ai-dynamics}節（$V(t)$）：期待推論原価 \\
-$g,\ \Pi,\ B_t$ & $g$：売上成長率（第\ref{sec:ext-indep-cap}節では需要密度関数と区別）／$\Pi$：決済スケジュール集合／$B_t$：標準ブラウン運動（担保は $B_i$） \\
+$g,\ \Pi,\ \rho,\ B_t$ & $g$：売上成長率（第\ref{sec:ext-indep-cap}節の需要密度と区別）／$\Pi$：決済集合（第\ref{sec:ext-network}節はクリアリング行列）／$\rho$：相関・割引率・伝播行和上界／$B_t$：ブラウン運動（担保は $B_i$） \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{異なる章で局所的に再利用される記号の適用範囲。}
@@ -618,6 +624,8 @@ $\Phi$ の切り替え費用と待機の価値（注\ref{rem:switching-cost}） 
 命題\ref{prop:bilateral-sign}・系\ref{cor:m-ccc-comovement}（二面均衡） & 取引信用の金融優位仮説 \cite{petersen1997} およびナッシュ交渉解 \\
 命題\ref{prop:pooling-endogenous}（内生相関と過剰集約） & 分散の限界とシステミックリスク \cite{wagner2010,ibragimov2011} \\
 命題\ref{prop:menu-selection-breakage}（二択メニューの自己選択と負荷弾力性） & メカニズムデザイン、自己選択と価格差別 \cite{dellavigna2006} \\
+命題\ref{prop:network-conservation}--\ref{prop:network-general-cascade}（多主体信用網・連鎖破綻・比例クリアリング） & 金融・取引信用ネットワークとシステミック・クリアリング均衡 \cite{eisenberg2001} \\
+命題\ref{prop:adverse-selection-screening}・\ref{prop:real-option-switching}（逆選択分離帯・実物オプション切替） & 契約理論のスクリーニング \cite{holmstrom1979} および不確実性下の実物オプション \cite{dixit1994} \\
 \end{longtable}
 
 \begin{center}
@@ -625,10 +633,9 @@ $\Phi$ の切り替え費用と待機の価値（注\ref{rem:switching-cost}） 
 \toprule
 接続が不完全または未接続の理論 & 対応する既存理論 \\
 \midrule
-多段階・階段メニューの一般設計（二択は第\ref{sec:ext-indep-cap}節で接続済） & メカニズムデザイン、非線形価格設定と数量割引 \\
-契約の選別効果（第\ref{sec:independence-assumption}節） & 契約理論のうち逆選択を扱う部分 \\
-多主体ネットワーク上の取引信用連鎖（二面均衡は第\ref{sec:ext-bilateral}節で接続済） & 取引信用（trade credit）ネットワークの理論 \\
+多段階・階段メニューの一般設計（二択・二類型は第\ref{sec:ext-indep-cap}・\ref{sec:ext-screening-option}節で接続済） & メカニズムデザイン、非線形価格設定と数量割引 \\
 規模と紹介の質の関係（第\ref{sec:b1-proxy}節） & 労働市場の仲介と適合の質 \\
+制度層の内生的変化（第\ref{ch:conclusion}章(B)） & 規制の経済学・内生的制度形成 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{既存理論との対応、第三層(b)：接続が不完全または未接続の理論。}
@@ -675,7 +682,7 @@ $\Phi$ の類型カタログ（第\ref{part:catalog}部） & 本稿の整理 \\
 手続き記録 & Ethereum 公開 JSON-RPC、DefiLlama（TVL・手数料・Hacks DB）、Blockscout、Sourcify & 第\ref{ch:protocol-emp}章・第\ref{ch:ext-emp}章 \\
 商用 AI 料金表 & 主要商用 AI 30 サービスの公開料金表（\texttt{data/raw/ai\_pricing/ai\_pricing\_panel.tsv}） & 第\ref{sec:ext-emp-e6}節 \\
 有名企業 10 社決算 & 監査済有価証券報告書・SEC Form 10-K・公開報道（\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}） & 第\ref{sec:ext-emp-famous}節 \\
-SEC 個社パネル & 米国 SEC EDGAR XBRL Company Facts（66 社・FY2015--2025・682 社年、\texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_firm\_panel.tsv}） & 第\ref{sec:ext-emp-panel}節 \\
+SEC 個社パネル & 米国 SEC EDGAR XBRL Company Facts（基礎 66 社・682 社年 \texttt{sec\_firm\_panel.tsv}；大規模 423 社・4,414 社年 \texttt{sec\_large\_panel.tsv}；Ch.11 四半期 10-Q 24 社・191 社四半期 \texttt{sec\_quarterly\_ch11.tsv}） & 第\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-network}節 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{実証に用いたデータ源の一覧。}
@@ -690,7 +697,7 @@ SEC 個社パネル & 米国 SEC EDGAR XBRL Company Facts（66 社・FY2015--202
 第\ref{part:industry}章の算出は \texttt{ccc.py}、\texttt{e1.py}、\texttt{elast.py}、\texttt{w\_decomp.py} ほか、
 第\ref{sec:predY-result}節・第\ref{sec:predZ-result}節の検定は \texttt{parse\_jinzai.py}、\texttt{predY.py}、\texttt{predZ.py}（返戻金書面の判読細目は \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md}）、
 第\ref{sec:lambda-decomp}節の攻撃・停止分解は \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py}、
-第\ref{ch:ext-emp}章の拡張命題検定（E1--E6）、有名企業 10 社点検、および SEC EDGAR 個社パネル検証は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、\texttt{famous\_cases.py}、および \texttt{fetch\_sec\_panel.py}・\texttt{analyze\_firm\_panel.py} による。
+第\ref{ch:ext-emp}章の拡張命題検定（E1--E10）、有名企業 10 社点検、SEC EDGAR 個社・四半期パネル検証、および $\Phi$ 空間進化実験は \texttt{ext\_tests.py}、\texttt{ai\_pricing\_test.py}、\texttt{famous\_cases.py}、\texttt{fetch\_sec\_panel.py}、\texttt{analyze\_firm\_panel.py}、\texttt{fetch\_sec\_large\_panel.py}、\texttt{fetch\_sec\_quarterly\_ch11.py}、\texttt{analyze\_horizons\_123.py}、\texttt{build\_sec\_presets.py}、および \texttt{evolve\_phi\_sim.py} による。
 対応の一覧は \texttt{data/README.md} にある。
 
 \paragraph{取り扱いについて。}

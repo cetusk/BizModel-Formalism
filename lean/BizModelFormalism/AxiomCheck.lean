@@ -96,6 +96,16 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06Network.prop_network_hub_collapse_amplification
 #print axioms BizModelFormalism.Ch06Network.prop_network_clearing_conservation
 
+-- Chapter 6 (Section 6.9: Adverse-Selection Screening & Real-Option Φ-Switching — 8 theorems)
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_ic_band
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_band_nonempty
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_single_crossing
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_monitoring_feasible
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_multiple_gt_one
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_inertia_band
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_uncertainty_widens
+#print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_deterministic_gap
+
 -- Part II
 #print axioms BizModelFormalism.Part2.prop_binding_switch
 #print axioms BizModelFormalism.Part2.prop_allocation

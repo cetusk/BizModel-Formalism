@@ -672,6 +672,18 @@ from $t_{-3}$ to $t_{-1}$ ($n=19$), while directionally worsening, misses $5\%$ 
 ($p=0.104$) because distressed firms often draw emergency revolvers or halt capex just before
 filing.
 
+\paragraph{Quarterly 10-Q follow-up (E8-Q).}
+To test whether this annual null reflects coarse sampling frequency, we extracted SEC
+Form~10-Q quarterly filings across the final 8 pre-petition quarters for all 24 Chapter~11
+firms (191 firm-quarters; \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_quarterly\_ch11.tsv},
+\texttt{fetch\_sec\_quarterly\_ch11.py}). At quarterly resolution ($t_{-8\mathrm{Q}}\text{--}t_{-5\mathrm{Q}}\to t_{-1\mathrm{Q}}$),
+every liquidity and solvency headroom indicator collapses significantly under paired Wilcoxon
+tests: Cash/Annualized Revenue falls from $8.03\%$ to $5.50\%$ (median $\Delta=-3.88$~pp,
+$72.7\%$ worsened, $p=0.0301$), Current Ratio ($\mathrm{CA}/\mathrm{CL}$) drops from
+$1.29\times$ to $0.58\times$ ($87.0\%$ worsened, $p=2.6\times 10^{-5}$), and Equity/Assets
+collapses from $+12.1\%$ to $-5.3\%$ ($83.3\%$ worsened, $p=5.1\times 10^{-6}$). Because the
+quarterly switch is post-hoc, E8's official pre-registered verdict remains ``partial''.
+
 %------------------------------------------------------------
 \section{Audited AI four-layer network flows (E9) and phase-transition / stranded-asset tests (E10)}
 \label{sec:ext-emp-network}
@@ -726,7 +738,14 @@ $+57.9\%$); notably, Layer~3/4 aggregate FY2025 FCF ($\$60.0\text{B}$) represent
 $15.8\%$ of Big-5 hyperscaler CapEx ($\$378.7\text{B}$). Across the full panel, aggregate
 receivable-to-cash concentration ($\mathrm{AR}/\mathrm{Cash}>2.0$, proxying $K_{ij}/H_i$ in
 Proposition~\ref{prop:network-contagion}) is also positively associated with Chapter~11
-membership ($4.69\%$ vs.\ $3.16\%$, $\mathrm{OR}=1.51$, $p=0.0207$).
+membership ($4.69\%$ vs.\ $3.16\%$, $\mathrm{OR}=1.51$, $p=0.0207$). Moreover, aggregating all
+399 surviving firms across 11 strata (FY2024--2025, \texttt{build\_sec\_presets.py}) reveals
+total accounts receivable of $\$1{,}475.4\text{B}$ against accounts payable of
+$\$1{,}498.1\text{B}$ ($\mathrm{AP}/\mathrm{AR}=101.5\%$), confirming inter-firm cancellation
+to within $1.5\%$ at a $\$1.5$-trillion scale while customer prepayments ($\$589.8\text{B}$ of
+unearned revenue: Retail $-\$205.7\text{B}$, Industrials/Aero $-\$145.1\text{B}$, Cloud/DC
+$-\$60.0\text{B}$, SaaS $-\$50.4\text{B}$) account for $96.3\%$ of the sector's net negative
+credit position ($-\$612.4\text{B}$), directly matching Proposition~\ref{prop:network-conservation}.
 
 \subsection{Post-boom stranded assets, competitive margin decay, and hysteresis revival (E10)}
 

@@ -1399,19 +1399,115 @@ Part~(4) follows by exchanging summation order and substituting $\sum_i\Pi_{ij}=
 \end{enumerate}
 \end{example}
 
+%------------------------------------------------------------
+\section{Adverse-selection screening and real-option switching timing under uncertainty}
+\label{sec:ext-screening-option}
+%------------------------------------------------------------
+
+We close this chapter by formalizing the two remaining theoretical boundaries flagged in
+Chapter~\ref{ch:conclusion}: (1)~adverse-selection screening via outcome-contingent
+contracts, and (2)~dynamic timing of irreversible $\Phi$-switching under uncertainty
+(\cite{dixit1994}).
+
+\begin{proposition}[Adverse-selection screening and incentive-compatible separation band]
+\label{prop:adverse-selection-screening}
+Suppose low-failure ($q_L$) and high-failure ($q_H$) agent types ($q_L < q_H$) choose between
+a fixed-fee contract $(F_{\mathrm{fix}},\,b=0)$ and an outcome-contingent contract
+$(F_{\mathrm{cont}},\,b)$ with failure refund/penalty $b>0$ (expected net payout
+$F_{\mathrm{cont}} - b q$). Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Incentive-compatible separation band}: Type $q_L$ prefers the contingent
+  contract ($F_{\mathrm{cont}}-bq_L\geq F_{\mathrm{fix}}$) while type $q_H$ prefers the
+  fixed-fee contract ($F_{\mathrm{fix}}\geq F_{\mathrm{cont}}-bq_H$) if and only if
+  \begin{equation}
+  b\,q_L \ \leq\ F_{\mathrm{cont}} - F_{\mathrm{fix}} \ \leq\ b\,q_H .
+  \label{eq:screening-ic-band}
+  \end{equation}
+\item \textbf{Single-crossing and non-emptiness}: The relative advantage
+  $G(q)=(F_{\mathrm{cont}}-bq)-F_{\mathrm{fix}}$ is strictly decreasing in $q$, the band has
+  positive width $b(q_H-q_L)>0$, and a strict interior separating fee spread exists.
+\item \textbf{Monitoring-cost feasibility}: Letting $\Delta V_{\mathrm{sep}}$ denote the
+  adverse-selection loss avoided by separation and $c_{\mathrm{mon}}$ the added verification
+  cost, separating strictly beats pooling if and only if $c_{\mathrm{mon}} < \Delta V_{\mathrm{sep}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) rearranges the two IC inequalities for $F_{\mathrm{cont}}-F_{\mathrm{fix}}$.
+Part~(2) follows from $b>0$ and $q_L<q_H$, with midpoint $(bq_L+bq_H)/2$ witnessing a strict
+interior spread. Part~(3) follows immediately from
+$V_{\mathrm{pool}} < V_{\mathrm{pool}}+\Delta V_{\mathrm{sep}}-c_{\mathrm{mon}}$.
+\end{proof}
+
+\begin{proposition}[Real-option \texorpdfstring{$\Phi$}{Phi}-switching trigger and hysteresis inertia band]
+\label{prop:real-option-switching}
+Extend the irreversible switching cost $C_{\mathrm{sw}}>0$ and discount rate $\rho>0$ of
+Section~\ref{sec:ext-transition} to stochastic surplus increments $\Delta\phi$ with
+Dixit--Pindyck option elasticity $\beta > 1$ (\cite{dixit1994}). Writing
+$\Delta\phi_{\mathrm{NPV}} := \rho C_{\mathrm{sw}}$ for the Marshallian NPV trigger and
+$\Delta\phi^\star_{\mathrm{opt}} := \frac{\beta}{\beta-1}\rho C_{\mathrm{sw}}$ for the
+optimal real-option trigger:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Hysteresis inertia band}: Since $\beta/(\beta-1)>1$, we have
+  $\Delta\phi_{\mathrm{NPV}} < \Delta\phi^\star_{\mathrm{opt}}$; over the non-empty interval
+  $(\Delta\phi_{\mathrm{NPV}},\,\Delta\phi^\star_{\mathrm{opt}})$, switching has strictly
+  positive NPV yet waiting is strictly optimal.
+\item \textbf{Uncertainty widens inertia}: Higher volatility reduces the root
+  ($1<\beta_1<\beta_0$), strictly raising both $\Delta\phi^\star_{\mathrm{opt}}$ and the
+  inertia width $\Delta\phi^\star_{\mathrm{opt}}-\Delta\phi_{\mathrm{NPV}}$.
+\item \textbf{Deterministic limit}: The relative waiting markup satisfies identically
+  \begin{equation}
+  \frac{\Delta\phi^\star_{\mathrm{opt}} - \Delta\phi_{\mathrm{NPV}}}{\Delta\phi_{\mathrm{NPV}}}
+  \;=\; \frac{1}{\beta - 1} ,
+  \label{eq:real-option-markup}
+  \end{equation}
+  vanishing as $\beta\to\infty$ to recover the deterministic threshold of
+  Section~\ref{sec:ext-transition}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), $\beta>1$ implies $\beta/(\beta-1)=1+1/(\beta-1)>1$, and multiplying by
+$\rho C_{\mathrm{sw}}>0$ yields the inertia band. For~(2), $1<\beta_1<\beta_0$ gives
+$\beta_0/(\beta_0-1)<\beta_1/(\beta_1-1)$, raising both trigger and width. For~(3),
+cancelling $\rho C_{\mathrm{sw}}>0$ gives $\beta/(\beta-1)-1=1/(\beta-1)$.
+\end{proof}
+
+Example~\ref{ex:screening-real-option} illustrates both bounds numerically.
+
+\begin{example}[Separating contract band and real-option switching inertia]
+\label{ex:screening-real-option}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Adverse-selection screening (Proposition~\ref{prop:adverse-selection-screening}):}
+  With $q_L=5\%$, $q_H=25\%$, $b=100$, and $F_{\mathrm{fix}}=100$, the separation band
+  in~\eqref{eq:screening-ic-band} is $[5.0,\,25.0]$ (width $20.0$). Setting $F_{\mathrm{cont}}=115$
+  induces type $q_L$ to pick contingent ($115-5=110>100$) and type $q_H$ to pick fixed
+  ($115-25=90<100$).
+\item \textbf{Real-option switching inertia (Proposition~\ref{prop:real-option-switching}):}
+  For $C_{\mathrm{sw}}=\$50\text{M}$ and $\rho=8\%$, the Marshallian trigger is
+  $\Delta\phi_{\mathrm{NPV}}=\$4.00\text{M}/\text{yr}$. At low uncertainty ($\beta=3.0$),
+  the multiple $1.50$ raises the trigger to $\$6.00\text{M}/\text{yr}$ ($+50.0\%$ inertia
+  by~\eqref{eq:real-option-markup}); at high uncertainty ($\beta=1.8$), the multiple $2.25$
+  lifts it to $\$9.00\text{M}/\text{yr}$ ($+125.0\%$), explaining rational persistence in a
+  legacy $\Phi$ despite $\$4\text{M}\text{--}\$9\text{M}/\text{yr}$ of positive-NPV gains.
+\end{enumerate}
+\end{example}
+
 \section{Connecting the baseline system and its extensions}
 \label{sec:ext-summary}
 
-Through the eight extensions in this chapter, the principal simplifying boundaries left open by
+Through the nine extensions in this chapter, the principal simplifying boundaries left open by
 the baseline system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics,
 transitions, transferability, bilateral equilibrium, endogenous cost and information,
 endogenous correlation, menu selection, and time-varying capacity, phase transitions,
-hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem, together
-with multi-agent cash-flow network dynamics) are all closed directly atop the fundamental
+hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem, multi-agent
+cash-flow network dynamics, together with adverse-selection screening and real-option
+switching timing) are all closed directly atop the fundamental
 inequality~\eqref{eq:fundamental}, the self-financeable growth rate~\eqref{eq:gstar}, and
-the surplus decomposition (all five propositions of Section~\ref{sec:ext-phase-transition}
-and all four propositions of Section~\ref{sec:ext-network} are also machine-checked in
-Lean~4; Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
+the surplus decomposition (all five propositions of Section~\ref{sec:ext-phase-transition},
+all four propositions of Section~\ref{sec:ext-network}, and both propositions of
+Section~\ref{sec:ext-screening-option} are also machine-checked in Lean~4;
+Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
 observation. Pre-registered empirical tests of five implications derived from Sections~\ref{sec:ext-stochastic}--\ref{sec:ext-endogenous}
 --- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows
 under negative $\CCC$ / locked balances, the critical factoring discount rate

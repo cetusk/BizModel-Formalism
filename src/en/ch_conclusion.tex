@@ -49,6 +49,9 @@ Self-selection and capacity load & cognitive surplus bound $p(\hat\mu-\mu)$ and 
 Time-varying effective capacity & $\mathrm{Cap}_{\mathrm{eff}}=\min_k(\mathrm{Cap}_k/q_k)$ and off-peak slack $\mathrm{Cap}-\mathrm{Cap}_{\mathrm{eff}}$ & derived (Proposition~\ref{prop:cap-time-varying}) \\
 Feasibility of AI businesses & heavy-tail flat-rate threshold $\alpha>p/(p-c_{\mathrm{inf}})$, Layer~A floor $g^{\min}$, Layer~B $\CCC_{\mathrm{AI}}$, Layer~C oracle, Jevons dynamics & derived and Lean-verified (Chapter~\ref{ch:ai}) \\
 Three modern use cases & BNPL default/securitization bounds, data-centre leverage/PPA buffer compression, creator zero-MC reversal and antisymmetric $\kappa$ & derived and Lean-verified (Chapter~\ref{ch:modern-cases}) \\
+Phase transitions, revival, stranded assets, open boundary & critical-line phase flip, sunk-asset hysteresis, stranded threshold and coupled stranding horizon $t^\star_{\mathrm{strand}}$, open-boundary undecidability & derived and Lean-verified (Section~\ref{sec:ext-phase-transition}) \\
+Multi-agent network dynamics & antisymmetric credit conservation, contagion and general-graph contraction bound $s_0/(1-\rho)$, hub amplification, circular-ecosystem floor, clearing conservation & derived and Lean-verified (Section~\ref{sec:ext-network}) \\
+Screening and real-option switching & outcome-contingent IC separation band $[bq_L,bq_H]$ and monitoring bound; real-option trigger multiple $\beta/(\beta-1)$ and inertia band & derived and Lean-verified (Section~\ref{sec:ext-screening-option}) \\
 \end{longtable}
 
 \subsection{Judged empirically}
@@ -93,6 +96,10 @@ Negative-$\CCC$ unwinding (E3) & locked-balance outflow and asymmetric accelerat
 Critical factoring rate (E4) & distribution of $g^\star(0)$ and small-firm disadvantage & \textbf{rejected}; industry medians exceed 24\% (Section~\ref{sec:ext-emp-e4}) \\
 $\mathcal{G}$--$b^\star$ complementarity (E5) & positive link between tracking rate and refund strength & \textbf{supported}; $\rho=+0.0889$ ($p=0.0180$), binary $p=0.0098$ (Section~\ref{sec:ext-emp-e5}) \\
 AI tariff design (E6) & Layer~B cap convergence and Layer~C oracle outcome billing & \textbf{supported (conv.)}; Layer~B $18/18$ ($p=3.8\times 10^{-6}$), Layer~C $6/6$ vs.\ $0/6$ ($p=0.0022$, Section~\ref{sec:ext-emp-e6}) \\
+Large-panel $g>g^\star$ boundary (E7) & out-of-sample growth breach vs.\ negative FCF and external financing (423 firms) & \textbf{supported}; out-of-sample neg.-FCF $\mathrm{OR}=8.5$ ($p=1.9\times 10^{-8}$), ext.\ fin.\ $\mathrm{OR}=4.4$ (Section~\ref{sec:ext-emp-large}) \\
+Pre-filing headroom (E8) & Ch.\ 11 (24 firms) liquidity deficit and pre-filing deterioration & \textbf{partly supported}; cross-sectional stress $\mathrm{OR}=6.02$ ($p=1.8\times 10^{-23}$); annual path non-sig.\ but quarterly 10-Q collapses (Section~\ref{sec:ext-emp-large}) \\
+AI 4-layer circular network (E9) & Layer~2 capex surge vs.\ Layer~1 FCF capture and 11-stratum conservation & \textbf{supported}; Layer~2 CapEx $+8.6$~pp vs.\ Layer~1 FCF $2.48\times$; 399-firm AP/AR $=101.5\%$ (Section~\ref{sec:ext-emp-network}) \\
+Stranded assets and margin decay (E10) & post-boom high-$k_A$ FCF, impairments, and competitive margin reversion & \textbf{partly supported}; high-$k_A$ FCF $-23.1\%$ vs.\ $+7.2\%$, full impairment $\mathrm{OR}=2.35$, $\rho=-0.226$; subset impair.\ non-sig.\ (Section~\ref{sec:ext-emp-network}) \\
 \midrule
 Unmanned duration & level and decomposition of $1/\lambda_{\mathrm{novel}}$ & at most 13.5 years (233 in-window attacks + 125 economic exits decomposed, Section~\ref{sec:lambda-decomp}) \\
 Duration of procedures & measured on the full population & 8.3\% ceased, median 1.62 years (Section~\ref{sec:protocol-byproducts}) \\
@@ -105,9 +112,9 @@ different properties, and only the former is claimed here.
 \label{sec:prereg-worked}
 
 The implications derived from the theory were fixed in writing before the observations, so
-that support and rejection could not be chosen afterwards. Twenty-eight were registered: nine
-supported (four of them partially), fourteen rejected, five untestable (of which D and $\Phi$1 are duplicate registrations of
-the same implication, leaving 27 distinct implications and 13 rejections; six items withdrawn
+that support and rejection could not be chosen afterwards. Thirty-two were registered: thirteen
+supported (six of them partially), fourteen rejected, five untestable (of which D and $\Phi$1 are duplicate registrations of
+the same implication, leaving 31 distinct implications and 13 rejections; six items withdrawn
 at the design stage or as out of scope, G--I and Q--S, are documented in
 Section~\ref{sec:prereg-withdrawn} of Appendix~\ref{app:prereg}). The wording and the verdicts are
 listed in Appendix~\ref{app:prereg}.
@@ -480,11 +487,11 @@ The $v$ that measures delivery in money was taken as given, but it is itself sub
 the definition of $\phi_{\mathrm{cog}}$ depends on it.
 
 \item \textbf{Dynamic switching timing under uncertainty (real options).}
-While Section~\ref{sec:ext-transition} derives the deterministic transition cash valley with
-$C_{\mathrm{sw}}$ (Proposition~\ref{prop:transition-valley}) and
-Section~\ref{sec:ext-bilateral} derives static bilateral bargaining equilibrium
-(Proposition~\ref{prop:bilateral-sign}), the dynamic timing problem --- when to commit to a
-switch of $\Phi$ under uncertainty when waiting has option value --- remains untreated.
+Alongside the deterministic cash valley of Section~\ref{sec:ext-transition}
+(Proposition~\ref{prop:transition-valley}), Section~\ref{sec:ext-screening-option}
+(Proposition~\ref{prop:real-option-switching}) now formalizes the Dixit--Pindyck inertia
+band $(\rho C_{\mathrm{sw}},\,\frac{\beta}{\beta-1}\rho C_{\mathrm{sw}})$ for $\beta>1$,
+closing the theoretical gap; empirical estimation of firm-level $\beta$ remains open.
 
 \item \textbf{Exogeneity of the institutional layer.}
 Institutions were treated only as an exogenous constraint. In fact they change endogenously in
@@ -553,8 +560,8 @@ For (A), the existing theory that ought to be connected can be identified.
 Weakness & Where it appears & Theory that could be connected \\
 \midrule
 (A) $\bar\delta$ and $\delta$ & Remark~\ref{prop:breakage}, family 2, gyms & mechanism design, self-selection and quantity discounts (binary selection and load elasticity connected in Section~\ref{sec:ext-indep-cap}) \\
-(A) $b$ and $\sigma^2$ & Proposition~\ref{prop:implementable}, family 5 & the screening effect of contracts (still unconnected) \\
-(A) DSO and DPO & Proposition~\ref{prop:substitution}, Chapter~\ref{part:industry} & the theory of trade credit (connected bilaterally to \cite{petersen1997} in Section~\ref{sec:ext-bilateral}) \\
+(A) $b$ and $\sigma^2$ & Proposition~\ref{prop:implementable}, family 5 & the screening effect of contracts (two-type separation band connected in Section~\ref{sec:ext-screening-option}, Proposition~\ref{prop:adverse-selection-screening}) \\
+(A) DSO and DPO & Proposition~\ref{prop:substitution}, Chapter~\ref{part:industry} & the theory of trade credit (bilateral equilibrium connected to \cite{petersen1997} in Section~\ref{sec:ext-bilateral}; multi-agent networks to \cite{eisenberg2001} in Section~\ref{sec:ext-network}) \\
 (C) level and change & all empirical chapters & --- \\
 \bottomrule
 \end{tabularx}
@@ -563,8 +570,8 @@ Weakness & Where it appears & Theory that could be connected \\
 \end{center}
 
 \textbf{In the baseline system these were cited without being connected systematically.}
-Chapter~\ref{ch:extensions} now connects the first and third rows deductively, leaving the
-second row (contract screening effects) open. Borrowing the informativeness
+Chapter~\ref{ch:extensions} now connects all three rows of (A) deductively to existing
+theory (leaving empirical identification and general multi-tier menus for future work). Borrowing the informativeness
 principle in Section~\ref{sec:verifiable} while failing to check its contested status when framing
 an implication in Section~\ref{sec:predB-illposed} happened because the same theory was
 handled at different depths when citing it and when framing an implication.

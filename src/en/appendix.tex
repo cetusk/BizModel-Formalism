@@ -318,7 +318,7 @@ through time differs.
 The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--6)
 and Part~\ref{part:catalog} (Chapters~8--12) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all ten modules and 100 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all eleven modules and 108 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -335,11 +335,12 @@ Module & Chapters & Principal results verified & Theorems \\
 \texttt{Ch06\_Extensions} & Ch.\ 6 & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
 \texttt{Ch06\_PhaseTransition} & Ch.\ 6 & Critical-boundary phase flip, hysteresis revival, stranded-asset threshold, coupled margin-decay stranding horizon and write-down revival, open-boundary undecidability & 10 \\
 \texttt{Ch06\_Network} & Ch.\ 6 & Network credit conservation, default/tightening contagion, circular-ecosystem cancellation, general-graph contraction bound, hub amplification, clearing conservation & 10 \\
+\texttt{Ch06\_ScreeningOption} & Ch.\ 6 & Adverse-selection IC separation band, single-crossing, monitoring feasibility, real-option trigger multiple, inertia band, uncertainty widening, deterministic limit & 8 \\
 \texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
 \texttt{Ch11\_AIBusiness} & Ch.\ 11 & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
 \texttt{Ch12\_ModernCases} & Ch.\ 12 & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
 \midrule
-Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 100 \\
+Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 108 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
@@ -484,6 +485,11 @@ $f_{\mathrm{pf}},\ \tau_{\mathrm{pf}},\ r^{\min}_{\mathrm{cr}}$ & platform fee r
 $p_{\mathrm{obs}}$ & post-placement separation tracking rate of staffing agencies & Section~\ref{sec:ext-emp-e5} \\
 $\lambda_{\mathrm{fix}},\ \lambda_{\mathrm{stop}}$ & modification and cessation rates (lower bounds on novel-state responses) & Section~\ref{sec:protocol-byproducts} \\
 $\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & hack arrival and non-hack economic exit rates & Section~\ref{sec:lambda-decomp} \\
+$A_{\mathrm{legacy}},\ \psi,\ \xi$ & legacy sunk infrastructure, reusable share, distress acquisition discount & Proposition~\ref{prop:hysteresis-revival} \\
+$\lambda_{\mathrm{trend}},\ \zeta,\ s_{\mathrm{ebitda}}$ & regime obsolescence rate, salvage reusability fraction, cash EBITDA margin $m+d$ & Proposition~\ref{prop:stranded-lifecycle} \\
+$t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & coupled stranding horizon, competitive margin decay rate, write-down revival ceiling & Proposition~\ref{prop:coupled-margin-compression} \\
+$K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & antisymmetric credit matrix, liquidity headroom, inter-layer spend, loss-transmission and clearing matrices & Definition~\ref{def:cf-network}, Proposition~\ref{prop:network-general-cascade} \\
+$F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & fixed and contingent fees, monitoring cost, real-option switching trigger & Propositions~\ref{prop:adverse-selection-screening} and~\ref{prop:real-option-switching} \\
 \end{longtable}
 
 \subsection*{Chapter-scoped reused symbols}
@@ -497,12 +503,12 @@ Symbol & Scope by chapter \\
 \midrule
 $\alpha$ & Sections~\ref{sec:ext-transfer} and~\ref{sec:modern-bnpl}: transferred receivables fraction / Chapters~\ref{ch:ai} and~\ref{sec:modern-creator}: Pareto tail exponent \\
 $\eta$ & Section~\ref{sec:ext-transfer}: annualized factoring discount rate / Section~\ref{sec:ai-dynamics}: inference cost decline rate \\
-$\theta$ & Section~\ref{sec:ext-stochastic}: exponential martingale root / Section~\ref{sec:ext-bilateral} ($\theta_0$): seller bargaining power / Chapter~\ref{ch:solo}: contract-to-public-credit efficiency \\
-$q$ & Section~\ref{sec:ext-indep-cap} ($q_k$): time-slot demand share / Section~\ref{sec:modern-bnpl}: BNPL default rate / Section~\ref{sec:predZ-result} ($q(t)$): refund rate \\
-$S$ & Chapter~\ref{sec:phi}: set of suppliers / Chapter~\ref{ch:method}: survival/disclosure indicator \\
-$K,\ L$ & Chapter~\ref{sec:phi}: sets of capital providers and workers (interest-bearing debt is distinguished as $K_{\mathrm{debt}}$) \\
+$\theta$ & Section~\ref{sec:ext-stochastic}: exponential martingale root / Section~\ref{sec:ext-bilateral} ($\theta_0$): seller bargaining power / Section~\ref{sec:ext-phase-transition}: write-down ratio / Chapter~\ref{ch:solo}: contract-to-public-credit efficiency \\
+$q$ & Section~\ref{sec:ext-indep-cap} ($q_k$): time-slot demand share / Section~\ref{sec:ext-screening-option} ($q_L,q_H$): type failure probabilities / Section~\ref{sec:modern-bnpl}: BNPL default rate / Section~\ref{sec:predZ-result} ($q(t)$): refund rate \\
+$S$ & Chapter~\ref{sec:phi}: set of suppliers / Section~\ref{sec:ext-network} ($S_{ij}$): inter-layer cash spend / Chapter~\ref{ch:method}: survival/disclosure indicator \\
+$K,\ L$ & Chapter~\ref{sec:phi}: sets of capital providers and workers (interest-bearing debt is $K_{\mathrm{debt}}$, inter-firm credit is $K_{ij}$) \\
 $V$ & Definition~\ref{def:kappa-K} ($V_i$): residual-claim value / Section~\ref{sec:ai-dynamics} ($V(t)$): expected inference cost \\
-$g,\ \Pi,\ B_t$ & $g$: sales growth rate (distinct from demand density in Section~\ref{sec:ext-indep-cap}) / $\Pi$: set of settlement schedules / $B_t$: Brownian motion (collateral is $B_i$) \\
+$g,\ \Pi,\ \rho,\ B_t$ & $g$: sales growth rate (distinct from demand density in Section~\ref{sec:ext-indep-cap}) / $\Pi$: settlement schedules (clearing matrix in Section~\ref{sec:ext-network}) / $\rho$: correlation, discount rate, or row-sum contraction bound / $B_t$: Brownian motion (collateral is $B_i$) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Exact scopes of symbols reused locally across chapters.}
@@ -605,6 +611,8 @@ Proposition~\ref{prop:ruin-prob} (Brownian ruin probability) & actuarial ruin th
 Proposition~\ref{prop:bilateral-sign}, Corollary~\ref{cor:m-ccc-comovement} (bilateral equilibrium) & financing-advantage hypothesis of trade credit \cite{petersen1997} and Nash bargaining \\
 Proposition~\ref{prop:pooling-endogenous} (endogenous correlation and excessive pooling) & limits of diversification and systemic risk \cite{wagner2010,ibragimov2011} \\
 Proposition~\ref{prop:menu-selection-breakage} (binary self-selection and load elasticity) & mechanism design, self-selection, and price discrimination \cite{dellavigna2006} \\
+Propositions~\ref{prop:network-conservation}--\ref{prop:network-general-cascade} (multi-agent credit networks and clearing) & financial/trade-credit networks and systemic clearing equilibria \cite{eisenberg2001} \\
+Propositions~\ref{prop:adverse-selection-screening} and~\ref{prop:real-option-switching} (screening and real-option switching) & adverse-selection contract screening \cite{holmstrom1979} and real options under uncertainty \cite{dixit1994} \\
 \end{longtable}
 
 \begin{center}
@@ -612,10 +620,9 @@ Proposition~\ref{prop:menu-selection-breakage} (binary self-selection and load e
 \toprule
 Theory still unconnected or only partly connected & Corresponding existing theory \\
 \midrule
-General multi-tier menu design (binary choice connected in Section~\ref{sec:ext-indep-cap}) & mechanism design, non-linear pricing and quantity discounts \\
-The screening effect of contracts (Section~\ref{sec:independence-assumption}) & the part of contract theory treating adverse selection \\
-Multi-party trade-credit chains (bilateral equilibrium connected in Section~\ref{sec:ext-bilateral}) & trade-credit network theory \\
+General multi-tier menu design (binary choice and two-type screening connected in Sections~\ref{sec:ext-indep-cap} and~\ref{sec:ext-screening-option}) & mechanism design, non-linear pricing and quantity discounts \\
 The relation of size to the quality of placements (Section~\ref{sec:b1-proxy}) & intermediation and match quality in labour markets \\
+Endogenous evolution of the institutional layer (Chapter~\ref{ch:conclusion}(B)) & economics of regulation and endogenous institutions \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Correspondences, layer three (b): theory still unconnected or only partly connected.}
@@ -662,7 +669,7 @@ Regulation of payment dates & Act on Ensuring Proper Transactions Involving Spec
 Protocol records & Ethereum public JSON-RPC, DefiLlama (TVL, fees, Hacks DB), Blockscout, Sourcify & Chapters~\ref{ch:protocol-emp} and~\ref{ch:ext-emp} \\
 Commercial AI tariffs & Public rate cards for 30 commercial AI services (\texttt{data/raw/ai\_pricing/}\allowbreak\texttt{ai\_pricing\_panel.tsv}) & Section~\ref{sec:ext-emp-e6} \\
 Ten well-known firms & Audited statutory filings (EDINET / SEC Form 10-K) and reported private AI financials (\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}) & Section~\ref{sec:ext-emp-famous} \\
-SEC firm panel & US SEC EDGAR XBRL Company Facts (66 firms, FY2015--2025, 682 firm-years; \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_firm\_panel.tsv}) & Section~\ref{sec:ext-emp-panel} \\
+SEC firm panels & US SEC EDGAR XBRL Company Facts (baseline 66 firms / 682 firm-years \texttt{sec\_firm\_panel.tsv}; large 423 firms / 4,414 firm-years \texttt{sec\_large\_panel.tsv}; quarterly 10-Q Ch.\ 11 24 firms / 191 firm-quarters \texttt{sec\_quarterly\_ch11.tsv}) & Sections~\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-network} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Data sources used in the empirical work.}
@@ -679,7 +686,7 @@ The calculations of Chapter~\ref{part:industry} use \texttt{ccc.py}, \texttt{e1.
 and~\ref{sec:predZ-result} use \texttt{parse\_jinzai.py}, \texttt{predY.py} and \texttt{predZ.py}
 (coding rules for refund filings are documented in \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md});
 the hack and exit decomposition of Section~\ref{sec:lambda-decomp} uses \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py};
-and the extension tests (E1--E6), ten-firm calibration, and SEC EDGAR firm-level panel validation of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}, \texttt{ai\_pricing\_test.py}, \texttt{famous\_cases.py}, \texttt{fetch\_sec\_panel.py}, and \texttt{analyze\_firm\_panel.py}. The full mapping is listed in \texttt{data/README.md}.
+and the extension tests (E1--E10), ten-firm calibration, SEC EDGAR annual/quarterly panel validations, and $\Phi$-space evolutionary experiments of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}, \texttt{ai\_pricing\_test.py}, \texttt{famous\_cases.py}, \texttt{fetch\_sec\_panel.py}, \texttt{analyze\_firm\_panel.py}, \texttt{fetch\_sec\_large\_panel.py}, \texttt{fetch\_sec\_quarterly\_ch11.py}, \texttt{analyze\_horizons\_123.py}, \texttt{build\_sec\_presets.py}, and \texttt{evolve\_phi\_sim.py}. The full mapping is listed in \texttt{data/README.md}.
 
 \paragraph{On handling.}
 All statistics used are public. The Jinzai Service General Site alone, however, publishes

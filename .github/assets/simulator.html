@@ -73,7 +73,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <header>
   <div>
     <h1>BizModel-Formalism 構造診断器 &amp; &Phi;空間進化シミュレータ</h1>
-    <p class="sub">v0.29.17（第46段階・Horizon 4）&mdash; 事業計画のキャッシュフロー成立域診断と6類型のネットワーク淘汰実験</p>
+    <p class="sub">v0.29.18（第47段階・Horizon 4）&mdash; SEC 実上場421社ティッカー即時診断と6類型のネットワーク淘汰実験</p>
   </div>
   <div class="nav">
     <a href="index.html">トップ</a>
@@ -92,7 +92,12 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <div id="tab-diag" class="panel active">
 <div class="grid2">
   <div class="card">
-    <h2>パラメータ入力（プリセット可）</h2>
+    <h2>パラメータ入力（SEC 実企業 421 社読込可）</h2>
+    <div style="margin-bottom:.75rem">
+      <input id="sec-search" list="sec-list" placeholder="ティッカー/社名で検索（例: NVDA, AMZN, EQIX, WEQ, BBBYQ...）" style="width:100%;padding:.45rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.83rem;font-family:inherit" onchange="loadSecTicker(this.value)" oninput="if(SEC_MAP[this.value.toUpperCase()]) loadSecTicker(this.value)">
+      <datalist id="sec-list"></datalist>
+      <div id="sec-meta" class="note" style="margin-top:.3rem;font-size:.76rem">SEC EDGAR 監査済 421 社データ読込中...</div>
+    </div>
     <div class="presets">
       <button class="chip" onclick="loadPreset('saas')">負CCC SaaS</button>
       <button class="chip" onclick="loadPreset('nvda')">高利益ファブレス</button>
@@ -131,6 +136,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
         <div class="kpi"><div class="lbl">再生減損上限 &theta;*</div><div class="val" id="k_theta"></div><div class="sub2">命題 6.7 減損再生</div></div>
       </div>
       <div id="diag-narrative" class="note"></div>
+      <div id="sec-compare" class="note" style="margin-top:.45rem;padding:.5rem .7rem;border-radius:6px;background:var(--chip);display:none"></div>
     </div>
 
     <div class="card">
@@ -197,7 +203,7 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 </div>
 
 <footer>
-  <span>BizModel-Formalism v0.29.17 &mdash; 定式化・類型論・調査設計（Lean 4 100定理検証済）</span>
+  <span>BizModel-Formalism v0.29.18 &mdash; 定式化・類型論・調査設計（Lean 4 108定理・SEC 421社実決算連動）</span>
   <span><a href="https://github.com/cetusk/BizModel-Formalism" style="color:var(--accent)">GitHub Repository</a> / <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md" style="color:var(--accent)">ROADMAP.md</a></span>
 </footer>
 </div>
@@ -220,8 +226,42 @@ const PRESETS = {
   peloton: {m:12, d:5,  capex:8,  dso:15, dio:95, dpo:30,  g:-10,ka:0.95, rho:8,  lam:28, zeta:15, gamma:35, cash:15}
 };
 function loadPreset(k){
+  ACTIVE_SEC = null;
+  const cmp = document.getElementById('sec-compare');
+  if(cmp) cmp.style.display = 'none';
   const p = PRESETS[k];
   for(const [id,val] of Object.entries(p)){
+    const el = document.getElementById('in_'+id);
+    if(el) el.value = val;
+  }
+  updateDiag();
+}
+
+let SEC_LIST = [];
+let SEC_MAP = {};
+let ACTIVE_SEC = null;
+fetch('sec_presets.json').then(r=>r.json()).then(arr=>{
+  SEC_LIST = arr;
+  const dl = document.getElementById('sec-list');
+  arr.forEach(item=>{
+    SEC_MAP[item.t] = item;
+    const opt = document.createElement('option');
+    opt.value = item.t;
+    opt.label = `${item.t} — ${item.n} (FY${item.fy}, $${item.revB}B${item.bk?' [Ch.11]':''})`;
+    dl.appendChild(opt);
+  });
+  document.getElementById('sec-meta').textContent = `SEC EDGAR 監査済 ${arr.length} 社（Ch.11破綻24社含む）即時読込可能`;
+}).catch(()=>{
+  document.getElementById('sec-meta').textContent = 'オフライン時はプリセットまたはスライダーで直接診断できます';
+});
+
+function loadSecTicker(raw){
+  const tk = (raw||'').trim().split(/\s+/)[0].toUpperCase();
+  const item = SEC_MAP[tk];
+  if(!item) return;
+  ACTIVE_SEC = item;
+  const map = {m:item.m, d:item.d, capex:item.capex, dso:item.dso, dio:item.dio, dpo:item.dpo, g:item.g, ka:item.ka, cash:item.cash};
+  for(const [id,val] of Object.entries(map)){
     const el = document.getElementById('in_'+id);
     if(el) el.value = val;
   }
@@ -344,6 +384,15 @@ function updateDiag(){
     `必要EBITDA収益率 k<sub>A</sub>(&rho;+(1&minus;&zeta;)&lambda;) = <strong>${(sReq*100).toFixed(1)}%</strong> に対し、現在EBITDA率は <strong>${(seb*100).toFixed(1)}%</strong>。`+
     (fcfR < 0 ? ` 現状の成長率 ${(g*100).toFixed(0)}% では年間売上の <strong>${(-fcfR*100).toFixed(1)}%</strong> に相当する現金が流出し、初期現金 M<sub>0</sub>/r=${(cash0*100).toFixed(0)}% の単純枯渇時間は約 <strong>${(cash0/Math.max(1e-4,-fcfR)).toFixed(1)}年</strong> です。`
               : ` 現状の成長率 ${(g*100).toFixed(0)}% で年間売上の <strong>+${(fcfR*100).toFixed(1)}%</strong> の純現金を自己生成しています。`);
+
+  const cmp = document.getElementById('sec-compare');
+  if(ACTIVE_SEC && cmp){
+    const bridgeFcf = fcfR + (ACTIVE_SEC.sbc - ACTIVE_SEC.tax)/100.0;
+    const actStr = ACTIVE_SEC.fcfAct !== null ? `${ACTIVE_SEC.fcfAct>=0?'+':''}${ACTIVE_SEC.fcfAct.toFixed(1)}%` : 'N/A';
+    cmp.style.display = 'block';
+    cmp.innerHTML = `<strong>SEC 10-K 実績照合：${ACTIVE_SEC.t}</strong>（${ACTIVE_SEC.n}, FY${ACTIVE_SEC.fy}, 売上 $${ACTIVE_SEC.revB}B, ${ACTIVE_SEC.s}${ACTIVE_SEC.bk?' [Ch.11コホート]':''}）<br>`+
+      `基礎理論 FCF = <strong>${(fcfR*100).toFixed(1)}%</strong> ／ 5橋渡し補正（+SBC ${ACTIVE_SEC.sbc}% &minus;税 ${ACTIVE_SEC.tax}%） = <strong>${(bridgeFcf*100).toFixed(1)}%</strong> vs 監査済実績 FCF = <strong>${actStr}</strong>`;
+  }
 
   drawPhaseSVG(s, ccc, g, fcfR);
   drawTrajSVG(cash0, g, ccc, seb, sInf, gamma, capex, sReq);

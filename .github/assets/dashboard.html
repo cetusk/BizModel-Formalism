@@ -114,7 +114,7 @@ footer a{color:var(--primary);text-decoration:none}
 
   <div class="top-bar">
     <h1 class="top-title">BizModel-Formalism 推論 vs 実測 ダッシュボード</h1>
-    <div class="top-meta mono">v0.29.17 (Stage 46) &middot; Lean 4: 10モジュール・100定理 (sorry 0)</div>
+    <div class="top-meta mono">v0.29.18 (Stage 47) &middot; Lean 4: 11モジュール・108定理 (sorry 0)</div>
   </div>
 
   <div class="kpi-grid">
@@ -135,8 +135,8 @@ footer a{color:var(--primary);text-decoration:none}
     </div>
     <div class="kpi">
       <div class="kpi-label">Lean 4 形式検証</div>
-      <div class="kpi-val mono" style="color:var(--primary)">100 定理</div>
-      <div class="kpi-sub">10モジュール（相転移10・ネットワーク10）</div>
+      <div class="kpi-val mono" style="color:var(--primary)">108 定理</div>
+      <div class="kpi-sub">11モジュール（選別・実物オプション含む）</div>
     </div>
   </div>
 
@@ -168,9 +168,9 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 1 -->
   <div class="pane active" id="pane-overview">
     <div class="panel">
-      <div class="p-title">領域別 推論 vs 実測ヒット率（事前登録 27 件［重複統合］）</div>
-      <div class="p-sub">「構造・境界・恒等式（記述と淘汰境界）」は強く支持される一方、「マクロ集計での一点予測・慣行価格転嫁」は棄却された</div>
-      <svg viewBox="0 0 760 162" style="height:162px">
+      <div class="p-title">領域別 推論 vs 実測ヒット率（事前登録 31 件［重複統合］）</div>
+      <div class="p-sub">「個社境界・保存則・ネットワーク（E5–E10）」は強く支持される一方、「マクロ集計での一点予測・慣行価格転嫁」は棄却された</div>
+      <svg viewBox="0 0 760 198" style="height:198px">
         <g transform="translate(0,8)">
           <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">法人企業統計・個人企業 (10)</text>
           <rect x="195" y="3" width="48" height="17" rx="2" fill="var(--success)"/>
@@ -204,12 +204,20 @@ footer a{color:var(--primary);text-decoration:none}
           <text x="334" y="15" fill="var(--muted)" font-size="11" class="mono">&Phi;2支持 / E3部分 / &Phi;1(D),&Phi;4棄却 / &Phi;3不能</text>
         </g>
         <g transform="translate(0,110)">
-          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">商用 AI 30サービス (1)</text>
-          <rect x="195" y="3" width="24" height="17" rx="2" fill="var(--success)"/>
-          <text x="207" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
-          <text x="232" y="15" fill="var(--muted)" font-size="11" class="mono">E6支持（便宜標本）：層B 18/18上限・層C 6/6 vs 0/6</text>
+          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">商用 AI・AI 67社網 (2)</text>
+          <rect x="195" y="3" width="48" height="17" rx="2" fill="var(--success)"/>
+          <text x="219" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2 支持</text>
+          <text x="256" y="15" fill="var(--muted)" font-size="11" class="mono">E6（料金18/18・オラクル6/6）・E9（層2 CapEx+8.6pt vs 層1 FCF 2.48x）</text>
         </g>
-        <text x="195" y="150" fill="var(--muted)" font-size="11">※ 事前登録外の補助検証：有名企業10社（境界反例 0/4 業態）＋ SEC EDGAR 66社・682社年パネル（境界分離 p &lt; 10^-4 〜 10^-30）</text>
+        <g transform="translate(0,144)">
+          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">SEC 423社・Ch.11・相転移 (3)</text>
+          <rect x="195" y="3" width="24" height="17" rx="2" fill="var(--success)"/>
+          <rect x="221" y="3" width="48" height="17" rx="2" fill="var(--info)"/>
+          <text x="207" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
+          <text x="245" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2 部分</text>
+          <text x="282" y="15" fill="var(--muted)" font-size="11" class="mono">E7支持（標本外OR=8.5）/ E8部分（四半期10-Qでp=0.030）/ E10部分（k_A FCF p=2e-6）</text>
+        </g>
+        <text x="195" y="186" fill="var(--muted)" font-size="11">※ 11層信用網保存則（399社合計 AR=$1,475B vs AP=$1,498B, 比101.5%）＋有名10社点検＋進化実験120社も収録</text>
       </svg>
     </div>
 
@@ -249,12 +257,12 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 2 -->
   <div class="pane" id="pane-prereg">
     <div class="panel">
-      <div class="p-title">事前登録した含意 全 28 件（延べ28件／相異なる27件）</div>
+      <div class="p-title">事前登録した含意 全 32 件（延べ32件／相異なる31件）</div>
       <div class="p-sub">付録D（app_prereg.tex）の全項目を判定・対象領域で絞り込み可能</div>
       <div class="filters">
-        <button class="f-btn active" data-v="ALL">すべて (28)</button>
-        <button class="f-btn" data-v="支持">支持 (5)</button>
-        <button class="f-btn" data-v="部分的支持">部分的支持 (4)</button>
+        <button class="f-btn active" data-v="ALL">すべて (32)</button>
+        <button class="f-btn" data-v="支持">支持 (7)</button>
+        <button class="f-btn" data-v="部分的支持">部分的支持 (6)</button>
         <button class="f-btn" data-v="棄却">棄却 (14)</button>
         <button class="f-btn" data-v="検証不能">検証不能 (5)</button>
         <select class="f-select" id="domainFilter">
@@ -287,8 +295,30 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 3 -->
   <div class="pane" id="pane-panel">
     <div class="panel">
-      <div class="p-title">SEC EDGAR XBRL 個社財務パネル（66社・FY2015&ndash;2025・682社年）</div>
-      <div class="p-sub">第21章新節 sec:ext-emp-panel（data/scripts/fetch_sec_panel.py &amp; analyze_firm_panel.py）</div>
+      <div class="p-title">SEC EDGAR XBRL 大規模パネル（423社・4,414社年＋Ch.11 四半期10-Q 191社四半期）</div>
+      <div class="p-sub">第17.6–17.8節（sec_large_panel.tsv / sec_quarterly_ch11.tsv / analyze_horizons_123.py）</div>
+      <div class="duo" style="margin-bottom:12px">
+        <div class="card-in">
+          <div class="card-h"><span>E7・E8・E8-Q（大規模境界 &amp; Ch.11 四半期軌跡）</span><span class="badge b-sup">p &lt; 10<sup>&minus;5</sup></span></div>
+          <ul class="card-ul">
+            <li><strong>E7 標本外新規271社 (n=2,189)</strong>：g&gt;g* 超過群の赤字FCF <strong>31.2% vs 5.1% (OR=8.5, p=1.9e-8)</strong>、外部調達 OR=4.4。</li>
+            <li><strong>E8 Ch.11 24社 vs 存続4,213社年</strong>：逼迫率 <strong>79.1% vs 38.6% (OR=6.02, p=1.8e-23)</strong>、FCF +0.24% vs +10.52%。</li>
+            <li><strong>E8-Q 四半期10-Q追跡 (t<sub>&minus;8Q</sub>&rarr;t<sub>&minus;1Q</sub>)</strong>：流動比率 <strong>1.29&times;&rarr;0.58&times; (p=2.6e-5)</strong>、自己資本比 +12.1%&rarr;&minus;5.3% (p=5.1e-6)、現金/年商 8.0%&rarr;5.5% (p=0.030)。</li>
+            <li><strong>Q1/Q5 大規模再現 (n=4,187)</strong>：FCF 橋渡し MedAE 4.73&rarr;3.00pt（利払込 2.58pt）、重資本レバ反転 +8.02% vs +0.40% (p=3.3e-6)。</li>
+          </ul>
+        </div>
+        <div class="card-in">
+          <div class="card-h"><span>E9（AI 67社網・11層保存則）&amp; E10（座礁資産・減衰）</span><span class="badge b-sup">AR/AP=101.5%</span></div>
+          <ul class="card-ul">
+            <li><strong>E9 AI 3層 (FY22&rarr;25)</strong>：層2 CapEx/売上 <strong>12.6%&rarr;21.2% (+8.6pt)</strong>（大手5社 $155B&rarr;$379B, FCF/OCF 59%&rarr;34%）対 層1 FCF <strong>2.48倍</strong> ($55.7B&rarr;$138.2B)。</li>
+            <li><strong>11層信用保存則 (399社合計)</strong>：売掛 <strong>$1,475.4B</strong> vs 買掛 <strong>$1,498.1B（AP/AR=101.5%）</strong>、純負の信用は前受収益 $589.8B が 96.3% を説明。</li>
+            <li><strong>E10 座礁資産・利益率減衰</strong>：ブーム反動高k<sub>A</sub> FCF <strong>&minus;23.1% vs +7.2% (p=2.0e-6)</strong>、全社減損 OR=2.35、Spearman(m<sub>t-1</sub>,&Delta;m)=<strong>&minus;0.226 (p=1.0e-45)</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-title">基礎 SEC 66 社パネル（682 社年）&amp; 有名企業 10 社点検</div>
+      <div class="p-sub">第17.5–17.6節（famous_cases_panel.tsv / sec_firm_panel.tsv）</div>
       <div class="duo" style="margin-bottom:12px">
         <div class="card-in">
           <div class="card-h"><span>FCF 恒等式＋会計橋渡し精度（n=642社年）</span><span class="badge b-sup">R<sup>2</sup><sub>id</sub>=0.965</span></div>
@@ -346,15 +376,19 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 4 -->
   <div class="pane" id="pane-diagnosis">
     <div class="panel">
-      <div class="p-title">最新理論拡張（v0.29.15&ndash;v0.29.17・Lean 4 機械検証 100 定理）</div>
-      <div class="duo">
+      <div class="p-title">最新理論拡張（v0.29.15&ndash;v0.29.18・Lean 4 機械検証 108 定理）</div>
+      <div class="tri">
         <div class="card-in">
-          <div class="card-h"><span>第6.7節：相転移・再復活・座礁資産・競争減衰・開放境界</span><span class="badge b-sup">Lean 10定理</span></div>
+          <div class="card-h"><span>第6.7節：相転移・再復活・座礁資産・開放境界</span><span class="badge b-sup">Lean 10定理</span></div>
           <p class="card-p">臨界線での不連続淘汰（g* / g<sup>min</sup>）、沈没資産 A<sub>legacy</sub> 上のヒステリシス再復活、座礁資産化 &lambda;<sub>trend</sub> &gt; &lambda;*<sub>trend</sub>、競争減衰との連立座礁時間 t*<sub>strand</sub> と減損再生 &theta;*、開放状態空間 &Omega;\&Omega;&#770; の決定不能性を証明。</p>
         </div>
         <div class="card-in">
           <div class="card-h"><span>第6.8節：多主体キャッシュフロー・ネットワーク動学</span><span class="badge b-sup">Lean 10定理</span></div>
-          <p class="card-p">反対称行列 K<sub>ij</sub>+K<sub>ji</sub>=0 の内部相殺、デフォルト集中度（K<sub>ij</sub>/H<sub>i</sub> &gt; 1/&ell;）とサイト短縮ドミノ、多層エコシステム（AI 4層）循環相殺、一般グラフ行和収縮上界 s<sub>0</sub>/(1&minus;&rho;)、ハブ同時破綻増幅、Eisenberg&ndash;Noe クリアリング保存則を証明。</p>
+          <p class="card-p">反対称行列 K<sub>ij</sub>+K<sub>ji</sub>=0 の内部相殺、デフォルト集中度とサイト短縮ドミノ、多層エコシステム（AI 4層）循環相殺、一般グラフ行和収縮上界 s<sub>0</sub>/(1&minus;&rho;)、ハブ同時破綻増幅、Eisenberg&ndash;Noe クリアリング保存則を証明。</p>
+        </div>
+        <div class="card-in">
+          <div class="card-h"><span>第6.9節：逆選択スクリーニング＆実物オプション切替</span><span class="badge b-sup">Lean 8定理</span></div>
+          <p class="card-p">固定報酬と成果連動契約の単一交差・分離誘因整合帯 [bq<sub>L</sub>, bq<sub>H</sub>] と監視費用条件、および不確実性下の切替実物オプション倍率 &beta;/(&beta;&minus;1) と慣性帯（Dixit&ndash;Pindyck 接続）を証明し、第22章の理論的弱点(A)(B)を閉じた。</p>
         </div>
       </div>
     </div>
@@ -384,7 +418,7 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <footer>
-    <div>v0.29.17（2026年12月30日）&middot; <a href="simulator.html">構造診断器＆進化シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>v0.29.18（2026年12月30日）&middot; <a href="simulator.html">構造診断器＆進化シミュレータ（421社実決算連動）</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
     <div>本文 CC BY 4.0 ／ コード MIT</div>
   </footer>
 </div>
