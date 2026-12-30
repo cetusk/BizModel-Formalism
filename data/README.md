@@ -218,6 +218,7 @@ Excel の構造は年度で異なる。項目名列の位置が令和2・3年と
 | `fetch_sec_large_panel.py` / `analyze_horizons_123.py` | SEC EDGAR 大規模パネル 423社・4,414社年（`raw/firm_panel/sec_large_panel.tsv`、標本外357社・Ch.11 24社含む）の取得と E7–E10 検定 | 第17章（`sec:ext-emp-large`・`sec:ext-emp-network`） |
 | `fetch_sec_quarterly_ch11.py` | Chapter 11 24社の申立直前 8 四半期 10-Q パネル（`raw/firm_panel/sec_quarterly_ch11.tsv`、191社四半期）取得と E8-Q 四半期追試 | 第17章（`sec:ext-emp-large`） |
 | `build_sec_presets.py` | 存続 399社 11 区分信用保存則監査（AP/AR=101.5%）および `simulator.html` 用 SEC 421社実決算プリセット（`.github/assets/sec_presets.json`）生成 | 第17章・Web アプリ |
+| `fetch_sec_10k_customers.py` / `fetch_ecosystem_xbrl_latest.py` / `analyze_network_kij.py` | AI サプライチェーン 5層・38社の最新 SEC Form 10-K/20-F（FY2025–2026）主要顧客開示抽出（`raw/firm_panel/sec_10k_customer_concentration.tsv`, `sec_ecosystem_latest_financials.tsv`）、67有向辺グラフ $K_{ij}$ 再構成、Eisenberg–Noe 清算ストレス（N0–N4）、および `.github/assets/ai_network_graph.json` 生成 | 第17章（`sec:ext-emp-kij`）・Web アプリ |
 | `evolve_phi_sim.py` | $\Phi$ 空間進化・信用ネットワーク淘汰シミュレータ（120社・6類型・40四半期・4外生ショック） | 第17章（`sec:ext-emp-sim`） |
 
 実行例。

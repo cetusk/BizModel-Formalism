@@ -90,7 +90,7 @@ footer a{color:var(--primary);text-decoration:none}
   <div class="nav">
     <a href="index.html">&larr; トップページ（HTML / PDF）へ戻る</a>
     <div>
-      <a href="simulator.html">構造診断＆進化シミュレータ (421社)</a> &middot;
+      <a href="simulator.html">構造診断＆実測網清算シミュレータ</a> &middot;
       <a href="book/book.html">日本語 HTML</a> &middot;
       <a href="book.pdf">日本語 PDF</a> &middot;
       <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md">ROADMAP</a>
@@ -99,7 +99,7 @@ footer a{color:var(--primary);text-decoration:none}
 
   <div class="top-bar">
     <h1 class="top-title">BizModel-Formalism 実証・形式検証ダッシュボード</h1>
-    <div class="top-meta mono">v0.29.18 (Stage 47) &middot; SEC EDGAR 423社 &middot; Lean 4: 11モジュール・108定理 (sorry 0)</div>
+    <div class="top-meta mono">v0.29.19 (Stage 48) &middot; SEC 423社＋38社10-K有向網 &middot; Lean 4: 11モジュール・114定理 (sorry 0)</div>
   </div>
 
   <div class="kpi-grid">
@@ -120,16 +120,16 @@ footer a{color:var(--primary);text-decoration:none}
     </div>
     <div class="kpi">
       <div class="kpi-label">Lean 4 形式検証</div>
-      <div class="kpi-val mono" style="color:var(--primary)">108 定理</div>
+      <div class="kpi-val mono" style="color:var(--primary)">114 定理</div>
       <div class="kpi-sub">11モジュール（sorry 0・標準公理のみ）</div>
     </div>
   </div>
 
   <div class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="overview">1. 全体サマリー</button>
-    <button class="tab-btn" data-tab="panel">2. SEC 423社・AI 67社網・Ch.11 四半期</button>
+    <button class="tab-btn" data-tab="panel">2. SEC 423社・38社10-K有向網・Ch.11</button>
     <button class="tab-btn" data-tab="famous">3. 有名企業 10 社 &amp; 境界点検</button>
-    <button class="tab-btn" data-tab="lean">4. Lean 4（108定理）&amp; 主要実証数値</button>
+    <button class="tab-btn" data-tab="lean">4. Lean 4（114定理）&amp; 主要実証数値</button>
   </div>
 
   <!-- TAB 1: OVERVIEW -->
@@ -144,7 +144,7 @@ footer a{color:var(--primary);text-decoration:none}
             <li><strong>成長限界 g &le; g*</strong>：SEC 標本外271社（n=2,189）で超過群の赤字FCF <strong>OR=8.5</strong> (p=1.9e-8)、外部調達 <strong>OR=4.4</strong>。</li>
             <li><strong>破綻前ヘッドルーム（Ch.11 四半期）</strong>：申立前8四半期で流動比 <strong>1.29&times;&rarr;0.58&times;</strong> (p=2.6e-5)、自己資本比 +12.1%&rarr;&minus;5.3% (p=5.1e-6)。</li>
             <li><strong>信用網保存則（399社）</strong>：売掛 $1,475B 対 買掛 $1,498B（<strong>AP/AR=101.5%</strong>）；純負の96.3%が顧客前受（$590B）。</li>
-            <li><strong>AI 垂直循環網（67社）</strong>：層2 CapEx/売上 +8.6pt（大手5社 $155B&rarr;$379B）対 層1 FCF <strong>2.48倍</strong>。</li>
+            <li><strong>AI 垂直循環網（67社）&amp; 10-K 有向網（38社・67辺）</strong>：層2 CapEx/売上 +8.6pt 対 層1 FCF <strong>2.48倍</strong>；上流75.0% vs ハイパースケーラ0.0%の砂時計集中（p=0.0013）。</li>
             <li><strong>レバレッジ反転 r<sub>K</sub> &lt; g*<sub>infra</sub></strong>：重資本黒字563社年で FCF <strong>+8.02% vs +0.40%</strong> (p=3.3e-6)。</li>
           </ul>
         </div>
@@ -251,6 +251,28 @@ footer a{color:var(--primary);text-decoration:none}
           </tbody>
         </table>
       </div>
+
+      <div class="p-title" style="margin-top:16px">SEC Form 10-K/20-F 主要顧客開示による実測有向グラフ K<sub>ij</sub>（38 社・67 辺・$459.2B/年）&amp; 清算試験</div>
+      <div class="p-sub">第17.8.2節（sec_10k_customer_concentration.tsv / analyze_network_kij.py）&mdash; 上流 21/28社 (75.0%) vs ハイパースケーラ 0/6社 (0.0%)（Fisher p=0.00128）、前年比 +5.0pt 加速（p=0.0227）</div>
+      <div class="duo">
+        <div class="card-in">
+          <div class="card-h"><span>上流内部の二極化（現金要塞 vs 薄現金 OEM）</span><span class="badge b-par">K<sub>1</sub>/H 診断</span></div>
+          <ul class="card-ul">
+            <li><strong>層1B OEM ボトルネック</strong>：CLS（AR/H=<strong>4.43&times;</strong>, K<sub>1</sub>/H=<strong>1.42&times;</strong>, 3社+30日延長で枯渇）、JBL（3.75&times;, 88日）、FLEX（1.96&times;）、DELL（1.52&times;）。</li>
+            <li><strong>層1A 現金要塞</strong>：AVGO 単一顧客売掛 <strong>68% ($13.54B)</strong>・NVDA 上位3社 <strong>56% ($21.54B)</strong> だが現金潤沢で K<sub>1</sub>/H&le;0.47&times;。</li>
+            <li><strong>層0 製造装置</strong>：5/5社（100%）が&ge;10%顧客開示（ASML 61.2%、LRCX 5社売掛 72%）。</li>
+          </ul>
+        </div>
+        <div class="card-in">
+          <div class="card-h"><span>Eisenberg&ndash;Noe 清算ストレステスト（N0&ndash;N4）</span><span class="badge b-sup">0/38 &rarr; 4/38</span></div>
+          <ul class="card-ul">
+            <li><strong>N1 CapEx &minus;40%</strong>：層2A FCF +$189.5B 対 上流 FCF <strong>&minus;$66.1B</strong>（営業レバ L1B 2.55&times;・CLS 5.52&times;で赤字転落）。</li>
+            <li><strong>N2 サイト延長 +60d/+90d</strong>：CLS・JBL が最先に清算破綻（1社 $0.59B &rarr; 2社 $2.01B）。</li>
+            <li><strong>N4 複合危機（&minus;40%＋+90d）</strong>：半期 FCF 減＋運転資本凍結で NVDA 含む <strong>4社・$6.54B</strong> の清算不足。</li>
+          </ul>
+        </div>
+      </div>
+      <a class="cta" href="simulator.html">シミュレータ（タブ3）で 38 社実測網の清算ストレスを対話操作する &rarr;</a>
     </div>
   </div>
 
@@ -294,7 +316,7 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 4: LEAN & BENCHMARKS -->
   <div class="pane" id="pane-lean">
     <div class="panel">
-      <div class="p-title">Lean 4 + Mathlib 形式検証一覧（11 モジュール・108 定理・sorry 0 件）</div>
+      <div class="p-title">Lean 4 + Mathlib 形式検証一覧（11 モジュール・114 定理・sorry 0 件）</div>
       <div class="p-sub">lean/BizModelFormalism/ &mdash; GitHub Actions にて AxiomCheck.lean（標準公理のみ）を毎プッシュ自動検証</div>
       <div class="tbl-wrap">
         <table>
@@ -306,12 +328,12 @@ footer a{color:var(--primary);text-decoration:none}
             <tr><td class="mono">Ch05_SurplusRisk</td><td>第5章</td><td>集約分散低減と極限・会員制容量・割引組替・余剰三分解・認知減衰と半減期</td><td class="num mono">8</td></tr>
             <tr><td class="mono">Ch06_Extensions</td><td>第6章</td><td>破産指数・バッファ・r<sup>min</sup>・移行の谷・&eta;*・二面均衡・C<sub>admin</sub>・<i style="font-family:serif">G</i>補完性・&rho;(n)・Cap<sub>eff</sub></td><td class="num mono">22</td></tr>
             <tr><td class="mono">Ch06_PhaseTransition</td><td>第6.7節</td><td>臨界線相転移・沈没資産ヒステリシス・座礁資産・競争減衰連立座礁時間 t*<sub>strand</sub>・減損再生 &theta;*・開放境界</td><td class="num mono">10</td></tr>
-            <tr><td class="mono">Ch06_Network</td><td>第6.8節</td><td>信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界 s<sub>0</sub>/(1&minus;&rho;)・ハブ増幅・クリアリング保存則</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Ch06_Network</td><td>第6.8節</td><td>信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界・ハブ増幅・10-K 集中度閾値・共通買手増幅・Eisenberg&ndash;Noe 単調清算・上流営業レバレッジ</td><td class="num mono">16</td></tr>
             <tr><td class="mono">Ch06_ScreeningOption</td><td>第6.9節</td><td>逆選択分離帯 [bq<sub>L</sub>, bq<sub>H</sub>]・単一交差・監視費用条件・実物オプション倍率 &beta;/(&beta;&minus;1)・慣性帯・決定論的極限</td><td class="num mono">8</td></tr>
             <tr><td class="mono">Part2_Subspaces</td><td>第8&ndash;10章</td><td>CCC<sup>&dagger;</sup>・一人事業配分・無人期間 1/&lambda;・粒度・同時性・受益者同定不能・無資産排除</td><td class="num mono">8</td></tr>
             <tr><td class="mono">Ch11_AIBusiness</td><td>第11章</td><td>非ゼロ推論費用下の定額重尾破綻・設備投資罠 g<sup>min</sup>・API仕入型 CCC<sub>AI</sub>・自動オラクル・ジェボンズ動学</td><td class="num mono">10</td></tr>
             <tr><td class="mono">Ch12_ModernCases</td><td>第12章</td><td>BNPL デフォルト上限と証券化・データセンター拡張/レバレッジ/PPA圧縮・クリエイター重尾反転</td><td class="num mono">7</td></tr>
-            <tr><td><strong>合計</strong></td><td><strong>第2&ndash;12章</strong></td><td><strong>lake build ＋ AxiomCheck.lean 全通過（sorry 0 件）</strong></td><td class="num mono"><strong>108</strong></td></tr>
+            <tr><td><strong>合計</strong></td><td><strong>第2&ndash;12章</strong></td><td><strong>lake build ＋ AxiomCheck.lean 全通過（sorry 0 件）</strong></td><td class="num mono"><strong>114</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -342,7 +364,7 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <footer>
-    <div>v0.29.18（2026年12月30日）&middot; <a href="simulator.html">構造診断器＆進化シミュレータ（421社実決算連動）</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>v0.29.19（2026年12月31日）&middot; <a href="simulator.html">構造診断器＆実測網清算シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
     <div>本文 CC BY 4.0 ／ コード MIT</div>
   </footer>
 </div>

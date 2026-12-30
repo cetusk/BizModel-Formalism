@@ -1228,6 +1228,42 @@ $1-\rho>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
 (4) 和の順序交換と $\sum_i \Pi_{ij}=1$ より $\sum_i\sum_j \Pi_{ij}p_j = \sum_j(\sum_i\Pi_{ij})p_j = \sum_j p_j$ を得る。
 \end{proof}
 
+実務の財務開示（SEC Form 10-K の ASC 280／ASC 275 主要顧客開示）および Eisenberg--Noe 清算演算子の比較静学へ接続するため、
+単一顧客集中度・サイト延長・共通買手集約・清算単調性・上流営業レバレッジの五条件を次の命題にまとめる。
+
+\begin{proposition}[顧客集中度閾値・共通買手増幅・Eisenberg--Noe 単調清算・上流営業レバレッジ]
+\label{prop:network-concentration-en}
+定義\ref{def:cf-network}のネットワークにおいて次が成り立つ。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{売掛集中度閾値とサイト延長限界}：主体 $i$ の売掛総額 $\mathrm{AR}_i>0$、現金余力 $H_i>0$、対売上現金比 $h_i:=H_i/r_i$、
+  売掛対現金比 $a_i:=\mathrm{AR}_i/H_i$ に対し、単一顧客 $j$ の売掛構成比 $w_{ij}$ による信用残高 $K_{ij}=w_{ij}\mathrm{AR}_i$ の
+  脆弱度比は $K_{ij}/H_i = w_{ij}a_i$ と因数分解され、貸倒率 $\ell>0$ による破綻条件 $H_i-\ell K_{ij}<0$ は
+  $w_{ij} > w_i^\star := 1/(\ell a_i)$ と同値である。また売上構成比 $s_{ij}>0$ の顧客が支払サイトを $\Delta\tau$ 年延長したときの
+  現金枯渇条件 $H_i - s_{ij}r_i\Delta\tau < 0$ は $\Delta\tau > \Delta\tau_i^\star := h_i/s_{ij}$ と同値である。
+\item \textbf{共通買手集約の劣位支配}：$N$ 社の供給者が各々主要顧客債権 $K_i$ と余力 $H_i$ を持つとき、
+  共通のハブ買手が同時に破綻する際の総不足額 $\sum_i \max(0,\ell K_i - H_i)$ は独立買手 $i_0$ 単独の不足額を常に下回らず、
+  別の供給者 $i_1\neq i_0$ でも $H_{i_1}<\ell K_{i_1}$ が生じるならば狭義に上回る。
+\item \textbf{Eisenberg--Noe 清算演算子の単調性と比較静学}：義務ベクトル $\bar p_i\geq 0$、非負の比例配分行列 $\Pi_{ij}\geq 0$、
+  営業流動性 $e_i$ に対する清算写像 $\Phi_{\mathrm{EN}}(e;p)_i := \min\bigl(\bar p_i,\ \max(0,\,e_i+\sum_j \Pi_{ij}p_j)\bigr)$ は
+  $[0,\bar p]$ 内への写像であり、$p\leq q$ かつ $e'\leq e$ に対し $\Phi_{\mathrm{EN}}(e';p') \leq \Phi_{\mathrm{EN}}(e;p)$ を満たす
+  （したがって $\bar p$ からのピカール反復は最大清算均衡へ単調収束し、下流からの現金ショックは清算支払を全域で単調低下させる）。
+\item \textbf{上流営業レバレッジ増幅}：売上 $r>0$・限界利益率 $c_m>0$・正の固定現金費用 $F>0$ を持ち基準キャッシュフロー
+  $C_0:=c_m r - F > 0$ の上流企業に下流投資縮小 $\Delta r>0$ が生じると、キャッシュフロー減少率 $\Delta C/C_0 = c_m\Delta r/C_0$ は
+  売上減少率 $\Delta r/r$ を狭義に上回り、営業レバレッジ倍率 $(c_m r)/C_0 > 1$ で増幅される。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $K_{ij}/H_i = (w_{ij}\mathrm{AR}_i)/H_i = w_{ij}a_i$ と $\ell K_{ij}>H_i \iff w_{ij}>1/(\ell a_i)$、
+および $s_{ij}r_i\Delta\tau>H_i \iff \Delta\tau > (H_i/r_i)/s_{ij}$ より従う。
+(2) は各項 $\max(0,\ell K_i-H_i)\geq 0$ ゆえ部分和 $\{i_0,i_1\}\subseteq\mathcal{N}$ の非負性から直ちに従う。
+(3) は $\Pi_{ij}\geq 0$ による和の単調性と $\min,\ \max$ の単調合成による。
+(4) は $(\Delta r/r)<(c_m\Delta r)/(c_m r-F) \iff \Delta r(c_m r-F)<c_m\Delta r\cdot r \iff 0<\Delta r\cdot F$ より成立する。
+\end{proof}
+
+命題\ref{prop:network-concentration-en}の 6 定理はいずれも \texttt{Ch06\_Network.lean} で機械検証されており、
+第\ref{sec:ext-emp-network}節では SEC Form 10-K/20-F の実測有向グラフ $K_{ij}$ 上でこれらの閾値と清算均衡を直接評価する。
+
 \begin{example}[AI 4 層垂直エコシステムの循環収支と 3 社連鎖のサイト短縮破綻]
 \label{ex:ai-network-5layer}
 \begin{enumerate}[label=(\arabic*)]

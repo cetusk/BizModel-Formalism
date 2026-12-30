@@ -72,8 +72,8 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <div class="wrap">
 <header>
   <div>
-    <h1>BizModel-Formalism 構造診断器 &amp; &Phi;空間進化シミュレータ</h1>
-    <p class="sub">v0.29.18（第47段階・Horizon 4）&mdash; SEC 実上場421社ティッカー即時診断と6類型のネットワーク淘汰実験</p>
+    <h1>BizModel-Formalism 構造診断器 &amp; &Phi;空間進化・実測網清算シミュレータ</h1>
+    <p class="sub">v0.29.19（第48段階・Horizon 2/4）&mdash; SEC 421社ティッカー診断・6類型淘汰・38社10-K実測有向網 K<sub>ij</sub> 清算</p>
   </div>
   <div class="nav">
     <a href="index.html">トップ</a>
@@ -84,8 +84,9 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 </header>
 
 <div class="tabs">
-  <button class="tab active" onclick="switchTab('diag', this)">1. 事業構造リアルタイム診断器</button>
-  <button class="tab" onclick="switchTab('evo', this)">2. &Phi;空間 進化・淘汰ネットワークシミュレータ</button>
+  <button class="tab active" onclick="switchTab('diag', this)">1. 事業構造リアルタイム診断器 (421社)</button>
+  <button class="tab" onclick="switchTab('evo', this)">2. &Phi;空間 進化・淘汰シミュレータ</button>
+  <button class="tab" onclick="switchTab('net', this)">3. 実測 AI サプライチェーン網 K<sub>ij</sub> 清算 (38社・67辺)</button>
 </div>
 
 <!-- ==================== TAB 1: DIAGNOSTIC ==================== -->
@@ -202,8 +203,68 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 </div>
 </div>
 
+<!-- ==================== TAB 3: REAL 38-FIRM SEC 10-K NETWORK CLEARING ==================== -->
+<div id="tab-net" class="panel">
+<div class="grid2">
+  <div class="card">
+    <h2>実測 SEC 10-K 有向グラフ K<sub>ij</sub> ストレス条件</h2>
+    <div id="net-meta" class="note" style="margin-bottom:.7rem">SEC EDGAR 38社・67有向辺データ読込中...</div>
+    <div class="presets">
+      <button class="chip" onclick="loadNetPreset('n0')">N0: 基準均衡</button>
+      <button class="chip" onclick="loadNetPreset('n1')">N1: CapEx &minus;40%</button>
+      <button class="chip" onclick="loadNetPreset('n2')">N2: サイト +90日</button>
+      <button class="chip" onclick="loadNetPreset('n3')">N3: GOOGL破綻(80%)</button>
+      <button class="chip" onclick="loadNetPreset('n4')">N4: 複合危機(&minus;40% +90d)</button>
+    </div>
+
+    <div class="ctrl"><label>ハイパースケーラ CapEx 削減率 <strong id="nv_cap"></strong></label><input id="in_net_cap" type="range" min="0" max="60" step="5" value="40" oninput="runNetClear()"></div>
+    <div class="ctrl"><label>主要買手サイト延長 &Delta;&tau; (日) <strong id="nv_dtau"></strong></label><input id="in_net_dtau" type="range" min="0" max="120" step="10" value="60" oninput="runNetClear()"></div>
+    <div class="ctrl">
+      <label>単一ハブ破綻ショック（任意）</label>
+      <select id="in_net_hub" onchange="runNetClear()" style="width:100%;padding:.4rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font-size:.84rem;font-family:inherit">
+        <option value="">なし（ハブ破綻なし）</option>
+        <option value="AMZN">AMZN（Amazon：10社接続・$7.5B）</option>
+        <option value="MSFT">MSFT（Microsoft：8社接続・$7.0B）</option>
+        <option value="GOOGL">GOOGL（Alphabet：6社接続・$9.9B）</option>
+        <option value="META">META（Meta：7社接続・$9.2B）</option>
+        <option value="ORCL">ORCL（Oracle：5社接続・$5.2B）</option>
+        <option value="NVDA">NVDA（NVIDIA：3社接続・$6.7B）</option>
+      </select>
+    </div>
+    <div class="ctrl"><label>ハブ破綻時の貸倒率 &ell; <strong id="nv_loss"></strong></label><input id="in_net_loss" type="range" min="0" max="100" step="5" value="80" oninput="runNetClear()"></div>
+
+    <p class="note" style="margin-top:.8rem">
+      FY2025&ndash;2026 監査済 SEC Form 10-K/20-F（ASC 280/275 主要顧客開示）から抽出した 38 社・67 有向辺（年間流量 $459.2B・信用残高 K<sub>ij</sub>=$87.0B）上で、
+      第 6.8 節（命題 6.8.5・Lean 4 機械検証済）の Eisenberg&ndash;Noe ピカール清算反復を実行します。
+      ノード色は <span class="ok">緑＝全額清算</span>・<span class="warn">橙＝FCF圧迫/高脆弱</span>・<span class="bad">赤＝清算破綻（p<sub>i</sub>&lt;&bar;p<sub>i</sub>）</span> です。
+    </p>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>AI サプライチェーン 4 層有向グラフ K<sub>ij</sub>（実測 SEC 10-K）</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Eisenberg&ndash;Noe 清算破綻</div><div class="val" id="nk_br"></div><div class="sub2">38社中（現金余力超過）</div></div>
+        <div class="kpi"><div class="lbl">総清算不足額</div><div class="val bad" id="nk_sf"></div><div class="sub2">&Sigma; max(0, p&#772;<sub>i</sub> &minus; p<sub>i</sub>)</div></div>
+        <div class="kpi"><div class="lbl">上流 FCF 減少額 (年換算)</div><div class="val warn" id="nk_fcf"></div><div class="sub2">L0+L1A+L1B 営業レバ波及</div></div>
+        <div class="kpi"><div class="lbl">最脆弱ノード清算率</div><div class="val" id="nk_minp"></div><div class="sub2" id="nk_minp_sub">最小 p<sub>i</sub>/p&#772;<sub>i</sub></div></div>
+      </div>
+      <svg id="svg-net" class="chart" viewBox="0 0 740 380"></svg>
+    </div>
+
+    <div class="card">
+      <h2>脆弱度・清算結果ランキング（上位 16 社）</h2>
+      <table>
+        <thead><tr><th>企業 (層)</th><th>AR/H</th><th>集中度</th><th>売上減</th><th>FCF変化</th><th>清算率</th><th>不足額</th></tr></thead>
+        <tbody id="net-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
 <footer>
-  <span>BizModel-Formalism v0.29.18 &mdash; 定式化・類型論・調査設計（Lean 4 108定理・SEC 421社実決算連動）</span>
+  <span>BizModel-Formalism v0.29.19 &mdash; 定式化・類型論・調査設計（Lean 4 114定理・SEC 421社＋38社10-K有向網連動）</span>
   <span><a href="https://github.com/cetusk/BizModel-Formalism" style="color:var(--accent)">GitHub Repository</a> / <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md" style="color:var(--accent)">ROADMAP.md</a></span>
 </footer>
 </div>
@@ -215,6 +276,7 @@ function switchTab(id, btn){
   document.getElementById('tab-'+id).classList.add('active');
   btn.classList.add('active');
   if(id==='evo') runEvoSim();
+  if(id==='net') runNetClear();
 }
 
 const PRESETS = {
@@ -637,6 +699,196 @@ function runEvoSim(newSeed=false){
 }
 
 updateDiag();
+
+// ==================== TAB 3: EMPIRICAL 38-FIRM SEC 10-K EISENBERG-NOE CLEARING ====================
+let NET_DATA = null;
+fetch('ai_network_graph.json').then(r=>r.json()).then(d=>{
+  NET_DATA = d;
+  const el = document.getElementById('net-meta');
+  if(el) el.textContent = `SEC Form 10-K/20-F 監査済 ${d.meta.n_firms} 社・${d.meta.n_edges} 有向辺（流量 $${d.meta.mapped_flow_b}B/年、K_ij=$${d.meta.mapped_kij_b}B）読込完了`;
+  if(document.getElementById('tab-net').classList.contains('active')) runNetClear();
+}).catch(()=>{
+  const el = document.getElementById('net-meta');
+  if(el) el.textContent = 'ai_network_graph.json を読込めませんでした（GitHub Pages 上で自動読込されます）';
+});
+
+function loadNetPreset(k){
+  const m = {
+    n0:{cap:0,  dtau:0,  hub:'',      loss:80},
+    n1:{cap:40, dtau:0,  hub:'',      loss:80},
+    n2:{cap:0,  dtau:90, hub:'',      loss:80},
+    n3:{cap:0,  dtau:0,  hub:'GOOGL', loss:80},
+    n4:{cap:40, dtau:90, hub:'',      loss:80}
+  }[k];
+  document.getElementById('in_net_cap').value = m.cap;
+  document.getElementById('in_net_dtau').value = m.dtau;
+  document.getElementById('in_net_hub').value = m.hub;
+  document.getElementById('in_net_loss').value = m.loss;
+  runNetClear();
+}
+
+function runNetClear(){
+  if(!NET_DATA) return;
+  const capCut = +document.getElementById('in_net_cap').value / 100;
+  const dtauDays = +document.getElementById('in_net_dtau').value;
+  const hubDef = document.getElementById('in_net_hub').value;
+  const lossRate = +document.getElementById('in_net_loss').value / 100;
+
+  document.getElementById('nv_cap').textContent = (capCut*100).toFixed(0)+'%';
+  document.getElementById('nv_dtau').textContent = dtauDays+'日';
+  document.getElementById('nv_loss').textContent = (lossRate*100).toFixed(0)+'%';
+
+  const nodes = NET_DATA.nodes;
+  const edges = NET_DATA.edges;
+  const N = nodes.length;
+  const idx = {};
+  nodes.forEach((n,i)=>{ idx[n.t]=i; });
+
+  // 1) Multi-tier CapEx pull-back propagation (matches analyze_network_kij.py)
+  const hypes = new Set(['MSFT','AMZN','GOOGL','META','ORCL']);
+  const revDrop = {};
+  nodes.forEach(n=>{ revDrop[n.t]=0; });
+  if(capCut > 0){
+    edges.forEach(e=>{ if(hypes.has(e.d)) revDrop[e.s] += e.r * capCut; });
+    edges.forEach(e=>{
+      if(!hypes.has(e.d) && idx[e.d]!==undefined){
+        const dn = nodes[idx[e.d]];
+        const pct = dn.rev>0 ? revDrop[e.d]/dn.rev : 0;
+        if(pct>0) revDrop[e.s] += e.r * pct;
+      }
+    });
+    edges.forEach(e=>{
+      if(nodes[idx[e.s]].l==='L0_Foundry_Equip' && idx[e.d]!==undefined){
+        const dn = nodes[idx[e.d]];
+        const pct = dn.rev>0 ? revDrop[e.d]/dn.rev : 0;
+        if(pct>0) revDrop[e.s] += e.r * pct;
+      }
+    });
+  }
+  const fcfDelta = {};
+  let upFcfDrop = 0;
+  nodes.forEach(n=>{
+    const dr = Math.min(n.rev, revDrop[n.t]);
+    if(dr<=0 && n.l==='L2_Hyperscaler'){
+      fcfDelta[n.t] = n.capex * capCut;
+    } else {
+      const m = n.rev>0 ? n.op/n.rev : 0.10;
+      const fix = (n.l==='L0_Foundry_Equip'||n.l==='L1_AI_Silicon') ? 0.25 : 0.12;
+      const cm = Math.min(0.85, Math.max(0.15, m + fix));
+      const df = -cm * dr;
+      fcfDelta[n.t] = df;
+      if(n.l!=='L2_Hyperscaler') upFcfDrop += -df;
+    }
+  });
+
+  // 2) Calibrated Eisenberg-Noe Picard clearing
+  const pbar = nodes.map(n=>Math.max(0.05, n.ap));
+  const L = Array.from({length:N}, ()=>Array(N).fill(0));
+  edges.forEach(e=>{ L[idx[e.s]][idx[e.d]] += e.k; });
+  for(let j=0;j<N;j++){
+    let cs=0; for(let i=0;i<N;i++) cs+=L[i][j];
+    if(cs > pbar[j] && cs > 0){ const sc=pbar[j]/cs; for(let i=0;i<N;i++) L[i][j]*=sc; }
+  }
+  const P = Array.from({length:N}, (_,i)=>Array.from({length:N}, (_,j)=> pbar[j]>0 ? L[i][j]/pbar[j] : 0));
+  const eVec = nodes.map((n,i)=>{
+    let baseRec=0; for(let j=0;j<N;j++) baseRec += P[i][j]*pbar[j];
+    let dtauDrain=0;
+    if(dtauDays>0) edges.forEach(ed=>{ if(ed.s===n.t) dtauDrain += ed.r*(dtauDays/365.0); });
+    const capDrain = Math.max(0, -fcfDelta[n.t])*0.50;
+    return pbar[i] + n.cash - baseRec - dtauDrain - capDrain;
+  });
+
+  let p = pbar.slice();
+  if(hubDef && idx[hubDef]!==undefined) p[idx[hubDef]] = (1-lossRate)*pbar[idx[hubDef]];
+  for(let it=0;it<80;it++){
+    const pn = new Array(N);
+    let md = 0;
+    for(let i=0;i<N;i++){
+      if(hubDef && nodes[i].t===hubDef){
+        pn[i] = (1-lossRate)*pbar[i];
+      } else {
+        let inf = eVec[i];
+        for(let j=0;j<N;j++) inf += P[i][j]*p[j];
+        pn[i] = Math.min(pbar[i], Math.max(0, inf));
+      }
+      md = Math.max(md, Math.abs(pn[i]-p[i]));
+    }
+    p = pn;
+    if(md < 1e-7) break;
+  }
+
+  const rows = nodes.map((n,i)=>{
+    const sf = Math.max(0, pbar[i]-p[i]);
+    const pr = pbar[i]>0 ? p[i]/pbar[i] : 1;
+    const breached = p[i] < pbar[i] - 1e-3;
+    const isHub = (hubDef && n.t===hubDef);
+    const dr = Math.min(n.rev, revDrop[n.t]);
+    const drPct = n.rev>0 ? 100*dr/n.rev : 0;
+    return {n, i, sf, pr, breached, isHub, dr, drPct, df:fcfDelta[n.t]};
+  });
+
+  const nonHubBr = rows.filter(r=>r.breached && !r.isHub);
+  const totSf = nonHubBr.reduce((a,r)=>a+r.sf, 0);
+  const minR = rows.filter(r=>!r.isHub).reduce((best,r)=> r.pr < best.pr ? r : best, rows[0]);
+
+  document.getElementById('nk_br').textContent = `${nonHubBr.length}/${N}`;
+  document.getElementById('nk_br').className = 'val '+(nonHubBr.length===0?'ok':'bad');
+  document.getElementById('nk_sf').textContent = `$${totSf.toFixed(2)}B`;
+  document.getElementById('nk_fcf').textContent = `-$${upFcfDrop.toFixed(1)}B`;
+  document.getElementById('nk_minp').textContent = `${(minR.pr*100).toFixed(1)}%`;
+  document.getElementById('nk_minp').className = 'val '+(minR.pr>=0.999?'ok':(minR.pr>0.7?'warn':'bad'));
+  document.getElementById('nk_minp_sub').textContent = `最小ノード: ${minR.n.t}`;
+
+  // Draw layered SVG network graph
+  const cols = [
+    {key:'L0_Foundry_Equip', label:'層0 ファウンドリ/装置', x:75},
+    {key:'L1_AI_Silicon',    label:'層1A AI半導体',       x:265},
+    {key:'L1_AI_Hardware',   label:'層1B AIサーバ/OEM',    x:465},
+    {key:'L2_ALL',           label:'層2 ハイパースケーラ/DC', x:655}
+  ];
+  const pos = {};
+  const rowMap = {};
+  rows.forEach(r=>{ rowMap[r.n.t]=r; });
+  cols.forEach(c=>{
+    const grp = nodes.filter(n=> c.key==='L2_ALL' ? (n.l==='L2_Hyperscaler'||n.l==='L2_DC_Host') : n.l===c.key);
+    const step = 330 / Math.max(1, grp.length);
+    grp.forEach((n, k)=>{ pos[n.t] = {x:c.x, y:34 + step*(k+0.5)}; });
+  });
+  let svgHtml = '';
+  cols.forEach(c=>{
+    svgHtml += `<text x="${c.x}" y="18" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${c.label}</text>`;
+  });
+  edges.forEach(e=>{
+    const p1 = pos[e.s], p2 = pos[e.d];
+    if(!p1 || !p2) return;
+    const hit = (hubDef && e.d===hubDef) || rowMap[e.s].breached;
+    const w = Math.max(0.7, Math.min(3.5, 0.6 + Math.sqrt(e.k)*0.8));
+    const col = hit ? 'rgba(239,68,68,0.65)' : (e.b==='named_10k' ? 'rgba(14,165,233,0.45)' : 'rgba(148,163,184,0.28)');
+    svgHtml += `<line x1="${p1.x+24}" y1="${p1.y}" x2="${p2.x-24}" y2="${p2.y}" stroke="${col}" stroke-width="${w.toFixed(1)}"/>`;
+  });
+  rows.forEach(r=>{
+    const pt = pos[r.n.t];
+    if(!pt) return;
+    const fill = (r.breached||r.isHub) ? '#ef4444' : (r.drPct>15 || r.n.v1>=0.7 ? '#f59e0b' : '#10b981');
+    svgHtml += `<rect x="${pt.x-24}" y="${pt.y-9}" width="48" height="18" rx="4" fill="${fill}" fill-opacity="0.88" stroke="#fff" stroke-width="0.8"/>`;
+    svgHtml += `<text x="${pt.x}" y="${pt.y+3.5}" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">${r.n.t}</text>`;
+  });
+  document.getElementById('svg-net').innerHTML = svgHtml;
+
+  // Populate top-16 table sorted by shortfall desc, then vulnerability desc
+  const sorted = rows.slice().sort((a,b)=> (b.sf-a.sf) || (b.n.v1-a.n.v1) || (b.drPct-a.drPct)).slice(0,16);
+  const lShort = {L0_Foundry_Equip:'L0',L1_AI_Silicon:'L1A',L1_AI_Hardware:'L1B',L2_Hyperscaler:'L2A',L2_DC_Host:'L2B'};
+  document.getElementById('net-tbody').innerHTML = sorted.map(r=>{
+    const cls = (r.breached||r.isHub) ? 'bad' : (r.drPct>15||r.n.v1>=0.7 ? 'warn' : 'ok');
+    const conc = r.n.ge10>0 ? `${r.n.ge10.toFixed(0)}%` : (r.n.ar1 ? `AR ${r.n.ar1}%` : '<10%');
+    return `<tr><td><strong>${r.n.t}</strong> <span class="note">(${lShort[r.n.l]})</span></td>`+
+      `<td>${r.n.a_i.toFixed(2)}&times;</td><td>${conc}</td>`+
+      `<td>${r.drPct>0?'-'+r.drPct.toFixed(1)+'%':'0%'}</td>`+
+      `<td>${r.df>=0?'+':''}$${r.df.toFixed(2)}B</td>`+
+      `<td class="${cls}"><strong>${(r.pr*100).toFixed(1)}%</strong></td>`+
+      `<td class="${r.sf>0?'bad':''}">${r.sf>0?'$'+r.sf.toFixed(2)+'B':'$0.00B'}</td></tr>`;
+  }).join('');
+}
 </script>
 </body>
 </html>

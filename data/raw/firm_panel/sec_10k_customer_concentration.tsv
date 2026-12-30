@@ -1,0 +1,39 @@
+ticker	layer	form	report_date	n_ge10_rev	top1_rev_pct	ge10_rev_sum_pct	prior_ge10_rev_sum_pct	top10_rev_pct	n_ge10_ar	top1_ar_pct	ge10_ar_sum_pct	named_links	verbatim_source_note
+TSM	L0_Foundry_Equip	20-F	2025-12-31	2	19.0	36.0	34.0	78.0	10		84.0	AAPL(est#1);NVDA(est#2)	20-F FY2025: #1=19% (22% FY24, 25% FY23), #2=17% (12% FY24, 11% FY23), Top10=78% rev (76% FY24, 70% FY23) & 84% AR (93% FY24)
+ASML	L0_Foundry_Equip	20-F	2025-12-31	4	23.9	61.2	53.8		3		35.4	TSM;INTC;Samsung	20-F FY2025: #1=23.9%, Top2=38.0%, 4 cust >10%=61.2% (53.8% FY24, 53.9% FY23); Top3 AR=35.4% (54.1% FY24)
+AMAT	L0_Foundry_Equip	10-K	2026-10-25	3	20.0	46.0	34.0					TSM;Samsung;INTC	10-K FY2026 Note 14: 3 cust = 20%, 15%, 11% (46% vs 34% FY25, 23% FY24)
+LRCX	L0_Foundry_Equip	10-K	2026-06-28	4	16.0	55.0	32.0		5	20.0	72.0	TSM;Samsung;MU	10-K FY2026 Note 19: 4 cust = 16%, 15%, 12%, 12% (55% vs 32% FY25, 17% FY24); 5 cust AR = 20%, 16%, 15%, 11%, 10% (72% vs 46% FY25)
+KLAC	L0_Foundry_Equip	10-K	2026-06-30	1	10.0	10.0	10.0					TSM(named>10%)	10-K FY2026 Note 17: Explicitly names Taiwan Semiconductor Manufacturing Company Limited >10% (FY24-26); Taiwan=26.8% rev (statutory 10% floor)
+NVDA	L1_AI_Silicon	10-K	2026-01-25	2	22.0	36.0	34.0		3	25.0	56.0	SMCI/DELL/ODMs->Hyperscalers	10-K FY2026: 2 direct cust = 22%, 14% (36% vs 34% FY25, 13% FY24); 3 direct cust AR = 25%, 18%, 13% (56% vs 33% FY25)
+AMD	L1_AI_Silicon	10-K	2025-12-27	0	0.0	0.0	0.0					None>=10%	10-K FY2025: No customer >=10% in FY25 or FY24 (18% in FY23)
+AVGO	L1_AI_Silicon	10-K	2026-11-01	1	49.0	49.0	32.0	50.0	1	68.0	68.0	Distributor(49%rev,68%AR);Top5End=50%	10-K FY2026 Note 13: 1 cust=49% rev (32% FY25, 28% FY24), 68% net AR (44% FY25); Top5 end cust=50% (40% FY25)
+MU	L1_AI_Silicon	10-K	2026-09-03	0	0.0	0.0	17.0	50.0				Top10>50%;DC=60%	10-K FY2026 Note 21: No single cust >=10% in FY26 (17% in FY25, 10% in FY24); Top10 >50% rev, Data Center=60%
+MRVL	L1_AI_Silicon	10-K	2026-01-31	2	37.0	51.0	47.0	82.0	4		73.0	DistA(37%);CustA(14%);Top10=82%	10-K FY2026: Dist A=37% (34% FY25), Cust A=14% (13% FY25), Top10=82%; 4 cust AR=73% (72% FY25)
+QCOM	L1_AI_Silicon	10-K	2026-09-27	2	22.0	42.0	41.0					AAPL(named);Samsung(named)	10-K FY2026 Item 1 & Note 8: Explicitly names Apple & Samsung >=10%; Cust (x)=22%, Cust (y)=20% (42% vs 41% FY25)
+INTC	L1_AI_Silicon	10-K	2025-12-27	3	19.0	43.0	45.0					DELL;Lenovo;HPQ	10-K FY2025: Top 3 cust = 19%, 12%, 12% (43% vs 45% FY24, 40% FY23)
+ARM	L1_AI_Silicon	20-F	2026-03-31	3	16.0	42.0	49.0					ArmChina(named)	20-F FY2026: 3 cust = 16%, 14%, 12% (42% vs 49% FY25); Arm China named exclusive PRC distributor
+CRDO	L1_AI_Silicon	10-K	2026-05-02	2	49.0	81.0	67.0		3	33.0	84.0	HyperscalerA(49%);HyperscalerB(32%)	10-K FY2026: Cust A=49% (67% FY25), Cust B=32% (81% total); AR: Cust D=33%, Cust B=32%, Cust E=19% (84% total)
+ALAB	L1_AI_Silicon	10-K	2025-12-31	3	20.0	57.0	31.0	86.0	2	28.0	55.0	EndCust#1(>70%);Top3End=86%	10-K FY2025: Direct >=10% = 20%, 20%, 17% (57%); End cust #1 >70%, Top3 end=86%; AR: 28%, 27% (55%)
+ANET	L1_AI_Hardware	10-K	2025-12-31	2	26.0	42.0	35.0					MSFT/META(CloudTitans)	10-K FY2025: 2 end cust = 26% (20% FY24, 18% FY23) & 16% (15% FY24, 21% FY23); 42% total
+SMCI	L1_AI_Hardware	10-K	2026-06-30	1	28.1	28.1	54.8		3	23.0	52.6	1Supplier=63.1%(NVDA);Factoring$1.79B	10-K FY2026: 1 cust=28.1% rev (4 cust=54.8% FY25); 3 cust AR=23.0%, 17.1%, 12.5% (52.6% vs 47.0% FY25); 1 supplier=63.1% purchases
+DELL	L1_AI_Hardware	10-K	2026-01-30	1	12.0	12.0	0.0					ISG_AI_Hyperscaler	10-K FY2026: 1 cust=12% consolidated rev (ISG AI servers; 0% >=10% in FY25 & FY24)
+HPE	L1_AI_Hardware	10-K	2026-10-31	0	0.0	0.0	0.0					None>=10%	10-K FY2026: No single customer or distributor >10% of revenue or AR
+CLS	L1_AI_Hardware	10-K	2025-12-31	3	32.0	58.0	39.0	79.0	2			AMZN;META;GOOGL(namedCCS)	10-K FY2025: 3 CCS cust=32%, 14%, 12% (58% vs 39% FY24, 22% FY23), Top10=79%; 2 CCS cust >=10% AR; names AMZN/META/GOOGL/DELL/HPE/IBM
+JBL	L1_AI_Hardware	10-K	2026-08-31	1	20.0	20.0	16.0	37.0				AMZN(warrant);Top5=37%	10-K FY2026 Note 13: 1 Intelligent Infra cust=20% rev (16% FY25, <10% FY24); Top5=37%; Amazon 1.16M share warrant (Dec 2024)
+FLEX	L1_AI_Hardware	10-K	2026-03-31	0	0.0	0.0	0.0	45.0	1	16.0	16.0	CPI_SingleCust(16%AR);Top10=45%	10-K FY2026: No cust >10% rev (Top10=45% vs 44% FY25); 1 CPI customer = 16% of net AR (FY26)
+COHR	L1_AI_Hardware	10-K	2026-06-30	2	20.0	32.0	22.0					DC_Optical_Hyperscalers	10-K FY2026: 2 DC/Comm cust = 20% (10% FY25) & 12% (32% total vs 22% FY25, 10% FY24)
+APH	L1_AI_Hardware	10-K	2025-12-31	0	0.0	0.0	0.0					None>=10%	10-K FY2025 Note 13: No single customer >=10% of net sales (FY23-25)
+GLW	L1_AI_Hardware	10-K	2025-12-31	0	0.0	0.0	0.0					None>=10%	10-K FY2025: No single customer >=10% of consolidated net sales disclosed
+VRT	L1_AI_Hardware	10-K	2025-12-31	0	0.0	0.0	0.0					None>=10%	10-K FY2025: No single customer >=10% of consolidated net sales disclosed
+STX	L1_AI_Hardware	10-K	2026-07-03	1	14.0	14.0	10.0					Hyperscaler_Cloud	10-K FY2026: 1 cust=14% rev (10% FY25, <10% FY24)
+WDC	L1_AI_Hardware	10-K	2026-07-03	3	16.0	44.0	39.0	73.0				Cloud=89%;Top10=73%	10-K FY2026: 3 cust=16%, 15%, 13% (44% vs 39% FY25, 0% FY24); Top10=73% (68% FY25, 55% FY24); Cloud=89%
+MSFT	L2_Hyperscaler	10-K	2026-06-30	0	0.0	0.0	0.0					None>=10%	10-K FY2026: No individual customer >10% of revenue (FY24-26)
+AMZN	L2_Hyperscaler	10-K	2025-12-31	0	0.0	0.0	0.0					None>=10%	10-K FY2025: No individual customer >=10% of consolidated net sales
+GOOGL	L2_Hyperscaler	10-K	2025-12-31	0	0.0	0.0	0.0					None>=10%	10-K FY2025: No individual customer >10% of revenues (FY23-25)
+META	L2_Hyperscaler	10-K	2025-12-31	0	0.0	0.0	0.0					None>=10%	10-K FY2025: No customer >=10% of revenue or AR (FY23-25)
+ORCL	L2_Hyperscaler	10-K	2026-05-31	0	0.0	0.0	0.0					None>=10%	10-K FY2026: No individual customer >=10% of consolidated revenues
+AAPL	L2_Hyperscaler	10-K	2026-09-26	0	0.0	0.0	0.0		1	13.0	13.0	Carrier(13%AR)	10-K FY2026: No cust >=10% rev; 1 cust=13% trade AR (12% FY25); cellular carriers=33% AR
+EQIX	L2_DC_Host	10-K	2025-12-31	0	3.0	0.0	0.0					MaxCust=3%	10-K FY2025: Largest customer ~3% of recurring rev; none >=10% of rev or AR
+DLR	L2_DC_Host	10-K	2025-12-31	1	11.7	11.7	10.0					Top3=26%;Top20=51%(META,LUMN,JPM)	10-K FY2025: Largest cust ~11.7% ARR (~12% rev); Top3=26%, Top20=51% (names Meta, LinkedIn, Lumen, JPM)
+CORZ	L2_DC_Host	10-K	2025-12-31	1	72.0	72.0	80.0					CoreWeave(100%Coloc);MiningPool(72%)	10-K FY2025: CoreWeave=100% Colocation segment (590MW); 1 mining pool=72% total rev (80% FY24)
+APLD	L2_DC_Host	10-K	2026-05-31	2	59.0	84.0	59.0					HPC_Cust(59%);Hosting_Cust(25%)	10-K FY2026: 1 HPC customer=59% rev + 1 crypto hosting customer=25% rev (84% in 2 customers)

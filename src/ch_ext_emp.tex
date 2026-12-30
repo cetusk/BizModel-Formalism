@@ -651,6 +651,83 @@ $1.5$ 兆ドル規模で $1.5\%$ 以内に相殺する一方、全体の純負�
 顧客前受収益（$\$589.8\text{B}$：小売 $-\$205.7\text{B}$、航空・重工 $-\$145.1\text{B}$、クラウド/DC $-\$60.0\text{B}$、SaaS $-\$50.4\text{B}$）という
 対外部部門ポジション $K_{i,0}<0$ に由来しており、命題\ref{prop:network-conservation}の保存則を実決算規模で裏付けている。
 
+\subsection{SEC 10-K/20-F 主要顧客開示による実測有向グラフ \texorpdfstring{$K_{ij}$}{K\_ij} と Eisenberg--Noe 清算ストレステスト}
+\label{sec:ext-emp-kij}
+
+前小節の層別集計をさらに個社間の有向リンクへ踏み込むため、AI サプライチェーンの 5 層・38 社
+（層 0 ファウンドリ／製造装置 5 社、層 1A AI 半導体 10 社、層 1B AI サーバ／ネットワーク／機器 OEM 13 社、層 2A ハイパースケーラ 6 社、層 2B DC／AI ホスティング 4 社）の
+最新監査済 SEC Form 10-K／20-F（FY2025--FY2026）から、ASC 280（売上 $10\%$ 以上顧客）および ASC 275（売掛 $10\%$ 以上顧客）の開示文言と最新 XBRL 財務を直接抽出した
+（\texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_10k\_customer\_concentration.tsv}、\texttt{sec\_ecosystem\_latest\_financials.tsv}、
+\texttt{fetch\_sec\_10k\_customers.py}、\texttt{analyze\_network\_kij.py}）。
+層別の顧客集中度と売掛対現金比の非対称性を表\ref{tab:emp-10k-hourglass}にまとめる。
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+層（社数） & $\ge 10\%$ 売上 & 売掛含 & 中央 $\sum s_{\ge 10}$ & 中央 $\mathrm{AR}/H$ & 売上計 & 売掛計 & 買掛計 \\
+\midrule
+層 0 ファウンドリ・装置（5 社） & $5/5$ ($100\%$) & $5/5$ & $46.0\%$ & $0.60\times$ & $\$194.8\text{B}$ & $\$28.7\text{B}$ & $\$8.4\text{B}$ \\
+層 1A AI 半導体（10 社） & $8/10$ ($80\%$) & $8/10$ & $42.5\%$ & $0.48\times$ & $\$601.6\text{B}$ & $\$106.8\text{B}$ & $\$36.7\text{B}$ \\
+層 1B AI サーバ・機器（13 社） & $8/13$ ($62\%$) & $9/13$ & $14.0\%$ & $1.28\times$ & $\$365.8\text{B}$ & $\$61.9\text{B}$ & $\$90.1\text{B}$ \\
+層 2A ハイパースケーラ（6 社） & $0/6$ ($0\%$) & $1/6$ & $0.0\%$ & $0.52\times$ & $\$2{,}198.8\text{B}$ & $\$285.5\text{B}$ & $\$278.6\text{B}$ \\
+層 2B DC・AI ホスト（4 社） & $3/4$ ($75\%$) & $3/4$ & $41.9\%$ & $0.12\times$ & $\$16.3\text{B}$ & $\$1.8\text{B}$ & $\$3.2\text{B}$ \\
+\bottomrule
+\end{tabular}
+}
+\captionof{table}{AI サプライチェーン 38 社の SEC Form 10-K/20-F（FY2025--2026）顧客集中度・売掛対現金比の砂時計型非対称性（$H=\text{現金＋短期投資}$）。}
+\label{tab:emp-10k-hourglass}
+\end{center}
+
+表\ref{tab:emp-10k-hourglass}は、AI 産業の取引網が明確な\textbf{砂時計（ハブ・アンド・スポーク）型トポロジー}をなすことを示す。
+上流 3 層（層 0＋層 1、28 社）では $21/28$ 社（$75.0\%$；売掛含め $22/28=78.6\%$）が単一顧客 $10\%$ 以上を開示するのに対し、
+下流の層 2A ハイパースケーラ（MSFT・AMZN・GOOGL・META・ORCL・AAPL）は $0/6$ 社（$0.0\%$；Fisher 正確検定 $p=0.00128$、売掛含め $p=0.00824$）にとどまる。
+しかも前年比較可能な上流 21 社では $17$ 社で $\ge 10\%$ 顧客合計比率が上昇（減少は $4$ 社、中央変化 $+5.0$ pt、Wilcoxon $p=0.0227$）しており、
+たとえば NVDA（直接顧客 2 社 $36\%$、売掛上位 3 社 $56\%=\$21.54\text{B}$）、AVGO（単一顧客売上 $49\%$、売掛 $68\%=\$13.54\text{B}$）、
+LRCX（売掛 5 社 $72\%$）、CRDO（売上 2 社 $81\%$、売掛 3 社 $84\%$）、CLS（上位 3 社 $58\%$、上位 10 社 $79\%$）、
+SMCI（単一顧客 $28.1\%$、単一仕入先 $63.1\%$、売掛ファクタリング枠 $\$1.79\text{B}$）など、AI 投資ブーム下で上流の買手集中が急速に進行した。
+
+さらに命題\ref{prop:network-concentration-en}の脆弱度指標 $K_{i,1}/H_i = w_{i,1}a_i$ とサイト延長限界 $\Delta\tau_i^\star=365(H_i/r_i)/s_{i,1}$ を全 38 社へ適用し、
+明示開示リンク（KLAC$\to$TSM、QCOM$\to$AAPL、AVGO$\to$ANET、NVDA$\to$SMCI、CLS$\to$AMZN/META/GOOGL、JBL$\to$AMZN ワラント、DLR$\to$MSFT/META、CORZ$\to$CoreWeave）を軸に
+38 社・67 有向辺（年間取引流量 $\$459.2\text{B}$・信用残高 $K_{ij}=\$87.0\text{B}$）を再構成して、
+現金余力基準の Eisenberg--Noe 清算ストレステスト（N0--N4）を実行した結果を表\ref{tab:emp-kij-clearing}に示す。
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+清算シナリオ / 脆弱ノード & 破綻 / 比 & 不足 / $K_1$ & 主な波及構造・実測閾値（38 社・67 辺網） \\
+\midrule
+N0 基準均衡（FY25--26） & $0/38$ & $\$0.00\text{B}$ & 全 38 社が買掛義務 $\bar p_i$ を $100\%$ 清算 \\
+N1 層2A CapEx $-40\%$ & 売上 $-\$100.8\text{B}$ & FCF $-\$66.1\text{B}$ & 層2A FCF $+\$189.5\text{B}$ 対 上流営業レバ L1B $2.55\times$・L0 $2.39\times$（NVDA $-\$36.2\text{B}$、CLS 赤字転落 $5.52\times$） \\
+N2 サイト延長 $+60\text{d}$ / $+90\text{d}$ & $1$ / $2$ 社 & $\$0.59\text{B}$ / $\$2.01\text{B}$ & 薄現金の層 1B OEM（CLS・JBL）が最先に枯渇（$+30\text{d}$ は $0$ 社） \\
+N3 単一ハブ破綻（$\ell=80\%$） & $0\text{--}1$ 社 & $\$0.00\text{--}0.08\text{B}$ & 債権損失 $\$4.1\text{--}7.9\text{B}$ だが現金潤沢な層 1A は吸収；GOOGL 破綻時のみ CLS 連鎖 \\
+N4 複合危機（$-40\%$＋$+60\text{d}$） & $2/38$ & $\$1.10\text{B}$ & CLS 清算率 $52.8\%$・JBL $98.5\%$（$+90\text{d}$ では NVDA・WDC 含め 4 社・$\$6.54\text{B}$） \\
+\midrule
+脆弱上位：CLS（層 1B） & $\mathrm{AR}/H=4.43\times$ & $K_1=\$0.84\text{B}$ & $K_1/H=1.42\times$（$w_1=32\%>w^\star_{80}=28\%$）、$K_{\mathrm{grp}}/H=2.57\times$、$\Delta\tau^\star_1=55\text{d}$（3 社 $30\text{d}$） \\
+脆弱上位：JBL（層 1B） & $\mathrm{AR}/H=3.75\times$ & $K_1=\$1.30\text{B}$ & $K_1/H=0.75\times$（$w_1=20\%$、$w^\star_{80}=33\%$）、$\Delta\tau^\star_1=88\text{d}$ \\
+集中上位：AVGO（層 1A） & $\mathrm{AR}/H=0.70\times$ & $K_1=\$13.54\text{B}$ & 単一顧客売掛 $68\%$ だが現金厚く $K_1/H=0.47\times$（NVDA 3 社 $56\%=\$21.54\text{B}$ も $0.43\times$） \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{SEC 10-K/20-F 38 社・67 有向辺の実測グラフ $K_{ij}$ に対する Eisenberg--Noe 清算ストレステスト（N0--N4）と命題\ref{prop:network-concentration-en}の脆弱度境界。}
+\label{tab:emp-kij-clearing}
+\end{center}
+
+表\ref{tab:emp-kij-clearing}から、上流内部の鋭い二極化が浮かび上がる。
+層 1A 半導体（NVDA $\mathrm{AR}/H=0.77\times$、AVGO $0.70\times$、MU $0.73\times$、ANET $0.18\times$、CRDO $0.16\times$）は売掛額こそ巨額であるものの
+手元現金＋短期投資が厚く、単一ハブの破綻（N3）や単独のサイト延長（N2）をほぼ吸収する一方、
+\textbf{層 1B の薄現金・低マージン OEM／EMS 層}（CLS $\mathrm{AR}/H=4.43\times$、JBL $3.75\times$、FLEX $1.96\times$、DELL $1.52\times$、WDC $1.28\times$、中央値 $1.28\times$）が
+ネットワーク全体の流動性ボトルネックをなす。
+とくに CLS は上位 1 社信用残高だけで現金の $1.42$ 倍（上位 3 社で $2.57$ 倍）、上位 3 社の $+30$ 日サイト延長で現金が枯渇し、
+ハイパースケーラ投資 $-40\%$（N1）では営業レバレッジ $5.52\times$ で FCF が黒字から赤字へ反転する。
+さらに投資縮小と長期サイト延長が重なる複合危機（N4：$-40\%$＋$+90\text{d}$）では、半期 FCF 減と運転資本凍結の相乗効果により
+現金要塞の NVDA（現金＋短期投資 $\$50.1\text{B}$）を含む 4 社・計 $\$6.54\text{B}$ の清算不足が発生し、
+命題\ref{prop:network-concentration-en}の単調比較静学と上流営業レバレッジ増幅が実決算網上で定量的に確証された
+（なお匿名顧客の買手割当ては SEC 開示の制約上、明示リンク以外の匿名辺を大手ハイパースケーラへ集約した上界評価であり、独立買手下界との幅は \texttt{simulator.html} タブ 3 で対話的に検証できる）。
+
 \subsection{ブーム後の座礁資産化・競争マージン減衰とヒステリシス再生（E10）}
 
 続いて、ブーム反動・ライフサイクル圧縮コホート（パンデミック先食い・EV/クリーン技術・暗号採掘・従来型通信/メディア、FY2021--2025、$n=178$ 社年）

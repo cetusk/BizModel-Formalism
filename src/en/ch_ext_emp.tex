@@ -747,6 +747,97 @@ unearned revenue: Retail $-\$205.7\text{B}$, Industrials/Aero $-\$145.1\text{B}$
 $-\$60.0\text{B}$, SaaS $-\$50.4\text{B}$) account for $96.3\%$ of the sector's net negative
 credit position ($-\$612.4\text{B}$), directly matching Proposition~\ref{prop:network-conservation}.
 
+\subsection{Empirical directed trade-credit graph \texorpdfstring{$K_{ij}$}{K\_ij} from SEC 10-K/20-F disclosures and Eisenberg--Noe clearing}
+\label{sec:ext-emp-kij}
+
+To move from layer aggregates to firm-to-firm directed links, we extracted verbatim ASC~280
+($\geq 10\%$ revenue customer) and ASC~275 ($\geq 10\%$ accounts receivable customer) disclosures
+together with matched latest audited XBRL financials (FY2025--FY2026) from SEC Form~10-K and 20-F
+filings across 38 companies spanning five layers of the AI supply chain: Layer~0 foundries and
+lithography/equipment (5 firms), Layer~1A AI silicon (10 firms), Layer~1B AI servers, networking,
+storage, and EMS/OEM hardware (13 firms), Layer~2A hyperscalers (6 firms), and Layer~2B data-centre
+and AI hosting operators (4 firms; \texttt{data/raw/firm\_panel/}\allowbreak\texttt{sec\_10k\_customer\_concentration.tsv},
+\texttt{sec\_ecosystem\_latest\_financials.tsv}, \texttt{fetch\_sec\_10k\_customers.py},
+\texttt{analyze\_network\_kij.py}). Table~\ref{tab:emp-10k-hourglass} summarizes the cross-layer
+asymmetry.
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Layer (firms) & $\ge 10\%$ Rev & Incl.\ AR & Med.\ $\sum s_{\ge 10}$ & Med.\ $\mathrm{AR}/H$ & Rev & AR & AP \\
+\midrule
+L0 Foundry/Equip.\ (5) & $5/5$ ($100\%$) & $5/5$ & $46.0\%$ & $0.60\times$ & $\$194.8\text{B}$ & $\$28.7\text{B}$ & $\$8.4\text{B}$ \\
+L1A AI Silicon (10) & $8/10$ ($80\%$) & $8/10$ & $42.5\%$ & $0.48\times$ & $\$601.6\text{B}$ & $\$106.8\text{B}$ & $\$36.7\text{B}$ \\
+L1B AI HW/OEM (13) & $8/13$ ($62\%$) & $9/13$ & $14.0\%$ & $1.28\times$ & $\$365.8\text{B}$ & $\$61.9\text{B}$ & $\$90.1\text{B}$ \\
+L2A Hyperscalers (6) & $0/6$ ($0\%$) & $1/6$ & $0.0\%$ & $0.52\times$ & $\$2{,}198.8\text{B}$ & $\$285.5\text{B}$ & $\$278.6\text{B}$ \\
+L2B DC/Hosting (4) & $3/4$ ($75\%$) & $3/4$ & $41.9\%$ & $0.12\times$ & $\$16.3\text{B}$ & $\$1.8\text{B}$ & $\$3.2\text{B}$ \\
+\bottomrule
+\end{tabular}
+}
+\captionof{table}{Hourglass customer-concentration asymmetry across 38 AI supply-chain firms from FY2025--FY2026 SEC Form 10-K/20-F filings ($H=\text{Cash}+\text{Short-term investments}$).}
+\label{tab:emp-10k-hourglass}
+\end{center}
+
+Table~\ref{tab:emp-10k-hourglass} documents a stark \textbf{hourglass (hub-and-spoke) topology}:
+among upstream hardware and silicon suppliers (Layers~0--1, 28 firms), $21/28$ ($75.0\%$; $22/28=78.6\%$
+including AR-only disclosures) report $\geq 10\%$ customer concentration, compared with $0/6$ ($0.0\%$)
+among downstream Layer~2A hyperscalers (MSFT, AMZN, GOOGL, META, ORCL, AAPL; two-sided Fisher exact
+$p=0.00128$, or $p=0.00824$ including AR). Moreover, among 21 upstream firms with active year-over-year
+$\geq 10\%$ disclosures, 17 increased concentration versus 4 decreased (median $\Delta=+5.0$~pp,
+Wilcoxon $p=0.0227$), exemplified by NVDA (two direct customers $36\%$ of revenue, three direct
+customers $56\%$ of AR $=\$21.54\text{B}$), AVGO (single customer $49\%$ of revenue and $68\%$ of
+net AR $=\$13.54\text{B}$), LRCX (five customers $72\%$ of AR), CRDO (two customers $81\%$ of revenue,
+three customers $84\%$ of AR), CLS (three customers $58\%$ of revenue, top 10 $=79\%$), and SMCI
+(single customer $28.1\%$ of revenue, single supplier $63.1\%$ of purchases, plus a $\$1.79\text{B}$
+receivables factoring facility).
+
+Evaluating Proposition~\ref{prop:network-concentration-en}'s vulnerability ratio $K_{i,1}/H_i = w_{i,1}a_i$
+and stretch threshold $\Delta\tau_i^\star=365(H_i/r_i)/s_{i,1}$ across all 38 firms, we reconstruct a
+38-node, 67-edge directed trade-credit graph ($\$459.2\text{B}/\text{yr}$ mapped flow; $K_{ij}=\$87.0\text{B}$)
+anchored on explicitly named 10-K/20-F links (KLAC$\to$TSM, QCOM$\to$AAPL, AVGO$\to$ANET, NVDA$\to$SMCI,
+CLS$\to$AMZN/META/GOOGL, JBL$\to$AMZN warrant, DLR$\to$MSFT/META, CORZ$\to$CoreWeave) and run
+headroom-calibrated Eisenberg--Noe clearing stress tests (N0--N4; Table~\ref{tab:emp-kij-clearing}).
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+Scenario / key node & Breach / ratio & Shortfall / $K_1$ & Contagion structure and thresholds (38 nodes, 67 edges) \\
+\midrule
+N0 Baseline (FY25--26) & $0/38$ & $\$0.00\text{B}$ & All 38 firms clear $100\%$ of trade payables $\bar p_i$ \\
+N1 L2A CapEx $-40\%$ & Rev $-\$100.8\text{B}$ & FCF $-\$66.1\text{B}$ & L2A FCF $+\$189.5\text{B}$ vs.\ upstream OpLev L1B $2.55\times$, L0 $2.39\times$ (NVDA $-\$36.2\text{B}$; CLS flips neg.\ $5.52\times$) \\
+N2 Stretch $+60\text{d}$ / $+90\text{d}$ & $1$ / $2$ firms & $\$0.59\text{B}$ / $\$2.01\text{B}$ & Thin-cash L1B OEMs (CLS, JBL) breach first ($+30\text{d}$ yields $0$ breaches) \\
+N3 Hub default ($\ell=80\%$) & $0\text{--}1$ firm & $\$0.00\text{--}0.08\text{B}$ & Rec.\ loss $\$4.1\text{--}7.9\text{B}$ absorbed by cash-rich L1A; only CLS breaches under GOOGL default \\
+N4 Joint bust ($-40\%$+$+60\text{d}$) & $2/38$ & $\$1.10\text{B}$ & CLS pays $52.8\%$, JBL $98.5\%$ ($+90\text{d}$ breaches 4 firms incl.\ NVDA \& WDC, $\$6.54\text{B}$) \\
+\midrule
+Vulnerable: CLS (L1B) & $\mathrm{AR}/H=4.43\times$ & $K_1=\$0.84\text{B}$ & $K_1/H=1.42\times$ ($w_1=32\%>w^\star_{80}=28\%$), $K_{\mathrm{grp}}/H=2.57\times$, $\Delta\tau^\star_1=55\text{d}$ (top-3 $30\text{d}$) \\
+Vulnerable: JBL (L1B) & $\mathrm{AR}/H=3.75\times$ & $K_1=\$1.30\text{B}$ & $K_1/H=0.75\times$ ($w_1=20\%$, $w^\star_{80}=33\%$), $\Delta\tau^\star_1=88\text{d}$ \\
+Concentrated: AVGO (L1A) & $\mathrm{AR}/H=0.70\times$ & $K_1=\$13.54\text{B}$ & Single-customer AR $68\%$ buffered by cash ($0.47\times$; NVDA top-3 $56\%=\$21.54\text{B}$ is $0.43\times$) \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{Eisenberg--Noe clearing stress tests (N0--N4) and Proposition~\ref{prop:network-concentration-en} vulnerability boundaries on the 38-firm, 67-edge SEC 10-K/20-F directed network.}
+\label{tab:emp-kij-clearing}
+\end{center}
+
+Table~\ref{tab:emp-kij-clearing} uncovers a sharp bifurcation inside the upstream stack.
+Layer~1A silicon leaders (NVDA $\mathrm{AR}/H=0.77\times$, AVGO $0.70\times$, MU $0.73\times$,
+ANET $0.18\times$, CRDO $0.16\times$) carry huge absolute receivable concentrations yet hold deep
+cash-and-securities fortresses that absorb isolated hub defaults (N3) or standalone stretches (N2).
+By contrast, \textbf{thin-cash Layer~1B EMS/OEM intermediaries} (CLS $\mathrm{AR}/H=4.43\times$,
+JBL $3.75\times$, FLEX $1.96\times$, DELL $1.52\times$, WDC $1.28\times$, layer median $1.28\times$)
+form the true liquidity bottleneck: CLS's single largest customer receivable alone equals $1.42\times$
+its cash ($2.57\times$ for its top three), a 30-day stretch across its top three hyperscalers exhausts
+cash completely, and a $-40\%$ hyperscaler capex pull-back flips its FCF negative via $5.52\times$
+operating leverage. Only when a correlated capex pull-back ($-40\%$) coincides with a severe
+90-day payment stretch (N4) does liquidity stress breach cash-rich silicon leaders such as NVDA
+(4~firms, $\$6.54\text{B}$ shortfall). Because SEC anonymization leaves non-named buyers pooled onto
+major hyperscalers as an upper bound, \texttt{simulator.html} Tab~3 lets readers vary capex cuts,
+payment stretches, and hub defaults interactively on the live 38-firm dataset.
+
 \subsection{Post-boom stranded assets, competitive margin decay, and hysteresis revival (E10)}
 
 Table~\ref{tab:emp-phase-e10} summarizes E10 across boom--bust cohorts (pandemic pull-forward,

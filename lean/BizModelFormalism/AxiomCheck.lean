@@ -84,7 +84,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06Phase.prop_coupled_stranding_compression
 #print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_writedown_revival
 
--- Chapter 6 (Section 6.8: Multi-Agent Cash-Flow Network Dynamics — 10 theorems)
+-- Chapter 6 (Section 6.8: Multi-Agent Cash-Flow Network Dynamics — 16 theorems)
 #print axioms BizModelFormalism.Ch06Network.prop_network_antisym_sum_zero
 #print axioms BizModelFormalism.Ch06Network.prop_network_aggregate_W
 #print axioms BizModelFormalism.Ch06Network.prop_network_contagion_default
@@ -95,6 +95,12 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06Network.prop_network_clearing_fixed_bound
 #print axioms BizModelFormalism.Ch06Network.prop_network_hub_collapse_amplification
 #print axioms BizModelFormalism.Ch06Network.prop_network_clearing_conservation
+#print axioms BizModelFormalism.Ch06Network.prop_network_concentration_breach_ratio
+#print axioms BizModelFormalism.Ch06Network.prop_network_dso_stretch_breach
+#print axioms BizModelFormalism.Ch06Network.prop_network_common_buyer_amplification
+#print axioms BizModelFormalism.Ch06Network.prop_network_eisenberg_noe_monotone
+#print axioms BizModelFormalism.Ch06Network.prop_network_eisenberg_noe_shock_monotone
+#print axioms BizModelFormalism.Ch06Network.prop_network_upstream_operating_leverage
 
 -- Chapter 6 (Section 6.9: Adverse-Selection Screening & Real-Option Φ-Switching — 8 theorems)
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_ic_band

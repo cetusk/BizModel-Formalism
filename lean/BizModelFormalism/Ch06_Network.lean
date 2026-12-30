@@ -227,4 +227,133 @@ theorem prop_network_clearing_conservation {n : ℕ}
   intro j _
   rw [← Finset.sum_mul, hcol j, one_mul]
 
+/-! ## Proposition 5: 10-K Customer Concentration, Common-Buyer Pooling & Eisenberg–Noe Clearing -/
+
+/-- **Proposition `prop:network-concentration-threshold` (Part 1: ASC 275 AR concentration threshold)**:
+Expressing supplier `i`'s exposure to customer `j` as `K_ij = w_ij * AR_i` (`w_ij` = 10-K disclosed
+AR share) and aggregate credit-to-cash ratio `a_i = AR_i / H_i`, the single-customer vulnerability
+factorizes as `K_ij / H_i = w_ij * a_i`, and default loss `loss * K_ij` breaches headroom `H_i`
+iff `w_ij > 1 / (loss * a_i)`. -/
+theorem prop_network_concentration_breach_ratio (AR_i H_i w_ij loss : ℝ)
+    (hAR : 0 < AR_i) (hH : 0 < H_i) (hloss : 0 < loss) :
+    let K_ij := w_ij * AR_i
+    let a_i := AR_i / H_i
+    K_ij / H_i = w_ij * a_i ∧
+    (H_i - loss * K_ij < 0 ↔ 1 / (loss * a_i) < w_ij) := by
+  dsimp only
+  constructor
+  · ring
+  · have ha : 0 < AR_i / H_i := div_pos hAR hH
+    have hla : 0 < loss * (AR_i / H_i) := mul_pos hloss ha
+    rw [div_lt_iff₀ hla]
+    have hmul : w_ij * (loss * (AR_i / H_i)) = (loss * (w_ij * AR_i)) / H_i := by ring
+    rw [hmul, lt_div_iff₀ hH]
+    constructor <;> intro h <;> linarith
+
+/-- **Proposition `prop:network-concentration-threshold` (Part 2: Hub DSO-stretch breach)**:
+When a major customer representing revenue share `s_ij > 0` extends payment terms by `dtau` years,
+supplier `i`'s working-capital cash drain `s_ij * r_i * dtau` exhausts liquidity headroom `H_i`
+iff `dtau > h_i / s_ij`, where `h_i = H_i / r_i` is cash-to-revenue in years. -/
+theorem prop_network_dso_stretch_breach (H_i r_i s_ij dtau : ℝ)
+    (hr : 0 < r_i) (hs : 0 < s_ij) :
+    let h_i := H_i / r_i
+    H_i - (s_ij * r_i) * dtau < 0 ↔ h_i / s_ij < dtau := by
+  dsimp only
+  have hsr : 0 < s_ij * r_i := mul_pos hs hr
+  have hrew : H_i / r_i / s_ij = H_i / (s_ij * r_i) := by
+    rw [div_div, mul_comm r_i s_ij]
+  rw [hrew, div_lt_iff₀ hsr]
+  constructor <;> intro h <;> linarith
+
+/-- **Proposition `prop:network-common-buyer` (Common-buyer pooling dominance)**:
+Suppose `n` suppliers each hold a top-customer receivable `K i` against liquidity headroom `H i`,
+with default loss rate `loss`. The aggregate shortfall under a single common hub buyer defaulting
+simultaneously (`∑ i, max 0 (loss * K i - H i)`) weakly dominates any single-buyer shortfall
+`max 0 (loss * K i₀ - H i₀)`, and strictly dominates it whenever at least one other supplier
+`i₁ ≠ i₀` also breaches (`H i₁ < loss * K i₁`). -/
+theorem prop_network_common_buyer_amplification {n : ℕ}
+    (K H : Fin n → ℝ) (loss : ℝ) (i₀ i₁ : Fin n) (hne : i₁ ≠ i₀) :
+    let sf := fun i => max (0 : ℝ) (loss * K i - H i)
+    sf i₀ ≤ ∑ i : Fin n, sf i ∧
+    (H i₁ < loss * K i₁ → sf i₀ < ∑ i : Fin n, sf i) := by
+  dsimp only
+  have hnn : ∀ i : Fin n, (0 : ℝ) ≤ max 0 (loss * K i - H i) := fun i => le_max_left 0 _
+  constructor
+  · exact Finset.single_le_sum (fun i _ => hnn i) (Finset.mem_univ i₀)
+  · intro hbreach
+    have hpos : (0 : ℝ) < max 0 (loss * K i₁ - H i₁) :=
+      lt_max_of_lt_right (by linarith)
+    have hsub : ({i₀, i₁} : Finset (Fin n)) ⊆ Finset.univ := Finset.subset_univ _
+    have hle : ∑ i ∈ ({i₀, i₁} : Finset (Fin n)), max 0 (loss * K i - H i) ≤
+        ∑ i : Fin n, max 0 (loss * K i - H i) :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun i _ _ => hnn i)
+    rw [Finset.sum_pair hne.symm] at hle
+    linarith
+
+/-- Eisenberg–Noe clearing operator `Φ_EN(p)_i = min(pbar_i, max(0, e_i + ∑_j P_{ij} p_j))`. -/
+noncomputable def enStep {n : ℕ} (pbar e : Fin n → ℝ) (P : Fin n → Fin n → ℝ)
+    (p : Fin n → ℝ) (i : Fin n) : ℝ :=
+  min (pbar i) (max 0 (e i + ∑ j : Fin n, P i j * p j))
+
+/-- **Proposition `prop:network-en-monotone` (Boundedness & monotonicity of Eisenberg–Noe clearing)**:
+For any non-negative proportional liability matrix `P i j ≥ 0` and obligations `pbar i ≥ 0`,
+the clearing operator `enStep` maps every payment vector into `[0, pbar]` and is order-preserving
+(`p ≤ q → Φ_EN(p) ≤ Φ_EN(q)`), guaranteeing Tarski fixed-point existence and monotone convergence
+of Picard clearing iterations. -/
+theorem prop_network_eisenberg_noe_monotone {n : ℕ}
+    (pbar e : Fin n → ℝ) (P : Fin n → Fin n → ℝ) (p q : Fin n → ℝ)
+    (hP : ∀ i j, 0 ≤ P i j) (hpbar : ∀ i, 0 ≤ pbar i) (hpq : ∀ j, p j ≤ q j) :
+    ∀ i : Fin n,
+      0 ≤ enStep pbar e P p i ∧
+      enStep pbar e P p i ≤ pbar i ∧
+      enStep pbar e P p i ≤ enStep pbar e P q i := by
+  intro i
+  refine ⟨?_, ?_, ?_⟩
+  · unfold enStep
+    exact le_min (hpbar i) (le_max_left 0 _)
+  · unfold enStep
+    exact min_le_left _ _
+  · unfold enStep
+    apply min_le_min le_rfl
+    apply max_le_max le_rfl
+    apply add_le_add le_rfl
+    apply Finset.sum_le_sum
+    intro j _
+    exact mul_le_mul_of_nonneg_left (hpq j) (hP i j)
+
+/-- **Proposition `prop:network-en-monotone` (Part 2: Comparative statics under operating cash shock)**:
+Any downward shock to operating cash inflows (`e' ≤ e`, e.g., hyperscaler CapEx pull-back) together
+with lower incoming payments (`p' ≤ p`) monotonically reduces every node's clearing payment
+`Φ_EN(e'; p') ≤ Φ_EN(e; p)`. -/
+theorem prop_network_eisenberg_noe_shock_monotone {n : ℕ}
+    (pbar e e' : Fin n → ℝ) (P : Fin n → Fin n → ℝ) (p p' : Fin n → ℝ)
+    (hP : ∀ i j, 0 ≤ P i j) (he : ∀ i, e' i ≤ e i) (hp : ∀ j, p' j ≤ p j) :
+    ∀ i : Fin n, enStep pbar e' P p' i ≤ enStep pbar e P p i := by
+  intro i
+  unfold enStep
+  apply min_le_min le_rfl
+  apply max_le_max le_rfl
+  apply add_le_add (he i)
+  apply Finset.sum_le_sum
+  intro j _
+  exact mul_le_mul_of_nonneg_left (hp j) (hP i j)
+
+/-- **Proposition `prop:network-upstream-leverage` (Upstream operating-leverage amplification)**:
+For an upstream supplier with revenue `r > 0`, contribution margin `cm > 0`, and strictly positive
+fixed cash costs `F > 0` yielding positive baseline cash flow `C₀ = cm * r - F > 0`, a downstream
+demand/CapEx contraction `dr > 0` shrinks supplier cash flow by `dC = cm * dr` at a strictly larger
+percentage rate than revenue (`dC / C₀ > dr / r`), with operating-leverage factor `cm * r / C₀ > 1`. -/
+theorem prop_network_upstream_operating_leverage (r cm F dr : ℝ)
+    (hr : 0 < r) (hF : 0 < F) (hdr : 0 < dr) (hC0 : 0 < cm * r - F) :
+    let C₀ := cm * r - F
+    dr / r < (cm * dr) / C₀ ∧ 1 < (cm * r) / C₀ := by
+  dsimp only
+  constructor
+  · rw [div_lt_div_iff₀ hr hC0]
+    have hpos : 0 < dr * F := mul_pos hdr hF
+    have heq : dr * (cm * r - F) + dr * F = cm * dr * r := by ring
+    linarith
+  · rw [one_lt_div hC0]
+    linarith
+
 end BizModelFormalism.Ch06Network

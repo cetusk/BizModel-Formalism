@@ -4,7 +4,7 @@
 
 🌐 **日本語** ・ [English](README.en.md)
 
-> **v0.29.18**（2026年12月30日）— **本稿は建設中です。**
+> **v0.29.19**（2026年12月31日）— **本稿は建設中です。**
 > 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 > 引用される場合は版を明記してください。
 
@@ -14,7 +14,7 @@
 📖 **[HTML で読む](https://cetusk.github.io/BizModel-Formalism/book/book.html)** ・
 📄 **[PDF](https://cetusk.github.io/BizModel-Formalism/book.pdf)**（295ページ） ・
 📊 **[実証ダッシュボード](https://cetusk.github.io/BizModel-Formalism/dashboard.html)** ・
-🔬 **[構造診断＆進化シミュレータ（421社連動）](https://cetusk.github.io/BizModel-Formalism/simulator.html)** ・
+🔬 **[構造診断＆進化・38社実測網清算シミュレータ](https://cetusk.github.io/BizModel-Formalism/simulator.html)** ・
 🗺️ **[ロードマップ](ROADMAP.md)**
 
 English edition（全訳）:
@@ -34,8 +34,9 @@ English edition（全訳）:
 
 ## この文書が主張しないこと
 
-**予測理論ではない。** 事前登録した予測の多くが棄却された。
-枠組みは記述の道具として機能するが、記述された量が何を予測するかについて確立した結果を持たない。
+**無条件の一点予測理論ではない。** マクロ集計や慣行価格に関する事前登録予測の多くが棄却された。
+一方、外生条件を固定したときの個別企業の流動性境界（$g \le g^\star$、レバレッジ反転、破綻前ヘッドルーム）、
+企業間信用保存則、および実測取引網上の清算波及は禁止領域・条件付き境界として強く成立する。
 
 **個々の構成要素の多くは既存理論に対応がある。** 取引信用、bonding argument、
 シグナリング、前払い契約の研究などが、同一の和の項として現れることを示す点に寄与がある。
@@ -56,9 +57,9 @@ lualatex book.tex && lualatex book.tex && lualatex book.tex   # 日本語 PDF
 lualatex book-en.tex && lualatex book-en.tex && lualatex book-en.tex  # 英語 PDF
 ./build-figures.sh                                            # 図を SVG 化
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book book.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book v0.29.18 ja             # 目次サイドバー
+python3 inject-sidebar.py ../docs/book v0.29.19 ja             # 目次サイドバー
 make4ht -l -f html5+dvisvgm_hashes -d ../docs/book-en book-en.tex "mathml,2"
-python3 inject-sidebar.py ../docs/book-en v0.29.18 en
+python3 inject-sidebar.py ../docs/book-en v0.29.19 en
 ```
 
 必要なもの: TeX Live（luatexja, unicode-math）、Noto CJK、Latin Modern、
@@ -93,7 +94,7 @@ python3 scripts/check.py       # 整合性の検査（内容変更のたびに�
 
 ## 形式検証（Lean 4）
 
-第I部（第2–6章）および第II部（第8–12章）の主要命題・系（11モジュール・108定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
+第I部（第2–6章）および第II部（第8–12章）の主要命題・系（11モジュール・114定理）を Lean 4（`v4.18.0`）＋ Mathlib で `sorry` なし・標準公理のみで機械検証済み（`lean/`、GitHub Actions 自動検証対応）。
 
 ```bash
 cd lean

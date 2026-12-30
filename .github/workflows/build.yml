@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERSION: v0.29.18
+  VERSION: v0.29.19
 
 jobs:
   build:
@@ -152,6 +152,7 @@ jobs:
           cp .github/assets/dashboard.html docs/dashboard.html
           cp .github/assets/simulator.html docs/simulator.html
           cp .github/assets/sec_presets.json docs/sec_presets.json
+          cp .github/assets/ai_network_graph.json docs/ai_network_graph.json
           for d in book book-en; do
             cp .github/assets/style.css  docs/$d/custom.css
             cp .github/assets/toc.js     docs/$d/toc.js

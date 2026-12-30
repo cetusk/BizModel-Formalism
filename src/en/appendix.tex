@@ -318,7 +318,7 @@ through time differs.
 The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--6)
 and Part~\ref{part:catalog} (Chapters~8--12) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all eleven modules and 108 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all eleven modules and 114 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -334,13 +334,13 @@ Module & Chapters & Principal results verified & Theorems \\
 \texttt{Ch05\_SurplusRisk} & Ch.\ 5 & Pooling variance and limit, membership capacity, discount rescheduling, three-way split, decay/half-life, cash neutrality, bounded equity & 8 \\
 \texttt{Ch06\_Extensions} & Ch.\ 6 & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
 \texttt{Ch06\_PhaseTransition} & Ch.\ 6 & Critical-boundary phase flip, hysteresis revival, stranded-asset threshold, coupled margin-decay stranding horizon and write-down revival, open-boundary undecidability & 10 \\
-\texttt{Ch06\_Network} & Ch.\ 6 & Network credit conservation, default/tightening contagion, circular-ecosystem cancellation, general-graph contraction bound, hub amplification, clearing conservation & 10 \\
+\texttt{Ch06\_Network} & Ch.\ 6 & Network credit conservation, default/tightening contagion, circular-ecosystem cancellation, general-graph contraction, hub amplification, 10-K concentration thresholds, common-buyer dominance, monotone Eisenberg--Noe clearing, upstream operating leverage & 16 \\
 \texttt{Ch06\_ScreeningOption} & Ch.\ 6 & Adverse-selection IC separation band, single-crossing, monitoring feasibility, real-option trigger multiple, inertia band, uncertainty widening, deterministic limit & 8 \\
 \texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
 \texttt{Ch11\_AIBusiness} & Ch.\ 11 & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
 \texttt{Ch12\_ModernCases} & Ch.\ 12 & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
 \midrule
-Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 108 \\
+Total & Ch.\ 2--12 & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 114 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
@@ -488,7 +488,7 @@ $\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & hack arrival and non-
 $A_{\mathrm{legacy}},\ \psi,\ \xi$ & legacy sunk infrastructure, reusable share, distress acquisition discount & Proposition~\ref{prop:hysteresis-revival} \\
 $\lambda_{\mathrm{trend}},\ \zeta,\ s_{\mathrm{ebitda}}$ & regime obsolescence rate, salvage reusability fraction, cash EBITDA margin $m+d$ & Proposition~\ref{prop:stranded-lifecycle} \\
 $t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & coupled stranding horizon, competitive margin decay rate, write-down revival ceiling & Proposition~\ref{prop:coupled-margin-compression} \\
-$K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & antisymmetric credit matrix, liquidity headroom, inter-layer spend, loss-transmission and clearing matrices & Definition~\ref{def:cf-network}, Proposition~\ref{prop:network-general-cascade} \\
+$K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & antisymmetric credit matrix, liquidity headroom, inter-layer spend, loss-transmission and clearing matrices & Definition~\ref{def:cf-network}, Propositions~\ref{prop:network-general-cascade} and~\ref{prop:network-concentration-en} \\
 $F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & fixed and contingent fees, monitoring cost, real-option switching trigger & Propositions~\ref{prop:adverse-selection-screening} and~\ref{prop:real-option-switching} \\
 \end{longtable}
 
@@ -611,7 +611,7 @@ Proposition~\ref{prop:ruin-prob} (Brownian ruin probability) & actuarial ruin th
 Proposition~\ref{prop:bilateral-sign}, Corollary~\ref{cor:m-ccc-comovement} (bilateral equilibrium) & financing-advantage hypothesis of trade credit \cite{petersen1997} and Nash bargaining \\
 Proposition~\ref{prop:pooling-endogenous} (endogenous correlation and excessive pooling) & limits of diversification and systemic risk \cite{wagner2010,ibragimov2011} \\
 Proposition~\ref{prop:menu-selection-breakage} (binary self-selection and load elasticity) & mechanism design, self-selection, and price discrimination \cite{dellavigna2006} \\
-Propositions~\ref{prop:network-conservation}--\ref{prop:network-general-cascade} (multi-agent credit networks and clearing) & financial/trade-credit networks and systemic clearing equilibria \cite{eisenberg2001} \\
+Propositions~\ref{prop:network-conservation}--\ref{prop:network-concentration-en} (multi-agent credit networks and Eisenberg--Noe clearing) & financial/trade-credit networks and systemic clearing equilibria \cite{eisenberg2001} \\
 Propositions~\ref{prop:adverse-selection-screening} and~\ref{prop:real-option-switching} (screening and real-option switching) & adverse-selection contract screening \cite{holmstrom1979} and real options under uncertainty \cite{dixit1994} \\
 \end{longtable}
 
@@ -669,7 +669,7 @@ Regulation of payment dates & Act on Ensuring Proper Transactions Involving Spec
 Protocol records & Ethereum public JSON-RPC, DefiLlama (TVL, fees, Hacks DB), Blockscout, Sourcify & Chapters~\ref{ch:protocol-emp} and~\ref{ch:ext-emp} \\
 Commercial AI tariffs & Public rate cards for 30 commercial AI services (\texttt{data/raw/ai\_pricing/}\allowbreak\texttt{ai\_pricing\_panel.tsv}) & Section~\ref{sec:ext-emp-e6} \\
 Ten well-known firms & Audited statutory filings (EDINET / SEC Form 10-K) and reported private AI financials (\texttt{data/raw/famous\_cases/}\allowbreak\texttt{famous\_cases\_panel.tsv}) & Section~\ref{sec:ext-emp-famous} \\
-SEC firm panels & US SEC EDGAR XBRL Company Facts (baseline 66 firms / 682 firm-years \texttt{sec\_firm\_panel.tsv}; large 423 firms / 4,414 firm-years \texttt{sec\_large\_panel.tsv}; quarterly 10-Q Ch.\ 11 24 firms / 191 firm-quarters \texttt{sec\_quarterly\_ch11.tsv}) & Sections~\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-network} \\
+SEC firm panels \& 10-K network & US SEC EDGAR XBRL (66 firms \texttt{sec\_firm\_panel.tsv}; 423 firms \texttt{sec\_large\_panel.tsv}; Ch.\ 11 10-Q \texttt{sec\_quarterly\_ch11.tsv}; 38-firm AI supply-chain 10-K/20-F customer disclosures \texttt{sec\_10k\_customer\_concentration.tsv}, \texttt{sec\_ecosystem\_latest\_financials.tsv}) & Sections~\ref{sec:ext-emp-panel}--\ref{sec:ext-emp-network} \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Data sources used in the empirical work.}
@@ -686,7 +686,7 @@ The calculations of Chapter~\ref{part:industry} use \texttt{ccc.py}, \texttt{e1.
 and~\ref{sec:predZ-result} use \texttt{parse\_jinzai.py}, \texttt{predY.py} and \texttt{predZ.py}
 (coding rules for refund filings are documented in \texttt{data/raw/jinzai/}\allowbreak\texttt{henreikin/README.md});
 the hack and exit decomposition of Section~\ref{sec:lambda-decomp} uses \texttt{phi/}\allowbreak\texttt{lambda\_decomp.py};
-and the extension tests (E1--E10), ten-firm calibration, SEC EDGAR annual/quarterly panel validations, and $\Phi$-space evolutionary experiments of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}, \texttt{ai\_pricing\_test.py}, \texttt{famous\_cases.py}, \texttt{fetch\_sec\_panel.py}, \texttt{analyze\_firm\_panel.py}, \texttt{fetch\_sec\_large\_panel.py}, \texttt{fetch\_sec\_quarterly\_ch11.py}, \texttt{analyze\_horizons\_123.py}, \texttt{build\_sec\_presets.py}, and \texttt{evolve\_phi\_sim.py}. The full mapping is listed in \texttt{data/README.md}.
+and the extension tests (E1--E10), ten-firm calibration, SEC EDGAR annual/quarterly panel and 10-K directed-graph clearing validations, and $\Phi$-space evolutionary experiments of Chapter~\ref{ch:ext-emp} use \texttt{ext\_tests.py}, \texttt{ai\_pricing\_test.py}, \texttt{famous\_cases.py}, \texttt{fetch\_sec\_panel.py}, \texttt{analyze\_firm\_panel.py}, \texttt{fetch\_sec\_large\_panel.py}, \texttt{fetch\_sec\_quarterly\_ch11.py}, \texttt{analyze\_horizons\_123.py}, \texttt{fetch\_sec\_10k\_customers.py}, \texttt{fetch\_ecosystem\_xbrl\_latest.py}, \texttt{analyze\_network\_kij.py}, \texttt{build\_sec\_presets.py}, and \texttt{evolve\_phi\_sim.py}. The full mapping is listed in \texttt{data/README.md}.
 
 \paragraph{On handling.}
 All statistics used are public. The Jinzai Service General Site alone, however, publishes
