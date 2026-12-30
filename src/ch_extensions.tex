@@ -1032,14 +1032,148 @@ $f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{
 \end{enumerate}
 \end{example}
 
+%------------------------------------------------------------
+\section{多主体キャッシュフロー・ネットワーク動学：保存則・連鎖破綻・産業循環}
+\label{sec:ext-network}
+%------------------------------------------------------------
+
+前節までの議論は単一企業または二社間の交渉を対象としてきた。
+しかし現実の市場における資金詰まり、連鎖倒産、あるいは AI 産業に見られる上流から下流への巨額な循環設備投資は、
+複数主体が反対称な信用ポジションと内部取引で結ばれた\textbf{ネットワーク上の現象}である。
+本節では、第\ref{sec:kappa}章の反対称性（命題\ref{prop:kappa-antisym}）を有限グラフ上の行列力学へ引き上げ、
+(1) ネットワーク信用保存則、(2) 連鎖破綻とサイト短縮の伝播条件、(3) 多層エコシステム循環取引の外部資金下限を導く。
+
+\begin{definition}[キャッシュフロー・ネットワーク]
+\label{def:cf-network}
+有限個の法人主体 $\mathcal{N}=\{1,\dots,N\}$ と外部部門 $0$（家計・資本市場・金融機関）からなる経済を考える。
+各主体 $i\in\mathcal{N}$ の主体 $j\in\mathcal{N}$ に対する正味信用ポジションを $K_{ij}\in\R$（$K_{ij}+K_{ji}=0$）、
+外部部門 $0$ に対する正味信用ポジションを $K_{i,0}\in\R$、在庫を $\mathrm{Inv}_i\geq 0$ とする。
+主体 $i$ の運転資本は $W_i := \sum_{j\in\mathcal{N}} K_{ij} + K_{i,0} + \mathrm{Inv}_i$ であり、
+流動性余力（ヘッドルーム）を $H_i := E_i + K_{\mathrm{debt},i} - A_i - W_i \geq 0$（式\eqref{eq:fundamental}の余裕）と定義する。
+また、主体 $j$ から主体 $i$ への期中キャッシュ支払（原価または設備投資を含む内部支出）を $S_{ij}\geq 0$、
+主体 $i$ の外部部門からの売上収入を $R_i^{\mathrm{ext}}$、外部部門への費用支出（賃金・電力・外部調達・税等）を $C_i^{\mathrm{ext}}$、
+外部運転資本増を $\dot{W}_i^{\mathrm{ext}}$ と書く。
+\end{definition}
+
+\begin{proposition}[ネットワーク信用保存則]
+\label{prop:network-conservation}
+定義\ref{def:cf-network}の任意の有限ネットワーク $\mathcal{N}=\{1,\dots,N\}$ において、
+企業間信用行列の反対称性 $K_{ij}+K_{ji}=0$（$\forall i,j\in\mathcal{N}$）から次が恒等的に成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item 企業間の内部信用ポジション総和は厳密にゼロである：
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} K_{ij} \;=\; 0 .
+  \label{eq:network-antisym-sum}
+  \end{equation}
+\item ネットワーク全体の集計運転資本は内部リンクを完全に相殺し、外部ポジションと在庫の和に等しい：
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K_{i,0} \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
+  \label{eq:network-agg-W}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+和の順序交換より $2\sum_i\sum_j K_{ij} = \sum_i\sum_j K_{ij} + \sum_j\sum_i K_{ij} = \sum_i\sum_j (K_{ij}+K_{ji}) = 0$ ゆえ式\eqref{eq:network-antisym-sum}を得る。
+各 $W_i$ を $i\in\mathcal{N}$ で足し合わせて式\eqref{eq:network-antisym-sum}を代入すれば式\eqref{eq:network-agg-W}が従う。
+\end{proof}
+
+命題\ref{prop:network-conservation}は系\ref{cor:kappa-nets-out}の行列一般化であり、
+ネットワーク内でどれほど複雑な取引信用網を張っても、部門全体の資金制約を緩めるのは外部部門とのポジション $K_{i,0}$ に限られることを示す。
+
+\begin{proposition}[連鎖破綻と決済サイト短縮の伝播条件]
+\label{prop:network-contagion}
+定義\ref{def:cf-network}において、主体 $i$ が流動性余力 $H_i>0$ と主体 $j$ への売掛ポジション $K_{ij}>0$ を持ち、
+主体 $j$ が流動性余力 $H_j\geq 0$ を持つとする。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{デフォルト連鎖条件}：主体 $j$ の破綻により債権 $K_{ij}$ の割合 $\ell\in(0,1]$ が回収不能となるとき、
+  主体 $i$ が連鎖破綻（$H_i - \ell K_{ij} < 0$）するための必要十分条件は
+  \begin{equation}
+  \ell\,K_{ij} \ >\ H_i \quad\Longleftrightarrow\quad \frac{K_{ij}}{H_i} \ >\ \frac{1}{\ell}
+  \label{eq:network-contagion-default}
+  \end{equation}
+  である（単一取引先集中度の上限）。
+\item \textbf{サイト短縮による流動性凍結の伝播}：資金逼迫した上流 $i$ が下流 $j$ との決済サイトを
+  $\Delta\tau_{ij}>0$ だけ短縮すると（取引流量 $r_{ij}>0$）、下流 $j$ の運転資本は $\Delta W_j = r_{ij}\Delta\tau_{ij}$ だけ急増し、
+  $r_{ij}\Delta\tau_{ij} > H_j$ のとき下流 $j$ が流動性破綻する。
+\item \textbf{連鎖ドミノの臨界比率}：各リンクの与信残高が $K_{\mathrm{link}}>0$、各ノードの余力比率が $h := H/K_{\mathrm{link}}$ で一様な連鎖では、
+  完全信用凍結（$\ell=1$ または全額サイト短縮）が全下流ノードへ連鎖破綻として伝播する必要十分条件は $h < 1$ である
+  （$h \geq 1$ であれば衝撃は初段で吸収される）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は $H_i-\ell K_{ij}<0 \iff H_i<\ell K_{ij}$ の両辺を正数 $\ell H_i$ で割れば式\eqref{eq:network-contagion-default}を得る。
+(2) は $H_j - r_{ij}\Delta\tau_{ij}<0 \iff H_j < r_{ij}\Delta\tau_{ij}$ より直ちに従う。
+(3) は $K_{\mathrm{link}}>0$ より $H - K_{\mathrm{link}} < 0 \iff H/K_{\mathrm{link}} < 1$、かつ $0\leq H-K_{\mathrm{link}} \iff 1\leq h$ である。
+\end{proof}
+
+命題\ref{prop:network-contagion}は、個別企業の破綻やサイト短縮が「単一取引先集中度 $K_{ij}/H_i$」と「余力比率 $h$」という
+直接観測可能な閾値を通じて市場全体へ波及する条件を与える。
+
+\begin{proposition}[多層エコシステム循環取引の保存則と外部資金下限]
+\label{prop:network-circular-ecosystem}
+定義\ref{def:cf-network}の $N$ 層エコシステムにおいて、各層 $i\in\mathcal{N}$ のフリーキャッシュフローが
+$\FCF_i := R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}} + \sum_{j\in\mathcal{N}} S_{ij} - \sum_{j\in\mathcal{N}} S_{ji}$
+で与えられるとする。このとき次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{内部循環支出の恒等相殺}：エコシステム全体の総フリーキャッシュフローはすべての内部取引行列 $S_{ij}$ に一切依存せず、
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} \FCF_i
+  \;=\; \sum_{i\in\mathcal{N}} \bigl(R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}}\bigr)
+  \label{eq:network-circular-sum}
+  \end{equation}
+  が恒等的に成り立つ。
+\item \textbf{循環投資の錯覚と外部資本調達下限}：外部最終需要からの収入総和が外部費用・外部運転資本増を下回る
+  （$\sum_i R_i^{\mathrm{ext}} < \sum_i C_i^{\mathrm{ext}} + \sum_i \dot{W}_i^{\mathrm{ext}}$）ならば、
+  たとえ上流の特定層 $k$ が下流の巨額設備投資によって大幅な黒字（$\FCF_k \gg 0$）を計上していても、
+  系全体の総 $\FCF$ は厳密に負であり、全体の現金非負を維持するために外部資本市場から
+  \begin{equation}
+  F_{\mathrm{ext}} \ \geq\ \sum_{i\in\mathcal{N}} \bigl(C_i^{\mathrm{ext}} + \dot{W}_i^{\mathrm{ext}} - R_i^{\mathrm{ext}}\bigr) \ >\ 0
+  \label{eq:network-ext-floor}
+  \end{equation}
+  の純資金流入を継続的に要する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) は二重和の添字交換により $\sum_i\sum_j S_{ij} = \sum_j\sum_i S_{ij} = \sum_i\sum_j S_{ji}$ となるため内部項が恒等的に消去され、式\eqref{eq:network-circular-sum}を得る。
+(2) は式\eqref{eq:network-circular-sum}より $\sum_i\FCF_i < 0$ であり、$\sum_i\FCF_i + F_{\mathrm{ext}}\geq 0$ を整理すれば式\eqref{eq:network-ext-floor}が従う。
+\end{proof}
+
+命題\ref{prop:network-circular-ecosystem}は、一社の設備投資が上流企業の売上・黒字として現れる垂直エコシステムにおいて、
+個社決算だけを見て「産業全体が自己金融している」と誤認する循環投資の錯覚を排除する（具体値を例\ref{ex:ai-network-5layer}に示す）。
+
+\begin{example}[AI 4 層垂直エコシステムの循環収支と 3 社連鎖のサイト短縮破綻]
+\label{ex:ai-network-5layer}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{AI 4 層エコシステムの循環相殺（命題\ref{prop:network-circular-ecosystem}）：}
+  層 1（半導体ファブレス）、層 2（クラウド／DC）、層 3（基盤モデル）、層 4（API SaaS）の 4 層からなる年間収支（$\dot{W}^{\mathrm{ext}}=0$、単位：$\$10\text{億}$）を考える。
+  内部取引として層 2$\to$層 1 の GPU 設備投資 $\$60\text{B}$、層 3$\to$層 2 の計算基盤賃借 $\$45\text{B}$、層 4$\to$層 3 の API 支払 $\$15\text{B}$（内部循環計 $\$120\text{B}$）が流れ、
+  外部最終顧客からの収入は各層順に $R^{\mathrm{ext}}=(0,\,10,\,20,\,30)$（計 $\$60\text{B}$）、
+  外部費用（ファウンドリ・電力・土地・人件費等）は $C^{\mathrm{ext}}=(25,\,35,\,30,\,10)$（計 $\$100\text{B}$）とする。
+  各層の単体 $\FCF$ は次のとおり明暗が分かれる：
+  層 1（半導体）$=+\$35\text{B}$、層 2（クラウド／DC）$=-\$40\text{B}$、層 3（基盤モデル）$=-\$40\text{B}$、層 4（API SaaS）$=+\$5\text{B}$。
+  しかし 4 層を合算すると内部循環 $\$120\text{B}$ は厳密に消滅し、総 $\FCF = +35-40-40+5 = -\$40\text{B} = \$60\text{B}-\$100\text{B}$ となる。
+  半導体層が巨額の黒字を計上していても、系全体では毎年最低 $\$40\text{B}$ の外部資本流入が不可欠である。
+\item \textbf{サイト短縮とデフォルトによる連鎖破綻（命題\ref{prop:network-contagion}）：}
+  年商 $r_{12}=1.2$ 億円（$1$ 年 $=360$ 日）・$60$ 日サイト（$K_{12}=2{,}000$ 万円）の取引連鎖で、
+  中間卸（主体 2）の流動性余力が $H_2=800$ 万円であるとする。
+  上流（主体 1）が支払サイトを $60$ 日から $30$ 日へ $\Delta\tau_{12}=30$ 日短縮すると、
+  主体 2 の必要運転資本は $\Delta W_2 = 1.2\text{億円}\times(30/360)=1{,}000$ 万円増え、現金残高が $-200$ 万円となって流動性破綻する。
+  同様に下流（主体 3）が売掛 $K_{23}=2{,}000$ 万円の $50\%$（$1{,}000$ 万円 $>H_2$）を貸倒れさせても主体 2 は連鎖破綻する。
+\end{enumerate}
+\end{example}
+
 \section{基礎体系と拡張の接続}
 \label{sec:ext-summary}
 
-本章の七つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
+本章の八つの拡張により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していた
 主要な簡略化境界（確率化、移行、流通、二面均衡、費用・情報の内生化、
-内生相関・自己選択・時間依存容量、および相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界）が
+内生相関・自己選択・時間依存容量、相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界、
+および多主体キャッシュフロー・ネットワーク動学）が
 いずれも基本不等式\eqref{eq:fundamental}・自己金融可能成長率\eqref{eq:gstar}・余剰分解の
-延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の四命題も Lean 4 で機械検証済み、付録\ref{app:proofs}）。
+延長上で閉じた形に定式化された（うち第\ref{sec:ext-phase-transition}節の四命題および第\ref{sec:ext-network}節の三命題も Lean 4 で機械検証済み、付録\ref{app:proofs}）。
 ただし本章の命題はいずれも演繹であり、その妥当性は観測によって別途検証される必要がある。
 このうち第\ref{sec:ext-stochastic}節〜第\ref{sec:ext-endogenous}節から導かれる五つの含意（$m$--$\CCC$ 共変、確率的成長ペナルティ、負の $\CCC$・拘束残高の逆回転流出、
 流動化の臨界割引率 $\eta^\star=g^\star(0)$、および $\mathcal{G}$ 拡張と成果連動強度の補完性）に対する事前登録検定は、

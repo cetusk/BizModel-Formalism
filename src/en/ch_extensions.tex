@@ -1137,18 +1137,176 @@ uniquely pinned down} (Example~\ref{ex:phase-revival-stranded} illustrates the n
 \end{enumerate}
 \end{example}
 
+%------------------------------------------------------------
+\section{Multi-agent cash-flow network dynamics: conservation, contagion, and circular ecosystems}
+\label{sec:ext-network}
+%------------------------------------------------------------
+
+The preceding sections examined a single firm or bilateral bargaining between two parties.
+In real markets, however, liquidity freezes, cascading bankruptcies, and massive vertical
+capex loops (as in the contemporary AI stack) are \textbf{network phenomena} linking many
+agents through antisymmetric credit positions and internal transfers. Lifting the
+antisymmetry of Chapter~\ref{sec:kappa} (Proposition~\ref{prop:kappa-antisym}) to a finite
+directed graph yields three results: (1)~network credit conservation, (2)~contagion and
+term-tightening cascade thresholds, and (3)~the external financing floor of circular
+multi-layer ecosystems.
+
+\begin{definition}[Cash-flow network]
+\label{def:cf-network}
+Consider a finite set of corporate agents $\mathcal{N}=\{1,\dots,N\}$ interacting with an
+external sector $0$ (households, capital markets, and banks). Write $K_{ij}\in\R$ for firm
+$i$'s net credit position against firm $j\in\mathcal{N}$ (satisfying $K_{ij}+K_{ji}=0$),
+$K_{i,0}\in\R$ for its position against sector $0$, and $\mathrm{Inv}_i\geq 0$ for its
+inventory. Firm $i$'s working capital is
+$W_i := \sum_{j\in\mathcal{N}} K_{ij} + K_{i,0} + \mathrm{Inv}_i$, and its liquidity
+headroom is $H_i := E_i + K_{\mathrm{debt},i} - A_i - W_i \geq 0$ (the slack in
+inequality~\eqref{eq:fundamental}). Let $S_{ij}\geq 0$ denote period cash payments from firm
+$j$ to firm $i$ (whether booked as operating cost or capex), $R_i^{\mathrm{ext}}$ firm $i$'s
+revenue from external sector $0$, $C_i^{\mathrm{ext}}$ its cash payments to sector $0$
+(labour, power, external procurement, taxes), and $\dot{W}_i^{\mathrm{ext}}$ its external
+working-capital expansion.
+\end{definition}
+
+\begin{proposition}[Network credit conservation]
+\label{prop:network-conservation}
+In any finite network $\mathcal{N}=\{1,\dots,N\}$ of Definition~\ref{def:cf-network} with
+antisymmetric inter-firm credit matrix $K_{ij}+K_{ji}=0$ ($\forall i,j\in\mathcal{N}$):
+\begin{enumerate}[label=(\arabic*)]
+\item Internal inter-firm credit sums identically to zero:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} K_{ij} \;=\; 0 .
+  \label{eq:network-antisym-sum}
+  \end{equation}
+\item Aggregate corporate working capital cancels every internal link, leaving external
+  positions plus aggregate inventory:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K_{i,0} \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
+  \label{eq:network-agg-W}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Exchanging summation indices gives
+$2\sum_i\sum_j K_{ij} = \sum_i\sum_j K_{ij} + \sum_j\sum_i K_{ij} = \sum_i\sum_j(K_{ij}+K_{ji})=0$,
+yielding~\eqref{eq:network-antisym-sum}. Summing $W_i$ over $i\in\mathcal{N}$ and applying
+\eqref{eq:network-antisym-sum} gives~\eqref{eq:network-agg-W}.
+\end{proof}
+
+Proposition~\ref{prop:network-conservation} generalizes Corollary~\ref{cor:kappa-nets-out}
+to arbitrary directed corporate networks: no web of internal trade credit can relax the
+sector's aggregate liquidity constraint without shifting positions against the outside sector $0$.
+
+\begin{proposition}[Contagion, payment-term tightening, and domino cascades]
+\label{prop:network-contagion}
+In Definition~\ref{def:cf-network}, suppose firm $i$ holds liquidity headroom $H_i>0$ and
+net receivable $K_{ij}>0$ from firm $j$, while firm $j$ holds headroom $H_j\geq 0$.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Default contagion}: If firm $j$ defaults and wipes out fraction
+  $\ell\in(0,1]$ of $K_{ij}$, firm $i$ suffers secondary insolvency ($H_i-\ell K_{ij}<0$)
+  if and only if
+  \begin{equation}
+  \ell\,K_{ij} \ >\ H_i \quad\Longleftrightarrow\quad \frac{K_{ij}}{H_i} \ >\ \frac{1}{\ell} .
+  \label{eq:network-contagion-default}
+  \end{equation}
+\item \textbf{Term-tightening propagation}: If liquidity-strained supplier $i$ shortens
+  payment terms to buyer $j$ by $\Delta\tau_{ij}>0$ on flow $r_{ij}>0$, buyer $j$'s working
+  capital jumps by $\Delta W_j = r_{ij}\Delta\tau_{ij}$, triggering insolvency at $j$
+  whenever $r_{ij}\Delta\tau_{ij} > H_j$.
+\item \textbf{Domino cascade ratio}: On a credit chain with uniform link exposure
+  $K_{\mathrm{link}}>0$ and node headroom ratio $h := H/K_{\mathrm{link}}$, a full credit
+  freeze ($\ell=1$ or full term cancellation) cascades across every downstream node if and
+  only if $h < 1$ (whereas $h \geq 1$ absorbs the shock at the first link).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), divide $H_i-\ell K_{ij}<0 \iff H_i<\ell K_{ij}$ by $\ell H_i>0$ to
+obtain~\eqref{eq:network-contagion-default}. Part~(2) is immediate from
+$H_j - r_{ij}\Delta\tau_{ij}<0$. Part~(3) follows from dividing $H - K_{\mathrm{link}}<0$
+and $0\leq H-K_{\mathrm{link}}$ by $K_{\mathrm{link}}>0$.
+\end{proof}
+
+Proposition~\ref{prop:network-contagion} pins down exact, observable concentration ratios
+($K_{ij}/H_i$ and $h$) separating shock absorption from cascading liquidity crises.
+
+\begin{proposition}[Circular-ecosystem cash conservation and external financing floor]
+\label{prop:network-circular-ecosystem}
+In an $N$-layer ecosystem of Definition~\ref{def:cf-network} where layer $i$'s free cash
+flow is
+$\FCF_i := R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}} + \sum_{j\in\mathcal{N}} S_{ij} - \sum_{j\in\mathcal{N}} S_{ji}$:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Exact cancellation of internal spend}: Aggregate ecosystem free cash flow is
+  completely independent of every internal transfer $S_{ij}$:
+  \begin{equation}
+  \sum_{i\in\mathcal{N}} \FCF_i
+  \;=\; \sum_{i\in\mathcal{N}} \bigl(R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}}\bigr) .
+  \label{eq:network-circular-sum}
+  \end{equation}
+\item \textbf{Circular-funding illusion and external capital floor}: Whenever aggregate
+  external end-user revenues fall short of aggregate external costs and working-capital
+  expansion ($\sum_i R_i^{\mathrm{ext}} < \sum_i C_i^{\mathrm{ext}} + \sum_i \dot{W}_i^{\mathrm{ext}}$),
+  aggregate ecosystem FCF is strictly negative even if an upstream layer $k$ books massive
+  positive $\FCF_k \gg 0$ from downstream capex, and sustaining non-negative aggregate cash
+  requires continuous external capital inflows satisfying
+  \begin{equation}
+  F_{\mathrm{ext}} \ \geq\ \sum_{i\in\mathcal{N}} \bigl(C_i^{\mathrm{ext}} + \dot{W}_i^{\mathrm{ext}} - R_i^{\mathrm{ext}}\bigr) \ >\ 0 .
+  \label{eq:network-ext-floor}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), swapping indices yields $\sum_i\sum_j S_{ij} = \sum_j\sum_i S_{ij} = \sum_i\sum_j S_{ji}$,
+cancelling the internal transfers identically to give~\eqref{eq:network-circular-sum}. For~(2),
+\eqref{eq:network-circular-sum} implies $\sum_i\FCF_i < 0$, and rearranging
+$\sum_i\FCF_i + F_{\mathrm{ext}}\geq 0$ yields~\eqref{eq:network-ext-floor}.
+\end{proof}
+
+Proposition~\ref{prop:network-circular-ecosystem} eliminates the circular-funding illusion
+in vertical capex ecosystems where downstream outlays appear as upstream cash profits
+(Example~\ref{ex:ai-network-5layer} works out the numbers).
+
+\begin{example}[Four-layer AI ecosystem conservation and three-firm term-tightening contagion]
+\label{ex:ai-network-5layer}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Circular-spend cancellation in a 4-layer AI stack (Proposition~\ref{prop:network-circular-ecosystem}):}
+  Consider four vertical layers---Layer~1 (fabless chips), Layer~2 (cloud/data centres),
+  Layer~3 (foundation models), and Layer~4 (API SaaS)---with $\dot{W}^{\mathrm{ext}}=0$
+  (in billions of dollars per year). Internal transfers consist of $\$60\text{B}$ of GPU
+  capex ($2\to 1$), $\$45\text{B}$ of compute leases ($3\to 2$), and $\$15\text{B}$ of API
+  fees ($4\to 3$), totalling $\$120\text{B}$. External end-customer revenues are
+  $R^{\mathrm{ext}}=(0,\,10,\,20,\,30)$ (total $\$60\text{B}$), while external outflows
+  (foundry, power, land, staff) are $C^{\mathrm{ext}}=(25,\,35,\,30,\,10)$ (total
+  $\$100\text{B}$). Layer-level FCFs diverge sharply: Layer~1 earns $+\$35\text{B}$,
+  Layer~2 burns $-\$40\text{B}$, Layer~3 burns $-\$40\text{B}$, and Layer~4 earns
+  $+\$5\text{B}$. Summing across all four layers cancels the $\$120\text{B}$ internal loop
+  identically, yielding aggregate $\FCF = +35-40-40+5 = -\$40\text{B} = \$60\text{B}-\$100\text{B}$:
+  despite massive upstream chip cash generation, the ecosystem requires at least
+  $\$40\text{B}/\text{yr}$ of external capital inflows.
+\item \textbf{Term tightening and default contagion (Proposition~\ref{prop:network-contagion}):}
+  On a 360-day-year supply chain with annual flow $r_{12}=120$~million yen and 60-day terms
+  ($K_{12}=20$~million yen), suppose wholesaler~2 holds headroom $H_2=8$~million yen.
+  If supplier~1 tightens terms by $\Delta\tau_{12}=30$~days (60d to 30d), wholesaler~2's
+  working capital jumps by $\Delta W_2 = 120\times(30/360) = 10$~million yen $> H_2$,
+  pushing cash to $-2$~million yen (insolvency). Likewise, a $50\%$ default loss on
+  $K_{23}=20$~million yen ($10$~million yen $> H_2$) triggers secondary insolvency.
+\end{enumerate}
+\end{example}
+
 \section{Connecting the baseline system and its extensions}
 \label{sec:ext-summary}
 
-Through the seven extensions in this chapter, the principal simplifying boundaries left open by
+Through the eight extensions in this chapter, the principal simplifying boundaries left open by
 the baseline system of Chapters~\ref{sec:phi}--\ref{sec:surplus} (stochastic dynamics,
 transitions, transferability, bilateral equilibrium, endogenous cost and information,
-endogenous correlation, menu selection, and time-varying capacity, together with phase
-transitions, hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem)
-are all closed directly atop the fundamental inequality~\eqref{eq:fundamental}, the
-self-financeable growth rate~\eqref{eq:gstar}, and the surplus decomposition (all four
-propositions of Section~\ref{sec:ext-phase-transition} are also machine-checked in Lean~4;
-Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
+endogenous correlation, menu selection, and time-varying capacity, phase transitions,
+hysteresis revival, lifecycle acceleration, and the open-boundary meta-theorem, together
+with multi-agent cash-flow network dynamics) are all closed directly atop the fundamental
+inequality~\eqref{eq:fundamental}, the self-financeable growth rate~\eqref{eq:gstar}, and
+the surplus decomposition (all four propositions of Section~\ref{sec:ext-phase-transition}
+and all three propositions of Section~\ref{sec:ext-network} are also machine-checked in
+Lean~4; Appendix~\ref{app:proofs}). Every result in this chapter is purely deductive and must be tested separately against
 observation. Pre-registered empirical tests of five implications derived from Sections~\ref{sec:ext-stochastic}--\ref{sec:ext-endogenous}
 --- accounting $m$--$\CCC$ co-movement, the stochastic growth penalty, unwinding outflows
 under negative $\CCC$ / locked balances, the critical factoring discount rate

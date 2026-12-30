@@ -50,7 +50,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
 <p class="sub">定式化・類型論・調査設計</p>
 
 <div class="banner">
-<strong>v0.29.15</strong>（2026年12月30日）&nbsp;&mdash;&nbsp;<strong>本稿は建設中です。</strong>
+<strong>v0.29.16</strong>（2026年12月30日）&nbsp;&mdash;&nbsp;<strong>本稿は建設中です。</strong>
 理論の構成、命題、実証の結論はいずれも変更されうるものです。
 引用される場合は版を明記してください。
 </div>
@@ -61,13 +61,15 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
 
 <div class="actions">
   <a class="btn primary" href="book/book.html">HTML で読む</a>
-  <a class="btn" href="book.pdf">PDF (282ページ)</a>
+  <a class="btn" href="book.pdf">PDF (284ページ)</a>
+  <a class="btn" href="dashboard.html">実証ダッシュボード</a>
   <a class="btn" href="https://github.com/cetusk/BizModel-Formalism">GitHub</a>
 </div>
 
 <div class="actions" style="margin-top:-.4em">
   <a class="btn" href="book-en/book-en.html">English (HTML)</a>
-  <a class="btn" href="book-en.pdf">English (PDF, 337 pages)</a>
+  <a class="btn" href="book-en.pdf">English (PDF, 341 pages)</a>
+  <a class="btn" href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md">Roadmap</a>
 </div>
 
 <h2>構成</h2>
@@ -96,7 +98,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
 <h2>再現と形式検証</h2>
 <p class="note">実証に用いた処理は <code>data/scripts/</code> に置いてあります。
 入力は法人企業統計、中小企業実態基本調査、人材サービス総合サイト、公開台帳（Ethereum / DefiLlama TVL・手数料・Hacks DB）、商用 AI 30 サービスの公開料金表、および SEC EDGAR XBRL 個社財務パネル（66 社・682 社年）です。
-第I部（第2&ndash;6章）および第II部（第8&ndash;12章）の主要命題・系（9モジュール・86定理）は Lean 4（<code>v4.18.0</code>）＋ Mathlib により <code>lean/</code> 配下で機械検証しています（<code>sorry</code> 0 件）。
+第I部（第2&ndash;6章）および第II部（第8&ndash;12章）の主要命題・系（10モジュール・92定理）は Lean 4（<code>v4.18.0</code>）＋ Mathlib により <code>lean/</code> 配下で機械検証しています（<code>sorry</code> 0 件）。
 PDF と HTML は <code>src/</code> の LaTeX ソースから GitHub Actions で自動生成されます。
 PDF の図は <code>src/figures/</code> の TikZ ソースから組版し、HTML 版では <code>.github/assets/figures.js</code> による対話 SVG 描画（JS 無効時は静的 SVG へフォールバック）を行います。</p>
 
@@ -106,7 +108,7 @@ PDF の図は <code>src/figures/</code> の TikZ ソースから組版し、HTML
 誤記や体裁の修正は第三桁で扱います（v0.8.0 &rarr; v0.8.1）。</p>
 
 <footer>
-v0.29.15（2026年12月30日）&nbsp;/&nbsp;<a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a>&nbsp;/&nbsp;
+v0.29.16（2026年12月30日）&nbsp;/&nbsp;<a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a>&nbsp;/&nbsp;
 本文 CC BY 4.0、コード MIT
 </footer>
 

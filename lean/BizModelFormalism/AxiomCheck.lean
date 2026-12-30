@@ -80,6 +80,14 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06Phase.prop_stranded_accel_monotonic
 #print axioms BizModelFormalism.Ch06Phase.prop_open_boundary_undecidable
 
+-- Chapter 6 (Section 6.8: Multi-Agent Cash-Flow Network Dynamics)
+#print axioms BizModelFormalism.Ch06Network.prop_network_antisym_sum_zero
+#print axioms BizModelFormalism.Ch06Network.prop_network_aggregate_W
+#print axioms BizModelFormalism.Ch06Network.prop_network_contagion_default
+#print axioms BizModelFormalism.Ch06Network.prop_network_domino_cascade
+#print axioms BizModelFormalism.Ch06Network.prop_network_circular_conservation
+#print axioms BizModelFormalism.Ch06Network.prop_network_external_funding_floor
+
 -- Part II
 #print axioms BizModelFormalism.Part2.prop_binding_switch
 #print axioms BizModelFormalism.Part2.prop_allocation

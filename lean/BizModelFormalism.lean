@@ -4,6 +4,7 @@ import BizModelFormalism.Ch04_GrowthLimits
 import BizModelFormalism.Ch05_SurplusRisk
 import BizModelFormalism.Ch06_Extensions
 import BizModelFormalism.Ch06_PhaseTransition
+import BizModelFormalism.Ch06_Network
 import BizModelFormalism.Part2_Subspaces
 import BizModelFormalism.Ch11_AIBusiness
 import BizModelFormalism.Ch12_ModernCases
