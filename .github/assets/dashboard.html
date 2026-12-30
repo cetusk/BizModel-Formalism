@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>推論 vs 実測 ダッシュボード — BizModel-Formalism</title>
+<title>実証・形式検証ダッシュボード — BizModel-Formalism</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
@@ -40,17 +40,8 @@ body{
 @media (max-width:680px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px}
 .kpi-label{font-size:11.5px;color:var(--muted);margin-bottom:2px}
-.kpi-val{font-size:1.55rem;font-weight:700;line-height:1.2}
+.kpi-val{font-size:1.5rem;font-weight:700;line-height:1.2}
 .kpi-sub{font-size:11px;color:var(--muted);margin-top:4px}
-
-.verdict-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
-.v-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:9px}
-.v-title{font-weight:700;font-size:13px}
-.v-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted)}
-.leg-i{display:inline-flex;align-items:center;gap:5px}
-.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
-.v-bar{display:flex;height:18px;border-radius:5px;overflow:hidden;gap:2px}
-.v-seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
 
 .tabs{display:flex;flex-wrap:wrap;gap:7px}
 .tab-btn{
@@ -82,12 +73,6 @@ body{
 .b-sup{background:rgba(21,128,61,.14);color:var(--success);border-color:rgba(21,128,61,.35)}
 .b-par{background:rgba(29,78,216,.14);color:var(--info);border-color:rgba(29,78,216,.35)}
 .b-rej{background:rgba(185,28,28,.14);color:var(--destructive);border-color:rgba(185,28,28,.35)}
-.b-unt{background:rgba(148,163,184,.18);color:var(--muted);border-color:var(--border)}
-
-.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.f-btn{background:var(--secondary);color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:11.5px;cursor:pointer}
-.f-btn.active{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
-.f-select{background:var(--secondary);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:11.5px;margin-left:auto}
 
 .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:6px}
 table{width:100%;border-collapse:collapse;font-size:12px}
@@ -95,7 +80,7 @@ th,td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vert
 th{background:var(--secondary);font-weight:700;font-size:11.5px;color:var(--muted);white-space:nowrap}
 tr:last-child td{border-bottom:none}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-svg{width:100%;display:block;overflow:visible}
+.cta{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:6px;background:var(--primary);color:var(--primary-fg);font-size:12px;font-weight:700;text-decoration:none}
 footer{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--primary);text-decoration:none}
 </style>
@@ -105,7 +90,7 @@ footer a{color:var(--primary);text-decoration:none}
   <div class="nav">
     <a href="index.html">&larr; トップページ（HTML / PDF）へ戻る</a>
     <div>
-      <a href="simulator.html">構造診断＆進化シミュレータ</a> &middot;
+      <a href="simulator.html">構造診断＆進化シミュレータ (421社)</a> &middot;
       <a href="book/book.html">日本語 HTML</a> &middot;
       <a href="book.pdf">日本語 PDF</a> &middot;
       <a href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md">ROADMAP</a>
@@ -113,236 +98,168 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <div class="top-bar">
-    <h1 class="top-title">BizModel-Formalism 推論 vs 実測 ダッシュボード</h1>
-    <div class="top-meta mono">v0.29.18 (Stage 47) &middot; Lean 4: 11モジュール・108定理 (sorry 0)</div>
+    <h1 class="top-title">BizModel-Formalism 実証・形式検証ダッシュボード</h1>
+    <div class="top-meta mono">v0.29.18 (Stage 47) &middot; SEC EDGAR 423社 &middot; Lean 4: 11モジュール・108定理 (sorry 0)</div>
   </div>
 
   <div class="kpi-grid">
     <div class="kpi">
-      <div class="kpi-label">事前登録（相異なる含意）</div>
-      <div class="kpi-val mono">31 件</div>
-      <div class="kpi-sub">延べ32件（D=&Phi;1重複）／取下6件</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">支持＋部分的支持</div>
-      <div class="kpi-val mono" style="color:var(--success)">13 / 26</div>
-      <div class="kpi-sub">検証可能26件中 50.0%（支持7・部分6）</div>
-    </div>
-    <div class="kpi">
       <div class="kpi-label">SEC 大規模パネル（423社）</div>
       <div class="kpi-val mono" style="color:var(--info)">4,414 社年</div>
-      <div class="kpi-sub">標本外 g&gt;g* OR=8.5 / Ch.11 24社収録</div>
+      <div class="kpi-sub">標本外357社・Ch.11 24社＋四半期191社四半期</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">企業間信用保存則（399社）</div>
+      <div class="kpi-val mono" style="color:var(--success)">101.5%</div>
+      <div class="kpi-sub">AP $1,498B / AR $1,475B（前受 $590Bが純負の96%）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">FCF 橋渡し精度（4,187社年）</div>
+      <div class="kpi-val mono" style="color:var(--success)">2.58 pt</div>
+      <div class="kpi-sub">中央絶対誤差（無パラメータ恒等式・&rho;=+0.856）</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Lean 4 形式検証</div>
       <div class="kpi-val mono" style="color:var(--primary)">108 定理</div>
-      <div class="kpi-sub">11モジュール（選別・実物オプション含む）</div>
-    </div>
-  </div>
-
-  <div class="verdict-box">
-    <div class="v-head">
-      <span class="v-title">事前登録 31 件（相異なる含意）の判定内訳</span>
-      <div class="v-legend">
-        <span class="leg-i"><span class="sw" style="background:var(--success)"></span>支持 7 (22.6%)</span>
-        <span class="leg-i"><span class="sw" style="background:var(--info)"></span>部分的支持 6 (19.4%)</span>
-        <span class="leg-i"><span class="sw" style="background:var(--destructive)"></span>棄却 13 (41.9%)</span>
-        <span class="leg-i"><span class="sw" style="background:var(--muted)"></span>検証不能 5 (16.1%)</span>
-      </div>
-    </div>
-    <div class="v-bar">
-      <div class="v-seg" style="width:22.6%;background:var(--success)">7</div>
-      <div class="v-seg" style="width:19.4%;background:var(--info)">6</div>
-      <div class="v-seg" style="width:41.9%;background:var(--destructive)">13</div>
-      <div class="v-seg" style="width:16.1%;background:var(--muted)">5</div>
+      <div class="kpi-sub">11モジュール（sorry 0・標準公理のみ）</div>
     </div>
   </div>
 
   <div class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="overview">1. 全体サマリー</button>
-    <button class="tab-btn" data-tab="prereg">2. 事前登録 全32件</button>
-    <button class="tab-btn" data-tab="panel">3. SEC 423社パネル &amp; 有名10社</button>
-    <button class="tab-btn" data-tab="diagnosis">4. 棄却原因・拡張理論・到達点</button>
+    <button class="tab-btn" data-tab="panel">2. SEC 423社・AI 67社網・Ch.11 四半期</button>
+    <button class="tab-btn" data-tab="famous">3. 有名企業 10 社 &amp; 境界点検</button>
+    <button class="tab-btn" data-tab="lean">4. Lean 4（108定理）&amp; 主要実証数値</button>
   </div>
 
-  <!-- TAB 1 -->
+  <!-- TAB 1: OVERVIEW -->
   <div class="pane active" id="pane-overview">
     <div class="panel">
-      <div class="p-title">領域別 推論 vs 実測ヒット率（事前登録 31 件［重複統合］）</div>
-      <div class="p-sub">「個社境界・保存則・ネットワーク（E5–E10）」は強く支持される一方、「マクロ集計での一点予測・慣行価格転嫁」は棄却された</div>
-      <svg viewBox="0 0 760 198" style="height:198px">
-        <g transform="translate(0,8)">
-          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">法人企業統計・個人企業 (10)</text>
-          <rect x="195" y="3" width="48" height="17" rx="2" fill="var(--success)"/>
-          <rect x="245" y="3" width="192" height="17" rx="2" fill="var(--destructive)"/>
-          <text x="219" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2</text>
-          <text x="341" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">8 棄却</text>
-          <text x="450" y="15" fill="var(--muted)" font-size="11" class="mono">支持: N,U / 棄却: E,F,M,O,P,E1,E2,E4</text>
-        </g>
-        <g transform="translate(0,42)">
-          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">族2・族5・手数料・労働 (11)</text>
-          <rect x="195" y="3" width="24" height="17" rx="2" fill="var(--success)"/>
-          <rect x="221" y="3" width="72" height="17" rx="2" fill="var(--info)"/>
-          <rect x="295" y="3" width="72" height="17" rx="2" fill="var(--destructive)"/>
-          <rect x="369" y="3" width="96" height="17" rx="2" fill="var(--muted)"/>
-          <text x="207" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
-          <text x="257" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">3 部分</text>
-          <text x="331" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">3</text>
-          <text x="417" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">4 不能</text>
-          <text x="478" y="15" fill="var(--muted)" font-size="11" class="mono">E5支持 / A,C,Y部分 / K,X,Z棄却</text>
-        </g>
-        <g transform="translate(0,76)">
-          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">公開台帳・無人化 (5)</text>
-          <rect x="195" y="3" width="24" height="17" rx="2" fill="var(--success)"/>
-          <rect x="221" y="3" width="24" height="17" rx="2" fill="var(--info)"/>
-          <rect x="247" y="3" width="48" height="17" rx="2" fill="var(--destructive)"/>
-          <rect x="297" y="3" width="24" height="17" rx="2" fill="var(--muted)"/>
-          <text x="207" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
-          <text x="233" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
-          <text x="271" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2</text>
-          <text x="309" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
-          <text x="334" y="15" fill="var(--muted)" font-size="11" class="mono">&Phi;2支持 / E3部分 / &Phi;1(D),&Phi;4棄却 / &Phi;3不能</text>
-        </g>
-        <g transform="translate(0,110)">
-          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">商用 AI・AI 67社網 (2)</text>
-          <rect x="195" y="3" width="48" height="17" rx="2" fill="var(--success)"/>
-          <text x="219" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2 支持</text>
-          <text x="256" y="15" fill="var(--muted)" font-size="11" class="mono">E6（料金18/18・オラクル6/6）・E9（層2 CapEx+8.6pt vs 層1 FCF 2.48x）</text>
-        </g>
-        <g transform="translate(0,144)">
-          <text x="0" y="14" fill="var(--fg)" font-weight="700" font-size="12">SEC 423社・Ch.11・相転移 (3)</text>
-          <rect x="195" y="3" width="24" height="17" rx="2" fill="var(--success)"/>
-          <rect x="221" y="3" width="48" height="17" rx="2" fill="var(--info)"/>
-          <text x="207" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">1</text>
-          <text x="245" y="15" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">2 部分</text>
-          <text x="282" y="15" fill="var(--muted)" font-size="11" class="mono">E7支持（標本外OR=8.5）/ E8部分（四半期10-Qでp=0.030）/ E10部分（k_A FCF p=2e-6）</text>
-        </g>
-        <text x="195" y="186" fill="var(--muted)" font-size="11">※ 11層信用網保存則（399社合計 AR=$1,475B vs AP=$1,498B, 比101.5%）＋有名10社点検＋進化実験120社も収録</text>
-      </svg>
-    </div>
-
-    <div class="panel">
+      <div class="p-title">理論の射程：強く成立する境界・保存則 vs 棄却されるマクロ予測</div>
+      <div class="p-sub">個別企業の流動性境界・ネットワーク保存則・会計恒等式は極めて高い分離力を持つ一方、マクロ集計での一点予測や慣行価格への転嫁は成立しない</div>
       <div class="tri">
         <div class="card-in">
-          <div class="card-h"><span>実測と強く整合したコア</span><span class="badge b-sup">支持・境界</span></div>
+          <div class="card-h"><span>実測と強く整合したコア</span><span class="badge b-sup">境界・保存則</span></div>
           <ul class="card-ul">
-            <li><strong>経路制約 M(t) &ge; 0</strong>：公開台帳で途絶前に残高が先行減少（&Phi;2, p=3.2e-9）。</li>
-            <li><strong>境界不等式 g &le; g*</strong>：SEC 66社パネルで超過群の赤字FCF OR=79.5、外部調達 OR=15.2。</li>
-            <li><strong>レバレッジ反転 r<sub>K</sub> &lt; g*<sub>infra</sub></strong>：黒字重資本企業で FCF +13.6% vs &minus;7.7%（p=1.6e-4）。</li>
-            <li><strong>AI 構造境界（E6）</strong>：層B 18/18 上限化、層C 自動オラクル 6/6 vs 専門家 0/6。</li>
+            <li><strong>成長限界 g &le; g*</strong>：SEC 標本外271社（n=2,189）で超過群の赤字FCF <strong>OR=8.5</strong> (p=1.9e-8)、外部調達 <strong>OR=4.4</strong>。</li>
+            <li><strong>破綻前ヘッドルーム（Ch.11 四半期）</strong>：申立前8四半期で流動比 <strong>1.29&times;&rarr;0.58&times;</strong> (p=2.6e-5)、自己資本比 +12.1%&rarr;&minus;5.3% (p=5.1e-6)。</li>
+            <li><strong>信用網保存則（399社）</strong>：売掛 $1,475B 対 買掛 $1,498B（<strong>AP/AR=101.5%</strong>）；純負の96.3%が顧客前受（$590B）。</li>
+            <li><strong>AI 垂直循環網（67社）</strong>：層2 CapEx/売上 +8.6pt（大手5社 $155B&rarr;$379B）対 層1 FCF <strong>2.48倍</strong>。</li>
+            <li><strong>レバレッジ反転 r<sub>K</sub> &lt; g*<sub>infra</sub></strong>：重資本黒字563社年で FCF <strong>+8.02% vs +0.40%</strong> (p=3.3e-6)。</li>
           </ul>
         </div>
         <div class="card-in">
-          <div class="card-h"><span>明確に棄却された予測</span><span class="badge b-rej">棄却</span></div>
+          <div class="card-h"><span>成立しなかった予測・境界外</span><span class="badge b-rej">棄却・非拘束</span></div>
           <ul class="card-ul">
-            <li><strong>CCC 景気先行性（E）</strong>：先行どころか逆符号・同期負相関。</li>
-            <li><strong>規模と与信の向き（F）</strong>：小規模ほど与信出し手ではなく逆（自己資本制約）。</li>
-            <li><strong>価格へのリスク転嫁（X, Z）</strong>：離職率5.5倍差でも手数料は20&ndash;30%慣行に固着。</li>
-            <li><strong>E1・E2（個社でも棄却確定）</strong>：売上分母ショック支配、現金M<sub>0</sub>が大きくペナルティ年1.23%は非拘束。</li>
+            <li><strong>CCC の景気先行性</strong>：先行どころか逆符号・同期負相関。</li>
+            <li><strong>規模と与信の向き</strong>：小規模ほど与信出し手ではなく逆（自己資本制約）。</li>
+            <li><strong>リスクの価格転嫁</strong>：離職率5.5倍差でも紹介手数料は20&ndash;30%慣行に固着。</li>
+            <li><strong>与信延長による利益率上昇</strong>：SEC個社二元FEでも DSO係数 &minus;0.621（売上分母ショックが支配）。</li>
+            <li><strong>成熟上場企業の確率ペナルティ</strong>：現金M<sub>0</sub>が大きく直接計測 W<sub>0</sub>/M<sub>0</sub>=0.70 &rarr; 年1.23%で非拘束。</li>
           </ul>
         </div>
         <div class="card-in">
-          <div class="card-h"><span>実務会計橋渡しの5補正</span><span class="badge b-par">R<sup>2</sup><sub>id</sub>=0.965</span></div>
+          <div class="card-h"><span>実務会計橋渡しの5補正</span><span class="badge b-par">MedAE 2.58pt</span></div>
           <ul class="card-ul">
-            <li><strong>離散高成長増分 g/(1+g)</strong>：年率100%超の連続近似過大推計を解消（R<sup>2</sup><sub>id</sub> &minus;7.1 &rarr; +0.84）。</li>
-            <li><strong>非現金 SBC＋現金税</strong>：642社年の中央絶対誤差を 4.90pt &rarr; 2.90pt（&minus;41%）へ圧縮。</li>
-            <li><strong>利払・IFRS16・REIT配当</strong>：財務CF側の継続流出として自己金融余力を規定。</li>
+            <li><strong>離散高成長増分 g/(1+g)</strong>：年率100%超の連続近似過大推計を解消（66社 R<sup>2</sup><sub>id</sub> &minus;7.1 &rarr; +0.84）。</li>
+            <li><strong>非現金 SBC＋現金税</strong>：4,187社年の中央絶対誤差を 4.73pt &rarr; <strong>3.00pt</strong>（66社 2.90pt, R<sup>2</sup><sub>id</sub>=0.965）へ圧縮。</li>
+            <li><strong>利払控除</strong>：さらに <strong>2.58pt</strong>（&rho;=+0.856）へ改善。</li>
+            <li><strong>IFRS 16 リース・REIT 配当</strong>：財務CF側の継続流出として自己金融余力を規定。</li>
             <li><strong>広義の営業負債 &kappa;<sub>L</sub></strong>：Costco 等では未払給与・経費が巨額現金の原資。</li>
           </ul>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- TAB 2 -->
-  <div class="pane" id="pane-prereg">
     <div class="panel">
-      <div class="p-title">事前登録した含意 全 32 件（延べ32件／相異なる31件）</div>
-      <div class="p-sub">付録D（app_prereg.tex）の全項目を判定・対象領域で絞り込み可能</div>
-      <div class="filters">
-        <button class="f-btn active" data-v="ALL">すべて (32)</button>
-        <button class="f-btn" data-v="支持">支持 (7)</button>
-        <button class="f-btn" data-v="部分的支持">部分的支持 (6)</button>
-        <button class="f-btn" data-v="棄却">棄却 (14)</button>
-        <button class="f-btn" data-v="検証不能">検証不能 (5)</button>
-        <select class="f-select" id="domainFilter">
-          <option value="ALL">全対象領域</option>
-          <option value="法人・個人">法人統計・個人企業</option>
-          <option value="族2・族5・手数料">族2・族5・手数料・労働</option>
-          <option value="手続き・無人化">公開台帳・無人化</option>
-          <option value="AI">AI 演繹</option>
-        </select>
-      </div>
+      <div class="p-title">&Phi;空間 進化・信用ネットワーク淘汰実験（120社・6類型・40四半期）</div>
+      <div class="p-sub">第17.9節（data/scripts/evolve_phi_sim.py）&mdash; 第12四半期に外生ショックを与えたときの類型別生存率とヒステリシス再復活</div>
       <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:52px">記号</th>
-              <th style="width:100px">対象</th>
-              <th>推論（事前登録した含意）と実測結果・統計量</th>
-              <th style="width:94px">判定</th>
+              <th>ショックシナリオ（シード 42）</th>
+              <th class="num">当初生存</th>
+              <th class="num">再生込稼働</th>
+              <th class="num">再復活社</th>
+              <th class="num">連鎖破綻</th>
+              <th class="num">軽資産2類型比</th>
+              <th>重資本・正CCC 類型の当初生存</th>
             </tr>
           </thead>
-          <tbody id="preregBody"></tbody>
+          <tbody>
+            <tr><td><strong>S0 平常運転</strong> (&rho;=3%, &lambda;=6%)</td><td class="num mono">83.3%</td><td class="num mono">83.3%</td><td class="num mono">0</td><td class="num mono">0</td><td class="num mono">71.1%</td><td>100%（AI定額ラッパーのみ 0%）</td></tr>
+            <tr><td><strong>S1 金利急騰</strong> (&rho;&rarr;12%)</td><td class="num mono">61.7%</td><td class="num mono">70.8%</td><td class="num mono">11</td><td class="num mono">5</td><td class="num mono">77.1%</td><td>DC 60%・小売 45%・製造 65%</td></tr>
+            <tr><td><strong>S2 寿命圧縮</strong> (&lambda;&rarr;28%)</td><td class="num mono">33.3%</td><td class="num mono">72.5%</td><td class="num mono">47</td><td class="num mono">19</td><td class="num mono">77.3%</td><td>DC/製造/小売すべて 0%（割引&xi;=25%で再生50&ndash;100%）</td></tr>
+            <tr><td><strong>S3 信用連鎖</strong> (&Delta;&tau;=60d, &ell;=80%)</td><td class="num mono">65.0%</td><td class="num mono">80.8%</td><td class="num mono">19</td><td class="num mono">4</td><td class="num mono">73.8%</td><td>製造 0%・小売 90%・DC 100%</td></tr>
+          </tbody>
         </table>
       </div>
-      <p style="margin:10px 0 0;font-size:11.5px;color:var(--muted)">
-        ※ 設計段階・対象外で取り下げ（6件）：G&ndash;I（料率規制：母集団3件のみ）、Q&ndash;S（労働側：労基法が6自由度中5つを制約し対象外＋個票不在）。
-      </p>
+      <a class="cta" href="simulator.html">ブラウザで進化シミュレータ＆SEC 421社診断を試す &rarr;</a>
     </div>
   </div>
 
-  <!-- TAB 3 -->
+  <!-- TAB 2: LARGE SEC PANEL -->
   <div class="pane" id="pane-panel">
     <div class="panel">
-      <div class="p-title">SEC EDGAR XBRL 大規模パネル（423社・4,414社年＋Ch.11 四半期10-Q 191社四半期）</div>
-      <div class="p-sub">第17.6–17.8節（sec_large_panel.tsv / sec_quarterly_ch11.tsv / analyze_horizons_123.py）</div>
+      <div class="p-title">SEC EDGAR 大規模パネル（423社・4,414社年）&amp; Ch.11 四半期10-Q（191社四半期）</div>
+      <div class="p-sub">第17.7&ndash;17.8節（sec_large_panel.tsv / sec_quarterly_ch11.tsv / analyze_horizons_123.py）</div>
       <div class="duo" style="margin-bottom:12px">
         <div class="card-in">
-          <div class="card-h"><span>E7・E8・E8-Q（大規模境界 &amp; Ch.11 四半期軌跡）</span><span class="badge b-sup">p &lt; 10<sup>&minus;5</sup></span></div>
+          <div class="card-h"><span>大規模境界分離 &amp; Ch.11 四半期軌跡</span><span class="badge b-sup">p &lt; 10<sup>&minus;5</sup></span></div>
           <ul class="card-ul">
-            <li><strong>E7 標本外新規271社 (n=2,189)</strong>：g&gt;g* 超過群の赤字FCF <strong>31.2% vs 5.1% (OR=8.5, p=1.9e-8)</strong>、外部調達 OR=4.4。</li>
-            <li><strong>E8 Ch.11 24社 vs 存続4,213社年</strong>：逼迫率 <strong>79.1% vs 38.6% (OR=6.02, p=1.8e-23)</strong>、FCF +0.24% vs +10.52%。</li>
-            <li><strong>E8-Q 四半期10-Q追跡 (t<sub>&minus;8Q</sub>&rarr;t<sub>&minus;1Q</sub>)</strong>：流動比率 <strong>1.29&times;&rarr;0.58&times; (p=2.6e-5)</strong>、自己資本比 +12.1%&rarr;&minus;5.3% (p=5.1e-6)、現金/年商 8.0%&rarr;5.5% (p=0.030)。</li>
-            <li><strong>Q1/Q5 大規模再現 (n=4,187)</strong>：FCF 橋渡し MedAE 4.73&rarr;3.00pt（利払込 2.58pt）、重資本レバ反転 +8.02% vs +0.40% (p=3.3e-6)。</li>
+            <li><strong>標本外新規 271社 (n=2,189)</strong>：g&gt;g* 超過群の赤字FCF <strong>31.2% vs 5.1% (OR=8.5, p=1.9e-8)</strong>、外部調達 OR=4.4 (p=1.1e-6)。</li>
+            <li><strong>Ch.11 24社 vs 存続4,213社年</strong>：逼迫率 <strong>79.1% vs 38.6% (OR=6.02, p=1.8e-23)</strong>、FCF中央値 +0.24% vs +10.52%。</li>
+            <li><strong>Ch.11 四半期10-Q (t<sub>&minus;8Q</sub>&rarr;t<sub>&minus;1Q</sub>)</strong>：流動比 <strong>1.29&times;&rarr;0.58&times; (p=2.6e-5)</strong>、自己資本比 +12.1%&rarr;&minus;5.3% (p=5.1e-6)、現金/年商 8.03%&rarr;5.50% (p=0.030)。</li>
+            <li><strong>重資本黒字レバ反転 (n=563)</strong>：r<sub>K</sub>&lt;g*<sub>infra</sub> 群 FCF <strong>+8.02% vs +0.40%</strong> (z=+4.65, p=3.3e-6)。</li>
           </ul>
         </div>
         <div class="card-in">
-          <div class="card-h"><span>E9（AI 67社網・11層保存則）&amp; E10（座礁資産・減衰）</span><span class="badge b-sup">AR/AP=101.5%</span></div>
+          <div class="card-h"><span>座礁資産・利益率減衰 &amp; 11区分信用保存則</span><span class="badge b-sup">AP/AR=101.5%</span></div>
           <ul class="card-ul">
-            <li><strong>E9 AI 3層 (FY22&rarr;25)</strong>：層2 CapEx/売上 <strong>12.6%&rarr;21.2% (+8.6pt)</strong>（大手5社 $155B&rarr;$379B, FCF/OCF 59%&rarr;34%）対 層1 FCF <strong>2.48倍</strong> ($55.7B&rarr;$138.2B)。</li>
-            <li><strong>11層信用保存則 (399社合計)</strong>：売掛 <strong>$1,475.4B</strong> vs 買掛 <strong>$1,498.1B（AP/AR=101.5%）</strong>、純負の信用は前受収益 $589.8B が 96.3% を説明。</li>
-            <li><strong>E10 座礁資産・利益率減衰</strong>：ブーム反動高k<sub>A</sub> FCF <strong>&minus;23.1% vs +7.2% (p=2.0e-6)</strong>、全社減損 OR=2.35、Spearman(m<sub>t-1</sub>,&Delta;m)=<strong>&minus;0.226 (p=1.0e-45)</strong>。</li>
+            <li><strong>ブーム反動期の k<sub>A</sub> 別 FCF (n=178)</strong>：高k<sub>A</sub> 群 <strong>&minus;23.10% vs +7.18%</strong> (z=&minus;4.75, p=2.0e-6)。</li>
+            <li><strong>資産減損発生率（全社・&gt;1%売上）</strong>：高k<sub>A</sub> 群 <strong>20.7% vs 10.0% (OR=2.35, p=1.5e-22)</strong>。</li>
+            <li><strong>競争的マージン減衰 (n=3,829)</strong>：Spearman(m<sub>t-1</sub>,&Delta;m)=<strong>&minus;0.2264 (p=1.0e-45)</strong>；上位四分位 &Delta;m=&minus;0.26pt vs 他 +0.39pt。</li>
+            <li><strong>399社 11区分 信用網保存則</strong>：売掛 $1,475.4B vs 買掛 $1,498.1B（<strong>比101.5%</strong>）；純負(&minus;$612.4B)の96.3%が前受収益($589.8B)。</li>
           </ul>
         </div>
       </div>
 
-      <div class="p-title">基礎 SEC 66 社パネル（682 社年）&amp; 有名企業 10 社点検</div>
-      <div class="p-sub">第17.5–17.6節（famous_cases_panel.tsv / sec_firm_panel.tsv）</div>
-      <div class="duo" style="margin-bottom:12px">
-        <div class="card-in">
-          <div class="card-h"><span>FCF 恒等式＋会計橋渡し精度（n=642社年）</span><span class="badge b-sup">R<sup>2</sup><sub>id</sub>=0.965</span></div>
-          <ul class="card-ul">
-            <li><strong>(a) 基礎式</strong>：MedAE 4.90pt / MeanAE 20.52pt / &rho;=+0.810</li>
-            <li><strong>(b) 離散 g/(1+g)</strong>：MeanAE 半減 10.49pt / R<sup>2</sup><sub>id</sub>=+0.838</li>
-            <li><strong>(c) +SBC &minus;Tax</strong>：<strong>MedAE 2.90pt (&minus;40.8%)</strong> / &rho;=+0.905 / R<sup>2</sup><sub>id</sub>=+0.965</li>
-            <li><strong>(c') +利払控除</strong>：<strong>MedAE 2.51pt</strong> / 高成長群 11.5&rarr;3.8pt</li>
-          </ul>
-        </div>
-        <div class="card-in">
-          <div class="card-h"><span>個社レベル E1/E2/E4 再検証 &amp; 境界イベント</span><span class="badge b-sup">p &lt; 10<sup>&minus;4</sup></span></div>
-          <ul class="card-ul">
-            <li><strong>E1 個社</strong>：DSO &beta;=&minus;0.621 (p=2.5e-9) &rarr; 棄却確定</li>
-            <li><strong>E2 個社</strong>：直接 W<sub>0</sub>/M<sub>0</sub>=0.70 &rarr; ペナルティ年1.23%（非拘束）</li>
-            <li><strong>E4 規模差逆転</strong>：小規模 &minus;53.0% vs 大規模 +193.7% (<strong>p=0.0023</strong>)</li>
-            <li><strong>g &gt; g* 境界</strong>：赤字FCF 68.3% vs 2.6% (<strong>OR=79.5</strong>)、外部調達 OR=15.2</li>
-            <li><strong>r<sub>K</sub> &lt; g*<sub>infra</sub></strong>：黒字重資本 FCF +13.6% vs &minus;7.7%、ROE +9.6% vs +1.3%</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="p-title" style="margin-top:6px">有名企業 10 社（監査済 7 社 FCF 比較＋第 11・12 章 4 業態境界点検）</div>
+      <div class="p-title" style="margin-top:6px">AI 垂直エコシステム 3 層（67 社）の監査済キャッシュフロー推移（FY2022&ndash;FY2025）</div>
       <div class="tbl-wrap" style="margin-top:8px">
+        <table>
+          <thead>
+            <tr>
+              <th>層（社数）・年度</th>
+              <th class="num">売上 ($B)</th>
+              <th class="num">OCF ($B)</th>
+              <th class="num">CapEx ($B)</th>
+              <th class="num">CapEx/売上</th>
+              <th class="num">FCF ($B)</th>
+              <th class="num">FCF/OCF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>層1 半導体</strong> (18社) FY2022</td><td class="num mono">350.2</td><td class="num mono">104.6</td><td class="num mono">48.9</td><td class="num mono">14.0%</td><td class="num mono">55.7</td><td class="num mono">53.2%</td></tr>
+            <tr><td><strong>層1 半導体</strong> (18社) FY2023</td><td class="num mono">326.0</td><td class="num mono">92.2</td><td class="num mono">49.2</td><td class="num mono">15.1%</td><td class="num mono">43.1</td><td class="num mono">46.7%</td></tr>
+            <tr><td><strong>層1 半導体</strong> (18社) FY2025</td><td class="num mono"><strong>513.4</strong></td><td class="num mono">184.8</td><td class="num mono">46.5</td><td class="num mono">9.1%</td><td class="num mono" style="color:var(--success)"><strong>138.2</strong></td><td class="num mono"><strong>74.8%</strong></td></tr>
+            <tr><td><strong>層2 クラウド/DC</strong> (19社) FY2022</td><td class="num mono">1,351.7</td><td class="num mono">313.4</td><td class="num mono">169.7</td><td class="num mono">12.6%</td><td class="num mono">143.7</td><td class="num mono">45.9%</td></tr>
+            <tr><td><strong>層2 クラウド/DC</strong> (19社) FY2025</td><td class="num mono">1,885.4</td><td class="num mono">626.6</td><td class="num mono" style="color:var(--destructive)"><strong>400.5</strong></td><td class="num mono"><strong>21.2%</strong></td><td class="num mono">226.1</td><td class="num mono" style="color:var(--destructive)"><strong>36.1%</strong></td></tr>
+            <tr><td>（うち大手5社 FY2022 &rarr; FY2025）</td><td class="num mono">1,154 &rarr; 1,660</td><td class="num mono">287 &rarr; 577</td><td class="num mono" style="color:var(--destructive)"><strong>155 &rarr; 379</strong></td><td class="num mono">13.4 &rarr; 22.8%</td><td class="num mono">133 &rarr; 198</td><td class="num mono">46.1 &rarr; <strong>34.4%</strong></td></tr>
+            <tr><td><strong>層3/4 SaaS/AI</strong> (30社) FY2022</td><td class="num mono">122.2</td><td class="num mono">34.9</td><td class="num mono">3.5</td><td class="num mono">2.9%</td><td class="num mono">31.4</td><td class="num mono">89.9%</td></tr>
+            <tr><td><strong>層3/4 SaaS/AI</strong> (30社) FY2025</td><td class="num mono">193.5</td><td class="num mono">64.2</td><td class="num mono">4.1</td><td class="num mono">2.1%</td><td class="num mono">60.0</td><td class="num mono">93.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: FAMOUS 10 FIRMS -->
+  <div class="pane" id="pane-famous">
+    <div class="panel">
+      <div class="p-title">有名企業 10 社（監査済 7 社 FCF 比較＋第 11・12 章 4 業態境界点検）</div>
+      <div class="p-sub">第17.5節（data/raw/famous_cases/famous_cases_panel.tsv）&mdash; 理論式と監査済実績の直接突合</div>
+      <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
@@ -370,47 +287,54 @@ footer a{color:var(--primary);text-decoration:none}
           </tbody>
         </table>
       </div>
+      <a class="cta" href="simulator.html">SEC 上場 421 社（Ch.11 24社含む）で同じ突合を実行する &rarr;</a>
     </div>
   </div>
 
-  <!-- TAB 4 -->
-  <div class="pane" id="pane-diagnosis">
+  <!-- TAB 4: LEAN & BENCHMARKS -->
+  <div class="pane" id="pane-lean">
     <div class="panel">
-      <div class="p-title">最新理論拡張（v0.29.15&ndash;v0.29.18・Lean 4 機械検証 108 定理）</div>
-      <div class="tri">
-        <div class="card-in">
-          <div class="card-h"><span>第6.7節：相転移・再復活・座礁資産・開放境界</span><span class="badge b-sup">Lean 10定理</span></div>
-          <p class="card-p">臨界線での不連続淘汰（g* / g<sup>min</sup>）、沈没資産 A<sub>legacy</sub> 上のヒステリシス再復活、座礁資産化 &lambda;<sub>trend</sub> &gt; &lambda;*<sub>trend</sub>、競争減衰との連立座礁時間 t*<sub>strand</sub> と減損再生 &theta;*、開放状態空間 &Omega;\&Omega;&#770; の決定不能性を証明。</p>
-        </div>
-        <div class="card-in">
-          <div class="card-h"><span>第6.8節：多主体キャッシュフロー・ネットワーク動学</span><span class="badge b-sup">Lean 10定理</span></div>
-          <p class="card-p">反対称行列 K<sub>ij</sub>+K<sub>ji</sub>=0 の内部相殺、デフォルト集中度とサイト短縮ドミノ、多層エコシステム（AI 4層）循環相殺、一般グラフ行和収縮上界 s<sub>0</sub>/(1&minus;&rho;)、ハブ同時破綻増幅、Eisenberg&ndash;Noe クリアリング保存則を証明。</p>
-        </div>
-        <div class="card-in">
-          <div class="card-h"><span>第6.9節：逆選択スクリーニング＆実物オプション切替</span><span class="badge b-sup">Lean 8定理</span></div>
-          <p class="card-p">固定報酬と成果連動契約の単一交差・分離誘因整合帯 [bq<sub>L</sub>, bq<sub>H</sub>] と監視費用条件、および不確実性下の切替実物オプション倍率 &beta;/(&beta;&minus;1) と慣性帯（Dixit&ndash;Pindyck 接続）を証明し、第22章の理論的弱点(A)(B)を閉じた。</p>
-        </div>
+      <div class="p-title">Lean 4 + Mathlib 形式検証一覧（11 モジュール・108 定理・sorry 0 件）</div>
+      <div class="p-sub">lean/BizModelFormalism/ &mdash; GitHub Actions にて AxiomCheck.lean（標準公理のみ）を毎プッシュ自動検証</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>モジュール</th><th>対象章</th><th>検証した主要命題・系</th><th class="num">定理数</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">Ch02_Framework</td><td>第2章</td><td>費用分割、情報構造 <i style="font-family:serif">G</i>-可測性</td><td class="num mono">3</td></tr>
+            <tr><td class="mono">Ch03_CreditCash</td><td>第3章</td><td>反対称性・集計相殺・加法性・&kappa;=r&tau;・現金恒等式・&kappa;<sub>K</sub>除外</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Ch04_GrowthLimits</td><td>第4章</td><td>経路制約・黒字倒産・CCC構造・基本不等式・r<sup>max</sup>・尖頭・FCF・g*・T<sub>ins</sub>・MRS</td><td class="num mono">14</td></tr>
+            <tr><td class="mono">Ch05_SurplusRisk</td><td>第5章</td><td>集約分散低減と極限・会員制容量・割引組替・余剰三分解・認知減衰と半減期</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Ch06_Extensions</td><td>第6章</td><td>破産指数・バッファ・r<sup>min</sup>・移行の谷・&eta;*・二面均衡・C<sub>admin</sub>・<i style="font-family:serif">G</i>補完性・&rho;(n)・Cap<sub>eff</sub></td><td class="num mono">22</td></tr>
+            <tr><td class="mono">Ch06_PhaseTransition</td><td>第6.7節</td><td>臨界線相転移・沈没資産ヒステリシス・座礁資産・競争減衰連立座礁時間 t*<sub>strand</sub>・減損再生 &theta;*・開放境界</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Ch06_Network</td><td>第6.8節</td><td>信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界 s<sub>0</sub>/(1&minus;&rho;)・ハブ増幅・クリアリング保存則</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Ch06_ScreeningOption</td><td>第6.9節</td><td>逆選択分離帯 [bq<sub>L</sub>, bq<sub>H</sub>]・単一交差・監視費用条件・実物オプション倍率 &beta;/(&beta;&minus;1)・慣性帯・決定論的極限</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Part2_Subspaces</td><td>第8&ndash;10章</td><td>CCC<sup>&dagger;</sup>・一人事業配分・無人期間 1/&lambda;・粒度・同時性・受益者同定不能・無資産排除</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Ch11_AIBusiness</td><td>第11章</td><td>非ゼロ推論費用下の定額重尾破綻・設備投資罠 g<sup>min</sup>・API仕入型 CCC<sub>AI</sub>・自動オラクル・ジェボンズ動学</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Ch12_ModernCases</td><td>第12章</td><td>BNPL デフォルト上限と証券化・データセンター拡張/レバレッジ/PPA圧縮・クリエイター重尾反転</td><td class="num mono">7</td></tr>
+            <tr><td><strong>合計</strong></td><td><strong>第2&ndash;12章</strong></td><td><strong>lake build ＋ AxiomCheck.lean 全通過（sorry 0 件）</strong></td><td class="num mono"><strong>108</strong></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
     <div class="panel">
-      <div class="p-title">なぜ 13 件が棄却されたか &amp; 確立された主要実証数値</div>
+      <div class="p-title">第IV部で確立されたその他の主要実証数値</div>
       <div class="duo">
         <div class="card-in">
-          <div class="card-h"><span>棄却の構造的原因と事前登録の効用</span><span class="badge b-rej">13件棄却</span></div>
+          <div class="card-h"><span>公開台帳・無人継続 &amp; AI 料金構造</span><span class="badge b-sup">第16・17章</span></div>
           <ul class="card-ul">
-            <li><strong>集計 vs 個社（E4）</strong>：業種平均で隠れた規模格差が SEC 個社パネルで出現（p=0.0023）。</li>
-            <li><strong>慣行価格（X, Z）</strong>：離職率5.5倍差でも手数料が20&ndash;30%へ固着（障害vi）。</li>
-            <li><strong>後付け防止 5 箇所（付録D）</strong>：E1横断面正相関(+0.376)を二元FEで棄却、&Phi;2 180日窓対照群、&Phi;4 7-2出現など。</li>
+            <li><strong>無人継続上限</strong>：1,718件全数&times;DefiLlama Hacks より <strong>1/&lambda;<sub>novel</sub> &le; 13.5年</strong>（攻撃233・非攻撃停止125）。</li>
+            <li><strong>経路制約の先行性</strong>：途絶プロトコルの残高 M(t) は途絶に先行して減少（対照群比較 p=3.2e-9）。</li>
+            <li><strong>商用 AI 30サービス</strong>：層B 18/18 が上限・従量枠へ収斂（p=3.8e-6）、層C は自動オラクル 6/6 vs 専門家 0/6（p=0.0022）。</li>
           </ul>
         </div>
         <div class="card-in">
-          <div class="card-h"><span>確立された主要実証数値</span><span class="badge b-sup">第IV部</span></div>
+          <div class="card-h"><span>法人企業統計・個人企業・族5</span><span class="badge b-sup">第14・15章</span></div>
           <ul class="card-ul">
-            <li><strong>無人継続上限</strong>：1,718件全数&times;DefiLlama Hacks より <strong>1/&lambda;<sub>novel</sub> &le; 13.5年</strong>（攻撃233・非攻撃停止125）。</li>
-            <li><strong>&Delta;ln W 低 R<sup>2</sup> 解明</strong>：AR&ndash;AP 相殺(&rho;=+0.907, &minus;212.8%)・小分母増幅・棚卸範囲で完全分解。</li>
-            <li><strong>小規模層利益率 m</strong>：役員報酬が大企業の50倍；戻すと規模序列が消失（含意Uで支持）。</li>
+            <li><strong>&Delta;ln W の低 R<sup>2</sup> 解明</strong>：AR&ndash;AP 相殺(&rho;=+0.907, &minus;212.8%)・小分母増幅・棚卸範囲で完全分解。</li>
+            <li><strong>小規模層利益率 m</strong>：役員報酬が大企業の50倍；戻すと規模序列が消失し個人企業と一致。</li>
             <li><strong>25年間の g* 推移</strong>：CCC悪化(+49%)を m 上昇(+91%)が上回り m/CCC は 38.5%&rarr;49.2% へ上昇。</li>
+            <li><strong>情報構造 <i style="font-family:serif">G</i> の補完性</strong>：離職把握率と返戻金強度の正相関（n=708事業所、&rho;=+0.0889, p=0.018）。</li>
           </ul>
         </div>
       </div>
@@ -424,47 +348,6 @@ footer a{color:var(--primary);text-decoration:none}
 </div>
 
 <script>
-const PREREG = [
-  {id:"A", dom:"族2・族5・手数料", tag:"族2", text:"乖離と取引頻度。水準は支持だが実測できたのは κ（φ_cog は未分離）", v:"部分的支持"},
-  {id:"B", dom:"族2・族5・手数料", tag:"族5", text:"返戻金と可測性。符号が一意に定まらず仮説不良設定（障害ii）", v:"検証不能"},
-  {id:"C", dom:"族2・族5・手数料", tag:"手数料", text:"外部化の対価。吸収機能と対応するが機能で説明不能な反例も発見", v:"部分的支持"},
-  {id:"D", dom:"手続き・無人化", tag:"無人化", text:"依存の数と無人期間。Φ1 と同一の重複登録であり同時に棄却", v:"棄却"},
-  {id:"E", dom:"法人・個人", tag:"法人統計", text:"CCC の景気先行性（k=+1 先行：負31%、片側 p=0.997 逆符号；k=-1 遅行 p=0.72）", v:"棄却"},
-  {id:"F", dom:"法人・個人", tag:"法人統計", text:"規模と与信の向き。小規模ほど与信出し手と予測したが符号が完全に逆", v:"棄却"},
-  {id:"J", dom:"族2・族5・手数料", tag:"手数料", text:"料率差は相関 ρ に対応。仲介者内部の ρ が観測不能（障害iv）", v:"検証不能"},
-  {id:"K", dom:"族2・族5・手数料", tag:"φ_cog", text:"損益分岐利用 δ* > 実現利用 δ。4カテゴリで符号が負", v:"棄却"},
-  {id:"L", dom:"族2・族5・手数料", tag:"容量制約", text:"高齢層の契約形態選択。消費者側年齢別データが存在しない", v:"検証不能"},
-  {id:"M", dom:"法人・個人", tag:"法人統計", text:"CCC 長期上昇の構成効果。業種内変化が83%（手形消滅が主因）で棄却", v:"棄却"},
-  {id:"N", dom:"法人・個人", tag:"法人統計", text:"Δln W と Δln r の正相関（β̂=0.830, SE_CL=0.125；β>0 支持・β=1 未棄却）", v:"支持"},
-  {id:"O", dom:"法人・個人", tag:"法人統計", text:"運転資本の遅れ構造。年次データでは検出できず", v:"棄却"},
-  {id:"P", dom:"法人・個人", tag:"法人統計", text:"ラグを含む総弾力性。0.830 → 0.821 で増加せず", v:"棄却"},
-  {id:"T", dom:"族2・族5・手数料", tag:"労働側", text:"フリーランス新法による κ 移動。個人事業主の B/S 公表統計が不在", v:"検証不能"},
-  {id:"U", dom:"法人・個人", tag:"個人企業", text:"個人企業の営業利益率が法人小規模層に役員報酬を戻した値に一致", v:"支持"},
-  {id:"X", dom:"族2・族5・手数料", tag:"族5", text:"手数料率と離職率の負相関。307組（約251社）で無相関（20–30%慣行固着）", v:"棄却"},
-  {id:"Y", dom:"族2・族5・手数料", tag:"族5", text:"規模×離職率相関の職種順序。全国では再現されず定性区分のみ成立", v:"部分的支持"},
-  {id:"Z", dom:"族2・族5・手数料", tag:"族5", text:"B1 の大きい職種ほど返戻金が強い。順位相関 ρ=0.000", v:"棄却"},
-  {id:"Φ1", dom:"手続き・無人化", tag:"手続き", text:"依存の数と改修までの期間。コード複製の集中が見かけの差を作っていた", v:"棄却"},
-  {id:"Φ2", dom:"手続き・無人化", tag:"手続き", text:"現金/残高 M(t) は手続きの途絶に先行して減少（対照群比較 p=3.2e-9）", v:"支持"},
-  {id:"Φ3", dom:"手続き・無人化", tag:"手続き", text:"CCC の非負性。企業部門も全業種で非負のため対照が立たない", v:"検証不能"},
-  {id:"Φ4", dom:"手続き・無人化", tag:"手続き", text:"族7 の残存型。稀である点は的中したが、残ったのは 7-4 でなく 7-2", v:"棄却"},
-  {id:"E1", dom:"法人・個人", tag:"拡張(法人)", text:"二面均衡の m–CCC 正共変。二元FEで DSO係数 -0.056（p=0.245）；SEC個社でも棄却確認", v:"棄却"},
-  {id:"E2", dom:"法人・個人", tag:"拡張(法人)", text:"確率的成長ペナルティ。Spearman=-0.026（p=0.847）；SEC個社 W0/M0=0.70 で非拘束を確認", v:"棄却"},
-  {id:"E3", dom:"手続き・無人化", tag:"拡張(台帳)", text:"負のCCC逆回転流出。減少月流出は有意（p=2.9e-54）、非対称加速は未検出（p=0.378）", v:"部分的支持"},
-  {id:"E4", dom:"法人・個人", tag:"拡張(法人)", text:"流動化臨界率 g*(0) 分布。業種集計>24%が75%で棄却（なおSEC個社では規模差 p=0.0023 出現）", v:"棄却"},
-  {id:"E5", dom:"族2・族5・手数料", tag:"拡張(族5)", text:"G拡張（離職把握率）と返戻金強度の補完性。ρ=+0.0889（p=0.018）、二値 p=0.0098", v:"支持"},
-  {id:"E6", dom:"AI", tag:"AI料金表", text:"層B 上限・従量収斂 18/18（p=3.8e-6）；層C 自動オラクル 6/6 vs 専門家 0/6（p=0.0022）", v:"支持"},
-  {id:"E7", dom:"法人・個人", tag:"SEC 423社", text:"標本外を含む g>g* 境界分離。新規271社（n=2,189）で赤字FCF OR=8.5（p=1.9e-8）、外部調達 OR=4.4", v:"支持"},
-  {id:"E8", dom:"法人・個人", tag:"Ch.11 24社", text:"破綻前ヘッドルーム劣位（逼迫率 79.1% vs 38.6%, OR=6.02, p=1.8e-23）；年次推移は非有意（p=0.104）", v:"部分的支持"},
-  {id:"E9", dom:"AI", tag:"AI 67社網", text:"層2 CapEx/売上 +8.6pt（大手5社 +9.4pt, FCF/OCF 59→34%）対 層1 FCF 2.48倍（+11.0pt）；AR/Cash OR=1.51", v:"支持"},
-  {id:"E10", dom:"法人・個人", tag:"相転移423社", text:"ブーム反動高k_A FCF -23.1% vs +7.2%（p=2.0e-6）、全社減損 OR=2.35、利益率減衰 ρ=-0.226；反動群内減損差は非有意（p=0.405）", v:"部分的支持"}
-];
-function badgeClass(v){return v==="支持"?"b-sup":v==="部分的支持"?"b-par":v==="棄却"?"b-rej":"b-unt";}
-let curV="ALL",curDom="ALL";
-function renderPrereg(){
-  const tb=document.getElementById("preregBody");
-  const rows=PREREG.filter(r=>(curV==="ALL"||r.v===curV)&&(curDom==="ALL"||r.dom===curDom));
-  tb.innerHTML=rows.map(r=>`<tr><td class="mono" style="font-weight:700">${r.id}</td><td>${r.tag}</td><td>${r.text}</td><td><span class="badge ${badgeClass(r.v)}">${r.v}${r.id==="E6"?"*":""}</span></td></tr>`).join("");
-}
 document.querySelectorAll(".tab-btn").forEach(btn=>{
   btn.addEventListener("click",()=>{
     document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
@@ -473,16 +356,6 @@ document.querySelectorAll(".tab-btn").forEach(btn=>{
     document.getElementById("pane-"+btn.dataset.tab).classList.add("active");
   });
 });
-document.querySelectorAll(".f-btn").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll(".f-btn").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    curV=btn.dataset.v;
-    renderPrereg();
-  });
-});
-document.getElementById("domainFilter").addEventListener("change",e=>{curDom=e.target.value;renderPrereg();});
-renderPrereg();
 </script>
 </body>
 </html>
