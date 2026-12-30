@@ -158,16 +158,18 @@ theorem prop_governance_floor_discount (FCF_own rho g psi0 psi1 : ℝ)
     (0 < (psi1 - psi0) / psi0) := by
   dsimp only
   have hPf : 0 < FCF_own / (rho - g) := div_pos hF (by linarith)
-  have hPf_ne : FCF_own / (rho - g) ≠ 0 := ne_of_gt hPf
+  have hsp_ne : rho - g ≠ 0 := ne_of_gt (by linarith)
+  have hF_ne : FCF_own ≠ 0 := ne_of_gt hF
   have hp0_ne : psi0 ≠ 0 := ne_of_gt hp0
   refine ⟨mul_lt_mul_of_pos_right hp01 hPf, ?_, div_pos (by linarith) hp0⟩
-  field_simp [hPf_ne, hp0_ne]
+  field_simp [hsp_ne, hF_ne, hp0_ne]
+  ring
 
 /-- **Proposition `prop:governance-floor-discount` (Part 2: US–Japan agency duality)**:
 Both US SBC leakage (`SBC > 0`) and Japanese cash hoarding (`0 < ψ < 1`) strictly compress
 effective owner payout `ψ * (FCF - SBC) < FCF`. -/
 theorem prop_governance_duality_us_jp (FCF SBC psi : ℝ)
-    (hFown : 0 < FCF - SBC) (hSBC : 0 < SBC) (hpsi0 : 0 < psi) (hpsi1 : psi < 1) :
+    (hFown : 0 < FCF - SBC) (hSBC : 0 < SBC) (_hpsi0 : 0 < psi) (hpsi1 : psi < 1) :
     psi * (FCF - SBC) < FCF := by
   have h1 : psi * (FCF - SBC) < 1 * (FCF - SBC) := mul_lt_mul_of_pos_right hpsi1 hFown
   linarith

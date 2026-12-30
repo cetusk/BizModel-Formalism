@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Archimedean
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -81,6 +82,7 @@ theorem master_maint_capex_unit_elasticity (alpha_m r0 g : ℝ)
     (alpha_m * ((1 + g) * r0)) / (alpha_m * r0) = 1 + g := by
   have hne : alpha_m * r0 ≠ 0 := ne_of_gt (mul_pos ha hr)
   field_simp [hne]
+  ring
 
 /-! ## 3. Inductive Discrete-Time Trajectories over `t : ℕ` -/
 
@@ -177,12 +179,11 @@ theorem master_finset_pooling_variance (n : ℕ) (sigma_sq rho : ℝ) :
     intro i
     have hsplit : ∀ j : Fin n,
         (if i = j then sigma_sq else rho * sigma_sq) =
-          (if j = i then (1 - rho) * sigma_sq else 0) + rho * sigma_sq := by
+          (if i = j then (1 - rho) * sigma_sq else 0) + rho * sigma_sq := by
       intro j
       by_cases h : i = j
-      · subst h; simp; ring
-      · have h' : j ≠ i := Ne.symm h
-        simp [h, h']
+      · simp [h]; ring
+      · simp [h]
     simp_rw [hsplit]
     rw [Finset.sum_add_distrib, Finset.sum_ite_eq]
     simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
