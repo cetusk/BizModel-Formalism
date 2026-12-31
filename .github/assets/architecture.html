@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BizModel-Formalism v0.33.0 — 理論体系アーキテクチャ図</title>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--secondary:#f1f5f9;--fg:#0f172a;--muted:#475569;--border:#cbd5e1;
+  --primary:#0f766e;--primary-fg:#ffffff;--ring:#0f766e;
+  --chart-1:#2563eb;--chart-2:#0d9488;--chart-3:#d97706;--chart-4:#7c3aed;--chart-5:#db2777;--chart-6:#059669;
+  --accent-surface:rgba(13,148,136,.08);--code-bg:#e2e8f0;--radius:8px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1120;--card:#111827;--secondary:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--border:#334155;
+    --primary:#14b8a6;--primary-fg:#042f2e;--ring:#2dd4bf;
+    --chart-1:#60a5fa;--chart-2:#2dd4bf;--chart-3:#fbbf24;--chart-4:#c084fc;--chart-5:#f472b6;--chart-6:#34d399;
+    --accent-surface:rgba(45,212,191,.10);--code-bg:#0f172a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1120;--card:#111827;--secondary:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--border:#334155;
+  --primary:#14b8a6;--primary-fg:#042f2e;--ring:#2dd4bf;
+  --chart-1:#60a5fa;--chart-2:#2dd4bf;--chart-3:#fbbf24;--chart-4:#c084fc;--chart-5:#f472b6;--chart-6:#34d399;
+  --accent-surface:rgba(45,212,191,.10);--code-bg:#0f172a;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans CJK JP",sans-serif;
+  line-height:1.55;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:1.2rem 1.2rem 3rem;display:flex;flex-direction:column;gap:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  font-size:12.5px;color:var(--muted);padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.nav a{color:var(--primary);text-decoration:none;font-weight:600}
+.nav a:hover{text-decoration:underline}
+.nav-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.theme-btn{appearance:none;background:var(--secondary);color:var(--fg);border:1px solid var(--border);
+  border-radius:6px;padding:3px 9px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.top-title{font-size:1.35rem;font-weight:700;margin:0}
+.top-meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px}
+.kpi-label{font-size:11px;color:var(--muted)}
+.kpi-val{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:700;margin-top:2px}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--border);padding-bottom:9px;flex-wrap:wrap}
+.tab-btn{appearance:none;background:var(--secondary);color:var(--muted);border:1px solid var(--border);
+  border-radius:var(--radius);padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:background .15s,color .15s,border-color .15s}
+.tab-btn:hover{color:var(--fg)}
+.tab-btn.active{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.panel{display:none}
+.panel.active{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.box-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.box-title{font-size:14px;font-weight:700}
+.box-hint{font-size:11.5px;color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.leg-item{display:inline-flex;align-items:center;gap:5px}
+.leg-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.svg-shell{width:100%;overflow-x:auto}
+svg.arch{width:100%;min-width:640px;height:auto;display:block;user-select:none}
+.node-g{cursor:pointer}
+.node-rect{transition:filter .15s,stroke-width .15s}
+.node-g:hover .node-rect{filter:brightness(1.06);stroke-width:2}
+.node-g.selected .node-rect{stroke-width:2.6;stroke:var(--ring)}
+.layer-tag{font-size:10px;font-weight:700;letter-spacing:.03em;fill:var(--muted)}
+.n-title{font-size:10.4px;font-weight:700;fill:var(--fg)}
+.n-sub{font-size:8.8px;fill:var(--muted)}
+.n-eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.4px;fill:var(--fg);opacity:.92}
+.n-badge{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;font-weight:700}
+.inspector{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--chart-2);
+  border-radius:var(--radius);padding:16px 18px}
+.insp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.insp-title{font-size:15px;font-weight:700}
+.pill{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;
+  padding:2px 9px;border-radius:999px;background:var(--secondary);color:var(--fg);border:1px solid var(--border)}
+.insp-eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--code-bg);
+  color:var(--fg);padding:9px 12px;border-radius:6px;margin:8px 0;overflow-x:auto}
+.insp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.insp-cell-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.insp-cell-body{font-size:12.5px}
+.limit-list{display:flex;flex-direction:column;gap:9px}
+.limit-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+  background:var(--secondary);border:1px solid var(--border);border-radius:6px;padding:11px 14px}
+.limit-side{display:flex;flex-direction:column;gap:2px}
+.limit-tag{font-size:10.5px;font-weight:700;color:var(--muted)}
+.limit-name{font-size:12.5px;font-weight:700}
+.limit-formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
+.limit-arrow{display:flex;flex-direction:column;align-items:center;min-width:120px;text-align:center}
+.limit-cond{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;
+  color:var(--chart-1);background:var(--card);border:1px solid var(--border);padding:2px 8px;border-radius:999px}
+.limit-vec{font-size:13px;color:var(--muted);margin-top:2px}
+.map-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.map-item{display:grid;grid-template-columns:175px 180px 1fr;gap:12px;align-items:center;
+  padding:10px 13px;border:1px solid var(--border);border-radius:6px;background:var(--secondary);font-size:12px}
+.map-domain{font-weight:700}
+.map-vars{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--chart-2)}
+.map-props{color:var(--muted);font-size:11.5px}
+footer{margin-top:.8rem;padding-top:1rem;border-top:1px solid var(--border);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--primary);text-decoration:none}
+@media (max-width:720px){
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .insp-grid,.limit-row,.map-item{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <a href="index.html">&larr; トップページへ戻る</a>
+    <div class="nav-links">
+      <a href="dashboard.html">実証ダッシュボード</a>
+      <a href="simulator.html">構造診断＆実測網シミュレータ</a>
+      <a href="book/book.html">日本語 HTML</a>
+      <a href="book.pdf">日本語 PDF</a>
+      <a href="book-en.pdf">English PDF</a>
+      <button class="theme-btn" id="theme-toggle" type="button">テーマ切替</button>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <h1 class="top-title">BizModel-Formalism 理論体系アーキテクチャ図</h1>
+    <div class="top-meta">v0.33.0 (Stage 52) &middot; 第I部 第2–7章 &rarr; 第II部 第8–13章 &rarr; 実証4系統 ＆ Lean 4（160定理）</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">第 I 部 理論体系</div>
+      <div class="kpi-val">第 2–7 章</div>
+      <div class="kpi-sub">基礎 4 章＋統一状態系・拡張 2 章</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Lean 4 形式検証</div>
+      <div class="kpi-val">160 定理</div>
+      <div class="kpi-sub">15 モジュール / sorry 0 / 標準3公理</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">命題・定義・表</div>
+      <div class="kpi-val">259 件</div>
+      <div class="kpi-sub">日英 789 ラベル完全一致</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">実証パネル接続</div>
+      <div class="kpi-val">4 系統</div>
+      <div class="kpi-sub">米423社・東証124社・GPU・JEPX</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="arch" role="tab" aria-selected="true">1. 演繹アーキテクチャ全体図</button>
+    <button class="tab-btn" data-tab="limits" role="tab" aria-selected="false">2. 一般定理⇄極限階層 ＆ 応用射影</button>
+    <button class="tab-btn" data-tab="lean" role="tab" aria-selected="false">3. Lean 4 機械証明カバレッジ (160定理)</button>
+  </div>
+
+  <div class="panel active" id="tab-arch">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-title">公理から統一状態空間・現代ユースケース・実証・Lean 4 までの導出鎖</span>
+        <span class="box-hint">各ノードをクリックすると下部に詳細を表示</span>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-1)"></span>基礎公理・恒等式（Ch.2–5）</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-2)"></span>統一状態空間ハブ（def:master-state-space）</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-3)"></span>個社・二面拡張（Ch.6）</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-4)"></span>競争・信用網・市場（Ch.7）</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-5)"></span>第 II 部応用・実証・Lean 4</span>
+      </div>
+      <div class="svg-shell">
+        <svg class="arch" viewBox="0 0 680 634" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--muted)" />
+            </marker>
+            <marker id="arr-hub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--chart-2)" />
+            </marker>
+          </defs>
+
+          <text x="6" y="14" class="layer-tag">LAYER 1 : 基礎公理・会計恒等式・経路制約（第 I 部 第 2–5 章）</text>
+          <line x1="163" y1="55" x2="175" y2="55" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arr)" />
+          <line x1="333" y1="55" x2="345" y2="55" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arr)" />
+          <line x1="503" y1="55" x2="515" y2="55" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arr)" />
+
+          <g class="node-g" data-id="ch2">
+            <rect class="node-rect" x="6" y="22" width="156" height="66" rx="7" fill="var(--secondary)" stroke="var(--chart-1)" stroke-width="1.4" />
+            <text x="14" y="39" class="n-title">Ch.2 枠組みと実装可能性</text>
+            <text x="14" y="54" class="n-eq">Φ : Δ → Π,  G-可測性</text>
+            <text x="14" y="68" class="n-sub">基本集合・六自由度・費用分割</text>
+            <text x="14" y="81" class="n-badge" fill="var(--chart-1)">Lean: 3定理</text>
+          </g>
+          <g class="node-g" data-id="ch3">
+            <rect class="node-rect" x="178" y="22" width="154" height="66" rx="7" fill="var(--secondary)" stroke="var(--chart-1)" stroke-width="1.4" />
+            <text x="186" y="39" class="n-title">Ch.3 信用と現金恒等式</text>
+            <text x="186" y="54" class="n-eq">κ_i=D_i−P_i, M=E+K−W−A</text>
+            <text x="186" y="68" class="n-sub">反対称性・遅れ τ_i・κ_K 除外</text>
+            <text x="186" y="81" class="n-badge" fill="var(--chart-1)">Lean: 8定理</text>
+          </g>
+          <g class="node-g" data-id="ch4">
+            <rect class="node-rect" x="348" y="22" width="154" height="66" rx="7" fill="var(--secondary)" stroke="var(--chart-1)" stroke-width="1.4" />
+            <text x="356" y="39" class="n-title">Ch.4 経路制約と成長限界</text>
+            <text x="356" y="54" class="n-eq">M(t,ω)≥0, r^max, g*=m/CCC</text>
+            <text x="356" y="68" class="n-sub">黒字倒産・CCC・FCF・枯渇時刻</text>
+            <text x="356" y="81" class="n-badge" fill="var(--chart-1)">Lean: 14定理</text>
+          </g>
+          <g class="node-g" data-id="ch5">
+            <rect class="node-rect" x="518" y="22" width="156" height="66" rx="7" fill="var(--secondary)" stroke="var(--chart-1)" stroke-width="1.4" />
+            <text x="526" y="39" class="n-title">Ch.5 余剰・リスク・階層</text>
+            <text x="526" y="54" class="n-eq">φ = φ_prod + φ_barg + φ_cog</text>
+            <text x="526" y="68" class="n-sub">集約分散低減・容量・認知減衰</text>
+            <text x="526" y="81" class="n-badge" fill="var(--chart-1)">Lean: 8定理</text>
+          </g>
+
+          <path d="M 84 88 L 84 102 L 340 102 L 340 116" fill="none" stroke="var(--chart-2)" stroke-width="1.4" marker-end="url(#arr-hub)" />
+          <path d="M 255 88 L 255 102" fill="none" stroke="var(--chart-2)" stroke-width="1.4" />
+          <path d="M 425 88 L 425 102" fill="none" stroke="var(--chart-2)" stroke-width="1.4" />
+          <path d="M 596 88 L 596 102 L 340 102" fill="none" stroke="var(--chart-2)" stroke-width="1.4" />
+
+          <g class="node-g selected" data-id="master">
+            <rect class="node-rect" x="24" y="118" width="632" height="72" rx="9" fill="var(--accent-surface)" stroke="var(--chart-2)" stroke-width="2.2" />
+            <text x="38" y="137" class="n-title" style="font-size:11.5px">HUB : 統一キャッシュフロー状態空間力学系（def:master-state-space / Lean: FirmState）</text>
+            <text x="38" y="154" class="n-eq">X_{i,t} = ( M_{i,t}, W_{i,t}, A_{i,t}, K_{debt,i,t}, N_{i,t}, {K_{ij}(t)} )  |  E_{i,t} = M + W + A − K_debt</text>
+            <text x="38" y="170" class="n-eq">M_{t+1} = M_t + FCF_t + ΔK_debt + F_eq − D_ret − J_t − L_t  |  N_{t+1} = N_t (1 + δ_dil − y_bb)</text>
+            <text x="536" y="183" class="n-badge" fill="var(--chart-2)">MasterSystem: 14定理</text>
+          </g>
+
+          <text x="6" y="207" class="layer-tag">LAYER 2A : 個社・二面動学拡張（第 6 章 §6.2–§6.8）</text>
+          <path d="M 340 190 L 340 215 L 84 215 L 84 228" fill="none" stroke="var(--chart-2)" stroke-width="1.4" marker-end="url(#arr-hub)" />
+          <path d="M 255 215 L 255 228" fill="none" stroke="var(--chart-2)" stroke-width="1.4" marker-end="url(#arr-hub)" />
+          <path d="M 425 215 L 425 228" fill="none" stroke="var(--chart-2)" stroke-width="1.4" marker-end="url(#arr-hub)" />
+          <path d="M 340 215 L 596 215 L 596 228" fill="none" stroke="var(--chart-2)" stroke-width="1.4" marker-end="url(#arr-hub)" />
+
+          <g class="node-g" data-id="ch6a">
+            <rect class="node-rect" x="6" y="230" width="156" height="70" rx="7" fill="var(--secondary)" stroke="var(--chart-3)" stroke-width="1.4" />
+            <text x="14" y="246" class="n-title">§6.2 確率・ジャンプ破産</text>
+            <text x="14" y="261" class="n-eq">R_J &lt; R_G, M_min(ε), r^min</text>
+            <text x="14" y="275" class="n-sub">負CCC逆回転・厚尾バッファ増大</text>
+            <text x="14" y="290" class="n-badge" fill="var(--chart-3)">Ch06 + Ch07Adv</text>
+          </g>
+          <g class="node-g" data-id="ch6b">
+            <rect class="node-rect" x="178" y="230" width="154" height="70" rx="7" fill="var(--secondary)" stroke="var(--chart-3)" stroke-width="1.4" />
+            <text x="186" y="246" class="n-title">§6.3 移行の谷・離散FCF</text>
+            <text x="186" y="261" class="n-eq">−r dCCC/dt,  g/(1+g)</text>
+            <text x="186" y="275" class="n-sub">維持/成長投資二分解・SBC橋渡</text>
+            <text x="186" y="290" class="n-badge" fill="var(--chart-3)">Ch06 + Master</text>
+          </g>
+          <g class="node-g" data-id="ch6c">
+            <rect class="node-rect" x="348" y="230" width="154" height="70" rx="7" fill="var(--secondary)" stroke="var(--chart-3)" stroke-width="1.4" />
+            <text x="356" y="246" class="n-title">§6.4–6.5 流動化・債務・物価</text>
+            <text x="356" y="261" class="n-eq">η*=g*(0), r_K^max, π_inf</text>
+            <text x="356" y="275" class="n-sub">満期壁・コベナンツ・インフレ罠</text>
+            <text x="356" y="290" class="n-badge" fill="var(--chart-3)">Ch06 + Ch07Adv</text>
+          </g>
+          <g class="node-g" data-id="ch6d">
+            <rect class="node-rect" x="518" y="230" width="156" height="70" rx="7" fill="var(--secondary)" stroke="var(--chart-3)" stroke-width="1.4" />
+            <text x="526" y="246" class="n-title">§6.6–6.8 二面・容量・選別</text>
+            <text x="526" y="261" class="n-eq">ρ(n), Cap_eff, Δφ*, v(δ;θ)</text>
+            <text x="526" y="275" class="n-sub">二面均衡・逆選択・RO・異質評価</text>
+            <text x="526" y="290" class="n-badge" fill="var(--chart-3)">Ch06 + Screening (30+)</text>
+          </g>
+
+          <text x="6" y="324" class="layer-tag">LAYER 2B : 相転移・参入競争・多主体信用網・市場境界（第 7 章 §7.1–§7.3）</text>
+          <path d="M 425 300 L 425 331 L 112 331 L 112 338" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)" />
+          <path d="M 340 331 L 340 338" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)" />
+          <path d="M 425 331 L 568 331 L 568 338" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)" />
+
+          <g class="node-g" data-id="ch7a">
+            <rect class="node-rect" x="6" y="340" width="212" height="80" rx="7" fill="var(--secondary)" stroke="var(--chart-4)" stroke-width="1.5" />
+            <text x="15" y="357" class="n-title">§7.1 相転移・座礁・参入競争堀</text>
+            <text x="15" y="372" class="n-eq">t*_strand,  σ_sw &gt; σ_sw*,  ψ, ξ</text>
+            <text x="15" y="386" class="n-sub">ヒステリシス再復活・γ内生化</text>
+            <text x="15" y="399" class="n-sub">開放境界決定不能性 (Ω\Ω̂)</text>
+            <text x="15" y="412" class="n-badge" fill="var(--chart-4)">Ch06Phase(10) + Ch07Adv(2)</text>
+          </g>
+          <g class="node-g" data-id="ch7b">
+            <rect class="node-rect" x="234" y="340" width="212" height="80" rx="7" fill="var(--secondary)" stroke="var(--chart-4)" stroke-width="1.5" />
+            <text x="243" y="357" class="n-title">§7.2 多主体信用網・清算不動点</text>
+            <text x="243" y="372" class="n-eq">∑K_ij=0, s₀/(1−ρ), Φ_EN(p*)=p*</text>
+            <text x="243" y="386" class="n-sub">循環投資相殺・10-K 集中度閾値</text>
+            <text x="243" y="399" class="n-sub">Knaster–Tarski sSup 存在証明</text>
+            <text x="243" y="412" class="n-badge" fill="var(--chart-4)">Ch06Net(16) + Tarski(8)</text>
+          </g>
+          <g class="node-g" data-id="ch7c">
+            <rect class="node-rect" x="462" y="340" width="212" height="80" rx="7" fill="var(--secondary)" stroke="var(--chart-4)" stroke-width="1.5" />
+            <text x="471" y="357" class="n-title">§7.3 市場境界・ガバナンス・ケリー</text>
+            <text x="471" y="372" class="n-eq">P*_ref, P*_eff(ψ_gov), f &lt; 1/J</text>
+            <text x="471" y="386" class="n-sub">希薄化壁・日米エージェンシー双対</text>
+            <text x="471" y="399" class="n-sub">厚尾ジャンプケリー・内生制度</text>
+            <text x="471" y="412" class="n-badge" fill="var(--chart-4)">Ch06Mkt(10) + Ch07Adv(5)</text>
+          </g>
+
+          <text x="6" y="444" class="layer-tag">LAYER 3 : 第 II 部 写像の空間・現代的ユースケースへの特殊化（第 8–13 章）</text>
+          <path d="M 568 420 L 568 450 L 71 450 L 71 456" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)" />
+          <path d="M 208 450 L 208 456" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)" />
+          <path d="M 342 450 L 342 456" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)" />
+          <path d="M 476 450 L 476 456" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)" />
+          <path d="M 568 450 L 611 450 L 611 456" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)" />
+
+          <g class="node-g" data-id="p2sub">
+            <rect class="node-rect" x="6" y="458" width="130" height="56" rx="6" fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.3" />
+            <text x="13" y="474" class="n-title">Ch.8–11 制約空間</text>
+            <text x="13" y="488" class="n-sub">28類型・一人・無人・契約</text>
+            <text x="13" y="503" class="n-badge" fill="var(--chart-5)">Part2: 8定理</text>
+          </g>
+          <g class="node-g" data-id="p2ai">
+            <rect class="node-rect" x="144" y="458" width="128" height="56" rx="6" fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.3" />
+            <text x="151" y="474" class="n-title">Ch.12 AI 3層事業</text>
+            <text x="151" y="488" class="n-sub">重尾破綻・g^min・Jevons</text>
+            <text x="151" y="503" class="n-badge" fill="var(--chart-5)">Ch11_AI: 10定理</text>
+          </g>
+          <g class="node-g" data-id="p2bnpl">
+            <rect class="node-rect" x="280" y="458" width="124" height="56" rx="6" fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.3" />
+            <text x="287" y="474" class="n-title">Ch.13.1 BNPL</text>
+            <text x="287" y="488" class="n-sub">q^max・証券化・満期壁</text>
+            <text x="287" y="503" class="n-badge" fill="var(--chart-5)">Ch12: 2定理</text>
+          </g>
+          <g class="node-g" data-id="p2dc">
+            <rect class="node-rect" x="412" y="458" width="128" height="56" rx="6" fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.3" />
+            <text x="419" y="474" class="n-title">Ch.13.2 DC/再エネ</text>
+            <text x="419" y="488" class="n-sub">k_A≫CCC・PPA・座礁</text>
+            <text x="419" y="503" class="n-badge" fill="var(--chart-5)">Ch12: 3定理</text>
+          </g>
+          <g class="node-g" data-id="p2cr">
+            <rect class="node-rect" x="548" y="458" width="126" height="56" rx="6" fill="var(--secondary)" stroke="var(--chart-5)" stroke-width="1.3" />
+            <text x="555" y="474" class="n-title">Ch.13.3 クリエイター</text>
+            <text x="555" y="488" class="n-sub">ゼロMC反転・二層価格</text>
+            <text x="555" y="503" class="n-badge" fill="var(--chart-5)">Ch12: 2定理</text>
+          </g>
+
+          <text x="6" y="538" class="layer-tag">LAYER 4 : 観測接続・事前登録実証（第 III–IV 部） ＆ 機械証明（付録 A）</text>
+          <path d="M 476 514 L 476 544 L 171 544 L 171 550" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)" />
+          <path d="M 476 544 L 511 544 L 511 550" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)" />
+
+          <g class="node-g" data-id="emp">
+            <rect class="node-rect" x="6" y="552" width="330" height="76" rx="7" fill="var(--secondary)" stroke="var(--chart-6)" stroke-width="1.5" />
+            <text x="15" y="569" class="n-title">第 III–IV 部：方法論 ＆ 大規模実証 4 系統（31 含意）</text>
+            <text x="15" y="585" class="n-sub">• 米国 SEC 423社 (M1–M7): P2 CAGR +15.79%, Ch.11 0件 vs P3 9件</text>
+            <text x="15" y="599" class="n-sub">• 東証プライム 124社 (J1–J3): 2023 PBR&lt;1x 改革 +70.9% vs +31.5%</text>
+            <text x="15" y="613" class="n-sub">• GPU座礁較正 (H3: 0.43–3.25年) ＆ JEPX 17,520コマ・U1–U3</text>
+          </g>
+          <g class="node-g" data-id="leanbox">
+            <rect class="node-rect" x="348" y="552" width="326" height="76" rx="7" fill="var(--secondary)" stroke="var(--chart-2)" stroke-width="1.5" />
+            <text x="357" y="569" class="n-title">付録 A：Lean 4 + Mathlib 機械検証（15モジュール・160定理）</text>
+            <text x="357" y="585" class="n-sub">• sorry 0 件 / warning 0 件 / 標準 3 公理のみ (AxiomCheck.lean)</text>
+            <text x="357" y="599" class="n-sub">• 統一 enStep 上の Knaster–Tarski sSup 存在証明 (Tarski)</text>
+            <text x="357" y="613" class="n-sub">• FirmState ハブ射影 (r^max・コベナンツ壁・ψ_gov床) ＆ Nat軌道</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="inspector" id="inspector">
+      <div class="insp-top">
+        <span class="insp-title" id="insp-title">HUB : 統一キャッシュフロー状態空間力学系（def:master-state-space）</span>
+        <span class="pill" id="insp-badge">Ch.6 §6.1 / MasterSystem.lean (14定理)</span>
+      </div>
+      <div class="insp-eq" id="insp-eq">X_{i,t} = (M_{i,t}, W_{i,t}, A_{i,t}, K_{debt,i,t}, N_{i,t}, {K_{ij}(t)})  |  M_{t+1} = M_t + FCF_t + ΔK_debt + F_eq − D_ret − J_t − L_t</div>
+      <div class="insp-grid">
+        <div>
+          <div class="insp-cell-label">理論的役割・中心命題</div>
+          <div class="insp-cell-body" id="insp-role">第 2–5 章の全基本量を単一の離散状態ベクトルへ統合し、第 6–7 章のすべての拡張命題および第 II 部の現代ユースケースを射影・極限・分岐条件として統一する中心ハブ。</div>
+        </div>
+        <div>
+          <div class="insp-cell-label">Lean 4 検証 ＆ 実証との接続</div>
+          <div class="insp-cell-body" id="insp-verify">Lean 4 構造体 FirmState 上で貸借恒等式・r^max・債務コベナンツ壁・ガバナンス吸収床・Nat 帰納軌道（有限歩破綻/希薄化/自社株買い）・Finset 分布を機械証明。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-limits">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-title">一般定理と基本極限の包含階層（Ch.7 §7.4 / tab:theory-limit-hierarchy）</span>
+        <span class="box-hint">極限操作で基礎命題を厳密回収</span>
+      </div>
+      <div class="limit-list">
+        <div class="limit-row">
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.6 §6.2）</span><span class="limit-name">ジャンプ拡散破産（prop:jump-diffusion-ruin）</span><span class="limit-formula">ψ_J(R_J)=0, R_J &lt; R_G（厚尾バッファ増大）</span></div>
+          <div class="limit-arrow"><span class="limit-cond">λ_J → 0</span><span class="limit-vec">━━▶</span></div>
+          <div class="limit-side"><span class="limit-tag">基本極限（Ch.6 §6.2）</span><span class="limit-name">ガウス拡散破産（prop:ruin-prob）</span><span class="limit-formula">θ = 2μ_M / (CCC² σ_r²)</span></div>
+        </div>
+        <div class="limit-row">
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.6 §6.3）</span><span class="limit-name">離散 FCF 橋渡し（prop:discrete-fcf-bridge）</span><span class="limit-formula">FCF_own/r = m(1−τ)+d−α_m−I_g/r−CCC·g/(1+g)</span></div>
+          <div class="limit-arrow"><span class="limit-cond">g → 0</span><span class="limit-vec">━━▶</span></div>
+          <div class="limit-side"><span class="limit-tag">基本極限（Ch.4）</span><span class="limit-name">連続 FCF 恒等式（prop:fcf）</span><span class="limit-formula">FCF = r(m − g·CCC), g* = m/CCC</span></div>
+        </div>
+        <div class="limit-row">
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.7 §7.1）</span><span class="limit-name">参入競争堀ゲーム（prop:entry-competition-gamma）</span><span class="limit-formula">s_∞(σ_sw) = s_comp + σ_sw &gt; k_A r_eff</span></div>
+          <div class="limit-arrow"><span class="limit-cond">σ_sw=0, γ一定</span><span class="limit-vec">━━▶</span></div>
+          <div class="limit-side"><span class="limit-tag">基本極限（Ch.7 §7.1）</span><span class="limit-name">外生減衰連立座礁（prop:coupled-margin-compression）</span><span class="limit-formula">t*_strand = (1/γ) ln(s₀ / (k_A r_eff))</span></div>
+        </div>
+        <div class="limit-row">
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.7 §7.3）</span><span class="limit-name">ガバナンス吸収床（prop:governance-floor-discount）</span><span class="limit-formula">P*_eff(ψ_gov) = ψ_gov · FCF_own / (ρ − g)</span></div>
+          <div class="limit-arrow"><span class="limit-cond">ψ_gov = 1</span><span class="limit-vec">━━▶</span></div>
+          <div class="limit-side"><span class="limit-tag">基本極限（Ch.7 §7.3）</span><span class="limit-name">理想自社株買い床（prop:market-buyback-floor）</span><span class="limit-formula">P*_floor = FCF_own / (ρ − g)</span></div>
+        </div>
+        <div class="limit-row">
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.7 §7.3）</span><span class="limit-name">厚尾ジャンプケリー（prop:jump-kelly-ruin）</span><span class="limit-formula">f*_jump &lt; f*, 即死破産崖 f ≥ 1/J</span></div>
+          <div class="limit-arrow"><span class="limit-cond">λ_J → 0</span><span class="limit-vec">━━▶</span></div>
+          <div class="limit-side"><span class="limit-tag">基本極限（Ch.7 §7.3）</span><span class="limit-name">ガウス連続ケリー（prop:market-timing-kelly）</span><span class="limit-formula">f* = μ / σ², 破産境界 2f*</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <span class="box-title">第 II 部（現代ユースケース）→ 第 I 部統一状態空間への特殊化対応（tab:part1-part2-mapping）</span>
+      </div>
+      <div class="map-grid">
+        <div class="map-item"><span class="map-domain">AI 層 A（基盤モデル）</span><span class="map-vars">A_t, F_eq,t, K_ij(t)</span><span class="map-props">希薄化壁（Ch.7.3）・連立座礁と堀（Ch.7.1）・多層循環相殺（Ch.7.2）</span></div>
+        <div class="map-item"><span class="map-domain">AI 層 B/C（SaaS・代行）</span><span class="map-vars">M_t, G, c_inf, c_qa</span><span class="map-props">G 投資補完性（Ch.6.7）・逆選択選別と異質評価（Ch.6.8）</span></div>
+        <div class="map-item"><span class="map-domain">BNPL・後払い決済</span><span class="map-vars">W_t, K_debt,t, J_i,t</span><span class="map-props">債権流動化臨界 η*=g*(0)（Ch.6.4）・債務満期壁（Ch.6.5）・ジャンプ破産（Ch.6.2）</span></div>
+        <div class="map-item"><span class="map-domain">データセンター・再エネ</span><span class="map-vars">A_t, K_debt,t, Cap_k</span><span class="map-props">時間依存実効容量 Cap_eff（Ch.6.7）・債務満期壁（Ch.6.5）・座礁/堀境界（Ch.7.1）</span></div>
+        <div class="map-item"><span class="map-domain">クリエイター経済</span><span class="map-vars">K_ij(t), f_pf, x_t</span><span class="map-props">二面均衡（Ch.6.6）・異質評価二層メニュー（Ch.6.8）・内生制度（Ch.7.3）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-lean">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-title">Lean 4 + Mathlib モジュール別検証定理数（全 15 モジュール・160 定理・sorry 0 件）</span>
+        <span class="box-hint">AxiomCheck.lean 標準 3 公理のみ</span>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-1)"></span>基礎 4 章 (33)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-2)"></span>統一ハブ・Tarski・新柱 (36)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-3)"></span>Ch.6 拡張 (30)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-4)"></span>Ch.7 競争・網・市場 (36)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-5)"></span>第 II 部応用 (25)</span>
+      </div>
+      <div class="svg-shell">
+        <svg id="lean-chart" viewBox="0 0 680 390" style="width:100%;min-width:600px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>v0.33.0（2026年12月31日）&middot; <a href="dashboard.html">実証ダッシュボード</a> &middot; <a href="simulator.html">シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>本文 CC BY 4.0 / コード MIT</div>
+  </footer>
+</div>
+
+<script>
+const NODES = {
+  ch2: {
+    title: "第 2 章：枠組みと実装可能性（Ch02_Framework）",
+    badge: "Ch.2 / Lean: 3定理",
+    eq: "Φ : Δ → Π   |   C_total(δ, Φ) = C_prod(δ) + C_admin(Φ)   |   π は G-可測",
+    role: "基本集合（def:primitives）、ビジネスモデル写像 Φ（def:bizmodel）、キャッシュフロー X（def:cashflow）、六自由度、および検証可能情報 G による実装可能性（prop:implementable）を公理化。",
+    verify: "Ch02_Framework.lean で費用分割と G-可測性による実装可能性の必要十分条件を証明。第 11 章（分散プロトコル）と第 12 章（AI 層 C 自動オラクル）の土台。"
+  },
+  ch3: {
+    title: "第 3 章：信用ポジションと現金恒等式（Ch03_CreditCash）",
+    badge: "Ch.3 / Lean: 8定理",
+    eq: "κ_i(t) = D_i(t) − P_i(t),   κ_j^(i) + κ_i^(j) = 0,   M = E + K_debt − W − A",
+    role: "履行と決済のズレから信用ポジション κ_i（def:kappa）と平均遅延 τ_i（def:lag）を定義し、反対称性・集計相殺・加法性・現金恒等式（prop:cash）と κ_K 除外（prop:kappa-K-excluded）を導出。",
+    verify: "Ch03_CreditCash.lean で全 8 定理を証明。第 IV 部の全業種 CCC 計測および 399 社ネットワーク信用保存則（AP/AR = 101.5%）の理論的根拠。"
+  },
+  ch4: {
+    title: "第 4 章：経路制約と成長限界（Ch04_GrowthLimits）",
+    badge: "Ch.4 / Lean: 14定理",
+    eq: "M(t,ω) ≥ 0 ∀t   ⇒   r ≤ r^max = (E+K_debt−A)/CCC,   g ≤ g* = m / CCC",
+    role: "最適化問題と経路制約（def:opt-problem）・CCC（def:ccc）を定義し、黒字倒産、基本不等式、規模上限 r^max、尖頭現金需要、FCF、自己金融可能成長率 g*、枯渇時刻 T_ins を導出。",
+    verify: "Ch04_GrowthLimits.lean で 14 定理を証明。米国 423 社（E7 標本外 OR=8.5）・東証 124 社（J1 g>g* 成長の罠 OR=11.68）で強く支持。"
+  },
+  ch5: {
+    title: "第 5 章：余剰・リスク操作・構造階層（Ch05_SurplusRisk）",
+    badge: "Ch.5 / Lean: 8定理",
+    eq: "Var(mean) = σ²(1+(n−1)ρ)/n → ρσ²   |   φ = φ_prod + φ_barg + φ_cog(0)e^{−λt}",
+    role: "リスク移転・集約・証券化の三分類（prop:pooling）、会員制容量制約（prop:capacity）、割引因子異質性、余剰三分解と認知余剰の現金中立性・五層構造を統合。",
+    verify: "Ch05_SurplusRisk.lean で 8 定理を証明。U1（金融危機時の相関床 0.33–0.34 上昇）やデジタル定期課金の破綻境界へ直結。"
+  },
+  master: {
+    title: "HUB : 統一キャッシュフロー状態空間力学系（def:master-state-space）",
+    badge: "Ch.6 §6.1 / MasterSystem.lean (14定理)",
+    eq: "X_{i,t} = (M_{i,t}, W_{i,t}, A_{i,t}, K_{debt,i,t}, N_{i,t}, {K_{ij}(t)})  |  M_{t+1} = M_t + FCF_t + ΔK_debt + F_eq − D_ret − J_t − L_t",
+    role: "第 2–5 章の全基本量を単一の離散状態ベクトルへ統合し、第 6–7 章のすべての拡張命題および第 II 部の現代ユースケースを射影・極限・分岐条件として統一する中心ハブ。",
+    verify: "MasterSystem.lean の共通型 FirmState 上で貸借恒等式・r^max・債務コベナンツ壁・ガバナンス吸収床（ハブ射影 3 定理）・Nat 帰納軌道・Finset 分布・ケリー厳密凹性の計 14 定理を機械証明。"
+  },
+  ch6a: {
+    title: "第 6.2 節：確率動学・負の CCC 逆回転・ジャンプ拡散破産",
+    badge: "Ch.6 §6.2 / Lean: Ch06 + Ch07Adv",
+    eq: "ψ_J(R_J) = −R_J μ_M + ½ R_J² σ₀² + λ_J(e^{R_J J}−1) = 0   ⇒   R_J < R_G",
+    role: "連続拡散破産（prop:ruin-prob）・必要現金バッファ M_min(ε)・負の CCC 縮小崩壊 r^min（prop:negative-ccc-run）に加え、下方ジャンプによる Lundberg 指数劣化とバッファ増大（prop:jump-diffusion-ruin）を証明。",
+    verify: "Ch06_Extensions.lean（4 定理）＋ Ch07_AdvancedPillars.lean（2 定理）。四半期 10-Q 流動性崩壊（E8-Q）や BNPL 延滞集中に直結。"
+  },
+  ch6b: {
+    title: "第 6.3 節：Φ 移行の現金の谷 ＆ 離散 FCF 橋渡し・投資二分解",
+    badge: "Ch.6 §6.3 / Lean: Ch06 + Master",
+    eq: "FCF_own/r = m(1−τ) + d − α_m − I_growth/r − CCC · g/(1+g),   FCF_gaap − FCF_own = SBC",
+    role: "動的 FCF の −r·dCCC/dt 項による移行不能領域（prop:transition-valley）と、連続近似の過大評価 CCC·g²/(1+g) を補正し維持/成長投資を分離する離散 FCF 橋渡し（prop:discrete-fcf-bridge）を確立。",
+    verify: "MasterSystem.lean で離散 FCF 厳密誤差・維持投資の単位弾力性を証明。SEC 423 社・東証 124 社（ρ=+0.8548）・U3 離散 CapEx ジャンプ（p=4.5e−11）と完全整合。"
+  },
+  ch6c: {
+    title: "第 6.4–6.5 節：債権流動化・債務満期壁・インフレ運転資本罠",
+    badge: "Ch.6 §6.4–6.5 / Lean: Ch06 + Ch07Adv",
+    eq: "η* = g*(0)   |   r_K^max = min(EBITDA/(κ_min K_debt), …)   |   ΔW_inf = π_inf · CCC · r",
+    role: "第 52 段階で独立 2 節へ整理。債権譲渡臨界割引率（prop:factoring-threshold）、ロールオーバー金利上限とコベナンツ不連続破綻（prop:debt-maturity-wall）、零実質成長でも現金が枯渇するインフレ罠（prop:inflation-nwc-trap）を証明。",
+    verify: "Ch06_Extensions.lean（2 定理）＋ Ch07_AdvancedPillars.lean（3 定理）。BNPL の金利局面別破綻とデータセンターのプロジェクト・ファイナンス制約を支配。"
+  },
+  ch6d: {
+    title: "第 6.6–6.8 節：二面均衡・内生容量・逆選択選別・実物オプション・異質評価",
+    badge: "Ch.6 §6.6–6.8 / Lean: 30+定理",
+    eq: "k₀ ≶ k₁ ⇒ sgn(κ),   Cap_eff = min_k(Cap_k/q_k),   Δφ*_opt = [β/(β−1)] ρ C_sw",
+    role: "二面資金コスト均衡、C_admin・G 内生化、内生相関 ρ(n) による過剰集約、時間依存実効容量 Cap_eff、逆選択分離帯 [bq_L, bq_H]、Dixit–Pindyck 慣性帯、および買い手異質評価 v(δ;θ)（prop:heterogeneous-valuation）を体系化。",
+    verify: "Ch06_Extensions + Ch06_ScreeningOption + Ch07_AdvancedPillars で機械検証。U1（危機相関床）・U2（JEPX 17,520 コマ ρ=−0.8109）・U3（大型投資閾値 2 倍超）で初実証。"
+  },
+  ch7a: {
+    title: "第 7.1 節：相転移・ヒステリシス・連立座礁・参入競争堀・開放境界",
+    badge: "Ch.7 §7.1 / Lean: 12定理",
+    eq: "t*_strand = (1/γ) ln(s₀/(k_A r_eff)),   s_∞(σ_sw) = s_comp + σ_sw > k_A r_eff",
+    role: "臨界線相転移、沈没資産の割引再復活（無印 ψ, ξ）、競争減衰連立座礁、切替費用 σ_sw による γ 内生化と堀生存条件（prop:entry-competition-gamma）、および開放境界決定不能性（Ω\\Ω̂）を論理順に配置。",
+    verify: "Ch06_PhaseTransition（10 定理）＋ Ch07_AdvancedPillars（2 定理）。H3 にて Big-5 CapEx/Rev（7.4%→22.8%）と GPU 価格減衰（λ=16.1%, γ=30–49%）から専業ネオクラウド座礁 0.43–3.25 年を較正。"
+  },
+  ch7b: {
+    title: "第 7.2 節：多主体信用網・循環相殺・Eisenberg–Noe 清算不動点",
+    badge: "Ch.7 §7.2 / Lean: 24定理 (統一 enStep)",
+    eq: "∑_i ∑_j K_ij = 0,   L_i ≤ s₀/(1−ρ),   Φ_EN(p*) = p* = sSup(PostFix)",
+    role: "企業間反対称信用保存則、連鎖破綻とサイト短縮、多層循環投資相殺、10-K 集中度閾値、共通買手増幅、および Knaster–Tarski 最大不動点による Eisenberg–Noe 清算均衡の存在・最大性・Picard 反復降下を証明。",
+    verify: "Ch06_Network（16 定理）＋ EisenbergNoeTarski（8 定理、v0.33.0 で Ch06Network.enStep へ一本化）。AI 5 層 38 社 10-K 有向網（67 辺・$459.2B、砂時計 p=0.00128）を実証。"
+  },
+  ch7c: {
+    title: "第 7.3 節：市場価格物理壁・ガバナンス ψ_gov 床・厚尾ケリー・内生制度",
+    badge: "Ch.7 §7.3 / Lean: 15定理",
+    eq: "P*_ref = F_eq/g,   P*_eff(ψ_gov) = ψ_gov FCF_own/(ρ−g),   f < 1/J < 2f*",
+    role: "希薄化壁と再帰的崩壊価格、ガバナンス還元係数 ψ_gov による日米エージェンシー双対性（米 SBC 漏れ vs 日現金退蔵）、実物オプション安全域 MoS*(σ)、厚尾ジャンプケリー即死崖 1/J、内生制度フィードバックを導出。",
+    verify: "Ch06_MarketValuation（10 定理）＋ Ch07_AdvancedPillars（5 定理）。M5–M7（9 年 P2 CAGR +15.79%、実測ケリー 6.0x 破産、MoS OR=7.73）および J2–J3（2023 東証 PBR<1x 改革 +70.9% vs +31.5%）で実証。"
+  },
+  p2sub: {
+    title: "第 II 部 第 8–11 章：28 類型と制約部分空間（一人・無人・プロトコル）",
+    badge: "Ch.8–11 / Lean: Part2_Subspaces (8定理)",
+    eq: "CCC† = (E+K_debt−A)/(v·Cap),   E[T_unmanned] = 1/λ_novel,   κ ≡ 0",
+    role: "Φ の自由度から 28 類型を網羅列挙し、一人事業（容量×信用の拘束切替）、無人継続極限（1/λ_novel）、分散プロトコル（即時決済 κ≡0・受益者同定不能・担保置換）を演繹。",
+    verify: "Part2_Subspaces.lean で 8 定理を証明。公開台帳 1,718 プロトコル全数×DefiLlama Hacks より無人継続上限 1/λ_novel ≤ 11.9–13.5 年を実証。"
+  },
+  p2ai: {
+    title: "第 II 部 第 12 章：AI 3 層事業の演繹（基盤・SaaS・エージェント）",
+    badge: "Ch.12 / Lean: Ch11_AIBusiness (10定理)",
+    eq: "α > p/(p−c_inf),   g ≥ g^min = (I/r−m−d)/|CCC|,   c_inf + c_qa < c_hum",
+    role: "層 A（設備投資罠と希薄化壁）、層 B（非ゼロ推論費用下の定額重尾破綻とジェボンズ動学・動的クレジット枠）、層 C（人手検証境界と自動オラクル G）を同一公理系から演繹。",
+    verify: "Ch11_AIBusiness.lean で 10 定理を証明。商用 AI 30 社料金パネル E6 で層 B 従量/枠収束（18/18, p=3.8e−6）および層 C 成果課金分岐（6/6 vs 0/6, p=0.0022）を実証。"
+  },
+  p2bnpl: {
+    title: "第 II 部 第 13.1 節：BNPL・後払い決済の演繹",
+    badge: "Ch.13.1 / Lean: Ch12_ModernCases (2定理)",
+    eq: "q < f_mdr − c_ops − r_fund·CCC_bnpl,   η < m₀ / CCC_bnpl",
+    role: "構造的正の CCC_bnpl・デフォルト上限金利圧縮・債権譲渡作用素による証券化条件（η < g*(0)）・債務満期壁とジャンプ破産の特殊化として BNPL の成立条件を導出。",
+    verify: "Ch12_ModernCases.lean で単位マージン・証券化成長条件の 2 定理を機械検証。"
+  },
+  p2dc: {
+    title: "第 II 部 第 13.2 節：データセンター・再エネインフラの演繹",
+    badge: "Ch.13.2 / Lean: Ch12_ModernCases (3定理)",
+    eq: "g*_infra = m / (k_A + CCC),   r_K < g*_infra,   σ_ppa < σ_spot",
+    role: "固定資産係数 k_A = A/r ≫ CCC が成長上限を支配する領域で、長期 PPA によるボラティリティ圧縮・プロジェクトファイナンス・時間依存実効容量 Cap_eff・座礁境界を演繹。",
+    verify: "Ch12_ModernCases.lean でインフラ成長上限・レバレッジ拡張・PPA 分散圧縮の 3 定理を機械検証。"
+  },
+  p2cr: {
+    title: "第 II 部 第 13.3 節：クリエイター経済の演繹",
+    badge: "Ch.13.3 / Lean: Ch12_ModernCases (2定理)",
+    eq: "c_inf = 0 ⇒ 重尾は正（利益）へ反転,   r_cr^min = c_liv / (1 − f_pf)",
+    role: "限界費用ゼロによる重尾符号反転（AI 層 B との完全対称性）、プラットフォーム手数料 f_pf・支払保留 τ_pf の反対称 κ、異質評価二層メニュー（投げ銭・スーパーファン）を演繹。",
+    verify: "Ch12_ModernCases.lean でゼロ限界費用反転・プラットフォーム非対称性の 2 定理を機械検証。"
+  },
+  emp: {
+    title: "第 III–IV 部：方法論（5 段階）＆ 包括実証 4 系統",
+    badge: "Parts III–IV / 31 事前登録含意",
+    eq: "M1–M7（米423社）＋ J1–J3（日124社）＋ H3（GPU座礁）＋ U1–U3（JEPX 17,520コマ）",
+    role: "生存バイアス（合流点条件づけ）・APC 識別不能性を明示した上で、31 事前登録含意（支持 7・部分支持 6・棄却 13・検証不能 5）に加え、株式市場物理壁・日米統治改革・GPU 座礁・電力実効容量まで全面検証。",
+    verify: "全データ・検証スクリプト・4 タブ対話シミュレータ（simulator.html）・ダッシュボード（dashboard.html）をリポジトリと GitHub Pages で再現可能に公開。"
+  },
+  leanbox: {
+    title: "付録 A：Lean 4 + Mathlib 形式検証（15 モジュール・160 定理）",
+    badge: "Lean v4.18.0 / sorry 0 / 標準 3 公理",
+    eq: "lake build  &&  lake env lean AxiomCheck.lean  →  160 theorems verified",
+    role: "第 2–7 章および第 8–13 章の主要命題・系を機械検証。v0.33.0 で EisenbergNoeTarski を Ch06Network.enStep へ一本化し、MasterSystem.FirmState に 3 本のハブ射影定理を追加。",
+    verify: "GitHub Actions（Lean 4 Verification）で毎プッシュ自動ビルド・AxiomCheck 監査。propext・Classical.choice・Quot.sound 以外の公理・sorryAx ゼロを保証。"
+  }
+};
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+const inspTitle = document.getElementById('insp-title');
+const inspBadge = document.getElementById('insp-badge');
+const inspEq = document.getElementById('insp-eq');
+const inspRole = document.getElementById('insp-role');
+const inspVerify = document.getElementById('insp-verify');
+
+document.querySelectorAll('.node-g').forEach(g => {
+  g.addEventListener('click', () => {
+    const info = NODES[g.dataset.id];
+    if (!info) return;
+    document.querySelectorAll('.node-g').forEach(el => el.classList.remove('selected'));
+    g.classList.add('selected');
+    inspTitle.textContent = info.title;
+    inspBadge.textContent = info.badge;
+    inspEq.textContent = info.eq;
+    inspRole.textContent = info.role;
+    inspVerify.textContent = info.verify;
+  });
+});
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  const cur = root.getAttribute('data-theme');
+  const darkPref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = cur ? cur === 'dark' : darkPref;
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+
+const LEAN_DATA = [
+  { mod: "Ch06_Extensions",       ch: "Ch.6",     n: 22, color: "var(--chart-3)", note: "破産指数・移行の谷・流動化・二面均衡・内生容量" },
+  { mod: "Ch06_Network",          ch: "Ch.7.2",   n: 16, color: "var(--chart-4)", note: "信用保存則・連鎖・循環相殺・10-K閾値・enStep" },
+  { mod: "Ch04_GrowthLimits",     ch: "Ch.4",     n: 14, color: "var(--chart-1)", note: "経路制約・黒字倒産・CCC・r^max・FCF・g*・T_ins" },
+  { mod: "MasterSystem",          ch: "Ch.6–7",   n: 14, color: "var(--chart-2)", note: "FirmStateハブ射影3本・離散FCF・Nat軌道・Finset" },
+  { mod: "Ch07_AdvancedPillars",  ch: "Ch.6–7",   n: 14, color: "var(--chart-2)", note: "ジャンプ破産・満期壁・インフレ・堀・ψ_gov床・制度" },
+  { mod: "Ch06_PhaseTransition",  ch: "Ch.7.1",   n: 10, color: "var(--chart-4)", note: "臨界相転移・ヒステリシス・連立座礁・開放境界" },
+  { mod: "Ch06_MarketValuation",  ch: "Ch.7.3",   n: 10, color: "var(--chart-4)", note: "希薄化壁・再帰崩壊・吸収床・MoS*・ケリー" },
+  { mod: "Ch11_AIBusiness",       ch: "Ch.12",    n: 10, color: "var(--chart-5)", note: "AI重尾破綻・設備罠g^min・自動オラクル・ジェボンズ" },
+  { mod: "Ch03_CreditCash",       ch: "Ch.3",     n: 8,  color: "var(--chart-1)", note: "反対称性・集計相殺・κ=rτ・現金恒等式・κ_K除外" },
+  { mod: "Ch05_SurplusRisk",      ch: "Ch.5",     n: 8,  color: "var(--chart-1)", note: "集約分散・容量・割引・三分解・認知減衰" },
+  { mod: "Ch06_ScreeningOption",  ch: "Ch.6.8",   n: 8,  color: "var(--chart-3)", note: "逆選択IC帯・単一交差・実物オプション慣性帯" },
+  { mod: "EisenbergNoeTarski",    ch: "Ch.7.2",   n: 8,  color: "var(--chart-2)", note: "統一enStep上のKnaster–Tarski sSup存在・Picard降下" },
+  { mod: "Part2_Subspaces",       ch: "Ch.9–11",  n: 8,  color: "var(--chart-5)", note: "一人事業・無人極限1/λ・プロトコル同時決済" },
+  { mod: "Ch12_ModernCases",      ch: "Ch.13",    n: 7,  color: "var(--chart-5)", note: "BNPL・データセンターPPA・クリエイター重尾反転" },
+  { mod: "Ch02_Framework",        ch: "Ch.2",     n: 3,  color: "var(--chart-1)", note: "費用分割・G-可測性実装可能性" }
+];
+
+(function renderLeanChart() {
+  const svg = document.getElementById('lean-chart');
+  const ns = "http://www.w3.org/2000/svg";
+  const maxVal = 24, labelW = 165, barMaxW = 240, rowH = 24, startY = 12;
+  [0, 5, 10, 15, 20].forEach(tick => {
+    const x = labelW + (tick / maxVal) * barMaxW;
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", x); line.setAttribute("y1", startY - 4);
+    line.setAttribute("x2", x); line.setAttribute("y2", startY + LEAN_DATA.length * rowH);
+    line.setAttribute("stroke", "var(--border)");
+    line.setAttribute("stroke-width", tick === 0 ? "1.2" : "0.7");
+    if (tick > 0) line.setAttribute("stroke-dasharray", "2 3");
+    svg.appendChild(line);
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("x", x); lbl.setAttribute("y", startY + LEAN_DATA.length * rowH + 14);
+    lbl.setAttribute("text-anchor", "middle"); lbl.setAttribute("font-size", "9.5");
+    lbl.setAttribute("font-family", "ui-monospace,monospace"); lbl.setAttribute("fill", "var(--muted)");
+    lbl.textContent = tick;
+    svg.appendChild(lbl);
+  });
+  LEAN_DATA.forEach((d, idx) => {
+    const y = startY + idx * rowH;
+    const barW = (d.n / maxVal) * barMaxW;
+    const modTxt = document.createElementNS(ns, "text");
+    modTxt.setAttribute("x", labelW - 8); modTxt.setAttribute("y", y + 14);
+    modTxt.setAttribute("text-anchor", "end"); modTxt.setAttribute("font-size", "10.2");
+    modTxt.setAttribute("font-family", "ui-monospace,monospace"); modTxt.setAttribute("font-weight", "600");
+    modTxt.setAttribute("fill", "var(--fg)"); modTxt.textContent = d.mod;
+    svg.appendChild(modTxt);
+    const rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("x", labelW); rect.setAttribute("y", y + 3);
+    rect.setAttribute("width", barW); rect.setAttribute("height", 15);
+    rect.setAttribute("rx", "3"); rect.setAttribute("fill", d.color); rect.setAttribute("opacity", "0.88");
+    svg.appendChild(rect);
+    const valTxt = document.createElementNS(ns, "text");
+    valTxt.setAttribute("x", labelW + barW + 6); valTxt.setAttribute("y", y + 14);
+    valTxt.setAttribute("font-size", "10"); valTxt.setAttribute("font-family", "ui-monospace,monospace");
+    valTxt.setAttribute("font-weight", "700"); valTxt.setAttribute("fill", "var(--fg)");
+    valTxt.textContent = d.n;
+    svg.appendChild(valTxt);
+    const noteTxt = document.createElementNS(ns, "text");
+    noteTxt.setAttribute("x", labelW + barMaxW + 18); noteTxt.setAttribute("y", y + 14);
+    noteTxt.setAttribute("font-size", "9.6"); noteTxt.setAttribute("fill", "var(--muted)");
+    noteTxt.textContent = d.ch + " : " + d.note;
+    svg.appendChild(noteTxt);
+  });
+})();
+</script>
+</body>
+</html>

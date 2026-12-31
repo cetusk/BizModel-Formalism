@@ -1,0 +1,101 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  basebox/.style={
+    draw=black!70, fill=gray!8, rounded corners=3pt,
+    text width=3.25cm, minimum height=1.35cm, align=center,
+    font=\scriptsize, inner sep=3.5pt
+  },
+  hubbox/.style={
+    draw=black!85, line width=0.9pt, fill=gray!16, rounded corners=4pt,
+    text width=14.4cm, minimum height=1.35cm, align=center,
+    font=\scriptsize, inner sep=4.5pt
+  },
+  extbox/.style={
+    draw=black!65, fill=gray!5, rounded corners=3pt,
+    text width=3.25cm, minimum height=1.35cm, align=center,
+    font=\scriptsize, inner sep=3.5pt
+  },
+  macbox/.style={
+    draw=black!75, fill=gray!10, rounded corners=3pt,
+    text width=4.55cm, minimum height=1.45cm, align=center,
+    font=\scriptsize, inner sep=4pt
+  },
+  botbox/.style={
+    draw=black!60, densely dashed, fill=white, rounded corners=3pt,
+    text width=7.05cm, minimum height=1.25cm, align=center,
+    font=\scriptsize, inner sep=4pt
+  },
+  ltag/.style={font=\tiny\bfseries, anchor=west, text=black!70}
+]
+  % Layer 1: Foundation (Ch. 2 - 5)
+  \node[ltag] at (-0.15, 11.45) {第I部 基礎公理・会計恒等式・経路制約（第2--5章）};
+  \node[basebox] (c2) at (1.75, 10.45) {\textbf{第2章 枠組みと実装可能性}\\$\Phi:\Delta\to\Pi,\ \mathcal{G}$可測性\\六自由度・費用分割};
+  \node[basebox] (c3) at (5.65, 10.45) {\textbf{第3章 信用と現金恒等式}\\$\kappa_i=D_i-P_i,\ \bar\kappa_i=r_i\tau_i$\\$M=E+K_{\mathrm{debt}}-W-A$};
+  \node[basebox] (c4) at (9.55, 10.45) {\textbf{第4章 経路制約と成長限界}\\$M(t,\omega)\geq 0,\ r^{\max},\ g^\star$\\黒字倒産・$\CCC$・$\FCF$};
+  \node[basebox] (c5) at (13.45, 10.45) {\textbf{第5章 余剰・リスク・階層}\\$\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$\\集約分散・容量・認知減衰};
+
+  \draw[->, line width=0.6pt] (c2) -- (c3);
+  \draw[->, line width=0.6pt] (c3) -- (c4);
+  \draw[->, line width=0.6pt] (c4) -- (c5);
+
+  % Converging bus to Master Hub
+  \coordinate (bus1) at (7.6, 9.35);
+  \draw[line width=0.65pt] (c2.south) |- (bus1);
+  \draw[line width=0.65pt] (c3.south) |- (bus1);
+  \draw[line width=0.65pt] (c4.south) |- (bus1);
+  \draw[line width=0.65pt] (c5.south) |- (bus1);
+  \draw[->, line width=0.8pt] (bus1) -- (7.6, 8.88);
+
+  % Central Hub: Master State-Space Dynamical System
+  \node[hubbox] (hub) at (7.6, 8.15) {%
+    \textbf{統一キャッシュフロー状態空間力学系（第6章・統一ハブ / Lean 4: \texttt{FirmState}）}\\[2pt]
+    $X_{i,t}=\bigl(M_{i,t},\,W_{i,t},\,A_{i,t},\,K_{\mathrm{debt},i,t},\,N_{i,t},\{K_{ij}(t)\}\bigr),\quad E_{i,t}=M_{i,t}+W_{i,t}+A_{i,t}-K_{\mathrm{debt},i,t}$\\[1pt]
+    $M_{i,t+1}=M_{i,t}+\FCF_{i,t}+\Delta K_{\mathrm{debt},i,t}+F_{\mathrm{eq},i,t}-D_{\mathrm{ret},i,t}-J_{i,t}-L_{i,t},\quad N_{i,t+1}=N_{i,t}(1+\delta_{\mathrm{dil}}-y_{\mathrm{bb}})$%
+  };
+
+  % Fan-out bus to Layer 2A (Ch. 6)
+  \node[ltag] at (-0.15, 7.05) {第6章 個社・二面動学拡張（\S 6.2--\S 6.8）};
+  \coordinate (bus2) at (7.6, 6.75);
+  \draw[line width=0.8pt] (hub.south) -- (bus2);
+  \draw[->, line width=0.65pt] (bus2) -| (1.75, 6.45);
+  \draw[->, line width=0.65pt] (bus2) -| (5.65, 6.45);
+  \draw[->, line width=0.65pt] (bus2) -| (9.55, 6.45);
+  \draw[->, line width=0.65pt] (bus2) -| (13.45, 6.45);
+
+  % Layer 2A: Ch. 6
+  \node[extbox] (e1) at (1.75, 5.75) {\textbf{\S 6.2 確率・ジャンプ破産}\\$R_J<R_G,\ M_{\min}(\epsilon)$\\負$\CCC$逆回転 $r^{\min}$};
+  \node[extbox] (e2) at (5.65, 5.75) {\textbf{\S 6.3 移行の谷・離散$\FCF$}\\$-r\dot{\CCC},\ g/(1+g)$\\維持・成長投資二分解};
+  \node[extbox] (e3) at (9.55, 5.75) {\textbf{\S 6.4--6.5 流動化・債務・物価}\\$\eta^\star=g^\star(0),\ r_K^{\max}$\\債務満期壁・インフレ罠};
+  \node[extbox] (e4) at (13.45, 5.75) {\textbf{\S 6.6--6.8 二面・容量・選別}\\$\rho(n),\ \mathrm{Cap}_{\mathrm{eff}},\ \Delta\phi^\star_{\mathrm{opt}}$\\逆選択・異質評価 $v(\delta;\theta)$};
+
+  % Bus to Layer 2B (Ch. 7) — trunk at x=12.80 stays strictly right of ltag
+  \node[ltag] at (-0.15, 4.58) {第7章 相転移・参入競争・多主体信用網・市場境界（\S 7.1--\S 7.3）};
+  \coordinate (bus3a) at (12.80, 4.88);
+  \coordinate (bus3b) at (12.80, 4.30);
+  \draw[line width=0.55pt] (e1.south) |- (bus3a);
+  \draw[line width=0.55pt] (e2.south) |- (bus3a);
+  \draw[line width=0.55pt] (e3.south) |- (bus3a);
+  \draw[line width=0.55pt] (e4.south) |- (bus3a);
+  \draw[line width=0.65pt] (bus3a) -- (bus3b);
+  \draw[->, line width=0.65pt] (bus3b) -| (2.40, 4.02);
+  \draw[->, line width=0.65pt] (bus3b) -| (7.60, 4.02);
+  \draw[->, line width=0.65pt] (bus3b) -- (12.80, 4.02);
+
+  % Layer 2B: Ch. 7
+  \node[macbox] (m1) at (2.40, 3.25) {\textbf{\S 7.1 相転移・座礁・参入競争堀}\\$t^\star_{\mathrm{strand}},\ \sigma_{\mathrm{sw}}>\sigma_{\mathrm{sw}}^\star,\ \psi,\ \xi$\\ヒステリシス・開放境界 $\Omega\setminus\hat\Omega$};
+  \node[macbox] (m2) at (7.60, 3.25) {\textbf{\S 7.2 多主体信用網・清算不動点}\\$\sum K_{ij}=0,\ s_0/(1-\rho),\ \Phi_{\mathrm{EN}}(p^\star)=p^\star$\\循環相殺・10-K閾値・Tarski存在};
+  \node[macbox] (m3) at (12.80, 3.25) {\textbf{\S 7.3 市場境界・ガバナンス・ケリー}\\$P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}),\ f<1/J$\\希薄化壁・日米双対・内生制度};
+
+  % Dashed projection bus to Bottom Layer (Part II & Part IV / Lean 4)
+  \coordinate (bus4) at (7.60, 2.08);
+  \draw[densely dashed, line width=0.65pt] (m1.south) |- (bus4);
+  \draw[densely dashed, line width=0.65pt] (m2.south) -- (bus4);
+  \draw[densely dashed, line width=0.65pt] (m3.south) |- (bus4);
+  \draw[->, densely dashed, line width=0.65pt] (bus4) -| (3.68, 1.72);
+  \draw[->, densely dashed, line width=0.65pt] (bus4) -| (11.52, 1.72);
+
+  % Bottom Layer
+  \node[botbox] (b1) at (3.68, 1.05) {\textbf{第II部 写像の空間・現代ユースケースへの特殊化（第8--13章）}\\28類型・一人事業・無人極限・分散プロトコル\\AI 3層・BNPL・データセンター/再エネ・クリエイター経済};
+  \node[botbox] (b2) at (11.52, 1.05) {\textbf{第IV部 包括実証（4系統・31含意） ＆ 付録A Lean 4（160定理）}\\米423社（M1--M7）・東証124社（J1--J3）・GPU座礁（H3）・JEPX（U1--U3）\\15モジュール・\texttt{sorry} 0件・標準公理のみ（\texttt{AxiomCheck.lean}）};
+\end{tikzpicture}

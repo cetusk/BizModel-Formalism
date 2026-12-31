@@ -23,7 +23,14 @@
 
 第\ref{part:theory}部は、四つの基礎章を論理的な依存順に積み上げ、
 さらに第\ref{ch:extensions}章（個社・二面動学拡張と統一状態空間）および第\ref{ch:ext-macro-markets}章（相転移・参入競争・多主体信用網・ガバナンス付き株式市場境界）へ拡張する。
-各章が前章から何を受け取り、何を導いて次章へ渡すかを表\ref{tab:theory-roadmap}に示す。
+各章が前章から何を受け取り、何を導いて次章へ渡すかを表\ref{tab:theory-roadmap}および図\ref{fig:theory-architecture}に示す。
+
+\begin{figure}[tbp]
+\centering
+\insertfig{theory-architecture}
+\caption{本稿の理論体系アーキテクチャ。第\ref{sec:phi}--\ref{sec:surplus}章の基礎公理が統一状態空間力学系（定義\ref{def:master-state-space}）へ収束し、第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章の一般拡張を経て第\ref{part:catalog}部の現代ユースケース演繹・第\ref{part:results}部の実証・付録\ref{app:proofs}の Lean 4 機械証明へ接続する。}
+\label{fig:theory-architecture}
+\end{figure}
 
 \begin{center}
 {\footnotesize

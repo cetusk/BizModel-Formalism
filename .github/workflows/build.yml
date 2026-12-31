@@ -149,6 +149,7 @@ jobs:
           cp src/book.pdf    docs/
           cp src/book-en.pdf docs/
           cp .github/assets/index.html docs/index.html
+          cp .github/assets/architecture.html docs/architecture.html
           cp .github/assets/dashboard.html docs/dashboard.html
           cp .github/assets/simulator.html docs/simulator.html
           cp .github/assets/sec_presets.json docs/sec_presets.json

@@ -1,0 +1,101 @@
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=Stealth,
+  basebox/.style={
+    draw=black!70, fill=gray!8, rounded corners=3pt,
+    text width=3.25cm, minimum height=1.35cm, align=center,
+    font=\scriptsize, inner sep=3.5pt
+  },
+  hubbox/.style={
+    draw=black!85, line width=0.9pt, fill=gray!16, rounded corners=4pt,
+    text width=14.4cm, minimum height=1.35cm, align=center,
+    font=\scriptsize, inner sep=4.5pt
+  },
+  extbox/.style={
+    draw=black!65, fill=gray!5, rounded corners=3pt,
+    text width=3.25cm, minimum height=1.35cm, align=center,
+    font=\scriptsize, inner sep=3.5pt
+  },
+  macbox/.style={
+    draw=black!75, fill=gray!10, rounded corners=3pt,
+    text width=4.55cm, minimum height=1.45cm, align=center,
+    font=\scriptsize, inner sep=4pt
+  },
+  botbox/.style={
+    draw=black!60, densely dashed, fill=white, rounded corners=3pt,
+    text width=7.05cm, minimum height=1.25cm, align=center,
+    font=\scriptsize, inner sep=4pt
+  },
+  ltag/.style={font=\tiny\bfseries, anchor=west, text=black!70}
+]
+  % Layer 1: Foundation (Ch. 2 - 5)
+  \node[ltag] at (-0.15, 11.45) {Part I Foundations: Axioms, Accounting Identities \& Path Constraints (Ch.\ 2--5)};
+  \node[basebox] (c2) at (1.75, 10.45) {\textbf{Ch.\ 2 Framework}\\$\Phi:\Delta\to\Pi,\ \mathcal{G}$-meas.\\6 DoF, cost split};
+  \node[basebox] (c3) at (5.65, 10.45) {\textbf{Ch.\ 3 Credit \& Cash}\\$\kappa_i=D_i-P_i,\ \bar\kappa_i=r_i\tau_i$\\$M=E+K_{\mathrm{debt}}-W-A$};
+  \node[basebox] (c4) at (9.55, 10.45) {\textbf{Ch.\ 4 Growth Limits}\\$M(t,\omega)\geq 0,\ r^{\max},\ g^\star$\\Insolvency, $\CCC$, $\FCF$};
+  \node[basebox] (c5) at (13.45, 10.45) {\textbf{Ch.\ 5 Surplus \& Risk}\\$\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$\\Pooling, cap, decay};
+
+  \draw[->, line width=0.6pt] (c2) -- (c3);
+  \draw[->, line width=0.6pt] (c3) -- (c4);
+  \draw[->, line width=0.6pt] (c4) -- (c5);
+
+  % Converging bus to Master Hub
+  \coordinate (bus1) at (7.6, 9.35);
+  \draw[line width=0.65pt] (c2.south) |- (bus1);
+  \draw[line width=0.65pt] (c3.south) |- (bus1);
+  \draw[line width=0.65pt] (c4.south) |- (bus1);
+  \draw[line width=0.65pt] (c5.south) |- (bus1);
+  \draw[->, line width=0.8pt] (bus1) -- (7.6, 8.88);
+
+  % Central Hub: Master State-Space Dynamical System
+  \node[hubbox] (hub) at (7.6, 8.15) {%
+    \textbf{Master Cash-Flow State-Space Dynamical System (Ch.\ 6 Hub / Lean 4: \texttt{FirmState})}\\[2pt]
+    $X_{i,t}=\bigl(M_{i,t},\,W_{i,t},\,A_{i,t},\,K_{\mathrm{debt},i,t},\,N_{i,t},\{K_{ij}(t)\}\bigr),\quad E_{i,t}=M_{i,t}+W_{i,t}+A_{i,t}-K_{\mathrm{debt},i,t}$\\[1pt]
+    $M_{i,t+1}=M_{i,t}+\FCF_{i,t}+\Delta K_{\mathrm{debt},i,t}+F_{\mathrm{eq},i,t}-D_{\mathrm{ret},i,t}-J_{i,t}-L_{i,t},\quad N_{i,t+1}=N_{i,t}(1+\delta_{\mathrm{dil}}-y_{\mathrm{bb}})$%
+  };
+
+  % Fan-out bus to Layer 2A (Ch. 6)
+  \node[ltag] at (-0.15, 7.05) {Ch.\ 6 Firm-Level \& Bilateral Dynamic Extensions (\S 6.2--\S 6.8)};
+  \coordinate (bus2) at (7.6, 6.75);
+  \draw[line width=0.8pt] (hub.south) -- (bus2);
+  \draw[->, line width=0.65pt] (bus2) -| (1.75, 6.45);
+  \draw[->, line width=0.65pt] (bus2) -| (5.65, 6.45);
+  \draw[->, line width=0.65pt] (bus2) -| (9.55, 6.45);
+  \draw[->, line width=0.65pt] (bus2) -| (13.45, 6.45);
+
+  % Layer 2A: Ch. 6
+  \node[extbox] (e1) at (1.75, 5.75) {\textbf{\S 6.2 Jump Ruin}\\$R_J<R_G,\ M_{\min}(\epsilon)$\\Negative-$\CCC$ floor $r^{\min}$};
+  \node[extbox] (e2) at (5.65, 5.75) {\textbf{\S 6.3 Discrete $\FCF$}\\$-r\dot{\CCC},\ g/(1+g)$\\Maint./growth CapEx split};
+  \node[extbox] (e3) at (9.55, 5.75) {\textbf{\S 6.4--6.5 Debt \& Inflation}\\$\eta^\star=g^\star(0),\ r_K^{\max}$\\Maturity wall, NWC trap};
+  \node[extbox] (e4) at (13.45, 5.75) {\textbf{\S 6.6--6.8 Bilateral \& RO}\\$\rho(n),\ \mathrm{Cap}_{\mathrm{eff}},\ \Delta\phi^\star_{\mathrm{opt}}$\\Screening, hetero.\ $v(\delta;\theta)$};
+
+  % Bus to Layer 2B (Ch. 7) — trunk at x=12.80 stays strictly right of ltag
+  \node[ltag] at (-0.15, 4.58) {Ch.\ 7 Phase Transitions, Entry Competition, Credit Networks \& Markets (\S 7.1--\S 7.3)};
+  \coordinate (bus3a) at (12.80, 4.88);
+  \coordinate (bus3b) at (12.80, 4.30);
+  \draw[line width=0.55pt] (e1.south) |- (bus3a);
+  \draw[line width=0.55pt] (e2.south) |- (bus3a);
+  \draw[line width=0.55pt] (e3.south) |- (bus3a);
+  \draw[line width=0.55pt] (e4.south) |- (bus3a);
+  \draw[line width=0.65pt] (bus3a) -- (bus3b);
+  \draw[->, line width=0.65pt] (bus3b) -| (2.40, 4.02);
+  \draw[->, line width=0.65pt] (bus3b) -| (7.60, 4.02);
+  \draw[->, line width=0.65pt] (bus3b) -- (12.80, 4.02);
+
+  % Layer 2B: Ch. 7
+  \node[macbox] (m1) at (2.40, 3.25) {\textbf{\S 7.1 Stranding \& Entry Moat}\\$t^\star_{\mathrm{strand}},\ \sigma_{\mathrm{sw}}>\sigma_{\mathrm{sw}}^\star,\ \psi,\ \xi$\\Hysteresis, open $\Omega\setminus\hat\Omega$};
+  \node[macbox] (m2) at (7.60, 3.25) {\textbf{\S 7.2 Networks \& Clearing}\\$\sum K_{ij}=0,\ s_0/(1-\rho),\ \Phi_{\mathrm{EN}}(p^\star)=p^\star$\\Circular net-out, 10-K, Tarski};
+  \node[macbox] (m3) at (12.80, 3.25) {\textbf{\S 7.3 Markets \& Institutions}\\$P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}),\ f<1/J$\\Dilution wall, US--JP, jump Kelly};
+
+  % Dashed projection bus to Bottom Layer
+  \coordinate (bus4) at (7.60, 2.08);
+  \draw[densely dashed, line width=0.65pt] (m1.south) |- (bus4);
+  \draw[densely dashed, line width=0.65pt] (m2.south) -- (bus4);
+  \draw[densely dashed, line width=0.65pt] (m3.south) |- (bus4);
+  \draw[->, densely dashed, line width=0.65pt] (bus4) -| (3.68, 1.72);
+  \draw[->, densely dashed, line width=0.65pt] (bus4) -| (11.52, 1.72);
+
+  % Bottom Layer
+  \node[botbox] (b1) at (3.68, 1.05) {\textbf{Part II Space of Maps \& Modern Use Cases (Ch.\ 8--13)}\\28 types, solo, unmanned limit, protocol settlement\\AI 3-layer, BNPL, data centres/energy, creator economy};
+  \node[botbox] (b2) at (11.52, 1.05) {\textbf{Part IV Empirics (4 Suites, 31 Imps.) \& App.\ A Lean 4 (160 Thms.)}\\US 423 firms (M1--M7), JP 124 (J1--J3), GPU (H3), JEPX (U1--U3)\\15 modules, 0 \texttt{sorry}, standard axioms only (\texttt{AxiomCheck.lean})};
+\end{tikzpicture}

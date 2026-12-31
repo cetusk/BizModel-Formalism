@@ -1038,6 +1038,31 @@
     container.appendChild(svg);
   }
 
+  function figTheoryArchitecture(container) {
+    var wrap = document.createElement('div');
+    wrap.style.textAlign = 'center';
+    var img = document.createElement('img');
+    img.src = 'figures/theory-architecture.svg';
+    img.alt = FIGLANG === 'en'
+      ? 'Overall architecture of BizModel-Formalism'
+      : 'BizModel-Formalism 理論体系アーキテクチャ';
+    img.className = 'tikzfig';
+    img.style.maxWidth = '100%';
+    img.style.height = 'auto';
+    wrap.appendChild(img);
+    var p = document.createElement('p');
+    p.style.margin = '0.5em 0 0';
+    p.style.fontSize = '0.85em';
+    var a = document.createElement('a');
+    a.href = '../architecture.html';
+    a.textContent = FIGLANG === 'en'
+      ? 'Open interactive architecture explorer (clickable nodes, limit hierarchy & Lean 4 coverage) →'
+      : '対話型 理論体系アーキテクチャ図を開く（ノード詳細・極限階層・Lean 4 カバレッジ）→';
+    p.appendChild(a);
+    wrap.appendChild(p);
+    container.appendChild(wrap);
+  }
+
   // ================================================================
   // ディスパッチ
   // ================================================================
@@ -1048,7 +1073,8 @@
     'growth-fcf': figGrowthFcf, 'kappa-schedule': figKappaSchedule,
     'phi-quadrant': figPhiQuadrant, 'solo-quadrant': figSoloQuadrant,
     'ruin-asymmetry': figRuinAsymmetry, 'factoring-threshold': figFactoringThreshold,
-    'ai-feasibility-map': figAiFeasibilityMap
+    'ai-feasibility-map': figAiFeasibilityMap,
+    'theory-architecture': figTheoryArchitecture
   };
 
   document.querySelectorAll('.htmlfig[data-fig]').forEach(function (c) {

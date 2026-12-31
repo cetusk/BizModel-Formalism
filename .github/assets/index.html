@@ -61,7 +61,8 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
 
 <div class="actions">
   <a class="btn primary" href="book/book.html">HTML で読む</a>
-  <a class="btn" href="book.pdf">PDF (295ページ)</a>
+  <a class="btn" href="book.pdf">PDF (326ページ)</a>
+  <a class="btn" href="architecture.html">理論アーキテクチャ図</a>
   <a class="btn" href="dashboard.html">実証ダッシュボード</a>
   <a class="btn" href="simulator.html">構造診断・実測網・株価物理壁アプリ</a>
   <a class="btn" href="https://github.com/cetusk/BizModel-Formalism">GitHub</a>
@@ -69,7 +70,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
 
 <div class="actions" style="margin-top:-.4em">
   <a class="btn" href="book-en/book-en.html">English (HTML)</a>
-  <a class="btn" href="book-en.pdf">English (PDF, 352 pages)</a>
+  <a class="btn" href="book-en.pdf">English (PDF, 381 pages)</a>
   <a class="btn" href="https://github.com/cetusk/BizModel-Formalism/blob/main/ROADMAP.md">Roadmap</a>
 </div>
 
@@ -98,7 +99,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
 <h2>再現と形式検証</h2>
 <p class="note">実証に用いた処理は <code>data/scripts/</code> に置いてあります。
 入力は法人企業統計、中小企業実態基本調査、人材サービス総合サイト、公開台帳（Ethereum / DefiLlama TVL・手数料・Hacks DB）、商用 AI 30 サービスの公開料金表、および SEC EDGAR XBRL 個社財務・株価パネル（基礎 66 社・大規模 423 社・4,414 社年＋Ch.11 四半期 10-Q＋AI 網 38 社 10-K 有向グラフ＋423 社株式数・月次株価履歴）です。
-第I部（第2&ndash;6章）および第II部（第8&ndash;12章）の主要命題・系（12モジュール・124定理）は Lean 4（<code>v4.18.0</code>）＋ Mathlib により <code>lean/</code> 配下で機械検証しています（<code>sorry</code> 0 件）。
+第I部（第2&ndash;7章）および第II部（第8&ndash;13章）の主要命題・系（15モジュール・160定理）は Lean 4（<code>v4.18.0</code>）＋ Mathlib により <code>lean/</code> 配下で機械検証しています（<code>sorry</code> 0 件）。
 PDF と HTML は <code>src/</code> の LaTeX ソースから GitHub Actions で自動生成されます。
 PDF の図は <code>src/figures/</code> の TikZ ソースから組版し、HTML 版では <code>.github/assets/figures.js</code> による対話 SVG 描画（JS 無効時は静的 SVG へフォールバック）を行います。</p>
 
