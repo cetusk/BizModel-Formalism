@@ -879,12 +879,12 @@ A が正味の与信出し手である限り C が同額の受け手として現
 
 \begin{proposition}[$\kappa$ の加法性]
 \label{prop:kappa-additive}
-互いに素な履行 $\delta^1,\dots,\delta^K$ に対して
-$\Phi^1,\dots,\Phi^K$ を並行して運用するとき、
+互いに素な履行 $\delta^1,\dots,\delta^{n_\Phi}$ に対して
+$\Phi^1,\dots,\Phi^{n_\Phi}$ を並行して運用するとき、
 \begin{equation}
-\kappa = \sum_{k=1}^{K}\kappa^{k},
+\kappa = \sum_{k=1}^{n_\Phi}\kappa^{k},
 \qquad
-W = \sum_{k=1}^{K} W^{k}
+W = \sum_{k=1}^{n_\Phi} W^{k}
 \label{eq:kappa-additive}
 \end{equation}
 が成立する。
@@ -1621,11 +1621,14 @@ $g>g^\star=(m+d)/\CCC$ のとき、期首固定資産が区間 $[0,\Tins]$ の�
 $A(0)\geq \frac{d\,M_0}{\CCC\,g - m - d}$ が満たされるならば、
 $M(0)=M_0>0$ から出発しても現金は
 \begin{equation}
-\Tins = \frac{1}{g}\,
+\Tins \;=\; \frac{1}{g}\,
 \ln\!\left(1+\frac{g\,M_0}{(\CCC\,g-m-d)\,r_0}\right)
+\;=\; \frac{1}{g}\,
+\ln\!\left(1+\frac{g}{g-g^\star}\cdot\frac{M_0}{W_0}\right)
+\qquad \bigl(W_0 = \CCC\,r_0\bigr)
 \label{eq:depletion}
 \end{equation}
-で尽きる。$d=0$（または維持投資 $I=dr$ で $g^\star=m/\CCC$ を用いる場合）では $A(0)$ 制約が消え、
+で尽きる。後段の無次元表示が示すとおり、枯渇時刻は超過成長比 $g/(g-g^\star)$ と現金対運転資本比 $M_0/W_0$ の二つの比のみで決まる。$d=0$（または維持投資 $I=dr$ で $g^\star=m/\CCC$ を用いる場合）では $A(0)$ 制約が消え、
 $g\downarrow g^\star$ のとき $\Tins\to\infty$ である（一方 $d>0$ かつ有限 $A(0)$ では
 $g\downarrow g^\star$ の途中で $A(t)$ が先にゼロへ達し $d\to 0$ となるため枯渇が早まる）。
 \end{proposition}

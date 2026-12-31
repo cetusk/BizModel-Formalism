@@ -64,7 +64,7 @@
   \draw[->, line width=0.65pt] (bus2) -| (13.45, 6.45);
 
   % Layer 2A: Ch. 6
-  \node[extbox] (e1) at (1.75, 5.75) {\textbf{\S 6.2 確率・ジャンプ破産}\\$R_J<R_G,\ M_{\min}(\epsilon)$\\負$\CCC$逆回転 $r^{\min}$};
+  \node[extbox] (e1) at (1.75, 5.75) {\textbf{\S 6.2 確率・ジャンプ破産}\\$\theta_J<\theta_{\mathrm{Gauss}},\ M_{\min}(\epsilon)$\\負$\CCC$逆回転 $r^{\min}$};
   \node[extbox] (e2) at (5.65, 5.75) {\textbf{\S 6.3 移行の谷・離散$\FCF$}\\$-r\dot{\CCC},\ g/(1+g)$\\維持・成長投資二分解};
   \node[extbox] (e3) at (9.55, 5.75) {\textbf{\S 6.4--6.5 流動化・債務・物価}\\$\eta^\star=g^\star(0),\ r_K^{\max}$\\債務満期壁・インフレ罠};
   \node[extbox] (e4) at (13.45, 5.75) {\textbf{\S 6.6--6.8 二面・容量・選別}\\$\rho(n),\ \mathrm{Cap}_{\mathrm{eff}},\ \Delta\phi^\star_{\mathrm{opt}}$\\逆選択・異質評価 $v(\delta;\theta)$};
@@ -84,7 +84,7 @@
 
   % Layer 2B: Ch. 7
   \node[macbox] (m1) at (2.40, 3.25) {\textbf{\S 7.1 相転移・座礁・参入競争堀}\\$t^\star_{\mathrm{strand}},\ \sigma_{\mathrm{sw}}>\sigma_{\mathrm{sw}}^\star,\ \psi,\ \xi$\\ヒステリシス・開放境界 $\Omega\setminus\hat\Omega$};
-  \node[macbox] (m2) at (7.60, 3.25) {\textbf{\S 7.2 多主体信用網・清算不動点}\\$\sum K_{ij}=0,\ s_0/(1-\rho),\ \Phi_{\mathrm{EN}}(p^\star)=p^\star$\\循環相殺・10-K閾値・Tarski存在};
+  \node[macbox] (m2) at (7.60, 3.25) {\textbf{\S 7.2 多主体信用網・清算不動点}\\$\sum K_{ij}=0,\ s_0/(1-\rho_{\mathrm{net}}),\ \Phi_{\mathrm{EN}}(p^\star)=p^\star$\\循環相殺・10-K閾値・Tarski存在};
   \node[macbox] (m3) at (12.80, 3.25) {\textbf{\S 7.3 市場境界・ガバナンス・ケリー}\\$P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}),\ f<1/J$\\希薄化壁・日米双対・内生制度};
 
   % Dashed projection bus to Bottom Layer (Part II & Part IV / Lean 4)
@@ -97,5 +97,5 @@
 
   % Bottom Layer
   \node[botbox] (b1) at (3.68, 1.05) {\textbf{第II部 写像の空間・現代ユースケースへの特殊化（第8--13章）}\\28類型・一人事業・無人極限・分散プロトコル\\AI 3層・BNPL・データセンター/再エネ・クリエイター経済};
-  \node[botbox] (b2) at (11.52, 1.05) {\textbf{第IV部 包括実証（4系統・31含意） ＆ 付録A Lean 4（160定理）}\\米423社（M1--M7）・東証124社（J1--J3）・GPU座礁（H3）・JEPX（U1--U3）\\15モジュール・\texttt{sorry} 0件・標準公理のみ（\texttt{AxiomCheck.lean}）};
+  \node[botbox] (b2) at (11.52, 1.05) {\textbf{第IV部 包括実証（4系統・31含意） ＆ 付録A Lean 4（161定理）}\\米423社（M1--M7）・東証124社（J1--J3）・GPU座礁（H3）・JEPX（U1--U3）\\15モジュール・\texttt{sorry} 0件・標準公理のみ（\texttt{AxiomCheck.lean}）};
 \end{tikzpicture}

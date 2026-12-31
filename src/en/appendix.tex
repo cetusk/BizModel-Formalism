@@ -318,7 +318,7 @@ through time differs.
 The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--7)
 and Part~\ref{part:catalog} (Chapters~8--13) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all 15 modules and 160 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all 15 modules and 161 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -342,9 +342,9 @@ Module & Chapters & Principal results verified & Theorems \\
 \texttt{Ch12\_ModernCases} & Ch.~\ref{ch:modern-cases} & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
 \texttt{MasterSystem} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Unified \texttt{FirmState} hub and projections ($r^{\max}$, debt covenant wall, governance floor), exact discrete FCF bridge \& CapEx split, inductive \texttt{Nat} trajectories (insolvency/dilution/buybacks), \texttt{Finset} heavy-tail \& pooling variance, strict Kelly concavity & 14 \\
 \texttt{EisenbergNoeTarski} & Ch.~\ref{ch:ext-macro-markets} & First-principles Knaster--Tarski (\texttt{sSup}) greatest clearing fixed-point existence, cash monotonicity, and monotone Picard bounds directly for \texttt{Ch06Network.enStep} & 8 \\
-\texttt{Ch07\_AdvancedPillars} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Jump-diffusion ruin, debt maturity wall, inflation NWC trap, heterogeneous valuation, entry-competition moat, governance $\psi_{\mathrm{gov}}$ floor, jump Kelly cliff, endogenous institutions & 14 \\
+\texttt{Ch07\_AdvancedPillars} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Jump-diffusion ruin, debt maturity wall, inflation NWC trap, heterogeneous valuation, entry-competition moat, governance $\psi_{\mathrm{gov}}$ floor, exact \& quadratic jump Kelly cliff, endogenous institutions & 15 \\
 \midrule
-Total & Parts~\ref{part:theory}--\ref{part:catalog} & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 160 \\
+Total & Parts~\ref{part:theory}--\ref{part:catalog} & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 161 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
@@ -481,7 +481,7 @@ $\mathrm{Cap}_k,\ q_k,\ \mathrm{Cap}_{\mathrm{eff}}$ & slot capacity, demand sha
 $c_{\mathrm{inf}},\ c_{\mathrm{qa}},\ c_{\mathrm{hum}}$ & marginal AI inference cost, QA re-verification cost, direct human cost & Chapter~\ref{ch:ai} \\
 $\dbar_{\mathrm{cap}},\ \phi_{\mathrm{flat}}$ & prepaid credit cap, expected single-period flat-rate surplus & Proposition~\ref{prop:ai-flat-rate-collapse} \\
 $g^{\min},\ I_{\mathrm{train}}$ & minimum survival growth floor under capex excess, training/infra capex & Proposition~\ref{prop:ai-capex-growth-trap} \\
-$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ V(t)$ & API-wrapper $\CCC$, gross margin, expected inference cost in dynamic bucket & Propositions~\ref{prop:ai-wrapper-ccc} and~\ref{prop:ai-jevons-dynamics} \\
+$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ \mathcal{V}_{\mathrm{flat}}(t)$ & API-wrapper $\CCC$, gross margin, flat-rate viability margin & Propositions~\ref{prop:ai-wrapper-ccc} and~\ref{prop:ai-jevons-dynamics} \\
 $f_{\mathrm{mdr}},\ q,\ c_{\mathrm{ops}},\ r_{\mathrm{fund}}$ & BNPL merchant discount rate, default rate, ops cost ratio, funding rate & Proposition~\ref{prop:bnpl-viability} \\
 $m_0,\ m_{\mathrm{lev}},\ \CCC_{\mathrm{bnpl}}$ & BNPL unlevered and debt-funded operating margins, BNPL $\CCC$ & Proposition~\ref{prop:bnpl-viability} \\
 $k_A,\ \lambda_L,\ r_K,\ \sigma_{\mathrm{ppa}}$ & capital intensity $A/r$, leverage ratio, debt yield, post-PPA volatility & Proposition~\ref{prop:dc-ppa-conversion} \\
@@ -492,22 +492,22 @@ $\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & hack arrival and non-
 $A_{\mathrm{legacy}},\ \psi,\ \xi$ & legacy sunk infrastructure, reusable share, distress acquisition discount & Proposition~\ref{prop:hysteresis-revival} \\
 $\lambda_{\mathrm{trend}},\ \zeta,\ s_{\mathrm{ebitda}}$ & regime obsolescence rate, salvage reusability fraction, cash EBITDA margin $m+d$ & Proposition~\ref{prop:stranded-lifecycle} \\
 $t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & coupled stranding horizon, competitive margin decay rate, write-down revival ceiling & Proposition~\ref{prop:coupled-margin-compression} \\
-$K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & antisymmetric credit matrix, liquidity headroom, inter-layer spend, loss-transmission and clearing matrices & Definition~\ref{def:cf-network}, Propositions~\ref{prop:network-general-cascade} and~\ref{prop:network-concentration-en} \\
+$K_{ij},\ K^{\mathrm{ext}}_i,\ H_i,\ S_{ij},\ A_{ij},\ \rho_{\mathrm{net}},\ \Pi_{ij}$ & antisymmetric credit matrix, external credit, liquidity headroom, inter-layer spend, loss-transmission matrix \& row-sum bound, clearing matrix & Definition~\ref{def:cf-network}, Propositions~\ref{prop:network-general-cascade} and~\ref{prop:network-concentration-en} \\
 $F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & fixed and contingent fees, monitoring cost, real-option switching trigger & Propositions~\ref{prop:adverse-selection-screening} and~\ref{prop:real-option-switching} \\
 $P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{floor}},\ \FCF_{\mathrm{own}},\ y_{\mathrm{own}},\ \mathrm{MoS}^\star,\ f^\star$ & critical reflexive price, inorganic absorption floor, Owner FCF and yield, real-option Margin of Safety, Kelly optimum & Propositions~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly} \\
-$X_{i,t},\ R_J,\ \lambda_J,\ J$ & Master State-Space vector, jump-diffusion Lundberg root, jump intensity and downward jump size & Definition~\ref{def:master-state-space}, Proposition~\ref{prop:jump-diffusion-ruin} \\
+$X_{i,t},\ \theta_J,\ \sigma_M^2,\ \Lambda_J,\ \lambda_J,\ J$ & Master State-Space vector, jump-diffusion Lundberg root, instantaneous cash variance, cumulant equation, jump intensity and downward jump size & Definition~\ref{def:master-state-space}, Proposition~\ref{prop:jump-diffusion-ruin} \\
 $\alpha_m,\ I_{\mathrm{maint}},\ I_{\mathrm{growth}}$ & maintenance CapEx coefficient, maintenance CapEx, growth CapEx (discrete FCF bridge) & Proposition~\ref{prop:discrete-fcf-bridge} \\
 $T_{\mathrm{mat}},\ r_K^{\max},\ \underline{\kappa}$ & average debt maturity, rollover rate ceiling, minimum interest-coverage ratio & Proposition~\ref{prop:debt-maturity-wall} \\
 $\pi_{\mathrm{inf}},\ \theta_{\mathrm{pass}}$ & general price inflation rate, cost pass-through ratio (inflation NWC trap) & Proposition~\ref{prop:inflation-nwc-trap} \\
 $v(\delta;\theta),\ \theta_{\mathrm{sk}}$ & heterogeneous buyer valuation function, high-price skimming threshold type & Proposition~\ref{prop:heterogeneous-valuation} \\
 $\sigma_{\mathrm{sw}},\ \sigma_{\mathrm{sw}}^\star$ & customer switching cost (moat width), critical moat threshold for permanent non-stranding & Proposition~\ref{prop:entry-competition-gamma} \\
 $\psi_{\mathrm{gov}},\ P^\star_{\mathrm{eff}}$ & governance payout coefficient, governance-adjusted absorption floor $\psi_{\mathrm{gov}} P^\star_{\mathrm{floor}}$ & Proposition~\ref{prop:governance-floor-discount} \\
-$f^\star_{\mathrm{jump}},\ \lambda_{\mathrm{reg}},\ x_{\mathrm{cap}}$ & fat-tail jump Kelly optimal leverage, regulatory arrival rate, statutory cap & Propositions~\ref{prop:jump-kelly-ruin} and~\ref{prop:endogenous-institution} \\
+$f^\star_{\mathrm{exact}},\ f^\star_{\mathrm{quad}},\ q_J,\ \lambda_{\mathrm{reg}},\ x_{\mathrm{cap}}$ & exact and quadratic fat-tail jump Kelly leverages, crash jump probability, regulatory arrival rate, statutory cap & Propositions~\ref{prop:jump-kelly-ruin} and~\ref{prop:endogenous-institution} \\
 \end{longtable}
 
 \subsection*{Chapter-scoped reused symbols}
 
-Following domain conventions, a small set of letters is reused locally in distinct chapters. Table~\ref{tab:notation-scoped} specifies the exact scope of each to prevent ambiguity. To eliminate any intra-chapter collision in Chapter~\ref{ch:ext-macro-markets}, the governance payout coefficient is denoted $\psi_{\mathrm{gov}}$, reserving unadorned $\psi$ exclusively for the reusable legacy asset share in Proposition~\ref{prop:hysteresis-revival}.
+Following domain conventions, a small set of letters is reused locally in distinct chapters. Table~\ref{tab:notation-scoped} specifies the exact scope of each to prevent ambiguity. To eliminate intra-chapter collisions in Chapter~\ref{ch:ext-macro-markets}, the governance payout coefficient is denoted $\psi_{\mathrm{gov}}$ (reserving unadorned $\psi$ for reusable legacy assets in Proposition~\ref{prop:hysteresis-revival}) and the network row-sum contraction bound is denoted $\rho_{\mathrm{net}}$ (reserving unadorned $\rho$ in that chapter for discount/required return rates).
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lX@{}}
@@ -520,8 +520,8 @@ $\theta$ & Section~\ref{sec:ext-stochastic}: exponential martingale root / Secti
 $q$ & Section~\ref{sec:ext-indep-cap} ($q_k$): time-slot demand share / Section~\ref{sec:ext-screening-option} ($q_L,q_H$): type failure probabilities / Section~\ref{sec:modern-bnpl}: BNPL default rate / Section~\ref{sec:predZ-result} ($q(t)$): refund rate \\
 $S$ & Chapter~\ref{sec:phi}: set of suppliers / Section~\ref{sec:ext-network} ($S_{ij}$): inter-layer cash spend / Chapter~\ref{ch:method}: survival/disclosure indicator \\
 $K,\ L$ & Chapter~\ref{sec:phi}: sets of capital providers and workers (interest-bearing debt is $K_{\mathrm{debt}}$, inter-firm credit is $K_{ij}$) \\
-$V$ & Definition~\ref{def:kappa-K} ($V_i$): residual-claim value / Section~\ref{sec:ai-dynamics} ($V(t)$): expected inference cost \\
-$g,\ \Pi,\ \rho,\ B_t$ & $g$: sales growth rate (distinct from demand density in Section~\ref{sec:ext-indep-cap}) / $\Pi$: settlement schedules (clearing matrix in Section~\ref{sec:ext-network}) / $\rho$: correlation, discount rate, or row-sum contraction bound / $B_t$: Brownian motion (collateral is $B_i$) \\
+$V$ & Definition~\ref{def:kappa-K} ($V_i$): residual-claim value / Section~\ref{sec:ext-market-valuation}: intrinsic value (distinct from flat-rate viability margin $\mathcal{V}_{\mathrm{flat}}(t)$ in Section~\ref{sec:ai-dynamics}) \\
+$g,\ \Pi,\ \rho,\ B_t$ & $g$: sales growth rate (distinct from demand density in Section~\ref{sec:ext-indep-cap}) / $\Pi$: settlement schedules (clearing matrix in Section~\ref{sec:ext-network}) / $\rho$: correlation (Chapters~\ref{sec:surplus} and~\ref{ch:extensions}) or discount rate (Chapter~\ref{ch:ext-macro-markets}; row-sum bound is $\rho_{\mathrm{net}}$) / $B_t$: Brownian motion (collateral is $B_i$) \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Exact scopes of symbols reused locally across chapters.}

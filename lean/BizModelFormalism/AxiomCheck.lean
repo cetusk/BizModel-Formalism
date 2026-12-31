@@ -181,7 +181,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.EisenbergNoeTarski.en_picard_antitone
 #print axioms BizModelFormalism.EisenbergNoeTarski.en_picard_ge_pStar
 
--- Chapter 6 & 7 Advanced Theoretical Pillars (14 theorems)
+-- Chapter 6 & 7 Advanced Theoretical Pillars (15 theorems)
 #print axioms BizModelFormalism.Ch07Advanced.prop_jump_diffusion_ruin_exponent
 #print axioms BizModelFormalism.Ch07Advanced.prop_jump_diffusion_buffer_larger
 #print axioms BizModelFormalism.Ch07Advanced.prop_debt_maturity_rollover_wall
@@ -195,4 +195,5 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch07Advanced.prop_governance_duality_us_jp
 #print axioms BizModelFormalism.Ch07Advanced.prop_jump_kelly_hard_cliff
 #print axioms BizModelFormalism.Ch07Advanced.prop_jump_kelly_leftward_shift
+#print axioms BizModelFormalism.Ch07Advanced.prop_jump_kelly_exact_lt_quad
 #print axioms BizModelFormalism.Ch07Advanced.prop_endogenous_institution_moderation

@@ -930,12 +930,12 @@ One party may run several $\Phi$ in parallel.
 
 \begin{proposition}[Additivity of $\kappa$]
 \label{prop:kappa-additive}
-If $\Phi^1,\dots,\Phi^K$ are run in parallel on disjoint deliveries
-$\delta^1,\dots,\delta^K$, then
+If $\Phi^1,\dots,\Phi^{n_\Phi}$ are run in parallel on disjoint deliveries
+$\delta^1,\dots,\delta^{n_\Phi}$, then
 \begin{equation}
-\kappa = \sum_{k=1}^{K}\kappa^{k},
+\kappa = \sum_{k=1}^{n_\Phi}\kappa^{k},
 \qquad
-W = \sum_{k=1}^{K} W^{k}
+W = \sum_{k=1}^{n_\Phi} W^{k}
 \label{eq:kappa-additive}
 \end{equation}
 \end{proposition}
@@ -1697,11 +1697,14 @@ Let $I=0$, $r_0>0$, and let $g>0$ and $m, d, \CCC>0$ be constant, with $r(t)=r_0
 When $g>g^\star=(m+d)/\CCC$ and opening fixed assets satisfy the non-exhaustion condition
 $A(0)\geq \frac{d\,M_0}{\CCC\,g - m - d}$, starting from $M(0)=M_0>0$ the cash runs out at
 \begin{equation}
-\Tins = \frac{1}{g}\,
-\ln\!\left(1+\frac{g\,M_0}{(\CCC\,g-m-d)\,r_0}\right) .
+\Tins \;=\; \frac{1}{g}\,
+\ln\!\left(1+\frac{g\,M_0}{(\CCC\,g-m-d)\,r_0}\right)
+\;=\; \frac{1}{g}\,
+\ln\!\left(1+\frac{g}{g-g^\star}\cdot\frac{M_0}{W_0}\right)
+\qquad \bigl(W_0 = \CCC\,r_0\bigr) .
 \label{eq:depletion}
 \end{equation}
-When $d=0$ (or with maintenance investment $I=dr$ so that $g^\star=m/\CCC$), the $A(0)$
+The dimensionless right-hand form makes transparent that $\Tins$ depends solely on the excess-growth ratio $g/(g-g^\star)$ and the cash-to-working-capital ratio $M_0/W_0$. When $d=0$ (or with maintenance investment $I=dr$ so that $g^\star=m/\CCC$), the $A(0)$
 condition is vacuous and $\Tins\to\infty$ as $g\downarrow g^\star$ (whereas for $d>0$ and
 finite $A(0)$, fixed assets exhaust before $\Tins$ as $g\downarrow g^\star$, dropping
 $d\to 0$ and accelerating depletion).

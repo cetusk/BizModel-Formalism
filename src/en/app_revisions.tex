@@ -1285,6 +1285,34 @@ Unified \texttt{EisenbergNoeTarski.lean} directly onto \texttt{Ch06Network.enSte
 bringing the verified suite to 160 theorems under standard axioms only.
 \end{enumerate}
 
+\section{Equation-level polish, exact jump-Kelly bound, and architecture visualization at stage 53 (\texttt{v0.33.1}, 161 theorems)}
+
+Auditing all 169 display equations across Parts~\ref{part:theory}--\ref{part:catalog}, Stage~53
+(\texttt{v0.33.1}) executed an eight-item formula refinement pass and deployed permanent architecture
+visualizations:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Exact jump-Kelly first-order inequality and Lean~4 verification (160 $\to$ 161 theorems).}
+Disambiguated jump probability to $q_J$ in Proposition~\ref{prop:jump-kelly-ruin}, upgraded
+equation~\eqref{eq:jump-kelly-opt} to the strict three-stage inequality
+$0 < f^\star_{\mathrm{exact}} < f^\star_{\mathrm{quad}} < f^\star_{\mathrm{Gauss}}$ directly from
+the exact log-utility first-order condition, and formally verified
+\texttt{prop\_jump\_kelly\_exact\_lt\_quad} in \texttt{Ch07\_AdvancedPillars.lean}.
+\item \textbf{Dimensionless forms, unified growth-ceiling bridge, and symbol hygiene.}
+Added the dimensionless ratio form $\frac{1}{g}\ln\!\bigl(1+\frac{g}{g-g^\star}\frac{M_0}{W_0}\bigr)$
+to equation~\eqref{eq:depletion} and the unified growth-ceiling bridge~\eqref{eq:gstar-unified} in
+Section~\ref{sec:ext-transition}; harmonized jump-diffusion notation to
+$\theta_J<\theta_{\mathrm{eff}}<\theta_{\mathrm{Gauss}}$, $\sigma_M^2$, and $\Lambda_J$;
+disambiguated the network contraction bound to $\rho_{\mathrm{net}}$, external credit to
+$K^{\mathrm{ext}}_i$, and AI flat-rate viability margin to $\mathcal{V}_{\mathrm{flat}}(t)$
+(correcting its prior description in Appendix~\ref{app:notation}); elevated
+$P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}})$ into equation~\eqref{eq:governance-eff-floor};
+and unnumbered prose-slogan displays in Chapters~\ref{ch:solo}--\ref{part:unmanned}.
+\item \textbf{Permanent architecture visualizations.}
+Embedded the bilingual TikZ architecture diagram (Figure~\ref{fig:theory-architecture}) in
+Section~\ref{sec:theory-roadmap} and deployed the interactive explorer (\texttt{architecture.html})
+on GitHub Pages.
+\end{enumerate}
+
 \section{Changes of structure}
 
 Apart from corrections of content, the structure was changed twice.

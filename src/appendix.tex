@@ -333,7 +333,7 @@ $\kappa<0$ は消費されず、履行によって解消される。
 第\ref{part:theory}部（第2--7章）および第\ref{part:catalog}部（第8--13章）の主要な演繹命題・系について、
 定理証明支援系 Lean 4（\texttt{v4.18.0}）および Mathlib を用いた機械検証を実施し、
 証明コード一式をリポジトリの \texttt{lean/BizModelFormalism/} に収録した（表\ref{tab:lean-verification}）。
-全 15 モジュール・160 定理について \texttt{sorry} を一切含まず、
+全 15 モジュール・161 定理について \texttt{sorry} を一切含まず、
 \texttt{AxiomCheck.lean} による \texttt{\#print axioms} 監査で
 Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）のみに依存することを確認済みである。
 
@@ -356,9 +356,9 @@ Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.
 \texttt{Ch12\_ModernCases} & 第\ref{ch:modern-cases}章 & BNPL デフォルト上限と証券化条件・データセンター拡張上限とレバレッジ/PPA 圧縮・クリエイター重尾反転とプラットフォーム非対称性 & 7 \\
 \texttt{MasterSystem} & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章 & 統一状態空間 \texttt{FirmState} とハブ射影（$r^{\max}$・コベナンツ壁・ガバナンス床）・離散 FCF 橋渡しと投資二分解・離散軌道帰納破綻/希薄化/自社株買い・\texttt{Finset} 重尾損失と相関分散・ケリー厳密凹性 & 14 \\
 \texttt{EisenbergNoeTarski} & 第\ref{ch:ext-macro-markets}章 & \texttt{Ch06Network.enStep} に対する Knaster--Tarski 最大不動点（\texttt{sSup}）存在・最大性・現金単調性・Picard 反復単調降下 & 8 \\
-\texttt{Ch07\_AdvancedPillars} & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章 & ジャンプ拡散破産・債務満期壁・インフレ罠・異質評価・参入競争堀条件・ガバナンス係数 $\psi_{\mathrm{gov}}$・厚尾ジャンプケリー・内生制度フィードバック & 14 \\
+\texttt{Ch07\_AdvancedPillars} & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章 & ジャンプ拡散破産・債務満期壁・インフレ罠・異質評価・参入競争堀条件・ガバナンス係数 $\psi_{\mathrm{gov}}$・厚尾ジャンプケリー厳密解＆二次上界・内生制度フィードバック & 15 \\
 \midrule
-合計 & 第\ref{part:theory}--\ref{part:catalog}部 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 160 \\
+合計 & 第\ref{part:theory}--\ref{part:catalog}部 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 161 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Lean 4 + Mathlib による形式検証の対象モジュールと検証済み定理数。}
@@ -494,7 +494,7 @@ $\mathrm{Cap}_k,\ q_k,\ \mathrm{Cap}_{\mathrm{eff}}$ & 時間帯別容量、需�
 $c_{\mathrm{inf}},\ c_{\mathrm{qa}},\ c_{\mathrm{hum}}$ & AI 限界推論費用、AI 出力再検算費用、人手直接処理費用 & 第\ref{ch:ai}章 \\
 $\dbar_{\mathrm{cap}},\ \phi_{\mathrm{flat}}$ & クレジット上限枠、純定額制下の期待単期余剰 & 命題\ref{prop:ai-flat-rate-collapse} \\
 $g^{\min},\ I_{\mathrm{train}}$ & 設備投資超過下の最低存続成長率、基盤モデル学習・設備投資 & 命題\ref{prop:ai-capex-growth-trap} \\
-$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ V(t)$ & API 仕入型 AI の $\CCC$、粗利率、動的クレジット枠の期待推論原価 & 命題\ref{prop:ai-wrapper-ccc}・\ref{prop:ai-jevons-dynamics} \\
+$\CCC_{\mathrm{AI}},\ m_{\mathrm{gross}},\ \mathcal{V}_{\mathrm{flat}}(t)$ & API 仕入型 AI の $\CCC$、粗利率、純定額制の安全余裕 & 命題\ref{prop:ai-wrapper-ccc}・\ref{prop:ai-jevons-dynamics} \\
 $f_{\mathrm{mdr}},\ q,\ c_{\mathrm{ops}},\ r_{\mathrm{fund}}$ & BNPL 加盟店手数料率、デフォルト率、審査運営費率、資金調達金利 & 命題\ref{prop:bnpl-viability} \\
 $m_0,\ m_{\mathrm{lev}},\ \CCC_{\mathrm{bnpl}}$ & BNPL 無借金・借入後営業利益率、BNPL の $\CCC$ & 命題\ref{prop:bnpl-viability} \\
 $k_A,\ \lambda_L,\ r_K,\ \sigma_{\mathrm{ppa}}$ & 資本係数 $A/r$、有利子負債レバレッジ比、負債利回り、PPA 調達後のボラティリティ & 命題\ref{prop:dc-ppa-conversion} \\
@@ -505,22 +505,22 @@ $\lambda_{\mathrm{hack}},\ \lambda_{\mathrm{stop,econ}}$ & 攻撃到来率、非
 $A_{\mathrm{legacy}},\ \psi,\ \xi$ & 沈没インフラ資産、再利用可能比率、割引取得比率 & 命題\ref{prop:hysteresis-revival} \\
 $\lambda_{\mathrm{trend}},\ \zeta,\ s_{\mathrm{ebitda}}$ & トレンド陳腐化率、残存転用価値率、現金 EBITDA 率 $m+d$ & 命題\ref{prop:stranded-lifecycle} \\
 $t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & 競争減衰連立座礁時刻、利益率減衰率、減損再生閾値 & 命題\ref{prop:coupled-margin-compression} \\
-$K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & 企業間反対称信用行列、流動性余力、層間内部支出、損失伝播行列、比例クリアリング行列 & 定義\ref{def:cf-network}・命題\ref{prop:network-general-cascade}・\ref{prop:network-concentration-en} \\
+$K_{ij},\ K^{\mathrm{ext}}_i,\ H_i,\ S_{ij},\ A_{ij},\ \rho_{\mathrm{net}},\ \Pi_{ij}$ & 企業間反対称信用行列、対外部信用、流動性余力、層間内部支出、損失伝播行列・行和収縮上界、比例クリアリング行列 & 定義\ref{def:cf-network}・命題\ref{prop:network-general-cascade}・\ref{prop:network-concentration-en} \\
 $F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & 固定・成果連動報酬、監視費用、実物オプション最適切替臨界値 & 命題\ref{prop:adverse-selection-screening}・\ref{prop:real-option-switching} \\
 $P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{floor}},\ \FCF_{\mathrm{own}},\ y_{\mathrm{own}},\ \mathrm{MoS}^\star,\ f^\star$ & 臨界再帰価格、無機質吸収床、株主帰属 FCF・利回り、実物オプション安全域、ケリー最適配分 & 命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly} \\
-$X_{i,t},\ R_J,\ \lambda_J,\ J$ & 統一状態空間ベクトル、ジャンプ拡散 Lundberg 指数、ジャンプ強度・負のジャンプ幅 & 定義\ref{def:master-state-space}、命題\ref{prop:jump-diffusion-ruin} \\
+$X_{i,t},\ \theta_J,\ \sigma_M^2,\ \Lambda_J,\ \lambda_J,\ J$ & 統一状態空間ベクトル、ジャンプ拡散 Lundberg 指数、現金瞬間分散、キュムラント特性関数、ジャンプ強度・幅 & 定義\ref{def:master-state-space}、命題\ref{prop:jump-diffusion-ruin} \\
 $\alpha_m,\ I_{\mathrm{maint}},\ I_{\mathrm{growth}}$ & 維持投資係数、維持投資、成長投資（離散 FCF 橋渡し） & 命題\ref{prop:discrete-fcf-bridge} \\
 $T_{\mathrm{mat}},\ r_K^{\max},\ \underline{\kappa}$ & 債務平均残存満期、ロールオーバー上限金利、最低インタレスト・カバレッジ比 & 命題\ref{prop:debt-maturity-wall} \\
 $\pi_{\mathrm{inf}},\ \theta_{\mathrm{pass}}$ & 一般物価インフレ率、価格転嫁率（インフレ運転資本罠） & 命題\ref{prop:inflation-nwc-trap} \\
 $v(\delta;\theta),\ \theta_{\mathrm{sk}}$ & 買い手異質評価関数、高単価スキミング臨界類型 & 命題\ref{prop:heterogeneous-valuation} \\
 $\sigma_{\mathrm{sw}},\ \sigma_{\mathrm{sw}}^\star$ & 顧客切替費用（堀の厚さ）、永久非座礁のための臨界切替費用 & 命題\ref{prop:entry-competition-gamma} \\
 $\psi_{\mathrm{gov}},\ P^\star_{\mathrm{eff}}$ & ガバナンス株主還元実行係数、ガバナンス調整後吸収床 $\psi_{\mathrm{gov}} P^\star_{\mathrm{floor}}$ & 命題\ref{prop:governance-floor-discount} \\
-$f^\star_{\mathrm{jump}},\ \lambda_{\mathrm{reg}},\ x_{\mathrm{cap}}$ & 厚尾ジャンプ下ケリー最適レバレッジ、規制発動強度、上限規制値 & 命題\ref{prop:jump-kelly-ruin}・\ref{prop:endogenous-institution} \\
+$f^\star_{\mathrm{exact}},\ f^\star_{\mathrm{quad}},\ q_J,\ \lambda_{\mathrm{reg}},\ x_{\mathrm{cap}}$ & 厚尾ジャンプ下ケリー厳密最適解・二次上界・ジャンプ確率、規制発動強度、上限規制値 & 命題\ref{prop:jump-kelly-ruin}・\ref{prop:endogenous-institution} \\
 \end{longtable}
 
 \subsection*{章限定で再利用される記号の適用範囲}
 
-本稿では文献慣行に従い、少数の文字を異なる章で局所的に再利用している。混同を避けるため適用範囲を表\ref{tab:notation-scoped}に明示する。なお第\ref{ch:ext-macro-markets}章内で重複しえたガバナンス係数は $\psi_{\mathrm{gov}}$ と明示的に区別し、無印 $\psi$ は命題\ref{prop:hysteresis-revival}の再利用可能沈没資産割合に限定している。
+本稿では文献慣行に従い、少数の文字を異なる章で局所的に再利用している。混同を避けるため適用範囲を表\ref{tab:notation-scoped}に明示する。なお第\ref{ch:ext-macro-markets}章内で重複しえたガバナンス係数は $\psi_{\mathrm{gov}}$、ネットワーク伝播行和上界は $\rho_{\mathrm{net}}$ と明示的に区別し、無印 $\psi$ は沈没資産再利用割合（命題\ref{prop:hysteresis-revival}）、無印 $\rho$ は同章内で割引率・要求収益率に統一している。
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lX@{}}
@@ -533,8 +533,8 @@ $\theta$ & 第\ref{sec:ext-stochastic}節：指数マルチンゲール係数／
 $q$ & 第\ref{sec:ext-indep-cap}節（$q_k$）：時間帯需要比率／第\ref{sec:ext-screening-option}節（$q_L,q_H$）：類型別失敗確率／第\ref{sec:modern-bnpl}節：BNPL デフォルト率／第\ref{sec:predZ-result}節（$q(t)$）：返戻率 \\
 $S$ & 第\ref{sec:phi}章：仕入先集合／第\ref{sec:ext-network}節（$S_{ij}$）：層間内部支出／第\ref{ch:method}章：生存・開示の指示変数 \\
 $K,\ L$ & 第\ref{sec:phi}章：資本提供者・労働者集合（有利子負債は $K_{\mathrm{debt}}$、企業間信用は $K_{ij}$ と区別） \\
-$V$ & 定義\ref{def:kappa-K}（$V_i$）：残余請求権価値／第\ref{sec:ai-dynamics}節（$V(t)$）：期待推論原価 \\
-$g,\ \Pi,\ \rho,\ B_t$ & $g$：売上成長率（第\ref{sec:ext-indep-cap}節の需要密度と区別）／$\Pi$：決済集合（第\ref{sec:ext-network}節はクリアリング行列）／$\rho$：相関・割引率・伝播行和上界／$B_t$：ブラウン運動（担保は $B_i$） \\
+$V$ & 定義\ref{def:kappa-K}（$V_i$）：残余請求権価値／第\ref{sec:ext-market-valuation}節：内在価値（第\ref{sec:ai-dynamics}節の安全余裕は $\mathcal{V}_{\mathrm{flat}}(t)$ と区別） \\
+$g,\ \Pi,\ \rho,\ B_t$ & $g$：売上成長率（第\ref{sec:ext-indep-cap}節の需要密度と区別）／$\Pi$：決済集合（第\ref{sec:ext-network}節はクリアリング行列）／$\rho$：相関（第\ref{sec:surplus}・\ref{ch:extensions}章）または割引率（第\ref{ch:ext-macro-markets}章；行和収縮上界は $\rho_{\mathrm{net}}$）／$B_t$：ブラウン運動（担保は $B_i$） \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{異なる章で局所的に再利用される記号の適用範囲。}

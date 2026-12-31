@@ -1130,6 +1130,18 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 \texttt{EisenbergNoeTarski.lean} を \texttt{Ch06\_Network.lean} の統一演算子 \texttt{Ch06Network.enStep} へ一本化して重複定義 \texttt{enOp} を撤去し、\texttt{MasterSystem.lean} に \texttt{FirmState} をハブとする射影定理 3 本（規模上限 $r^{\max}$・債務コベナンツ壁・ガバナンス吸収床）を追加して全 160 定理の標準公理監査を通過させた。
 \end{enumerate}
 
+\section{第53段階の数式表現洗練・厳密ジャンプケリー・可視化常設（\texttt{v0.33.1}、161定理）}
+
+第52段階の体系統合に続き、全 169 本のディスプレイ数式を横断監査し、\texttt{v0.33.1} として以下の 8 件の数式リファクタリングおよび理論体系可視化の常設を行った。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{厚尾ジャンプケリーの厳密一階条件化と Lean 4 追加証明（160 $\to$ 161 定理）。}
+命題\ref{prop:jump-kelly-ruin}のジャンプ確率を $q_J$ へ統一し、対数効用厳密一階条件の解 $f^\star_{\mathrm{exact}}$ が二次上界 $f^\star_{\mathrm{quad}}=(\mu-q_J J)/(\sigma^2+q_J J^2)$ およびガウス最適解を厳密に下回る三段不等式（式\eqref{eq:jump-kelly-opt}）へ昇格させ、\texttt{Ch07\_AdvancedPillars.lean} に \texttt{prop\_jump\_kelly\_exact\_lt\_quad} を追加検証した。
+\item \textbf{無次元化・統一成長上限橋渡し・記号衝突の一掃。}
+枯渇時刻（式\eqref{eq:depletion}）へ無次元表示 $\frac{1}{g}\ln\!\bigl(1+\frac{g}{g-g^\star}\frac{M_0}{W_0}\bigr)$ を並記し、第\ref{sec:ext-transition}節へ統一成長上限の橋渡し式\eqref{eq:gstar-unified}を追加。さらにジャンプ拡散の記号群を $\theta_J<\theta_{\mathrm{eff}}<\theta_{\mathrm{Gauss}}$・$\sigma_M^2$・$\Lambda_J$ へ統一し、第\ref{ch:ext-macro-markets}章のネットワーク行和収縮上界を $\rho_{\mathrm{net}}$、対外部信用を $K^{\mathrm{ext}}_i$、第\ref{ch:ai}章の定額制安全余裕を $\mathcal{V}_{\mathrm{flat}}(t)$ へ改称（付録\ref{app:notation}の旧誤記も訂正）、ガバナンス吸収床 $P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}})$ を式\eqref{eq:governance-eff-floor}へ昇格、第\ref{ch:solo}--\ref{part:unmanned}章の無ラベル標語式を無番号表示へ整理した。
+\item \textbf{理論体系アーキテクチャ図の常設化。}
+第1章（第\ref{sec:theory-roadmap}節）に日英 TikZ 図版（図\ref{fig:theory-architecture}）を組み込むとともに、GitHub Pages に対話型アーキテクチャ図（\texttt{architecture.html}）を常設した。
+\end{enumerate}
+
 \section{構成の変更}
 
 内容の訂正とは別に、構成を二度変更した。

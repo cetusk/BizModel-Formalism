@@ -331,9 +331,9 @@ multi-layer ecosystems.
 Consider a finite set of corporate agents $\mathcal{N}=\{1,\dots,N\}$ interacting with an
 external sector $0$ (households, capital markets, and banks). Write $K_{ij}\in\R$ for firm
 $i$'s net credit position against firm $j\in\mathcal{N}$ (satisfying $K_{ij}+K_{ji}=0$),
-$K_{i,0}\in\R$ for its position against sector $0$, and $\mathrm{Inv}_i\geq 0$ for its
+$K^{\mathrm{ext}}_i\in\R$ for its position against sector $0$, and $\mathrm{Inv}_i\geq 0$ for its
 inventory. Firm $i$'s working capital is
-$W_i := \sum_{j\in\mathcal{N}} K_{ij} + K_{i,0} + \mathrm{Inv}_i$, and its liquidity
+$W_i := \sum_{j\in\mathcal{N}} K_{ij} + K^{\mathrm{ext}}_i + \mathrm{Inv}_i$, and its liquidity
 headroom is $H_i := E_i + K_{\mathrm{debt},i} - A_i - W_i \geq 0$ (the slack in
 inequality~\eqref{eq:fundamental}). Let $S_{ij}\geq 0$ denote period cash payments from firm
 $j$ to firm $i$ (whether booked as operating cost or capex), $R_i^{\mathrm{ext}}$ firm $i$'s
@@ -355,7 +355,7 @@ antisymmetric inter-firm credit matrix $K_{ij}+K_{ji}=0$ ($\forall i,j\in\mathca
 \item Aggregate corporate working capital cancels every internal link, leaving external
   positions plus aggregate inventory:
   \begin{equation}
-  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K_{i,0} \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
+  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K^{\mathrm{ext}}_i \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
   \label{eq:network-agg-W}
   \end{equation}
 \end{enumerate}
@@ -451,14 +451,14 @@ Consider a finite network $\mathcal{N}=\{1,\dots,N\}$ ($N\geq 1$) with non-negat
 loss-transmission matrix $A=(A_{ij})_{i,j\in\mathcal{N}}$ ($A_{ij}\geq 0$) and cumulative
 node losses $L_i\geq 0$.
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{Single-round row-sum contraction}: If $\max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho < 1$
-  ($\rho\geq 0$), then for any shock vector $0\leq x_j\leq B$, the propagated shock
-  $(Ax)_i=\sum_j A_{ij}x_j$ satisfies $0\leq (Ax)_i \leq \rho B$.
+\item \textbf{Single-round row-sum contraction}: If $\|A\|_\infty := \max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho_{\mathrm{net}} < 1$
+  ($\rho_{\mathrm{net}}\geq 0$), then for any shock vector $0\leq x_j\leq B$, the propagated shock
+  $(Ax)_i=\sum_j A_{ij}x_j$ satisfies $0\leq (Ax)_i \leq \rho_{\mathrm{net}} B$.
 \item \textbf{Geometric upper bound on cumulative cascades}: If cumulative losses satisfy the
-  fixed-point inequality $L_i \leq s_0 + \sum_{j\in\mathcal{N}} A_{ij} L_j$ under $\rho < 1$,
+  fixed-point inequality $L_i \leq s_0 + \sum_{j\in\mathcal{N}} A_{ij} L_j$ under $\rho_{\mathrm{net}} < 1$,
   every node's cumulative loss is uniformly bounded by
   \begin{equation}
-  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho} .
+  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho_{\mathrm{net}}} .
   \label{eq:network-geom-bound}
   \end{equation}
 \item \textbf{Hub-and-spoke amplification}: When a central hub connects to $m\geq 1$ spokes
@@ -476,10 +476,10 @@ node losses $L_i\geq 0$.
 \end{proposition}
 
 \begin{proof}
-For~(1), $A_{ij}\geq 0$ and $x_j\leq B$ give $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho B$.
+For~(1), $A_{ij}\geq 0$ and $x_j\leq B$ give $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho_{\mathrm{net}} B$.
 For~(2), choosing $i^\star\in\arg\max_i L_i$ on finite $\mathcal{N}$ yields
-$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + \rho L_{i^\star}$, and dividing by
-$1-\rho>0$ gives~\eqref{eq:network-geom-bound}. Part~(3) follows from $K_{\mathrm{link}}-H_s>0$.
+$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + \rho_{\mathrm{net}} L_{i^\star}$, and dividing by
+$1-\rho_{\mathrm{net}}>0$ gives~\eqref{eq:network-geom-bound}. Part~(3) follows from $K_{\mathrm{link}}-H_s>0$.
 Part~(4) follows by exchanging summation order and substituting $\sum_i\Pi_{ij}=1$.
 \end{proof}
 
@@ -556,9 +556,9 @@ clearing equilibria directly on an audited 38-firm SEC Form~10-K/20-F directed t
   pushing cash to $-2$~million yen (insolvency). Likewise, a $50\%$ default loss on
   $K_{23}=20$~million yen ($10$~million yen $> H_2$) triggers secondary insolvency.
 \item \textbf{General-graph contraction bound and hub collapse (Proposition~\ref{prop:network-general-cascade}):}
-  With maximum row sum $\rho=0.60$ and initial shock $s_0=\$10\text{M}$, first- and
+  With maximum row sum $\rho_{\mathrm{net}}=0.60$ and initial shock $s_0=\$10\text{M}$, first- and
   second-round spillovers decay to at most $\$6.00\text{M}$ and $\$3.60\text{M}$, and
-  cumulative losses are capped at $s_0/(1-\rho)=\$25.00\text{M}$ by~\eqref{eq:network-geom-bound}.
+  cumulative losses are capped at $s_0/(1-\rho_{\mathrm{net}})=\$25.00\text{M}$ by~\eqref{eq:network-geom-bound}.
   By contrast, in a hub-and-spoke network of $m=8$ spokes each holding
   $K_{\mathrm{link}}=\$12\text{M}$ against headroom $H_s=\$8\text{M}$, hub collapse triggers
   8 simultaneous failures with aggregate shortfall $8\times(\$12\text{M}-\$8\text{M})=\$32.00\text{M}$.
@@ -734,9 +734,11 @@ Then:
   $P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},1}) < P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},2})$, with structural valuation
   discount $1 - P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}})/P^\star_{\mathrm{floor}} = 1-\psi_{\mathrm{gov}}$ relative to the full-payout floor ($\psi_{\mathrm{gov}}=1$, Proposition~\ref{prop:market-buyback-floor}), explaining
   persistent $\mathrm{PBR}<1\times$ cash discounts when $\psi_{\mathrm{gov}}\ll 1$.
-\item \textbf{US--Japan agency duality}: Whenever $\mathrm{SBC}>0$ and $\psi_{\mathrm{gov}}<1$, effective owner
-  payout shrinks strictly:
+\item \textbf{US--Japan agency duality}: Whenever $\mathrm{SBC}>0$ and $\psi_{\mathrm{gov}}<1$, the effective floor
+  and owner payout shrink strictly:
   \begin{equation}
+  P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}) \;=\; \frac{\psi_{\mathrm{gov}}\,\FCF_{\mathrm{own}}}{\rho - g} \;=\; \psi_{\mathrm{gov}}\,P^\star_{\mathrm{floor}},
+  \qquad
   \psi_{\mathrm{gov}}(\FCF - \mathrm{SBC}) \;<\; \FCF ,
   \label{eq:governance-eff-floor}
   \end{equation}
@@ -759,25 +761,30 @@ with discount $1-\psi_{\mathrm{gov}}$. (2) $\FCF-\mathrm{SBC}<\FCF$ and $0<\psi_
 \label{prop:jump-kelly-ruin}
 Extend the portfolio of Proposition~\ref{prop:market-timing-kelly} (excess drift $\mu>0$, diffusion
 variance $\sigma^2>0$, Gaussian Kelly $f^\star_{\mathrm{Gauss}}=\mu/\sigma^2$) with a discrete
-crash jump of fractional loss $J\in(0,1)$ occurring with probability $q\in(0,1)$. Then:
+crash jump of fractional loss $J\in(0,1)$ occurring with probability $q_J\in(0,1)$. Then:
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{Hard solvency cliff}: Any leverage $f\geq 1/J$ satisfies $1-fJ\leq 0$ (instantaneous
   $-100\%$ wipeout on a single jump). Whenever $1/J < 2f^\star_{\mathrm{Gauss}}$, fat-tail ruin
   occurs strictly inside the Gaussian over-betting threshold $2f^\star_{\mathrm{Gauss}}$.
-\item \textbf{Strict leftward shift of optimal leverage}: Accounting for expected jump drag $qJ>0$
-  and jump variance $qJ^2>0$, the jump-adjusted Kelly fraction
+\item \textbf{Exact optimum below quadratic bound and Gaussian Kelly}: The unique positive interior
+  solution $f^\star_{\mathrm{exact}}\in(0,\,1/J)$ (for $\mu>q_J J$) to the exact log-utility first-order
+  condition $\mu - \sigma^2 f - \frac{q_J J}{1-fJ} = 0$ lies strictly below both the quadratic
+  jump-adjusted approximation $f^\star_{\mathrm{quad}}$ and the Gaussian optimum:
   \begin{equation}
-  f^\star_{\mathrm{jump}} \;:=\; \frac{\mu - qJ}{\sigma^2 + qJ^2} \;<\; \frac{\mu}{\sigma^2} \;=\; f^\star_{\mathrm{Gauss}}
+  0 \;<\; f^\star_{\mathrm{exact}} \;<\; f^\star_{\mathrm{quad}} \;:=\; \frac{\mu - q_J J}{\sigma^2 + q_J J^2} \;<\; \frac{\mu}{\sigma^2} \;=\; f^\star_{\mathrm{Gauss}} .
   \label{eq:jump-kelly-opt}
   \end{equation}
-  lies strictly below the Gaussian optimum (and strictly positive when $\mu>qJ$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 (1) For $J>0$, $f\geq 1/J \iff fJ\geq 1 \iff 1-fJ\leq 0$.
-(2) With $qJ>0$ and $qJ^2>0$, reducing the numerator and raising the denominator strictly decreases
-the ratio below $\mu/\sigma^2$.
+(2) Since $0 < f^\star_{\mathrm{exact}} J < 1$, $(1+f^\star_{\mathrm{exact}} J)(1-f^\star_{\mathrm{exact}} J)=1-(f^\star_{\mathrm{exact}} J)^2 < 1$,
+so $\frac{q_J J}{1-f^\star_{\mathrm{exact}} J} > q_J J(1+f^\star_{\mathrm{exact}} J) = q_J J + q_J J^2 f^\star_{\mathrm{exact}}$.
+Substituting into $\mu - \sigma^2 f^\star_{\mathrm{exact}} = \frac{q_J J}{1-f^\star_{\mathrm{exact}} J}$ gives
+$f^\star_{\mathrm{exact}}(\sigma^2 + q_J J^2) < \mu - q_J J$, i.e.\ $f^\star_{\mathrm{exact}} < f^\star_{\mathrm{quad}}$.
+Finally, $q_J J>0$ and $q_J J^2>0$ strictly lower the numerator and raise the denominator, yielding
+$f^\star_{\mathrm{quad}} < \mu/\sigma^2 = f^\star_{\mathrm{Gauss}}$.
 \end{proof}
 
 \begin{proposition}[Endogenous institutional feedback and geometric rent moderation]

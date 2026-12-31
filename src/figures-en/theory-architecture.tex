@@ -64,7 +64,7 @@
   \draw[->, line width=0.65pt] (bus2) -| (13.45, 6.45);
 
   % Layer 2A: Ch. 6
-  \node[extbox] (e1) at (1.75, 5.75) {\textbf{\S 6.2 Jump Ruin}\\$R_J<R_G,\ M_{\min}(\epsilon)$\\Negative-$\CCC$ floor $r^{\min}$};
+  \node[extbox] (e1) at (1.75, 5.75) {\textbf{\S 6.2 Jump Ruin}\\$\theta_J<\theta_{\mathrm{Gauss}},\ M_{\min}(\epsilon)$\\Negative-$\CCC$ floor $r^{\min}$};
   \node[extbox] (e2) at (5.65, 5.75) {\textbf{\S 6.3 Discrete $\FCF$}\\$-r\dot{\CCC},\ g/(1+g)$\\Maint./growth CapEx split};
   \node[extbox] (e3) at (9.55, 5.75) {\textbf{\S 6.4--6.5 Debt \& Inflation}\\$\eta^\star=g^\star(0),\ r_K^{\max}$\\Maturity wall, NWC trap};
   \node[extbox] (e4) at (13.45, 5.75) {\textbf{\S 6.6--6.8 Bilateral \& RO}\\$\rho(n),\ \mathrm{Cap}_{\mathrm{eff}},\ \Delta\phi^\star_{\mathrm{opt}}$\\Screening, hetero.\ $v(\delta;\theta)$};
@@ -84,7 +84,7 @@
 
   % Layer 2B: Ch. 7
   \node[macbox] (m1) at (2.40, 3.25) {\textbf{\S 7.1 Stranding \& Entry Moat}\\$t^\star_{\mathrm{strand}},\ \sigma_{\mathrm{sw}}>\sigma_{\mathrm{sw}}^\star,\ \psi,\ \xi$\\Hysteresis, open $\Omega\setminus\hat\Omega$};
-  \node[macbox] (m2) at (7.60, 3.25) {\textbf{\S 7.2 Networks \& Clearing}\\$\sum K_{ij}=0,\ s_0/(1-\rho),\ \Phi_{\mathrm{EN}}(p^\star)=p^\star$\\Circular net-out, 10-K, Tarski};
+  \node[macbox] (m2) at (7.60, 3.25) {\textbf{\S 7.2 Networks \& Clearing}\\$\sum K_{ij}=0,\ s_0/(1-\rho_{\mathrm{net}}),\ \Phi_{\mathrm{EN}}(p^\star)=p^\star$\\Circular net-out, 10-K, Tarski};
   \node[macbox] (m3) at (12.80, 3.25) {\textbf{\S 7.3 Markets \& Institutions}\\$P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}),\ f<1/J$\\Dilution wall, US--JP, jump Kelly};
 
   % Dashed projection bus to Bottom Layer
@@ -97,5 +97,5 @@
 
   % Bottom Layer
   \node[botbox] (b1) at (3.68, 1.05) {\textbf{Part II Space of Maps \& Modern Use Cases (Ch.\ 8--13)}\\28 types, solo, unmanned limit, protocol settlement\\AI 3-layer, BNPL, data centres/energy, creator economy};
-  \node[botbox] (b2) at (11.52, 1.05) {\textbf{Part IV Empirics (4 Suites, 31 Imps.) \& App.\ A Lean 4 (160 Thms.)}\\US 423 firms (M1--M7), JP 124 (J1--J3), GPU (H3), JEPX (U1--U3)\\15 modules, 0 \texttt{sorry}, standard axioms only (\texttt{AxiomCheck.lean})};
+  \node[botbox] (b2) at (11.52, 1.05) {\textbf{Part IV Empirics (4 Suites, 31 Imps.) \& App.\ A Lean 4 (161 Thms.)}\\US 423 firms (M1--M7), JP 124 (J1--J3), GPU (H3), JEPX (U1--U3)\\15 modules, 0 \texttt{sorry}, standard axioms only (\texttt{AxiomCheck.lean})};
 \end{tikzpicture}

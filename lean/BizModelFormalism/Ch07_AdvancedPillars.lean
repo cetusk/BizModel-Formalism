@@ -190,9 +190,9 @@ theorem prop_jump_kelly_hard_cliff (f J f_star : ℝ) (hJ : 0 < J) :
     rw [one_div_mul_cancel (ne_of_gt hJ)]
     linarith
 
-/-- **Proposition `prop:jump-kelly-ruin` (Part 2: Strict leftward shift of optimal Kelly leverage)**:
-Adding jump probability `q > 0` and jump size `J > 0` strictly reduces optimal leverage below
-the Gaussian Kelly fraction `μ / σ²`. -/
+/-- **Proposition `prop:jump-kelly-ruin` (Part 2: Strict leftward shift of quadratic Kelly bound)**:
+Adding jump probability `q_J > 0` and jump size `J > 0` strictly reduces the quadratic jump-Kelly
+upper bound below the Gaussian Kelly fraction `μ / σ²`. -/
 theorem prop_jump_kelly_leftward_shift (mu sigma_sq q J : ℝ)
     (hmu : 0 < mu) (hsig : 0 < sigma_sq) (hq : 0 < q) (hJ : 0 < J) :
     (mu - q * J) / (sigma_sq + q * J ^ 2) < mu / sigma_sq := by
@@ -201,6 +201,31 @@ theorem prop_jump_kelly_leftward_shift (mu sigma_sq q J : ℝ)
   have hqJ : 0 < q * J := mul_pos hq hJ
   have hqJ2 : 0 < q * J ^ 2 := mul_pos hq (pow_pos hJ 2)
   nlinarith
+
+/-- **Proposition `prop:jump-kelly-ruin` (Part 2': Exact log-utility optimum strictly below quadratic bound)**:
+Any interior solution `f_exact ∈ (0, 1/J)` of the exact log-utility first-order condition
+`μ - σ² f - q_J J / (1 - f J) = 0` satisfies the strict three-stage inequality
+`f_exact < (μ - q_J J) / (σ² + q_J J²) < μ / σ²`. -/
+theorem prop_jump_kelly_exact_lt_quad (mu sigma_sq qJ J f_exact : ℝ)
+    (hmu : 0 < mu) (hsig : 0 < sigma_sq) (hq : 0 < qJ) (hJ : 0 < J)
+    (hf0 : 0 < f_exact) (hf1 : f_exact * J < 1)
+    (hfoc : mu - sigma_sq * f_exact - (qJ * J) / (1 - f_exact * J) = 0) :
+    f_exact < (mu - qJ * J) / (sigma_sq + qJ * J ^ 2) ∧
+    (mu - qJ * J) / (sigma_sq + qJ * J ^ 2) < mu / sigma_sq := by
+  have h1mf : 0 < 1 - f_exact * J := by linarith
+  have hqJ : 0 < qJ * J := mul_pos hq hJ
+  have hfJ_sq : 0 < (f_exact * J) ^ 2 := pow_pos (mul_pos hf0 hJ) 2
+  have hstrict : qJ * J * (1 + f_exact * J) < (qJ * J) / (1 - f_exact * J) := by
+    rw [lt_div_iff₀ h1mf]
+    have hid : qJ * J * (1 + f_exact * J) * (1 - f_exact * J) =
+        qJ * J - qJ * J * (f_exact * J) ^ 2 := by ring
+    have hrem : 0 < qJ * J * (f_exact * J) ^ 2 := mul_pos hqJ hfJ_sq
+    linarith
+  have hden : 0 < sigma_sq + qJ * J ^ 2 := by positivity
+  refine ⟨?_, prop_jump_kelly_leftward_shift mu sigma_sq qJ J hmu hsig hq hJ⟩
+  rw [lt_div_iff₀ hden]
+  have hexp : f_exact * (sigma_sq + qJ * J ^ 2) = sigma_sq * f_exact + qJ * J * (f_exact * J) := by ring
+  linarith
 
 /-! ## 8. Endogenous Institutional Feedback (`prop:endogenous-institution`) -/
 

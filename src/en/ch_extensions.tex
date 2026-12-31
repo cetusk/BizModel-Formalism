@@ -31,13 +31,15 @@ For each firm $i\in\{1,\dots,n\}$ at discrete step $t\in\mathbb{N}$, define the 
 $X_{i,t} := \bigl(M_{i,t},\, W_{i,t},\, A_{i,t},\, K_{\mathrm{debt},i,t},\, N_{i,t},\, \{K_{ij}(t)\}_{j=1}^n\bigr)$
 with book equity $E_{i,t} := M_{i,t} + W_{i,t} + A_{i,t} - K_{\mathrm{debt},i,t}$. Given free
 cash flow $\FCF_{i,t}$, net debt change $\Delta K_{\mathrm{debt},i,t}$, equity issuance
-$F_{\mathrm{eq},i,t}\geq 0$, shareholder distributions $D_{\mathrm{ret},i,t}\geq 0$, and exogenous
+$F_{\mathrm{eq},i,t}\geq 0$, shareholder distributions $D_{\mathrm{ret},i,t}=D_{\mathrm{div},i,t}+D_{\mathrm{bb},i,t}\geq 0$
+(dividends plus buybacks), market capitalization $P_{i,t}>0$, and exogenous
 downward liquidity shocks (jump $J_{i,t}\geq 0$ and counterparty credit loss $L_{i,t}\geq 0$),
 the state evolves by
 \begin{align}
 M_{i,t+1} &= M_{i,t} + \FCF_{i,t} + \Delta K_{\mathrm{debt},i,t} + F_{\mathrm{eq},i,t} - D_{\mathrm{ret},i,t} - J_{i,t} - L_{i,t}, \nonumber \\
-N_{i,t+1} &= N_{i,t}\cdot\bigl(1 + \delta_{\mathrm{dil},i,t} - y_{\mathrm{bb},i,t}\bigr), \qquad
-W_{i,t} = \sum_{j=1}^n K_{ij}(t) + K_{\mathrm{ext},i}(t) + \mathrm{Inv}_{i,t} ,
+N_{i,t+1} &= N_{i,t}\cdot\bigl(1 + \delta_{\mathrm{dil},i,t} - y_{\mathrm{bb},i,t}\bigr)
+  \quad\Bigl(\delta_{\mathrm{dil},i,t}=\frac{F_{\mathrm{eq},i,t}}{P_{i,t}},\; y_{\mathrm{bb},i,t}=\frac{D_{\mathrm{bb},i,t}}{P_{i,t}}\Bigr), \nonumber \\
+W_{i,t} &= \sum_{j=1}^n K_{ij}(t) + K^{\mathrm{ext}}_i(t) + \mathrm{Inv}_{i,t} ,
 \label{eq:master-state-space}
 \end{align}
 subject to pathwise solvency $M_{i,t}\geq 0$ ($\forall t\in\mathbb{N}$) and debt covenants.
@@ -262,28 +264,28 @@ equation~\eqref{eq:sde-cash} strictly degrades the exponential safety exponent
 \begin{proposition}[Jump-diffusion Lundberg exponent degradation and cash-buffer expansion]
 \label{prop:jump-diffusion-ruin}
 Consider the jump-diffusion cash process $dM_t = \mu_M\,dt - \CCC\,\sigma_r\,dB_t - J\,dN_t$ with
-$\mu_M > \lambda_J J > 0$, $\sigma_0^2 := \CCC^2\sigma_r^2 > 0$, $\lambda_J>0$, and $J>0$. Let
-$\theta_{\mathrm{Gauss}} := 2\mu_M/\sigma_0^2$ be the Gaussian ruin exponent and $R_J > 0$ be the
-unique positive Lundberg root of
-$\psi_J(R) := -R\mu_M + \frac{1}{2}R^2\sigma_0^2 + \lambda_J(e^{RJ}-1) = 0$. Then:
+$\mu_M > \lambda_J J > 0$, instantaneous cash variance $\sigma_M^2 := \CCC^2\sigma_r^2 > 0$, $\lambda_J>0$, and $J>0$. Let
+$\theta_{\mathrm{Gauss}} := 2\mu_M/\sigma_M^2$ be the Gaussian ruin exponent and $\theta_J > 0$ be the
+unique positive Lundberg root of the cumulant equation
+$\Lambda_J(\theta) := -\theta\mu_M + \frac{1}{2}\theta^2\sigma_M^2 + \lambda_J(e^{\theta J}-1) = 0$. Then:
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{Strict upper bound below Gaussian}: Since $e^{RJ}-1 > RJ + \frac{1}{2}R^2 J^2$,
+\item \textbf{Strict upper bound below Gaussian}: Since $e^{\theta J}-1 > \theta J + \frac{1}{2}\theta^2 J^2$,
   \begin{equation}
-  R_J \;<\; \theta_{\mathrm{eff}} \;:=\; \frac{2(\mu_M - \lambda_J J)}{\sigma_0^2 + \lambda_J J^2} \;<\; \frac{2\mu_M}{\sigma_0^2} \;=\; \theta_{\mathrm{Gauss}} .
+  \theta_J \;<\; \theta_{\mathrm{eff}} \;:=\; \frac{2(\mu_M - \lambda_J J)}{\sigma_M^2 + \lambda_J J^2} \;<\; \frac{2\mu_M}{\sigma_M^2} \;=\; \theta_{\mathrm{Gauss}} .
   \label{eq:jump-lundberg}
   \end{equation}
 \item \textbf{Strictly larger required cash buffer}: For any ruin tolerance $\epsilon\in(0,1)$, the
-  Cram\'er--Lundberg sufficient buffer $M_{\min}^{\mathrm{jump}}(\epsilon) := \frac{1}{R_J}\ln(1/\epsilon)$
+  Cram\'er--Lundberg sufficient buffer $M_{\min}^{\mathrm{jump}}(\epsilon) := \frac{1}{\theta_J}\ln(1/\epsilon)$
   strictly exceeds the Gaussian buffer $M_{\min}^{\mathrm{Gauss}}(\epsilon) = \frac{1}{\theta_{\mathrm{Gauss}}}\ln(1/\epsilon)$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) For $R_J>0$ and $J>0$, Taylor expansion yields $e^{R_J J}-1 > R_J J + \frac{1}{2}R_J^2 J^2$.
-Substituting into $\psi_J(R_J)=0$ gives $0 > -R_J(\mu_M-\lambda_J J) + \frac{1}{2}R_J^2(\sigma_0^2+\lambda_J J^2)$;
-dividing by $R_J>0$ yields $R_J < \theta_{\mathrm{eff}}$. Since $\lambda_J J>0$ and $\lambda_J J^2>0$,
+(1) For $\theta_J>0$ and $J>0$, Taylor expansion yields $e^{\theta_J J}-1 > \theta_J J + \frac{1}{2}\theta_J^2 J^2$.
+Substituting into $\Lambda_J(\theta_J)=0$ gives $0 > -\theta_J(\mu_M-\lambda_J J) + \frac{1}{2}\theta_J^2(\sigma_M^2+\lambda_J J^2)$;
+dividing by $\theta_J>0$ yields $\theta_J < \theta_{\mathrm{eff}}$. Since $\lambda_J J>0$ and $\lambda_J J^2>0$,
 decreasing the numerator and increasing the denominator yields $\theta_{\mathrm{eff}} < \theta_{\mathrm{Gauss}}$.
-(2) Follows immediately from $0 < R_J < \theta_{\mathrm{Gauss}}$ and $\ln(1/\epsilon)>0$.
+(2) Follows immediately from $0 < \theta_J < \theta_{\mathrm{Gauss}}$ and $\ln(1/\epsilon)>0$.
 \end{proof}
 
 Proposition~\ref{prop:jump-diffusion-ruin} proves that the Gaussian buffer of
@@ -427,6 +429,19 @@ $\Delta W_t$ and $I_t$, and subtracting $\mathrm{SBC}_t$ for Owner-FCF yields~\e
 (3) $I_{\mathrm{maint},t}/I_{\mathrm{maint},t-1} = r_t/r_{t-1} = 1+g$ identically; irreversibility
 applies solely to $I_{\mathrm{growth},t}$.
 \end{proof}
+
+Substituting the continuous-time CapEx split $I = \alpha_m r + k_A \dot r$ ($k_A = A/r$) into~\eqref{eq:fcf}
+unifies every self-financeable growth variant across this monograph into a single bridge identity:
+\begin{equation}
+g^\star_{\mathrm{cap}} \;=\; \frac{m + d - \alpha_m}{k_A + \CCC}
+\;\xrightarrow{\;\alpha_m = d\;}\;
+\frac{m}{k_A + \CCC}
+\;\xrightarrow{\;k_A = 0\;}\;
+\frac{m}{\CCC} ,
+\label{eq:gstar-unified}
+\end{equation}
+connecting Corollary~\ref{cor:gstar} ($k_A=0$, general $I$) seamlessly to the infrastructure growth ceilings
+of equations~\eqref{eq:hysteresis-gstar} and~\eqref{eq:dc-gstar-infra} ($\alpha_m=d$).
 
 %------------------------------------------------------------
 \section{Transferability and securitization of claims}

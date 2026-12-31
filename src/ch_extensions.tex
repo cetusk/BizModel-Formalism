@@ -21,12 +21,13 @@
 企業 $i\in\{1,\dots,n\}$ の時点 $t\in\mathbb{N}$ における状態ベクトルを
 $X_{i,t} := \bigl(M_{i,t},\, W_{i,t},\, A_{i,t},\, K_{\mathrm{debt},i,t},\, N_{i,t},\, \{K_{ij}(t)\}_{j=1}^n\bigr)$
 とし、自己資本を貸借対照表恒等式 $E_{i,t} := M_{i,t} + W_{i,t} + A_{i,t} - K_{\mathrm{debt},i,t}$ で定める。
-各期のフリーキャッシュフロー $\FCF_{i,t}$、純負債変化 $\Delta K_{\mathrm{debt},i,t}$、新株発行調達額 $F_{\mathrm{eq},i,t}\geq 0$、株主還元額 $D_{\mathrm{ret},i,t}\geq 0$、および外生ショック（下方ジャンプ $J_{i,t}\geq 0$・取引先損失 $L_{i,t}\geq 0$）に対し、
+各期のフリーキャッシュフロー $\FCF_{i,t}$、純負債変化 $\Delta K_{\mathrm{debt},i,t}$、新株発行調達額 $F_{\mathrm{eq},i,t}\geq 0$、株主還元額 $D_{\mathrm{ret},i,t} = D_{\mathrm{div},i,t} + D_{\mathrm{bb},i,t}\geq 0$（配当＋自社株買い）、時価総額 $P_{i,t}>0$、および外生ショック（下方ジャンプ $J_{i,t}\geq 0$・取引先損失 $L_{i,t}\geq 0$）に対し、
 状態遷移は
 \begin{align}
 M_{i,t+1} &= M_{i,t} + \FCF_{i,t} + \Delta K_{\mathrm{debt},i,t} + F_{\mathrm{eq},i,t} - D_{\mathrm{ret},i,t} - J_{i,t} - L_{i,t}, \nonumber \\
-N_{i,t+1} &= N_{i,t}\cdot\bigl(1 + \delta_{\mathrm{dil},i,t} - y_{\mathrm{bb},i,t}\bigr), \qquad
-W_{i,t} = \sum_{j=1}^n K_{ij}(t) + K_{\mathrm{ext},i}(t) + \mathrm{Inv}_{i,t}
+N_{i,t+1} &= N_{i,t}\cdot\bigl(1 + \delta_{\mathrm{dil},i,t} - y_{\mathrm{bb},i,t}\bigr)
+  \quad\Bigl(\delta_{\mathrm{dil},i,t}=\frac{F_{\mathrm{eq},i,t}}{P_{i,t}},\; y_{\mathrm{bb},i,t}=\frac{D_{\mathrm{bb},i,t}}{P_{i,t}}\Bigr), \nonumber \\
+W_{i,t} &= \sum_{j=1}^n K_{ij}(t) + K^{\mathrm{ext}}_i(t) + \mathrm{Inv}_{i,t}
 \label{eq:master-state-space}
 \end{align}
 で与えられ、存続条件は経路制約 $M_{i,t}\geq 0$（すべての $t\in\mathbb{N}$）および債務コベナンツ条件からなる。
@@ -232,25 +233,25 @@ $\CCC<0$ で前受資金を固定資産や赤字補填に回した事業（$E+K_
 
 \begin{proposition}[ジャンプ拡散下の Lundberg 指数低下と必要現金バッファの厳密拡大]
 \label{prop:jump-diffusion-ruin}
-現金過程 $dM_t = \mu_M\,dt - \CCC\,\sigma_r\,dB_t - J\,dN_t$ において、$\mu_M > \lambda_J J > 0$、$\sigma_0^2 := \CCC^2\sigma_r^2 > 0$、$\lambda_J>0$、$J>0$ とする。
-ガウス極限の減衰指数を $\theta_{\mathrm{Gauss}} := 2\mu_M/\sigma_0^2$ とし、ジャンプ拡散の特性方程式
-$\psi_J(R) := -R\mu_M + \frac{1}{2}R^2\sigma_0^2 + \lambda_J(e^{RJ}-1) = 0$
-の正の唯一解（Lundberg 調整係数）を $R_J > 0$ とする。このとき次が成立する。
+現金過程 $dM_t = \mu_M\,dt - \CCC\,\sigma_r\,dB_t - J\,dN_t$ において、$\mu_M > \lambda_J J > 0$、現金瞬間分散 $\sigma_M^2 := \CCC^2\sigma_r^2 > 0$、$\lambda_J>0$、$J>0$ とする。
+ガウス極限の減衰指数を $\theta_{\mathrm{Gauss}} := 2\mu_M/\sigma_M^2$ とし、ジャンプ拡散のキュムラント特性方程式
+$\Lambda_J(\theta) := -\theta\mu_M + \frac{1}{2}\theta^2\sigma_M^2 + \lambda_J(e^{\theta J}-1) = 0$
+の正の唯一解（Lundberg 調整係数）を $\theta_J > 0$ とする。このとき次が成立する。
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{厳密な上界とガウス劣化}：$e^{RJ}-1 > RJ + \frac{1}{2}R^2 J^2$ より、
+\item \textbf{厳密な上界とガウス劣化}：$e^{\theta J}-1 > \theta J + \frac{1}{2}\theta^2 J^2$ より、
   \begin{equation}
-  R_J \;<\; \theta_{\mathrm{eff}} \;:=\; \frac{2(\mu_M - \lambda_J J)}{\sigma_0^2 + \lambda_J J^2} \;<\; \frac{2\mu_M}{\sigma_0^2} \;=\; \theta_{\mathrm{Gauss}} .
+  \theta_J \;<\; \theta_{\mathrm{eff}} \;:=\; \frac{2(\mu_M - \lambda_J J)}{\sigma_M^2 + \lambda_J J^2} \;<\; \frac{2\mu_M}{\sigma_M^2} \;=\; \theta_{\mathrm{Gauss}} .
   \label{eq:jump-lundberg}
   \end{equation}
-\item \textbf{必要バッファの厳密拡大}：許容破産確率 $\epsilon\in(0,1)$ を満たす Cram\'er--Lundberg 十分バッファ $M_{\min}^{\mathrm{jump}}(\epsilon) := \frac{1}{R_J}\ln(1/\epsilon)$ は、ガウス必要バッファ $M_{\min}^{\mathrm{Gauss}}(\epsilon) = \frac{1}{\theta_{\mathrm{Gauss}}}\ln(1/\epsilon)$ を厳密に上回る（$M_{\min}^{\mathrm{jump}}(\epsilon) > M_{\min}^{\mathrm{Gauss}}(\epsilon)$）。
+\item \textbf{必要バッファの厳密拡大}：許容破産確率 $\epsilon\in(0,1)$ を満たす Cram\'er--Lundberg 十分バッファ $M_{\min}^{\mathrm{jump}}(\epsilon) := \frac{1}{\theta_J}\ln(1/\epsilon)$ は、ガウス必要バッファ $M_{\min}^{\mathrm{Gauss}}(\epsilon) = \frac{1}{\theta_{\mathrm{Gauss}}}\ln(1/\epsilon)$ を厳密に上回る（$M_{\min}^{\mathrm{jump}}(\epsilon) > M_{\min}^{\mathrm{Gauss}}(\epsilon)$）。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) $R_J>0,\ J>0$ に対し指数関数のテイラー展開から $e^{R_J J} - 1 > R_J J + \frac{1}{2}R_J^2 J^2$ が成り立つ。
-$\psi_J(R_J)=0$ に代入すると $0 = -R_J\mu_M + \frac{1}{2}R_J^2\sigma_0^2 + \lambda_J(e^{R_J J}-1) > -R_J(\mu_M-\lambda_J J) + \frac{1}{2}R_J^2(\sigma_0^2+\lambda_J J^2)$。
-$R_J>0$ で割れば $R_J < 2(\mu_M-\lambda_J J)/(\sigma_0^2+\lambda_J J^2)=\theta_{\mathrm{eff}}$ を得る。さらに $\lambda_J J>0,\ \lambda_J J^2>0$ より分子が減少し分母が増加するため $\theta_{\mathrm{eff}} < 2\mu_M/\sigma_0^2 = \theta_{\mathrm{Gauss}}$ である。
-(2) $0 < R_J < \theta_{\mathrm{Gauss}}$ と $\ln(1/\epsilon)>0$ より $1/R_J > 1/\theta_{\mathrm{Gauss}}$ が従う。
+(1) $\theta_J>0,\ J>0$ に対し指数関数のテイラー展開から $e^{\theta_J J} - 1 > \theta_J J + \frac{1}{2}\theta_J^2 J^2$ が成り立つ。
+$\Lambda_J(\theta_J)=0$ に代入すると $0 = -\theta_J\mu_M + \frac{1}{2}\theta_J^2\sigma_M^2 + \lambda_J(e^{\theta_J J}-1) > -\theta_J(\mu_M-\lambda_J J) + \frac{1}{2}\theta_J^2(\sigma_M^2+\lambda_J J^2)$。
+$\theta_J>0$ で割れば $\theta_J < 2(\mu_M-\lambda_J J)/(\sigma_M^2+\lambda_J J^2)=\theta_{\mathrm{eff}}$ を得る。さらに $\lambda_J J>0,\ \lambda_J J^2>0$ より分子が減少し分母が増加するため $\theta_{\mathrm{eff}} < 2\mu_M/\sigma_M^2 = \theta_{\mathrm{Gauss}}$ である。
+(2) $0 < \theta_J < \theta_{\mathrm{Gauss}}$ と $\ln(1/\epsilon)>0$ より $1/\theta_J > 1/\theta_{\mathrm{Gauss}}$ が従う。
 \end{proof}
 
 命題\ref{prop:jump-diffusion-ruin}は、ガウス近似の安全バッファ（系\ref{cor:buffer-min}）が常に\textbf{楽観的下界}にとどまり、下方ジャンプの頻度 $\lambda_J$ または規模 $J$ が増すほど必要現金が二次的に膨張することを確定させる。
@@ -374,6 +375,17 @@ $\CCC$ を大きくする方向への $\Phi$ の変更は不可逆的な経路�
 (2) $g - \frac{g}{1+g} = \frac{g(1+g)-g}{1+g} = \frac{g^2}{1+g} > 0$（$g\neq 0,\ 1+g>0$）に $\CCC>0$ を掛ければ従う。
 (3) $I_{\mathrm{maint},t}/I_{\mathrm{maint},t-1} = r_t/r_{t-1} = 1+g$ より対売上弾力性は常に $1$ であり、切替費用・不可逆性を伴う $I_{\mathrm{growth},t}$ のみが実物オプションの待機条件を受ける。
 \end{proof}
+
+なお投資二分解を連続時間（$I = \alpha_m r + k_A \dot r$、$k_A = A/r$ は固定資産係数）へ戻して式\eqref{eq:fcf}へ代入すれば、本稿の各章に現れる自己金融可能成長率の諸変種は単一の橋渡し恒等式
+\begin{equation}
+g^\star_{\mathrm{cap}} \;=\; \frac{m + d - \alpha_m}{k_A + \CCC}
+\;\xrightarrow{\;\alpha_m = d\;}\;
+\frac{m}{k_A + \CCC}
+\;\xrightarrow{\;k_A = 0\;}\;
+\frac{m}{\CCC}
+\label{eq:gstar-unified}
+\end{equation}
+として統一される（第\ref{sec:growth}章の系\ref{cor:gstar}は $k_A=0$・一般 $I$ の切断、第\ref{ch:ext-macro-markets}章の式\eqref{eq:hysteresis-gstar}および第\ref{ch:modern-cases}章の式\eqref{eq:dc-gstar-infra}は維持投資と償却が均衡する $\alpha_m=d$ の切断である）。
 
 %------------------------------------------------------------
 \section{請求権の譲渡・流動化：ファクタリングと証券化}

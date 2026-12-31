@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BizModel-Formalism v0.33.0 — 理論体系アーキテクチャ図</title>
+<title>BizModel-Formalism v0.33.1 — 理論体系アーキテクチャ図</title>
 <style>
 :root{
   --bg:#f8fafc;--card:#ffffff;--secondary:#f1f5f9;--fg:#0f172a;--muted:#475569;--border:#cbd5e1;
@@ -124,7 +124,7 @@ footer a{color:var(--primary);text-decoration:none}
 
   <div class="top-bar">
     <h1 class="top-title">BizModel-Formalism 理論体系アーキテクチャ図</h1>
-    <div class="top-meta">v0.33.0 (Stage 52) &middot; 第I部 第2–7章 &rarr; 第II部 第8–13章 &rarr; 実証4系統 ＆ Lean 4（160定理）</div>
+    <div class="top-meta">v0.33.1 (Stage 53) &middot; 第I部 第2–7章 &rarr; 第II部 第8–13章 &rarr; 実証4系統 ＆ Lean 4（161定理）</div>
   </div>
 
   <div class="kpi-row">
@@ -135,7 +135,7 @@ footer a{color:var(--primary);text-decoration:none}
     </div>
     <div class="kpi">
       <div class="kpi-label">Lean 4 形式検証</div>
-      <div class="kpi-val">160 定理</div>
+      <div class="kpi-val">161 定理</div>
       <div class="kpi-sub">15 モジュール / sorry 0 / 標準3公理</div>
     </div>
     <div class="kpi">
@@ -153,7 +153,7 @@ footer a{color:var(--primary);text-decoration:none}
   <div class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="arch" role="tab" aria-selected="true">1. 演繹アーキテクチャ全体図</button>
     <button class="tab-btn" data-tab="limits" role="tab" aria-selected="false">2. 一般定理⇄極限階層 ＆ 応用射影</button>
-    <button class="tab-btn" data-tab="lean" role="tab" aria-selected="false">3. Lean 4 機械証明カバレッジ (160定理)</button>
+    <button class="tab-btn" data-tab="lean" role="tab" aria-selected="false">3. Lean 4 機械証明カバレッジ (161定理)</button>
   </div>
 
   <div class="panel active" id="tab-arch">
@@ -236,7 +236,7 @@ footer a{color:var(--primary);text-decoration:none}
           <g class="node-g" data-id="ch6a">
             <rect class="node-rect" x="6" y="230" width="156" height="70" rx="7" fill="var(--secondary)" stroke="var(--chart-3)" stroke-width="1.4" />
             <text x="14" y="246" class="n-title">§6.2 確率・ジャンプ破産</text>
-            <text x="14" y="261" class="n-eq">R_J &lt; R_G, M_min(ε), r^min</text>
+            <text x="14" y="261" class="n-eq">θ_J &lt; θ_Gauss, M_min(ε), r^min</text>
             <text x="14" y="275" class="n-sub">負CCC逆回転・厚尾バッファ増大</text>
             <text x="14" y="290" class="n-badge" fill="var(--chart-3)">Ch06 + Ch07Adv</text>
           </g>
@@ -278,7 +278,7 @@ footer a{color:var(--primary);text-decoration:none}
           <g class="node-g" data-id="ch7b">
             <rect class="node-rect" x="234" y="340" width="212" height="80" rx="7" fill="var(--secondary)" stroke="var(--chart-4)" stroke-width="1.5" />
             <text x="243" y="357" class="n-title">§7.2 多主体信用網・清算不動点</text>
-            <text x="243" y="372" class="n-eq">∑K_ij=0, s₀/(1−ρ), Φ_EN(p*)=p*</text>
+            <text x="243" y="372" class="n-eq">∑K_ij=0, s₀/(1−ρ_net), Φ_EN(p*)=p*</text>
             <text x="243" y="386" class="n-sub">循環投資相殺・10-K 集中度閾値</text>
             <text x="243" y="399" class="n-sub">Knaster–Tarski sSup 存在証明</text>
             <text x="243" y="412" class="n-badge" fill="var(--chart-4)">Ch06Net(16) + Tarski(8)</text>
@@ -289,7 +289,7 @@ footer a{color:var(--primary);text-decoration:none}
             <text x="471" y="372" class="n-eq">P*_ref, P*_eff(ψ_gov), f &lt; 1/J</text>
             <text x="471" y="386" class="n-sub">希薄化壁・日米エージェンシー双対</text>
             <text x="471" y="399" class="n-sub">厚尾ジャンプケリー・内生制度</text>
-            <text x="471" y="412" class="n-badge" fill="var(--chart-4)">Ch06Mkt(10) + Ch07Adv(5)</text>
+            <text x="471" y="412" class="n-badge" fill="var(--chart-4)">Ch06Mkt(10) + Ch07Adv(6)</text>
           </g>
 
           <text x="6" y="444" class="layer-tag">LAYER 3 : 第 II 部 写像の空間・現代的ユースケースへの特殊化（第 8–13 章）</text>
@@ -343,7 +343,7 @@ footer a{color:var(--primary);text-decoration:none}
           </g>
           <g class="node-g" data-id="leanbox">
             <rect class="node-rect" x="348" y="552" width="326" height="76" rx="7" fill="var(--secondary)" stroke="var(--chart-2)" stroke-width="1.5" />
-            <text x="357" y="569" class="n-title">付録 A：Lean 4 + Mathlib 機械検証（15モジュール・160定理）</text>
+            <text x="357" y="569" class="n-title">付録 A：Lean 4 + Mathlib 機械検証（15モジュール・161定理）</text>
             <text x="357" y="585" class="n-sub">• sorry 0 件 / warning 0 件 / 標準 3 公理のみ (AxiomCheck.lean)</text>
             <text x="357" y="599" class="n-sub">• 統一 enStep 上の Knaster–Tarski sSup 存在証明 (Tarski)</text>
             <text x="357" y="613" class="n-sub">• FirmState ハブ射影 (r^max・コベナンツ壁・ψ_gov床) ＆ Nat軌道</text>
@@ -379,9 +379,9 @@ footer a{color:var(--primary);text-decoration:none}
       </div>
       <div class="limit-list">
         <div class="limit-row">
-          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.6 §6.2）</span><span class="limit-name">ジャンプ拡散破産（prop:jump-diffusion-ruin）</span><span class="limit-formula">ψ_J(R_J)=0, R_J &lt; R_G（厚尾バッファ増大）</span></div>
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.6 §6.2）</span><span class="limit-name">ジャンプ拡散破産（prop:jump-diffusion-ruin）</span><span class="limit-formula">Λ_J(θ_J)=0, θ_J &lt; θ_eff &lt; θ_Gauss</span></div>
           <div class="limit-arrow"><span class="limit-cond">λ_J → 0</span><span class="limit-vec">━━▶</span></div>
-          <div class="limit-side"><span class="limit-tag">基本極限（Ch.6 §6.2）</span><span class="limit-name">ガウス拡散破産（prop:ruin-prob）</span><span class="limit-formula">θ = 2μ_M / (CCC² σ_r²)</span></div>
+          <div class="limit-side"><span class="limit-tag">基本極限（Ch.6 §6.2）</span><span class="limit-name">ガウス拡散破産（prop:ruin-prob）</span><span class="limit-formula">θ_Gauss = 2μ_M / σ_M²</span></div>
         </div>
         <div class="limit-row">
           <div class="limit-side"><span class="limit-tag">一般拡張（Ch.6 §6.3）</span><span class="limit-name">離散 FCF 橋渡し（prop:discrete-fcf-bridge）</span><span class="limit-formula">FCF_own/r = m(1−τ)+d−α_m−I_g/r−CCC·g/(1+g)</span></div>
@@ -399,8 +399,8 @@ footer a{color:var(--primary);text-decoration:none}
           <div class="limit-side"><span class="limit-tag">基本極限（Ch.7 §7.3）</span><span class="limit-name">理想自社株買い床（prop:market-buyback-floor）</span><span class="limit-formula">P*_floor = FCF_own / (ρ − g)</span></div>
         </div>
         <div class="limit-row">
-          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.7 §7.3）</span><span class="limit-name">厚尾ジャンプケリー（prop:jump-kelly-ruin）</span><span class="limit-formula">f*_jump &lt; f*, 即死破産崖 f ≥ 1/J</span></div>
-          <div class="limit-arrow"><span class="limit-cond">λ_J → 0</span><span class="limit-vec">━━▶</span></div>
+          <div class="limit-side"><span class="limit-tag">一般拡張（Ch.7 §7.3）</span><span class="limit-name">厚尾ジャンプケリー（prop:jump-kelly-ruin）</span><span class="limit-formula">f*_exact &lt; f*_quad &lt; f*_Gauss, 即死崖 1/J</span></div>
+          <div class="limit-arrow"><span class="limit-cond">q_J → 0</span><span class="limit-vec">━━▶</span></div>
           <div class="limit-side"><span class="limit-tag">基本極限（Ch.7 §7.3）</span><span class="limit-name">ガウス連続ケリー（prop:market-timing-kelly）</span><span class="limit-formula">f* = μ / σ², 破産境界 2f*</span></div>
         </div>
       </div>
@@ -423,12 +423,12 @@ footer a{color:var(--primary);text-decoration:none}
   <div class="panel" id="tab-lean">
     <div class="box">
       <div class="box-head">
-        <span class="box-title">Lean 4 + Mathlib モジュール別検証定理数（全 15 モジュール・160 定理・sorry 0 件）</span>
+        <span class="box-title">Lean 4 + Mathlib モジュール別検証定理数（全 15 モジュール・161 定理・sorry 0 件）</span>
         <span class="box-hint">AxiomCheck.lean 標準 3 公理のみ</span>
       </div>
       <div class="legend">
         <span class="leg-item"><span class="leg-dot" style="background:var(--chart-1)"></span>基礎 4 章 (33)</span>
-        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-2)"></span>統一ハブ・Tarski・新柱 (36)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--chart-2)"></span>統一ハブ・Tarski・新柱 (37)</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--chart-3)"></span>Ch.6 拡張 (30)</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--chart-4)"></span>Ch.7 競争・網・市場 (36)</span>
         <span class="leg-item"><span class="leg-dot" style="background:var(--chart-5)"></span>第 II 部応用 (25)</span>
@@ -440,7 +440,7 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <footer>
-    <div>v0.33.0（2026年12月31日）&middot; <a href="dashboard.html">実証ダッシュボード</a> &middot; <a href="simulator.html">シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>v0.33.1（2027年1月1日）&middot; <a href="dashboard.html">実証ダッシュボード</a> &middot; <a href="simulator.html">シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
     <div>本文 CC BY 4.0 / コード MIT</div>
   </footer>
 </div>
@@ -485,7 +485,7 @@ const NODES = {
   ch6a: {
     title: "第 6.2 節：確率動学・負の CCC 逆回転・ジャンプ拡散破産",
     badge: "Ch.6 §6.2 / Lean: Ch06 + Ch07Adv",
-    eq: "ψ_J(R_J) = −R_J μ_M + ½ R_J² σ₀² + λ_J(e^{R_J J}−1) = 0   ⇒   R_J < R_G",
+    eq: "Λ_J(θ_J) = −θ_J μ_M + ½ θ_J² σ_M² + λ_J(e^{θ_J J}−1) = 0   ⇒   θ_J < θ_eff < θ_Gauss",
     role: "連続拡散破産（prop:ruin-prob）・必要現金バッファ M_min(ε)・負の CCC 縮小崩壊 r^min（prop:negative-ccc-run）に加え、下方ジャンプによる Lundberg 指数劣化とバッファ増大（prop:jump-diffusion-ruin）を証明。",
     verify: "Ch06_Extensions.lean（4 定理）＋ Ch07_AdvancedPillars.lean（2 定理）。四半期 10-Q 流動性崩壊（E8-Q）や BNPL 延滞集中に直結。"
   },
@@ -520,14 +520,14 @@ const NODES = {
   ch7b: {
     title: "第 7.2 節：多主体信用網・循環相殺・Eisenberg–Noe 清算不動点",
     badge: "Ch.7 §7.2 / Lean: 24定理 (統一 enStep)",
-    eq: "∑_i ∑_j K_ij = 0,   L_i ≤ s₀/(1−ρ),   Φ_EN(p*) = p* = sSup(PostFix)",
+    eq: "∑_i ∑_j K_ij = 0,   L_i ≤ s₀/(1−ρ_net),   Φ_EN(p*) = p* = sSup(PostFix)",
     role: "企業間反対称信用保存則、連鎖破綻とサイト短縮、多層循環投資相殺、10-K 集中度閾値、共通買手増幅、および Knaster–Tarski 最大不動点による Eisenberg–Noe 清算均衡の存在・最大性・Picard 反復降下を証明。",
     verify: "Ch06_Network（16 定理）＋ EisenbergNoeTarski（8 定理、v0.33.0 で Ch06Network.enStep へ一本化）。AI 5 層 38 社 10-K 有向網（67 辺・$459.2B、砂時計 p=0.00128）を実証。"
   },
   ch7c: {
     title: "第 7.3 節：市場価格物理壁・ガバナンス ψ_gov 床・厚尾ケリー・内生制度",
-    badge: "Ch.7 §7.3 / Lean: 15定理",
-    eq: "P*_ref = F_eq/g,   P*_eff(ψ_gov) = ψ_gov FCF_own/(ρ−g),   f < 1/J < 2f*",
+    badge: "Ch.7 §7.3 / Lean: 16定理",
+    eq: "P*_ref = F_eq/g,   P*_eff(ψ_gov) = ψ_gov FCF_own/(ρ−g),   f*_exact < f*_quad < f*_Gauss",
     role: "希薄化壁と再帰的崩壊価格、ガバナンス還元係数 ψ_gov による日米エージェンシー双対性（米 SBC 漏れ vs 日現金退蔵）、実物オプション安全域 MoS*(σ)、厚尾ジャンプケリー即死崖 1/J、内生制度フィードバックを導出。",
     verify: "Ch06_MarketValuation（10 定理）＋ Ch07_AdvancedPillars（5 定理）。M5–M7（9 年 P2 CAGR +15.79%、実測ケリー 6.0x 破産、MoS OR=7.73）および J2–J3（2023 東証 PBR<1x 改革 +70.9% vs +31.5%）で実証。"
   },
@@ -574,9 +574,9 @@ const NODES = {
     verify: "全データ・検証スクリプト・4 タブ対話シミュレータ（simulator.html）・ダッシュボード（dashboard.html）をリポジトリと GitHub Pages で再現可能に公開。"
   },
   leanbox: {
-    title: "付録 A：Lean 4 + Mathlib 形式検証（15 モジュール・160 定理）",
+    title: "付録 A：Lean 4 + Mathlib 形式検証（15 モジュール・161 定理）",
     badge: "Lean v4.18.0 / sorry 0 / 標準 3 公理",
-    eq: "lake build  &&  lake env lean AxiomCheck.lean  →  160 theorems verified",
+    eq: "lake build  &&  lake env lean AxiomCheck.lean  →  161 theorems verified",
     role: "第 2–7 章および第 8–13 章の主要命題・系を機械検証。v0.33.0 で EisenbergNoeTarski を Ch06Network.enStep へ一本化し、MasterSystem.FirmState に 3 本のハブ射影定理を追加。",
     verify: "GitHub Actions（Lean 4 Verification）で毎プッシュ自動ビルド・AxiomCheck 監査。propext・Classical.choice・Quot.sound 以外の公理・sorryAx ゼロを保証。"
   }
@@ -625,7 +625,7 @@ const LEAN_DATA = [
   { mod: "Ch06_Network",          ch: "Ch.7.2",   n: 16, color: "var(--chart-4)", note: "信用保存則・連鎖・循環相殺・10-K閾値・enStep" },
   { mod: "Ch04_GrowthLimits",     ch: "Ch.4",     n: 14, color: "var(--chart-1)", note: "経路制約・黒字倒産・CCC・r^max・FCF・g*・T_ins" },
   { mod: "MasterSystem",          ch: "Ch.6–7",   n: 14, color: "var(--chart-2)", note: "FirmStateハブ射影3本・離散FCF・Nat軌道・Finset" },
-  { mod: "Ch07_AdvancedPillars",  ch: "Ch.6–7",   n: 14, color: "var(--chart-2)", note: "ジャンプ破産・満期壁・インフレ・堀・ψ_gov床・制度" },
+  { mod: "Ch07_AdvancedPillars",  ch: "Ch.6–7",   n: 15, color: "var(--chart-2)", note: "ジャンプ破産・満期壁・インフレ・堀・ψ_gov床・厳密ケリー" },
   { mod: "Ch06_PhaseTransition",  ch: "Ch.7.1",   n: 10, color: "var(--chart-4)", note: "臨界相転移・ヒステリシス・連立座礁・開放境界" },
   { mod: "Ch06_MarketValuation",  ch: "Ch.7.3",   n: 10, color: "var(--chart-4)", note: "希薄化壁・再帰崩壊・吸収床・MoS*・ケリー" },
   { mod: "Ch11_AIBusiness",       ch: "Ch.12",    n: 10, color: "var(--chart-5)", note: "AI重尾破綻・設備罠g^min・自動オラクル・ジェボンズ" },

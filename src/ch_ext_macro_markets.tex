@@ -272,8 +272,8 @@ $f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{
 \label{def:cf-network}
 有限個の法人主体 $\mathcal{N}=\{1,\dots,N\}$ と外部部門 $0$（家計・資本市場・金融機関）からなる経済を考える。
 各主体 $i\in\mathcal{N}$ の主体 $j\in\mathcal{N}$ に対する正味信用ポジションを $K_{ij}\in\R$（$K_{ij}+K_{ji}=0$）、
-外部部門 $0$ に対する正味信用ポジションを $K_{i,0}\in\R$、在庫を $\mathrm{Inv}_i\geq 0$ とする。
-主体 $i$ の運転資本は $W_i := \sum_{j\in\mathcal{N}} K_{ij} + K_{i,0} + \mathrm{Inv}_i$ であり、
+外部部門 $0$ に対する正味信用ポジションを $K^{\mathrm{ext}}_i\in\R$、在庫を $\mathrm{Inv}_i\geq 0$ とする。
+主体 $i$ の運転資本は $W_i := \sum_{j\in\mathcal{N}} K_{ij} + K^{\mathrm{ext}}_i + \mathrm{Inv}_i$ であり、
 流動性余力（ヘッドルーム）を $H_i := E_i + K_{\mathrm{debt},i} - A_i - W_i \geq 0$（式\eqref{eq:fundamental}の余裕）と定義する。
 また、主体 $j$ から主体 $i$ への期中キャッシュ支払（原価または設備投資を含む内部支出）を $S_{ij}\geq 0$、
 主体 $i$ の外部部門からの売上収入を $R_i^{\mathrm{ext}}$、外部部門への費用支出（賃金・電力・外部調達・税等）を $C_i^{\mathrm{ext}}$、
@@ -292,7 +292,7 @@ $f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{
   \end{equation}
 \item ネットワーク全体の集計運転資本は内部リンクを完全に相殺し、外部ポジションと在庫の和に等しい：
   \begin{equation}
-  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K_{i,0} \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
+  \sum_{i\in\mathcal{N}} W_i \;=\; \sum_{i\in\mathcal{N}} K^{\mathrm{ext}}_i \;+\; \sum_{i\in\mathcal{N}} \mathrm{Inv}_i .
   \label{eq:network-agg-W}
   \end{equation}
 \end{enumerate}
@@ -304,7 +304,7 @@ $f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{
 \end{proof}
 
 命題\ref{prop:network-conservation}は系\ref{cor:kappa-nets-out}の行列一般化であり、
-ネットワーク内でどれほど複雑な取引信用網を張っても、部門全体の資金制約を緩めるのは外部部門とのポジション $K_{i,0}$ に限られることを示す。
+ネットワーク内でどれほど複雑な取引信用網を張っても、部門全体の資金制約を緩めるのは外部部門とのポジション $K^{\mathrm{ext}}_i$ に限られることを示す。
 
 \begin{proposition}[連鎖破綻と決済サイト短縮の伝播条件]
 \label{prop:network-contagion}
@@ -375,12 +375,12 @@ $\FCF_i := R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}} + 
 有限ネットワーク $\mathcal{N}=\{1,\dots,N\}$（$N\geq 1$）上の非負損失伝播行列 $A=(A_{ij})_{i,j\in\mathcal{N}}$（$A_{ij}\geq 0$）と、
 各ノードの累積損失 $L_i\geq 0$ を考える。
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{行和収縮による単段減衰}：最大行和条件 $\max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho < 1$（$\rho\geq 0$）が成り立つとき、
-  任意の非負ショック $0\leq x_j\leq B$ に対し、次段伝播ショック $(Ax)_i=\sum_j A_{ij}x_j$ は $0\leq (Ax)_i \leq \rho B$ を満たす。
+\item \textbf{行和収縮による単段減衰}：最大行和条件 $\|A\|_\infty := \max_{i\in\mathcal{N}}\sum_{j\in\mathcal{N}} A_{ij} \leq \rho_{\mathrm{net}} < 1$（$\rho_{\mathrm{net}}\geq 0$）が成り立つとき、
+  任意の非負ショック $0\leq x_j\leq B$ に対し、次段伝播ショック $(Ax)_i=\sum_j A_{ij}x_j$ は $0\leq (Ax)_i \leq \rho_{\mathrm{net}} B$ を満たす。
 \item \textbf{累積連鎖の幾何上界}：累積損失が不動点不等式 $L_i \leq s_0 + \sum_{j\in\mathcal{N}} A_{ij} L_j$ を満たすとき、
-  最大行和 $\rho < 1$ の下で全ノードの累積損失は
+  最大行和 $\rho_{\mathrm{net}} < 1$ の下で全ノードの累積損失は
   \begin{equation}
-  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho}
+  \max_{i\in\mathcal{N}} L_i \ \leq\ \frac{s_0}{1 - \rho_{\mathrm{net}}}
   \label{eq:network-geom-bound}
   \end{equation}
   によって一様に抑えられる。
@@ -397,10 +397,10 @@ $\FCF_i := R_i^{\mathrm{ext}} - C_i^{\mathrm{ext}} - \dot{W}_i^{\mathrm{ext}} + 
 \end{proposition}
 
 \begin{proof}
-(1) $A_{ij}\geq 0$ と $x_j\leq B$ より $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho B$。
+(1) $A_{ij}\geq 0$ と $x_j\leq B$ より $\sum_j A_{ij}x_j \leq (\sum_j A_{ij})B \leq \rho_{\mathrm{net}} B$。
 (2) 有限集合 $\mathcal{N}$ 上で最大値を与えるノード $i^\star\in\arg\max_i L_i$ をとれば、
-$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + (\sum_j A_{i^\star j})L_{i^\star} \leq s_0 + \rho L_{i^\star}$。
-$1-\rho>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
+$L_{i^\star} \leq s_0 + \sum_j A_{i^\star j}L_j \leq s_0 + (\sum_j A_{i^\star j})L_{i^\star} \leq s_0 + \rho_{\mathrm{net}} L_{i^\star}$。
+$1-\rho_{\mathrm{net}}>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
 (3) $K_{\mathrm{link}}-H_s>0$ より $m_1<m_2 \implies m_1(K_{\mathrm{link}}-H_s)<m_2(K_{\mathrm{link}}-H_s)$。
 (4) 和の順序交換と $\sum_i \Pi_{ij}=1$ より $\sum_i\sum_j \Pi_{ij}p_j = \sum_j(\sum_i\Pi_{ij})p_j = \sum_j p_j$ を得る。
 \end{proof}
@@ -460,8 +460,8 @@ $1-\rho>0$ で割れば式\eqref{eq:network-geom-bound}を得る。
   主体 2 の必要運転資本は $\Delta W_2 = 1.2\text{億円}\times(30/360)=1{,}000$ 万円増え、現金残高が $-200$ 万円となって流動性破綻する。
   同様に下流（主体 3）が売掛 $K_{23}=2{,}000$ 万円の $50\%$（$1{,}000$ 万円 $>H_2$）を貸倒れさせても主体 2 は連鎖破綻する。
 \item \textbf{一般グラフ収縮上界とハブ同時破綻（命題\ref{prop:network-general-cascade}）：}
-  最大行和 $\rho=0.60$ の信用伝播網に初期ショック $s_0=\$10\text{M}$ が加わると、1 次波及は最大 $\$6.00\text{M}$、2 次波及は $\$3.60\text{M}$ へ減衰し、
-  全段累積損失は式\eqref{eq:network-geom-bound}により $s_0/(1-\rho)=\$25.00\text{M}$ 以下に収まる。
+  最大行和 $\rho_{\mathrm{net}}=0.60$ の信用伝播網に初期ショック $s_0=\$10\text{M}$ が加わると、1 次波及は最大 $\$6.00\text{M}$、2 次波及は $\$3.60\text{M}$ へ減衰し、
+  全段累積損失は式\eqref{eq:network-geom-bound}により $s_0/(1-\rho_{\mathrm{net}})=\$25.00\text{M}$ 以下に収まる。
   一方、$m=8$ 社のスポークが各 $K_{\mathrm{link}}=\$12\text{M}$・余力 $H_s=\$8\text{M}$ で単一ハブに集中する星型網では、
   ハブ破綻で 8 社が同時破綻し、総資金不足は $8\times(\$12\text{M}-\$8\text{M})=\$32.00\text{M}$ に増幅する。
 \end{enumerate}
@@ -615,12 +615,14 @@ $f>2f^\star \implies g_{\mathrm{geom}}(f)<r_f$ および $0<f<2f^\star \implies 
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{現金死蔵ディスカウント}：$\psi_{\mathrm{gov},1} < \psi_{\mathrm{gov},2}$ ならば $P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},1}) < P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},2})$ であり、
   完全還元床（$\psi_{\mathrm{gov}}=1$、命題\ref{prop:market-buyback-floor}）に対する構造的割引率は $1 - P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}})/P^\star_{\mathrm{floor}} = 1-\psi_{\mathrm{gov}}$ である（$\psi_{\mathrm{gov}}\ll 1$ の企業では潤沢な $\FCF$ があっても PBR $1$ 倍割れディスカウントが永続する）。
-\item \textbf{米国 SBC 漏出と日本現金死蔵の双対性}：$\mathrm{SBC}>0$ かつ $\psi_{\mathrm{gov}}<1$ のとき、株主実効還元フローは
+\item \textbf{米国 SBC 漏出と日本現金死蔵の双対性}：$\mathrm{SBC}>0$ かつ $\psi_{\mathrm{gov}}<1$ のとき、実効吸収床と株主実効還元フローは
   \begin{equation}
+  P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}) \;=\; \frac{\psi_{\mathrm{gov}}\,\FCF_{\mathrm{own}}}{\rho - g} \;=\; \psi_{\mathrm{gov}}\,P^\star_{\mathrm{floor}},
+  \qquad
   \psi_{\mathrm{gov}}(\FCF - \mathrm{SBC}) \;<\; \FCF
   \label{eq:governance-eff-floor}
   \end{equation}
-  と厳密に目減りする（米国では $\mathrm{SBC}>0$ が分子を削り、日本では $\psi_{\mathrm{gov}}<1$ が分子を圧縮する双対歪みである）。
+  を満たし厳密に目減りする（米国では $\mathrm{SBC}>0$ が分子を削り、日本では $\psi_{\mathrm{gov}}<1$ が分子を圧縮する双対歪みである）。
 \item \textbf{ガバナンス改革による吸収床の再評価}：外生的な制度・ガバナンス改革により還元率が $\psi_{\mathrm{gov},0}\to\psi_{\mathrm{gov},1}$（$\Delta\psi_{\mathrm{gov}}=\psi_{\mathrm{gov},1}-\psi_{\mathrm{gov},0}>0$）へ引き上げられると、
   実効吸収床は比率 $\bigl(P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},1})-P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},0})\bigr)/P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},0}) = \Delta\psi_{\mathrm{gov}}/\psi_{\mathrm{gov},0} > 0$ だけ厳密に上昇する。
 \end{enumerate}
@@ -635,22 +637,27 @@ $f>2f^\star \implies g_{\mathrm{geom}}(f)<r_f$ および $0<f<2f^\star \implies 
 \begin{proposition}[厚尾・離散ジャンプ下のケリー破産崖と最適レバレッジの左方移動]
 \label{prop:jump-kelly-ruin}
 命題\ref{prop:market-timing-kelly}の戦略（超過ドリフト $\mu>0$、通常分散 $\sigma^2>0$、ガウス最適 $f^\star_{\mathrm{Gauss}}=\mu/\sigma^2$）に、
-発生確率 $q\in(0,1)$・単回暴落幅 $J\in(0,1)$ の離散下方ジャンプ（クラッシュ）を加える。このとき次が成立する。
+発生確率 $q_J\in(0,1)$・単回暴落幅 $J\in(0,1)$ の離散下方ジャンプ（クラッシュ）を加える。このとき次が成立する。
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{ハード破産崖の先行発火}：レバレッジ $f\geq 1/J$ では単回クラッシュで純資産倍率 $1 - fJ \leq 0$（即時全損 $-100\%$）となる。
   とくに $1/J < 2f^\star_{\mathrm{Gauss}}$ のとき、実市場の破産崖はガウス過剰賭け境界 $2f^\star_{\mathrm{Gauss}}$ より厳密に手前で発火する。
-\item \textbf{最適ケリー比率の厳密左方移動}：ジャンプの期待損失 $qJ>0$ と二次分散 $qJ^2>0$ を織り込んだ修正最適レバレッジ
+\item \textbf{厳密最適解と二次上界の左方移動}：対数効用最大化 $\max_{0\le f < 1/J}\bigl[r_f + \mu f - \frac{1}{2}\sigma^2 f^2 + q_J\ln(1-fJ)\bigr]$ の厳密一階条件
+  $\mu - \sigma^2 f - \frac{q_J J}{1 - fJ} = 0$
+  の正の内点解 $f^\star_{\mathrm{exact}}\in(0,\,1/J)$（$\mu>q_J J$ のとき一意存在）は、二次展開に基づく修正レバレッジ $f^\star_{\mathrm{quad}}$ およびガウス最適解を厳密に下回る：
   \begin{equation}
-  f^\star_{\mathrm{jump}} \;:=\; \frac{\mu - qJ}{\sigma^2 + qJ^2} \;<\; \frac{\mu}{\sigma^2} \;=\; f^\star_{\mathrm{Gauss}}
+  0 \;<\; f^\star_{\mathrm{exact}} \;<\; f^\star_{\mathrm{quad}} \;:=\; \frac{\mu - q_J J}{\sigma^2 + q_J J^2} \;<\; \frac{\mu}{\sigma^2} \;=\; f^\star_{\mathrm{Gauss}} .
   \label{eq:jump-kelly-opt}
   \end{equation}
-  はガウス最適レバレッジを厳密に下回る（$\mu>qJ$ のとき $0 < f^\star_{\mathrm{jump}} < f^\star_{\mathrm{Gauss}}$）。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 (1) $J>0$ より $f\geq 1/J \iff fJ\geq 1 \iff 1-fJ\leq 0$。
-(2) $qJ>0$ かつ $qJ^2>0$ より分子が減少し分母が増加するため $(\mu-qJ)/(\sigma^2+qJ^2) < \mu/\sigma^2$ である。
+(2) $0 < f^\star_{\mathrm{exact}} J < 1$ より $(1+f^\star_{\mathrm{exact}} J)(1-f^\star_{\mathrm{exact}} J) = 1 - (f^\star_{\mathrm{exact}} J)^2 < 1$ であるから、
+$\frac{q_J J}{1-f^\star_{\mathrm{exact}} J} > q_J J(1+f^\star_{\mathrm{exact}} J) = q_J J + q_J J^2 f^\star_{\mathrm{exact}}$。
+これを厳密一階条件 $\mu - \sigma^2 f^\star_{\mathrm{exact}} = \frac{q_J J}{1-f^\star_{\mathrm{exact}} J}$ へ代入して整理すると
+$f^\star_{\mathrm{exact}}(\sigma^2 + q_J J^2) < \mu - q_J J$ すなわち $f^\star_{\mathrm{exact}} < f^\star_{\mathrm{quad}}$ を得る。
+さらに $q_J J>0,\ q_J J^2>0$ より分子が減少し分母が増加するため $f^\star_{\mathrm{quad}} < \mu/\sigma^2 = f^\star_{\mathrm{Gauss}}$ である。
 \end{proof}
 
 \begin{proposition}[内生制度フィードバックによる超過レント・死蔵の収束抑制]

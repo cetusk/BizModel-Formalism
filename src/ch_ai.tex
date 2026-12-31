@@ -352,25 +352,25 @@ $c_{\mathrm{qa}}\approx c_{\mathrm{hum}}$ がボトルネックとなり、モ�
 利用量のパレート裾指数 $\alpha(t)>1$ が微分可能に変化するとする。
 純定額制（族2-1）の時刻 $t$ における安全余裕を
 \begin{equation}
-V(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p}
+\mathcal{V}_{\mathrm{flat}}(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p}
 \label{eq:ai-viability-margin}
 \end{equation}
-と定義する（命題\ref{prop:ai-flat-rate-collapse}より $V(t)>0$ が純定額制黒字の必要十分条件である）。
+と定義する（命題\ref{prop:ai-flat-rate-collapse}より $\mathcal{V}_{\mathrm{flat}}(t)>0$ が純定額制黒字の必要十分条件である）。
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{瞬間競争則}：$V(t)$ の時間微分は
+\item \textbf{瞬間競争則}：$\mathcal{V}_{\mathrm{flat}}(t)$ の時間微分は
 \begin{equation}
-V'(t) \;=\; \frac{\alpha'(t)}{\alpha(t)^2} \;+\; \eta\,\frac{c_{\mathrm{inf}}(t)}{p}
+\mathcal{V}_{\mathrm{flat}}'(t) \;=\; \frac{\alpha'(t)}{\alpha(t)^2} \;+\; \eta\,\frac{c_{\mathrm{inf}}(t)}{p}
 \label{eq:ai-jevons-deriv}
 \end{equation}
-であり、推論単価が低下しているにもかかわらず安全余裕が悪化する（$V'(t)<0$）必要十分条件は
+であり、推論単価が低下しているにもかかわらず安全余裕が悪化する（$\mathcal{V}_{\mathrm{flat}}'(t)<0$）必要十分条件は
 $-\alpha'(t)/\alpha(t)^2 > \eta\,c_{\mathrm{inf}}(t)/p$ である。
 \item \textbf{長期領域の二分}：
 (a) 裾指数が一様に $\alpha(t)\geq\alpha_{\min}>1$ に保たれるなら、臨界時刻
 $T_{\mathrm{safe}}=\frac{1}{\eta}\ln\!\left(\frac{c_0/p}{1-1/\alpha_{\min}}\right)$
-以降の全時刻 $t>T_{\mathrm{safe}}$ で $V(t)>0$（コスト低下が勝利し純定額制へ復帰）。
+以降の全時刻 $t>T_{\mathrm{safe}}$ で $\mathcal{V}_{\mathrm{flat}}(t)>0$（コスト低下が勝利し純定額制へ復帰）。
 (b) 逆に任意の余裕 $\varepsilon\in(0,1)$ に対し、多段エージェント化により
 $\alpha(t)\in(1,\ 1/(1-\varepsilon))$ へ突入した時点では、推論単価がどれほど低下していても
-$V(t)<\varepsilon$ へと安全余裕が任意に圧縮される（とりわけ $1-1/\alpha(t)\leq c_{\mathrm{inf}}(t)/p$ となれば $V(t)\leq 0$ となりジェボンズの逆説による定額制再崩壊が生じる）。
+$\mathcal{V}_{\mathrm{flat}}(t)<\varepsilon$ へと安全余裕が任意に圧縮される（とりわけ $1-1/\alpha(t)\leq c_{\mathrm{inf}}(t)/p$ となれば $\mathcal{V}_{\mathrm{flat}}(t)\leq 0$ となりジェボンズの逆説による定額制再崩壊が生じる）。
 \item \textbf{動的クレジット枠の裾非依存性}：
 会費 $F>0$ の前払クレジット枠（族2-4）の上限を推論単価低下に反比例して連動させ、
 \begin{equation}
@@ -387,9 +387,9 @@ $V(t)<\varepsilon$ へと安全余裕が任意に圧縮される（とりわけ 
 $\frac{d}{dt}(-1/\alpha(t))=\alpha'(t)/\alpha(t)^2$ と
 $\frac{d}{dt}(-c_0 e^{-\eta t}/p)=\eta c_0 e^{-\eta t}/p$ より式\eqref{eq:ai-jevons-deriv}を得る。
 (2)(a) は $t>T_{\mathrm{safe}}$ より $c_0 e^{-\eta t}/p < 1-1/\alpha_{\min}$、かつ
-$\alpha(t)\geq\alpha_{\min}$ より $1/\alpha(t)\leq 1/\alpha_{\min}$ であるから $V(t)>0$。
+$\alpha(t)\geq\alpha_{\min}$ より $1/\alpha(t)\leq 1/\alpha_{\min}$ であるから $\mathcal{V}_{\mathrm{flat}}(t)>0$。
 (2)(b) は $1<\alpha(t)<1/(1-\varepsilon)$ より $1-1/\alpha(t)<\varepsilon$ であり、
-$c_{\mathrm{inf}}(t)/p>0$ を引けば $V(t)<\varepsilon$。
+$c_{\mathrm{inf}}(t)/p>0$ を引けば $\mathcal{V}_{\mathrm{flat}}(t)<\varepsilon$。
 (3) は $c_{\mathrm{inf}}(t)\dbar_{\mathrm{cap}}(t)=c_0 e^{-\eta t}\cdot(\theta F/c_0)e^{\eta t}=\theta F$ ゆえ
 任意の $\delta\leq\dbar_{\mathrm{cap}}(t)$ で $F-c_{\mathrm{inf}}(t)\delta\geq (1-\theta)F>0$。
 \end{proof}
@@ -399,14 +399,14 @@ $c_{\mathrm{inf}}(t)/p>0$ を引けば $V(t)<\varepsilon$。
 \begin{example}[推論単価半減下の定額制再崩壊と動的クレジット枠による粗利防衛]
 \label{ex:ai-jevons-bucket}
 参照単価 $p=\$1.00$、初期推論原価 $c_0=\$0.40$（$c_0/p=0.40$）、初期裾指数 $\alpha(0)=2.5$ とする。
-$t=0$ の安全余裕は式\eqref{eq:ai-viability-margin}より $V(0)=1-1/2.5-0.40=+0.20>0$ で黒字である。
+$t=0$ の安全余裕は式\eqref{eq:ai-viability-margin}より $\mathcal{V}_{\mathrm{flat}}(0)=1-1/2.5-0.40=+0.20>0$ で黒字である。
 $1$ 年後に推論単価が半減する（$\eta=\ln 2\approx 0.693/\text{年}$、$c_{\mathrm{inf}}(1)=\$0.20$）ときの推移を比較する。
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{裾指数が不変（$\alpha(1)=2.5$）：}
-  $V(1)=1-0.40-0.20=+0.40$ となり、コスト低下の恩恵で定額制の余裕は倍増する。
+  $\mathcal{V}_{\mathrm{flat}}(1)=1-0.40-0.20=+0.40$ となり、コスト低下の恩恵で定額制の余裕は倍増する。
 \item \textbf{エージェント化による裾の重化（$\alpha(0)=2.5\to\alpha(1)=1.20$）：}
   推論単価が半減したにもかかわらず $1/\alpha(1)=0.833$ へ跳ね上がるため、
-  $V(1)=1-0.833-0.20=-0.033<0$ となり、純定額制（族 2-1）は赤字へ再崩壊する。
+  $\mathcal{V}_{\mathrm{flat}}(1)=1-0.833-0.20=-0.033<0$ となり、純定額制（族 2-1）は赤字へ再崩壊する。
 \item \textbf{動的クレジット枠（式\eqref{eq:ai-dynamic-cap}）：}
   会費 $F=\$20$、上限原価率 $\theta=0.50$ と設定すると、利用枠は $t=0$ の
   $\dbar_{\mathrm{cap}}(0)=0.50\times 20/0.40 = 25$ 単位から $t=1$ には $50$ 単位へ倍増し、

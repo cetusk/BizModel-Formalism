@@ -380,28 +380,28 @@ exponentially as $c_{\mathrm{inf}}(t)=c_0 e^{-\eta t}$ ($c_0>0$, $\eta>0$) while
 usage tail exponent $\alpha(t)>1$ varies differentiably over $t\geq 0$. Define the flat-rate
 (family~2-1) viability margin at time $t$ by
 \begin{equation}
-V(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p} ,
+\mathcal{V}_{\mathrm{flat}}(t) \ :=\ 1 - \frac{1}{\alpha(t)} - \frac{c_{\mathrm{inf}}(t)}{p} ,
 \label{eq:ai-viability-margin}
 \end{equation}
 which by Proposition~\ref{prop:ai-flat-rate-collapse} is strictly positive if and only if
 unlimited flat-rate pricing earns positive unit margin.
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{Instantaneous tug-of-war}: The time derivative of $V(t)$ is
+\item \textbf{Instantaneous tug-of-war}: The time derivative of $\mathcal{V}_{\mathrm{flat}}(t)$ is
 \begin{equation}
-V'(t) \;=\; \frac{\alpha'(t)}{\alpha(t)^2} \;+\; \eta\,\frac{c_{\mathrm{inf}}(t)}{p} .
+\mathcal{V}_{\mathrm{flat}}'(t) \;=\; \frac{\alpha'(t)}{\alpha(t)^2} \;+\; \eta\,\frac{c_{\mathrm{inf}}(t)}{p} .
 \label{eq:ai-jevons-deriv}
 \end{equation}
-Thus flat-rate viability deteriorates ($V'(t)<0$) despite falling inference costs if and
+Thus flat-rate viability deteriorates ($\mathcal{V}_{\mathrm{flat}}'(t)<0$) despite falling inference costs if and
 only if $-\alpha'(t)/\alpha(t)^2 > \eta\,c_{\mathrm{inf}}(t)/p$.
 \item \textbf{Long-run regime split}:
 (a)~If the tail exponent remains uniformly bounded away from one,
-$\alpha(t)\geq\alpha_{\min}>1$, then $V(t)>0$ holds for all
+$\alpha(t)\geq\alpha_{\min}>1$, then $\mathcal{V}_{\mathrm{flat}}(t)>0$ holds for all
 $t>T_{\mathrm{safe}} := \frac{1}{\eta}\ln\!\left(\frac{c_0/p}{1-1/\alpha_{\min}}\right)$
 (cost decline wins and flat-rate pricing recovers).
 (b)~Conversely, for any target margin $\varepsilon\in(0,1)$, whenever agentic looping pushes
-$\alpha(t)\in(1,\ 1/(1-\varepsilon))$, one has $V(t)<\varepsilon$ regardless of how small
+$\alpha(t)\in(1,\ 1/(1-\varepsilon))$, one has $\mathcal{V}_{\mathrm{flat}}(t)<\varepsilon$ regardless of how small
 $c_{\mathrm{inf}}(t)$ becomes, compressing the viability margin arbitrarily close to zero
-(and in particular triggering outright flat-rate deficit $V(t)\leq 0$ whenever
+(and in particular triggering outright flat-rate deficit $\mathcal{V}_{\mathrm{flat}}(t)\leq 0$ whenever
 $1-1/\alpha(t)\leq c_{\mathrm{inf}}(t)/p$).
 \item \textbf{Tail-invariant margin under dynamic credit buckets}:
 If a prepaid credit bucket (family~2-4) with fee $F>0$ indexes its usage cap inversely to inference cost,
@@ -420,9 +420,9 @@ Part~(1) follows by differentiating~\eqref{eq:ai-viability-margin} with respect 
 using $\frac{d}{dt}(-1/\alpha(t))=\alpha'(t)/\alpha(t)^2$ and
 $\frac{d}{dt}(-c_0 e^{-\eta t}/p)=\eta c_0 e^{-\eta t}/p$.
 For~(2)(a), $t>T_{\mathrm{safe}}$ gives $c_0 e^{-\eta t}/p < 1-1/\alpha_{\min}$, while
-$\alpha(t)\geq\alpha_{\min}$ gives $1/\alpha(t)\leq 1/\alpha_{\min}$, hence $V(t)>0$.
+$\alpha(t)\geq\alpha_{\min}$ gives $1/\alpha(t)\leq 1/\alpha_{\min}$, hence $\mathcal{V}_{\mathrm{flat}}(t)>0$.
 For~(2)(b), $1<\alpha(t)<1/(1-\varepsilon)$ gives $1-1/\alpha(t)<\varepsilon$, and
-subtracting $c_{\mathrm{inf}}(t)/p>0$ yields $V(t)<\varepsilon$.
+subtracting $c_{\mathrm{inf}}(t)/p>0$ yields $\mathcal{V}_{\mathrm{flat}}(t)<\varepsilon$.
 For~(3), $c_{\mathrm{inf}}(t)\dbar_{\mathrm{cap}}(t)=c_0 e^{-\eta t}(\theta F/c_0)e^{\eta t}=\theta F$,
 so $F-c_{\mathrm{inf}}(t)\delta\geq(1-\theta)F>0$ for all $\delta\leq\dbar_{\mathrm{cap}}(t)$.
 \end{proof}
@@ -434,14 +434,14 @@ flat-rate plan even as inference costs halve, and how dynamic credit buckets blo
 \label{ex:ai-jevons-bucket}
 Set reference price $p=\$1.00$, initial inference cost $c_0=\$0.40$ ($c_0/p=0.40$), and
 initial tail exponent $\alpha(0)=2.5$. At $t=0$, equation~\eqref{eq:ai-viability-margin}
-gives a profitable viability margin $V(0)=1-1/2.5-0.40=+0.20>0$. Suppose inference cost
+gives a profitable viability margin $\mathcal{V}_{\mathrm{flat}}(0)=1-1/2.5-0.40=+0.20>0$. Suppose inference cost
 halves after one year ($\eta=\ln 2\approx 0.693/\text{year}$, $c_{\mathrm{inf}}(1)=\$0.20$).
 \begin{enumerate}[label=(\arabic*)]
 \item \textbf{Constant tail ($\alpha(1)=2.5$):}
-  $V(1)=1-0.40-0.20=+0.40$; falling costs double the flat-rate cushion.
+  $\mathcal{V}_{\mathrm{flat}}(1)=1-0.40-0.20=+0.40$; falling costs double the flat-rate cushion.
 \item \textbf{Agentic tail thickening ($\alpha(0)=2.5\to\alpha(1)=1.20$):}
   Despite $50\%$ cheaper inference, $1/\alpha(1)=0.833$ pushes the margin to
-  $V(1)=1-0.833-0.20=-0.033<0$, collapsing the unlimited flat-rate plan (family~2-1).
+  $\mathcal{V}_{\mathrm{flat}}(1)=1-0.833-0.20=-0.033<0$, collapsing the unlimited flat-rate plan (family~2-1).
 \item \textbf{Dynamic credit bucket~\eqref{eq:ai-dynamic-cap}:}
   With subscription fee $F=\$20$ and target cost cap $\theta=0.50$, the allowance doubles
   from $\dbar_{\mathrm{cap}}(0)=0.50\times 20/0.40=25$~units at $t=0$ to $50$~units at $t=1$,
