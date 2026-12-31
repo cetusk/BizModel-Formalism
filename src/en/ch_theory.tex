@@ -25,33 +25,41 @@ from accounting; it keeps the indices that accounting collapses.
 \label{sec:theory-roadmap}
 
 Part~\ref{part:theory} builds four foundational chapters in strict order of logical
-dependence and then lifts their simplifying assumptions in Chapter~\ref{ch:extensions}.
+dependence and extends them across Chapter~\ref{ch:extensions} (unified state-space and
+firm/bilateral dynamics) and Chapter~\ref{ch:ext-macro-markets} (phase transitions, entry
+competition, credit networks, and governance-augmented capital markets).
 Table~\ref{tab:theory-roadmap} shows what each chapter takes from the preceding one and what
 it hands on to the next.
 
 \begin{center}
-\begin{tabularx}{\textwidth}{@{}P{0.15\textwidth}P{0.25\textwidth}X@{}}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}P{0.15\textwidth}P{0.23\textwidth}X@{}}
 \toprule
 Chapter & Role & Objects introduced and central results \\
 \midrule
-Chapter~\ref{sec:phi} & Framework and implementability & Primitive sets, the map $\Phi:\Delta\to\Pi$, six degrees of freedom, cost split $C_{\mathrm{prod}}+C_{\mathrm{admin}}$, implementability via verifiable information $\mathcal{G}$ (Proposition~\ref{prop:implementable}) \\
-Chapter~\ref{sec:kappa} & Credit and the cash identity & Credit position $\kappa_i=D_i-P_i$ (antisymmetry, additivity, $\bar\kappa_i=r_i\tau_i$), working capital $W$, cash identity $M=E+K_{\mathrm{debt}}-W-A$ (Propositions~\ref{prop:cash} and~\ref{prop:cash-net}), boundaries of locked cash and $\kappa_K$ \\
-Chapter~\ref{sec:growth} & Path constraint and growth limits & Pathwise constraint $M(t,\omega)\geq 0$ (insolvency while profitable), $\CCC=\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$, level constraints (fundamental inequality, $r^{\max}$, peak), change constraints ($\FCF$, $g^\star$, depletion time), comparative statics (marginal rate of substitution) \\
-Chapter~\ref{sec:surplus} & Surplus, risk, and layers & Three risk operations and pooling (Proposition~\ref{prop:pooling}), right--exercise divergence and capacity constraint (Proposition~\ref{prop:capacity}), discount-factor heterogeneity, three-way surplus decomposition $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$, cash neutrality of cognitive surplus, five layers \\
-Chapter~\ref{ch:extensions} & Extensions lifting baseline assumptions & Stochastic dynamics (ruin probability, $r^{\min}$), $\Phi$-transition cash valley, claim transfer (critical rate $\eta^\star=g^\star$), bilateral equilibrium ($m$--$\CCC$ co-movement), endogenous $C_{\mathrm{admin}}$ and $\mathcal{G}$, endogenous $\rho(n)$, menu selection, and time-varying $\mathrm{Cap}(t)$ \\
+Chapter~\ref{sec:phi} & Framework and implementability & Primitive sets (Def.~\ref{def:primitives}), map $\Phi:\Delta\to\Pi$ (Def.~\ref{def:bizmodel}), cash flow (Def.~\ref{def:cashflow}), six degrees of freedom, cost split, implementability via verifiable information $\mathcal{G}$ (Prop.~\ref{prop:implementable}) \\
+Chapter~\ref{sec:kappa} & Credit and the cash identity & Credit position $\kappa_i=D_i-P_i$ (Def.~\ref{def:kappa}; antisymmetry, additivity), settlement lag $\tau_i$ (Def.~\ref{def:lag}; $\bar\kappa_i=r_i\tau_i$), working capital $W$, cash identity $M=E+K_{\mathrm{debt}}-W-A$ (Props.~\ref{prop:cash} and~\ref{prop:cash-net}), boundaries of locked cash and $\kappa_K$ \\
+Chapter~\ref{sec:growth} & Path constraint and growth limits & Optimization problem and pathwise constraint $M(t,\omega)\geq 0$ (Def.~\ref{def:opt-problem}; profitable insolvency), $\CCC$ (Def.~\ref{def:ccc}; $\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$), level constraints (fundamental inequality, $r^{\max}$, peak), change constraints ($\FCF$, $g^\star$, depletion), comparative statics \\
+Chapter~\ref{sec:surplus} & Surplus, risk, and layers & Three risk operations and pooling (Prop.~\ref{prop:pooling}), right--exercise divergence and capacity (Prop.~\ref{prop:capacity}), discount-factor heterogeneity, three-way surplus split $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$, cash neutrality of cognitive surplus, five layers \\
+Chapter~\ref{ch:extensions} & Firm \& bilateral dynamic extensions & Master state-space (Def.~\ref{def:master-state-space}), stochastic \& jump-diffusion ruin, cash valley \& exact discrete FCF bridge, claim transfer, debt maturity wall \& inflation trap, bilateral equilibrium, endogenous $C_{\mathrm{admin}}$/$\mathcal{G}$/correlation/time-cap, screening, real-option switching \& heterogeneous valuation \\
+Chapter~\ref{ch:ext-macro-markets} & Competition, networks \& markets & Phase flips, hysteresis, coupled stranding \& entry-competition moat $\gamma$, multi-agent credit networks \& Eisenberg--Noe fixed-point clearing, dilution walls, governance-augmented floor ($\psi_{\mathrm{gov}}$), fat-tail jump Kelly \& endogenous institutional feedback \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{The chain of deduction in Part~\ref{part:theory}. Each chapter presupposes only the results of earlier chapters.}
+}
+\captionof{table}{The chain of deduction in Part~\ref{part:theory} (Chapters~\ref{sec:phi}--\ref{ch:ext-macro-markets}). Each chapter presupposes only earlier chapters.}
 \label{tab:theory-roadmap}
 \end{center}
 
 Chapters~\ref{sec:phi} and~\ref{sec:kappa} lay down the \textbf{definitions and accounting
-identities}; Chapter~\ref{sec:growth} imposes the pathwise non-negativity of cash to derive
-\textbf{limits on survival and growth}; Chapter~\ref{sec:surplus} unifies the
-\textbf{sources, durability, and mutability of surplus}; and Chapter~\ref{ch:extensions}
-lifts six baseline assumptions to extend the framework to \textbf{stochastics,
-transitions, transferability, equilibrium, endogenous cost, and endogenous correlation and capacity}. Every deduction and
-empirical test from Part~\ref{part:catalog} onwards rests on this baseline system.
+identities}; Chapter~\ref{sec:growth} imposes pathwise cash non-negativity to derive
+\textbf{survival and growth limits}; Chapter~\ref{sec:surplus} unifies the
+\textbf{sources, durability, and mutability of surplus}; Chapter~\ref{ch:extensions} builds
+the \textbf{unified state-space and firm/bilateral extensions (jumps, debt walls, inflation,
+and uncertainty)}; and Chapter~\ref{ch:ext-macro-markets} closes the loop with
+\textbf{phase transitions, entry competition, credit networks, capital markets, and
+institutions}. Every deduction and empirical test from Part~\ref{part:catalog} onwards rests
+on Part~\ref{part:theory}.
 
 \section{Structure of the text, and how to read it}
 
@@ -121,7 +129,7 @@ and tested in Part~\ref{part:results} were rejected. The framework works as a de
 instrument, but this text has no established result about what the quantities it describes
 predict.
 
-\textbf{Twenty-eight implications were nevertheless fixed in advance.} There are two reasons.
+\textbf{Thirty-two implications (31 distinct) were nevertheless fixed in advance.} There are two reasons.
 
 The first is that a descriptive framework \textbf{can supply an after-the-fact account of
 any fact whatever}. That something can be explained is no evidence that the framework is
@@ -160,6 +168,7 @@ identities from the difference between the $\delta$ and $\pi=\Phi(\delta)$ set u
 \section{Primitive sets}
 
 \begin{definition}[Primitive sets]
+\label{def:primitives}
 Four sets are taken as primitive.
 \begin{align}
 N &= \{0,1,\dots,n\} && \text{the set of parties; } 0 \text{ is the firm in question} \\
@@ -210,6 +219,7 @@ $\Delta$ is called the \emph{space of delivery schedules} and $\Pi$ the
 \section{The map from delivery to settlement}
 
 \begin{definition}[Business model]
+\label{def:bizmodel}
 Using $\Delta$ and $\Pi$ from~\eqref{eq:spaces}, a business model is defined as the map
 \begin{equation}
 \Phi : \Delta \longrightarrow \Pi
@@ -235,6 +245,7 @@ Once $\Phi$ in~\eqref{eq:phi} is fixed, the settlement with each party is fixed.
 called the cash flow.
 
 \begin{definition}[Cash flow]
+\label{def:cashflow}
 Given a delivery $\delta\in\Delta$, the map $\Phi$ returns as its image the tuple of
 settlements $\pi = \Phi(\delta) \in \Pi$. An element of $\Pi$ is a tuple of functions
 indexed by party, so its $i$-th component $\pi_i$ is a function on $T\times\Omega$. Write
@@ -675,6 +686,7 @@ $P_i(t)=\int_{[0,t]} dP_i(s)$ when lump-sum pulses occur).
 $D_i$ is contractual value given and $P_i$ is consideration received.
 
 \begin{definition}[Credit position]
+\label{def:kappa}
 The credit position towards party $i$ is defined as
 \begin{equation}
 \kappa_i(t) = D_i(t) - P_i(t)
@@ -945,6 +957,7 @@ $\kappa_i$ is a difference of cumulants, and what it contains is \textbf{the tim
 between delivery and settlement}. Make this explicit.
 
 \begin{definition}[Settlement lag]
+\label{def:lag}
 For party $i\in N_{\mathrm{op}}$, write $\tau_i$ for the average lag from delivery to
 settlement (settlement time minus delivery time): $\tau_i>0$ when settlement is later than
 delivery (in arrears), and $\tau_i<0$ when settlement is earlier than delivery (in advance).
@@ -1240,6 +1253,7 @@ of the lag parameters.
 The $M(t,\omega)$ in the constraint is the cash balance of Proposition~\ref{prop:cash}.
 
 \begin{definition}[The optimization problem]
+\label{def:opt-problem}
 With instantaneous surplus flow $\phi(t)$ and continuous-time discount rate $\rho_0>0$ (or
 period profit $\phi_t$ and discount factor $\beta=e^{-\rho_0}\in(0,1)$ in discrete time),
 \begin{align}
@@ -1306,6 +1320,7 @@ $W$ by the rate of sales $r$ to obtain a time quantity $\CCC$. Since $W$ is a su
 $\kappa_i$ of~\eqref{eq:kappa}, $\CCC$ depends on $\Phi$.
 
 \begin{definition}[Cash conversion cycle]
+\label{def:ccc}
 In a steady state, define
 \begin{equation}
 \CCC = \frac{W}{r}

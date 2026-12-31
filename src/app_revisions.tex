@@ -1111,9 +1111,23 @@ $1/\lambda_{\mathrm{novel}}\leq 11.9$ 年という精密化された上限を得
 \item \textbf{統一状態空間の導入と 2 章分割（第\ref{ch:extensions}章・第\ref{ch:ext-macro-markets}章）。}
 肥大化していた旧第 6 章（11 節）を、共通基盤となる統一状態空間力学系（定義\ref{def:master-state-space}）の上で「個社・二面動学拡張（第\ref{ch:extensions}章）」と「相転移・参入競争・多主体信用網・ガバナンス付き株式市場境界（第\ref{ch:ext-macro-markets}章）」の二章へ再構成した。
 \item \textbf{実証フィードバック由来の 9 新命題の追加。}
-ジャンプ拡散 Lundberg 指数低下（命題\ref{prop:jump-diffusion-ruin}）、離散 FCF 橋渡し $g/(1+g)$ と投資二分解 $I_{\mathrm{maint}}+I_{\mathrm{growth}}$（命題\ref{prop:discrete-fcf-bridge}）、債務満期壁・ロールオーバー上限金利とコベナンツ不連続破綻（命題\ref{prop:debt-maturity-wall}）、零実質成長インフレ運転資本罠（命題\ref{prop:inflation-nwc-trap}）、買い手異質評価 $v(\delta;\theta)$（命題\ref{prop:heterogeneous-valuation}）、参入競争ゲームによる $\gamma$ 内生化と堀の生存境界（命題\ref{prop:entry-competition-gamma}）、ガバナンス係数 $\psi$ 付き吸収床と日米エージェンシー双対性（命題\ref{prop:governance-floor-discount}）、厚尾ジャンプケリー破産崖 $1/J$（命題\ref{prop:jump-kelly-ruin}）、および内生制度フィードバック（命題\ref{prop:endogenous-institution}）を閉形式で証明した。
+ジャンプ拡散 Lundberg 指数低下（命題\ref{prop:jump-diffusion-ruin}）、離散 FCF 橋渡し $g/(1+g)$ と投資二分解 $I_{\mathrm{maint}}+I_{\mathrm{growth}}$（命題\ref{prop:discrete-fcf-bridge}）、債務満期壁・ロールオーバー上限金利とコベナンツ不連続破綻（命題\ref{prop:debt-maturity-wall}）、零実質成長インフレ運転資本罠（命題\ref{prop:inflation-nwc-trap}）、買い手異質評価 $v(\delta;\theta)$（命題\ref{prop:heterogeneous-valuation}）、参入競争ゲームによる $\gamma$ 内生化と堀の生存境界（命題\ref{prop:entry-competition-gamma}）、ガバナンス係数 $\psi_{\mathrm{gov}}$ 付き吸収床と日米エージェンシー双対性（命題\ref{prop:governance-floor-discount}）、厚尾ジャンプケリー破産崖 $1/J$（命題\ref{prop:jump-kelly-ruin}）、および内生制度フィードバック（命題\ref{prop:endogenous-institution}）を閉形式で証明した。
 \item \textbf{Lean 4 の質的強化（12 モジュール・124 定理 $\to$ 15 モジュール・157 定理、\texttt{sorry} 0 件）。}
 \texttt{MasterSystem.lean}（統一型 \texttt{FirmState}・\texttt{Nat} 帰納軌道破綻/希薄化/自社株買い・\texttt{Finset} 有限和重尾損失および相関分散公式・ケリー厳密凹性）、\texttt{EisenbergNoeTarski.lean}（\texttt{sSup} による Knaster--Tarski 最大不動点存在・現金単調性・Picard 反復降下の第一原理証明）、および \texttt{Ch07\_AdvancedPillars.lean}（新 9 命題全 14 定理）を新設し、\texttt{AxiomCheck.lean} で全 157 定理の標準公理のみ依存を確認した。
+\end{enumerate}
+
+\section{第52段階の理論体系統合リファクタリング・記号重複解消・Lean 4 統一化（160定理）}
+
+第51段階後の理論全体監査に基づき、第52段階（\texttt{v0.33.0}）として記述の厳密性・記号の一意性・構造的対称性を仕上げる全 6 項目の統合リファクタリングを実施した。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{同章内記号衝突の解消と付録\ref{app:notation}の完全同期。}
+第\ref{ch:ext-macro-markets}章内で重複していたガバナンス株主還元係数を $\psi_{\mathrm{gov}}$ へ全面改称し、無印 $\psi$ を沈没資産再利用割合（命題\ref{prop:hysteresis-revival}）に限定した。併せて第51段階の全記号を付録\ref{app:notation}の表\ref{tab:notation-ext}へ登録し、付録\ref{app:proofs}の表\ref{tab:lean-verification}の章参照も最新構成へ同期した。
+\item \textbf{第1章ロードマップ刷新と基礎7定義のラベル化。}
+表\ref{tab:theory-roadmap}を第\ref{part:theory}部全 6 章（第2--7章）構成へ更新し、事前登録含意件数を最新の「32件（重複除き31件）」へ統一するとともに、未ラベルだった基礎 7 定義（定義\ref{def:primitives}・\ref{def:bizmodel}・\ref{def:cashflow}・\ref{def:kappa}・\ref{def:lag}・\ref{def:opt-problem}・\ref{def:ccc}）へ識別ラベルを付与した。
+\item \textbf{第\ref{ch:extensions}章の節分割・第\ref{ch:ext-macro-markets}章の論理順整理・一般対極限の包含表。}
+第\ref{ch:extensions}章の過積載節を債権流動化（第\ref{sec:ext-transfer}節）と債務満期壁・インフレ運転資本罠（第\ref{sec:ext-debt-inflation}節）の二節へ分離し、第\ref{sec:ext-phase-transition}節では参入競争ゲーム（命題\ref{prop:entry-competition-gamma}）を連立座礁の直後へ再配置した。さらに第\ref{sec:ext-summary}節に「一般定理と基本極限の包含関係表（表\ref{tab:theory-limit-hierarchy}）」を、第\ref{ch:modern-cases}章に「第\ref{part:catalog}部から第\ref{part:theory}部統一状態空間への対応表（表\ref{tab:part1-part2-mapping}）」を新設した。
+\item \textbf{Lean 4 の演算子重複解消と \texttt{FirmState} ハブ化（157 $\to$ 160 定理、\texttt{sorry} 0 件）。}
+\texttt{EisenbergNoeTarski.lean} を \texttt{Ch06\_Network.lean} の統一演算子 \texttt{Ch06Network.enStep} へ一本化して重複定義 \texttt{enOp} を撤去し、\texttt{MasterSystem.lean} に \texttt{FirmState} をハブとする射影定理 3 本（規模上限 $r^{\max}$・債務コベナンツ壁・ガバナンス吸収床）を追加して全 160 定理の標準公理監査を通過させた。
 \end{enumerate}
 
 \section{構成の変更}

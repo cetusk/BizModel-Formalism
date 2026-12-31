@@ -318,7 +318,7 @@ through time differs.
 The principal deductive propositions and corollaries of Part~\ref{part:theory} (Chapters~2--7)
 and Part~\ref{part:catalog} (Chapters~8--13) have been machine-checked in Lean~4
 (\texttt{v4.18.0}) with Mathlib; the proof suite resides in \texttt{lean/BizModelFormalism/}
-(Table~\ref{tab:lean-verification}). Across all 15 modules and 157 verified theorems there are
+(Table~\ref{tab:lean-verification}). Across all 15 modules and 160 verified theorems there are
 zero \texttt{sorry} placeholders, and \texttt{AxiomCheck.lean} confirms via \texttt{\#print axioms}
 that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}).
@@ -328,23 +328,23 @@ that every theorem depends solely on Lean's standard axioms (\texttt{propext},
 \toprule
 Module & Chapters & Principal results verified & Theorems \\
 \midrule
-\texttt{Ch02\_Framework} & Ch.\ 2 & Cost split, $\mathcal{G}$-measurability (Proposition~\ref{prop:implementable}) & 3 \\
-\texttt{Ch03\_CreditCash} & Ch.\ 3 & Antisymmetry, net-out, additivity, $\bar\kappa_i=r_i\tau_i$, cash identity, $\kappa_K$ exclusion & 8 \\
-\texttt{Ch04\_GrowthLimits} & Ch.\ 4 & Pathwise constraint, profitable insolvency, $\CCC$ structure, fundamental inequality, $r^{\max}$, peak, $\FCF$, $g^\star$, $\Tins$, MRS & 14 \\
-\texttt{Ch05\_SurplusRisk} & Ch.\ 5 & Pooling variance and limit, membership capacity, discount rescheduling, three-way split, decay/half-life, cash neutrality, bounded equity & 8 \\
-\texttt{Ch06\_Extensions} & Ch.\ 6 & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
-\texttt{Ch06\_PhaseTransition} & Ch.\ 6 & Critical-boundary phase flip, hysteresis revival, stranded-asset threshold, coupled margin-decay stranding horizon and write-down revival, open-boundary undecidability & 10 \\
-\texttt{Ch06\_Network} & Ch.\ 6 & Network credit conservation, default/tightening contagion, circular-ecosystem cancellation, general-graph contraction, hub amplification, 10-K concentration thresholds, common-buyer dominance, monotone Eisenberg--Noe clearing, upstream operating leverage & 16 \\
-\texttt{Ch06\_ScreeningOption} & Ch.\ 6 & Adverse-selection IC separation band, single-crossing, monitoring feasibility, real-option trigger multiple, inertia band, uncertainty widening, deterministic limit & 8 \\
-\texttt{Ch06\_MarketValuation} & Ch.\ 6 & Implied-growth dilution wall, reflexive price, Owner-FCF absorption floor, retirement horizon, SBC drag, boundary sensitivity filter, sentiment orthogonality, real-option Margin of Safety, Kelly optimum \& over-betting ruin zone & 10 \\
-\texttt{Part2\_Subspaces} & Ch.\ 8--10 & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
-\texttt{Ch11\_AIBusiness} & Ch.\ 11 & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
+\texttt{Ch02\_Framework} & Ch.~\ref{sec:phi} & Cost split, $\mathcal{G}$-measurability (Proposition~\ref{prop:implementable}) & 3 \\
+\texttt{Ch03\_CreditCash} & Ch.~\ref{sec:kappa} & Antisymmetry, net-out, additivity, $\bar\kappa_i=r_i\tau_i$, cash identity, $\kappa_K$ exclusion & 8 \\
+\texttt{Ch04\_GrowthLimits} & Ch.~\ref{sec:growth} & Pathwise constraint, profitable insolvency, $\CCC$ structure, fundamental inequality, $r^{\max}$, peak, $\FCF$, $g^\star$, $\Tins$, MRS & 14 \\
+\texttt{Ch05\_SurplusRisk} & Ch.~\ref{sec:surplus} & Pooling variance and limit, membership capacity, discount rescheduling, three-way split, decay/half-life, cash neutrality, bounded equity & 8 \\
+\texttt{Ch06\_Extensions} & Ch.~\ref{ch:extensions} & Ruin exponent, buffer, $r^{\min}$, dynamic $\FCF$, cash valley, $\eta^\star$, bilateral $m$--$\CCC$, $C_{\mathrm{admin}}$, $\mathcal{G}$ complementarity, $\rho(n)$, load elasticity, $\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
+\texttt{Ch06\_PhaseTransition} & Ch.~\ref{ch:ext-macro-markets} & Critical-boundary phase flip, hysteresis revival, stranded-asset threshold, coupled margin-decay stranding horizon and write-down revival, open-boundary undecidability & 10 \\
+\texttt{Ch06\_Network} & Ch.~\ref{ch:ext-macro-markets} & Network credit conservation, default/tightening contagion, circular-ecosystem cancellation, general-graph contraction, hub amplification, 10-K concentration thresholds, common-buyer dominance, monotone Eisenberg--Noe clearing, upstream operating leverage & 16 \\
+\texttt{Ch06\_ScreeningOption} & Ch.~\ref{ch:extensions} & Adverse-selection IC separation band, single-crossing, monitoring feasibility, real-option trigger multiple, inertia band, uncertainty widening, deterministic limit & 8 \\
+\texttt{Ch06\_MarketValuation} & Ch.~\ref{ch:ext-macro-markets} & Implied-growth dilution wall, reflexive price, Owner-FCF absorption floor, retirement horizon, SBC drag, boundary sensitivity filter, sentiment orthogonality, real-option Margin of Safety, Kelly optimum \& over-betting ruin zone & 10 \\
+\texttt{Part2\_Subspaces} & Ch.~\ref{ch:solo}--\ref{ch:protocol} & $\CCC^\dagger$, solo allocation, unmanned duration $1/\lambda$, granularity, simultaneity, beneficiary impossibility, exclusion, negative-$\CCC$ capital & 8 \\
+\texttt{Ch11\_AIBusiness} & Ch.~\ref{ch:ai} & Heavy-tail flat-rate collapse under $c_{\mathrm{inf}}>0$, capex trap $g^{\min}$, API-wrapper $\CCC_{\mathrm{AI}}$, HITL boundary/oracle, Jevons dynamics and dynamic credit caps & 10 \\
 \texttt{Ch12\_ModernCases} & Ch.~\ref{ch:modern-cases} & BNPL default ceiling and securitization, data-centre growth/leverage/PPA compression, creator zero-MC reversal and platform float antisymmetry & 7 \\
-\texttt{MasterSystem} & Ch.~\ref{ch:extensions} & Unified \texttt{FirmState} structure, exact discrete FCF bridge \& CapEx split, inductive \texttt{Nat} trajectories (insolvency/dilution/buybacks), \texttt{Finset} heavy-tail \& pooling variance, strict Kelly concavity & 11 \\
-\texttt{EisenbergNoeTarski} & Ch.~\ref{ch:ext-macro-markets} & First-principles Knaster--Tarski (\texttt{sSup}) existence of Eisenberg--Noe greatest clearing fixed point, cash monotonicity, and monotone Picard iteration bounds & 8 \\
-\texttt{Ch07\_AdvancedPillars} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Jump-diffusion ruin, debt maturity wall, inflation NWC trap, heterogeneous valuation, entry-competition moat, governance $\psi$ floor, jump Kelly cliff, endogenous institutions & 14 \\
+\texttt{MasterSystem} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Unified \texttt{FirmState} hub and projections ($r^{\max}$, debt covenant wall, governance floor), exact discrete FCF bridge \& CapEx split, inductive \texttt{Nat} trajectories (insolvency/dilution/buybacks), \texttt{Finset} heavy-tail \& pooling variance, strict Kelly concavity & 14 \\
+\texttt{EisenbergNoeTarski} & Ch.~\ref{ch:ext-macro-markets} & First-principles Knaster--Tarski (\texttt{sSup}) greatest clearing fixed-point existence, cash monotonicity, and monotone Picard bounds directly for \texttt{Ch06Network.enStep} & 8 \\
+\texttt{Ch07\_AdvancedPillars} & Ch.~\ref{ch:extensions}--\ref{ch:ext-macro-markets} & Jump-diffusion ruin, debt maturity wall, inflation NWC trap, heterogeneous valuation, entry-competition moat, governance $\psi_{\mathrm{gov}}$ floor, jump Kelly cliff, endogenous institutions & 14 \\
 \midrule
-Total & Parts~\ref{part:theory}--\ref{part:catalog} & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 157 \\
+Total & Parts~\ref{part:theory}--\ref{part:catalog} & \texttt{lake build} + \texttt{AxiomCheck.lean} passed (0 \texttt{sorry}) & 160 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Summary of Lean 4 + Mathlib formal verification modules and verified theorem counts.}
@@ -458,7 +458,7 @@ $k_0,\ k_1,\ \theta_0$ & effective funding costs of seller and buyer, seller bar
 $c_{\mathrm{admin}},\ I_{\mathcal{G}}$ & administration cost ratio on sales, verification investment in $\mathcal{G}$ & Propositions~\ref{prop:cadmin-optimal-tau} and~\ref{prop:G-investment} \\
 \end{longtable}
 
-\subsection*{Extension, application, and empirical symbols (Chapters 6, 11, 12, 20, and 21)}
+\subsection*{Extension, application, and empirical symbols (Chapters~\ref{ch:extensions}, \ref{ch:ext-macro-markets}, \ref{ch:ai}, \ref{ch:modern-cases}, and Part~\ref{part:results})}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
 \caption{Notation: symbols introduced in extensions, applications, and empirics.}\label{tab:notation-ext}\\
@@ -495,11 +495,19 @@ $t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & coupled stranding horizon,
 $K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & antisymmetric credit matrix, liquidity headroom, inter-layer spend, loss-transmission and clearing matrices & Definition~\ref{def:cf-network}, Propositions~\ref{prop:network-general-cascade} and~\ref{prop:network-concentration-en} \\
 $F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & fixed and contingent fees, monitoring cost, real-option switching trigger & Propositions~\ref{prop:adverse-selection-screening} and~\ref{prop:real-option-switching} \\
 $P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{floor}},\ \FCF_{\mathrm{own}},\ y_{\mathrm{own}},\ \mathrm{MoS}^\star,\ f^\star$ & critical reflexive price, inorganic absorption floor, Owner FCF and yield, real-option Margin of Safety, Kelly optimum & Propositions~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly} \\
+$X_{i,t},\ R_J,\ \lambda_J,\ J$ & Master State-Space vector, jump-diffusion Lundberg root, jump intensity and downward jump size & Definition~\ref{def:master-state-space}, Proposition~\ref{prop:jump-diffusion-ruin} \\
+$\alpha_m,\ I_{\mathrm{maint}},\ I_{\mathrm{growth}}$ & maintenance CapEx coefficient, maintenance CapEx, growth CapEx (discrete FCF bridge) & Proposition~\ref{prop:discrete-fcf-bridge} \\
+$T_{\mathrm{mat}},\ r_K^{\max},\ \underline{\kappa}$ & average debt maturity, rollover rate ceiling, minimum interest-coverage ratio & Proposition~\ref{prop:debt-maturity-wall} \\
+$\pi_{\mathrm{inf}},\ \theta_{\mathrm{pass}}$ & general price inflation rate, cost pass-through ratio (inflation NWC trap) & Proposition~\ref{prop:inflation-nwc-trap} \\
+$v(\delta;\theta),\ \theta_{\mathrm{sk}}$ & heterogeneous buyer valuation function, high-price skimming threshold type & Proposition~\ref{prop:heterogeneous-valuation} \\
+$\sigma_{\mathrm{sw}},\ \sigma_{\mathrm{sw}}^\star$ & customer switching cost (moat width), critical moat threshold for permanent non-stranding & Proposition~\ref{prop:entry-competition-gamma} \\
+$\psi_{\mathrm{gov}},\ P^\star_{\mathrm{eff}}$ & governance payout coefficient, governance-adjusted absorption floor $\psi_{\mathrm{gov}} P^\star_{\mathrm{floor}}$ & Proposition~\ref{prop:governance-floor-discount} \\
+$f^\star_{\mathrm{jump}},\ \lambda_{\mathrm{reg}},\ x_{\mathrm{cap}}$ & fat-tail jump Kelly optimal leverage, regulatory arrival rate, statutory cap & Propositions~\ref{prop:jump-kelly-ruin} and~\ref{prop:endogenous-institution} \\
 \end{longtable}
 
 \subsection*{Chapter-scoped reused symbols}
 
-Following domain conventions, a small set of letters is reused locally in distinct chapters. Table~\ref{tab:notation-scoped} specifies the exact scope of each to prevent ambiguity.
+Following domain conventions, a small set of letters is reused locally in distinct chapters. Table~\ref{tab:notation-scoped} specifies the exact scope of each to prevent ambiguity. To eliminate any intra-chapter collision in Chapter~\ref{ch:ext-macro-markets}, the governance payout coefficient is denoted $\psi_{\mathrm{gov}}$, reserving unadorned $\psi$ exclusively for the reusable legacy asset share in Proposition~\ref{prop:hysteresis-revival}.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lX@{}}

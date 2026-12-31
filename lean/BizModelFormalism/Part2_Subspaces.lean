@@ -13,18 +13,18 @@ import BizModelFormalism.Ch03_CreditCash
 import BizModelFormalism.Ch05_SurplusRisk
 
 /-!
-# Part II: Constrained Subspaces of `Φ` (Chapters 8–10)
+# Part II: Constrained Subspaces of `Φ` (Chapters 9–11)
 
 Formalizes the formal deductions in:
-- Chapter 8 (`src/supplement3.tex`, Solo businesses):
+- Chapter 9 (`src/supplement3.tex`, Solo businesses):
   - `prop:binding-switch`: Switch of binding constraint at `CCC† = (E + K_debt - A) / vCap`
   - `prop:allocation`: Minimum contract allocation `C_cl* = c_liv / w`
-- Chapter 9 (`src/supplement4.tex`, Unmanned operation):
+- Chapter 10 (`src/supplement4.tex`, Unmanned operation):
   - `prop:unmanned-period`: Survival probability `exp(-λ H) > 0` for finite `H`, tending to `0`
     as `H → ∞`, with expected unmanned duration `∫_0^∞ exp(-λ t) dt = 1 / λ`
   - `prop:granularity`: Non-preemptible task of duration `L > T_resp` cannot fit inside
     response-window intervals of length `≤ T_resp` even when total capacity `Cap ≥ L`
-- Chapter 10 (`src/supplement6.tex`, Protocol settlement):
+- Chapter 11 (`src/supplement6.tex`, Protocol settlement):
   - `prop:simultaneity`: Instantaneous settlement `π = v ∘ δ` gives `κ ≡ 0`
   - `prop:beneficiary`: When identity map `ι` is unobserved, a rule conditioning on
     `ι j₁ ≠ ι j₂` is not `𝒢`-measurable

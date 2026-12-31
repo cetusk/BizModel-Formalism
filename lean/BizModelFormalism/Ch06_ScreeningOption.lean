@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-!
-# Chapter 6 (Section 6.9): Adverse-Selection Screening & Real-Option Φ-Switching Timing
+# Chapter 6 (Section 6.8): Adverse-Selection Screening & Real-Option Φ-Switching Timing
 
 Machine-checked formal proofs closing the two remaining theoretical gaps identified in
 Chapter 22 (`tab:weakness-mid-level-theory` and Section 22.4(B)):

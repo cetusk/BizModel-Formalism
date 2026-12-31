@@ -72,7 +72,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06.prop_menu_load_elasticity
 #print axioms BizModelFormalism.Ch06.prop_cap_time_varying
 
--- Chapter 6 (Section 6.7: Phase Transitions, Hysteresis, Stranded Assets & Open Boundary — 10 theorems)
+-- Chapter 7 (Section 7.1: Phase Transitions, Hysteresis, Stranded Assets & Open Boundary — 10 theorems)
 #print axioms BizModelFormalism.Ch06Phase.prop_phase_transition_sign_flip
 #print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_entry_drop
 #print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_growth_boost
@@ -84,7 +84,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06Phase.prop_coupled_stranding_compression
 #print axioms BizModelFormalism.Ch06Phase.prop_hysteresis_writedown_revival
 
--- Chapter 6 (Section 6.8: Multi-Agent Cash-Flow Network Dynamics — 16 theorems)
+-- Chapter 7 (Section 7.2: Multi-Agent Cash-Flow Network Dynamics — 16 theorems)
 #print axioms BizModelFormalism.Ch06Network.prop_network_antisym_sum_zero
 #print axioms BizModelFormalism.Ch06Network.prop_network_aggregate_W
 #print axioms BizModelFormalism.Ch06Network.prop_network_contagion_default
@@ -102,7 +102,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06Network.prop_network_eisenberg_noe_shock_monotone
 #print axioms BizModelFormalism.Ch06Network.prop_network_upstream_operating_leverage
 
--- Chapter 6 (Section 6.9: Adverse-Selection Screening & Real-Option Φ-Switching — 8 theorems)
+-- Chapter 6 (Section 6.8: Adverse-Selection Screening & Real-Option Φ-Switching — 8 theorems)
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_ic_band
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_band_nonempty
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_screening_single_crossing
@@ -112,7 +112,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_uncertainty_widens
 #print axioms BizModelFormalism.Ch06ScreeningOption.prop_real_option_deterministic_gap
 
--- Chapter 6 (Section 6.10: Cash-Flow-Anchored Market Valuation, Signal Filtering & Capital Allocation — 10 theorems)
+-- Chapter 7 (Section 7.3: Cash-Flow-Anchored Market Valuation, Signal Filtering & Capital Allocation — 10 theorems)
 #print axioms BizModelFormalism.Ch06Market.prop_market_dilution_wall
 #print axioms BizModelFormalism.Ch06Market.prop_market_reflexive_spiral
 #print axioms BizModelFormalism.Ch06Market.prop_market_buyback_floor
@@ -134,7 +134,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Part2.cor_exclusion
 #print axioms BizModelFormalism.Part2.cor_growth_needs_capital
 
--- Chapter 11 (AI Business Use Case)
+-- Chapter 12 (AI Business Use Case)
 #print axioms BizModelFormalism.Ch11.prop_ai_flat_rate_general
 #print axioms BizModelFormalism.Ch11.prop_ai_pareto_collapse
 #print axioms BizModelFormalism.Ch11.prop_ai_credit_bucket_escape
@@ -146,7 +146,7 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch11.prop_ai_jevons_regime_split
 #print axioms BizModelFormalism.Ch11.prop_ai_dynamic_cap_invariant
 
--- Chapter 12: Contemporary Business Models (BNPL, Data Centers, Creator Economy)
+-- Chapter 13: Contemporary Business Models (BNPL, Data Centers, Creator Economy)
 #print axioms BizModelFormalism.Ch12.prop_bnpl_unit_margin
 #print axioms BizModelFormalism.Ch12.prop_bnpl_ccc_securitization
 #print axioms BizModelFormalism.Ch12.prop_dc_infra_growth_ceiling
@@ -155,8 +155,11 @@ Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are al
 #print axioms BizModelFormalism.Ch12.prop_creator_zero_mc_reversal
 #print axioms BizModelFormalism.Ch12.prop_creator_platform_asymmetry
 
--- Unified Master State-Space System, Discrete Trajectories & Finite-Sum Theorems (11 theorems)
+-- Unified Master State-Space System, Hub Projections, Discrete Trajectories & Finite-Sum Theorems (14 theorems)
 #print axioms BizModelFormalism.MasterSystem.master_balance_sheet_identity
+#print axioms BizModelFormalism.MasterSystem.master_firmstate_rmax
+#print axioms BizModelFormalism.MasterSystem.master_firmstate_debt_covenant
+#print axioms BizModelFormalism.MasterSystem.master_firmstate_gov_floor
 #print axioms BizModelFormalism.MasterSystem.master_discrete_fcf_exact
 #print axioms BizModelFormalism.MasterSystem.master_maint_capex_unit_elasticity
 #print axioms BizModelFormalism.MasterSystem.master_trajectory_cash_closed_form

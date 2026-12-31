@@ -59,13 +59,14 @@ Chapter / Section & Assumption lifted / projection & Central results derived \\
 Ch.~\ref{ch:extensions}, Sec.~\ref{sec:ext-master} & Isolated equations unified & Master state-space dynamical system (Def.~\ref{def:master-state-space}) \\
 Sec.~\ref{sec:ext-stochastic} & Deterministic / Gaussian & Ruin prob.\ (Prop.~\ref{prop:ruin-prob}), buffer (Cor.~\ref{cor:buffer-min}), unwinding (Prop.~\ref{prop:negative-ccc-run}), jump-diffusion ruin (Prop.~\ref{prop:jump-diffusion-ruin}) \\
 Sec.~\ref{sec:ext-transition} & Constant $\CCC$, cont.\ approx. & Dynamic FCF (Prop.~\ref{prop:fcf-dynamic}), cash valley (Prop.~\ref{prop:transition-valley}), exact discrete FCF bridge \& CapEx split (Prop.~\ref{prop:discrete-fcf-bridge}) \\
-Sec.~\ref{sec:ext-transfer} & Non-transferable, perp.\ debt, zero $\pi_{\mathrm{inf}}$ & Transfer op.\ (Def.~\ref{def:transfer-op}), factoring (Prop.~\ref{prop:factoring-threshold}), debt maturity wall (Prop.~\ref{prop:debt-maturity-wall}), inflation NWC trap (Prop.~\ref{prop:inflation-nwc-trap}) \\
+Sec.~\ref{sec:ext-transfer} & Non-transferable claims & Transfer op.\ (Def.~\ref{def:transfer-op}), factoring ceiling (Prop.~\ref{prop:factoring-threshold}) \\
+Sec.~\ref{sec:ext-debt-inflation} & Perpetual debt, zero $\pi_{\mathrm{inf}}$ & Debt maturity wall (Prop.~\ref{prop:debt-maturity-wall}), inflation NWC trap (Prop.~\ref{prop:inflation-nwc-trap}) \\
 Sec.~\ref{sec:ext-bilateral}--\ref{sec:ext-indep-cap} & One-sided, exog.\ cost/$\mathcal{G}$/cap & Bilateral eq.\ (Prop.~\ref{prop:bilateral-sign}), $C_{\mathrm{admin}}$/$\mathcal{G}$ (Props.~\ref{prop:cadmin-optimal-tau}--\ref{prop:G-investment}), endog.\ corr., menu, time-cap (Props.~\ref{prop:pooling-endogenous}--\ref{prop:cap-time-varying}) \\
 Sec.~\ref{sec:ext-screening-option} & Symmetric info, single $v$ & Screening (Prop.~\ref{prop:adverse-selection-screening}), real-option switch (Prop.~\ref{prop:real-option-switching}), heterogeneous valuation (Prop.~\ref{prop:heterogeneous-valuation}) \\
 \midrule
-Ch.~\ref{ch:ext-macro-markets}, Sec.~\ref{sec:ext-phase-transition} & Static $\Phi$, exog.\ decay $\gamma$ & Phase flips, hysteresis, coupled stranding (Props.~\ref{prop:phase-transition-jump}--\ref{prop:open-boundary-undecidability}), entry-competition game \& moat (Prop.~\ref{prop:entry-competition-gamma}) \\
+Ch.~\ref{ch:ext-macro-markets}, Sec.~\ref{sec:ext-phase-transition} & Static $\Phi$, exog.\ decay $\gamma$ & Phase flips, hysteresis, coupled stranding \& entry-competition moat (Props.~\ref{prop:phase-transition-jump}--\ref{prop:entry-competition-gamma}), open-boundary limit (Prop.~\ref{prop:open-boundary-undecidability}) \\
 Sec.~\ref{sec:ext-network} & Single-firm view & Credit conservation, contagion, circularity, 10-K concentration, Eisenberg--Noe clearing (Props.~\ref{prop:network-conservation}--\ref{prop:network-concentration-en}) \\
-Sec.~\ref{sec:ext-market-valuation} & Exog.\ prices, gov., inst. & Dilution wall, floor, Kelly (Props.~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}), governance $\psi$ (Prop.~\ref{prop:governance-floor-discount}), jump Kelly (Prop.~\ref{prop:jump-kelly-ruin}), endog.\ institution (Prop.~\ref{prop:endogenous-institution}) \\
+Sec.~\ref{sec:ext-market-valuation} & Exog.\ prices, gov., inst. & Dilution wall, floor, Kelly (Props.~\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}), governance $\psi_{\mathrm{gov}}$ (Prop.~\ref{prop:governance-floor-discount}), jump Kelly (Prop.~\ref{prop:jump-kelly-ruin}), endog.\ institution (Prop.~\ref{prop:endogenous-institution}) \\
 \bottomrule
 \end{tabularx}
 }
@@ -428,7 +429,7 @@ applies solely to $I_{\mathrm{growth},t}$.
 \end{proof}
 
 %------------------------------------------------------------
-\section{Transferability, debt maturity walls, and inflation working-capital traps}
+\section{Transferability and securitization of claims}
 \label{sec:ext-transfer}
 %------------------------------------------------------------
 
@@ -528,6 +529,11 @@ $>16\%$) cuts $s(1)$ to $0\%$ and collapses $g^\star(1)$ to $0.0\%/\text{yr}$
 \caption{Self-financeable growth rate as a function of the transfer fraction $\alpha$ (Example~\ref{ex:factoring-threshold}). The curve rises monotonically when $\eta$ lies below the critical threshold (16\%) and falls monotonically above it.}
 \label{fig:factoring-threshold}
 \end{figure}
+
+%------------------------------------------------------------
+\section{Debt maturity walls and inflation working-capital traps}
+\label{sec:ext-debt-inflation}
+%------------------------------------------------------------
 
 \subsection{Debt maturity walls, refinancing cliffs, and covenant discontinuities}
 

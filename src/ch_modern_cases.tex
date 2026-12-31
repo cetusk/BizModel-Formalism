@@ -277,6 +277,27 @@ BNPL & $q<q^{\max}$・$\CCC>0$ & 構造的正 & 延滞集中 & 証券化必須 &
 \label{tab:modern-comparison}
 \end{center}
 
+さらに、これら四つの現代的ユースケースが第\ref{part:theory}部の統一状態空間（定義\ref{def:master-state-space}）および第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章のどの一般命題の特殊化にあたるかを表\ref{tab:part1-part2-mapping}に整理する。
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+現代的ユースケース & 支配的状態変数（定義\ref{def:master-state-space}） & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章との対応（一般定理の特殊化） \\
+\midrule
+AI 層A（基盤モデル） & $A_t,\ F_{\mathrm{eq},t},\ K_{ij}(t)$ & 希薄化壁（命題\ref{prop:market-dilution-wall}）、連立座礁と堀（命題\ref{prop:coupled-margin-compression}・\ref{prop:entry-competition-gamma}）、循環相殺（命題\ref{prop:network-circular-ecosystem}） \\
+AI 層B/C（SaaS・代行） & $M_t,\ \mathcal{G},\ c_{\mathrm{inf}},\ c_{\mathrm{qa}}$ & $\mathcal{G}$ 投資補完性（命題\ref{prop:G-investment}）、逆選択選別と異質評価（命題\ref{prop:adverse-selection-screening}・\ref{prop:heterogeneous-valuation}） \\
+BNPL・後払い決済 & $W_t,\ K_{\mathrm{debt},t},\ J_{i,t}$ & 債権流動化臨界 $\eta^\star=g^\star(0)$（命題\ref{prop:factoring-threshold}）、債務満期壁（命題\ref{prop:debt-maturity-wall}）、ジャンプ破産（命題\ref{prop:jump-diffusion-ruin}） \\
+データセンター・再エネ & $A_t,\ K_{\mathrm{debt},t},\ \mathrm{Cap}_k$ & 時間依存実効容量（命題\ref{prop:cap-time-varying}）、債務満期壁（命題\ref{prop:debt-maturity-wall}）、座礁・堀境界（命題\ref{prop:entry-competition-gamma}） \\
+クリエイター経済 & $K_{ij}(t),\ f_{\mathrm{pf}},\ x_t$ & 二面均衡（命題\ref{prop:bilateral-sign}）、異質評価二層メニュー（命題\ref{prop:heterogeneous-valuation}）、内生制度フィードバック（命題\ref{prop:endogenous-institution}） \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{第\ref{part:catalog}部（AI・現代的ユースケース）から第\ref{part:theory}部統一状態空間および一般命題への対応関係。}
+\label{tab:part1-part2-mapping}
+\end{center}
+
 表\ref{tab:modern-comparison}が示すとおり、外観がまったく異なる現代的ビジネスであっても、
 「限界費用がゼロか正か」「固定資産倍率 $k_A$ と $\CCC$ のどちらが支配的か」「信用ポジション $\kappa$ を誰が負うか」
 「検証オラクル $\mathcal{G}$ が低費用で存在するか」という四つの構造量によって、

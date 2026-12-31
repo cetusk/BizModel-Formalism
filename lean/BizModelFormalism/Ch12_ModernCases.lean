@@ -6,7 +6,7 @@ import Mathlib.Tactic.Positivity
 import BizModelFormalism.Ch06_Extensions
 
 /-!
-# Chapter 12: Deduction of Contemporary Business Models (`src/ch_modern_cases.tex`)
+# Chapter 13: Deduction of Contemporary Business Models (`src/ch_modern_cases.tex`)
 
 Machine-checked formal proofs applying the unified framework (`Φ`, `κ`, `CCC`, `g*`, `η*`, `θ`)
 to three contrasting contemporary regimes:

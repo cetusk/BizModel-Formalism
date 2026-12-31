@@ -9,7 +9,7 @@ import BizModelFormalism.Ch04_GrowthLimits
 import BizModelFormalism.Ch06_Extensions
 
 /-!
-# Chapter 11: Deduction of AI Businesses (`src/ch_ai.tex`)
+# Chapter 12: Deduction of AI Businesses (`src/ch_ai.tex`)
 
 Machine-checked formal proofs of the four core propositions governing AI-based
 business models across the three value-chain layers (Foundation/Compute, API-Wrapper SaaS,

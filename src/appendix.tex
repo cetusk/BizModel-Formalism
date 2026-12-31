@@ -333,7 +333,7 @@ $\kappa<0$ は消費されず、履行によって解消される。
 第\ref{part:theory}部（第2--7章）および第\ref{part:catalog}部（第8--13章）の主要な演繹命題・系について、
 定理証明支援系 Lean 4（\texttt{v4.18.0}）および Mathlib を用いた機械検証を実施し、
 証明コード一式をリポジトリの \texttt{lean/BizModelFormalism/} に収録した（表\ref{tab:lean-verification}）。
-全 15 モジュール・157 定理について \texttt{sorry} を一切含まず、
+全 15 モジュール・160 定理について \texttt{sorry} を一切含まず、
 \texttt{AxiomCheck.lean} による \texttt{\#print axioms} 監査で
 Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）のみに依存することを確認済みである。
 
@@ -342,23 +342,23 @@ Lean 標準公理（\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.
 \toprule
 モジュール & 対象章 & 検証した主な命題・系 & 定理数 \\
 \midrule
-\texttt{Ch02\_Framework} & 第2章 & 費用分割、$\mathcal{G}$ 可測性（命題\ref{prop:implementable}） & 3 \\
-\texttt{Ch03\_CreditCash} & 第3章 & 反対称性・集計相殺・加法性・$\bar\kappa_i=r_i\tau_i$・現金恒等式・$\kappa_K$ 除外 & 8 \\
-\texttt{Ch04\_GrowthLimits} & 第4章 & 経路制約・黒字倒産・$\CCC$ 構造・基本不等式・$r^{\max}$・尖頭・$\FCF$・$g^\star$・$\Tins$・限界代替率 & 14 \\
-\texttt{Ch05\_SurplusRisk} & 第5章 & 集約分散低減と極限・会員制容量・割引組替・三分解・減衰と半減期・現金中立性・累積上限 & 8 \\
-\texttt{Ch06\_Extensions} & 第6章 & 破産指数・バッファ・$r^{\min}$・一般化 $\FCF$・移行の谷・$\eta^\star$・二面均衡と $m$--$\CCC$・$C_{\mathrm{admin}}$・$\mathcal{G}$ 補完性・内生 $\rho(n)$・自己選択負荷弾力性・$\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
-\texttt{Ch06\_PhaseTransition} & 第6章 & 臨界線相転移・沈没資産ヒステリシス再復活・ライフサイクル座礁・競争減衰連立座礁時間と減損再生・開放境界決定不能性 & 10 \\
-\texttt{Ch06\_Network} & 第6章 & ネットワーク信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界・ハブ増幅・10-K 集中度閾値・共通買手増幅・Eisenberg--Noe 単調清算・上流営業レバレッジ & 16 \\
-\texttt{Ch06\_ScreeningOption} & 第6章 & 逆選択スクリーニング分離帯・単一交差・監視費用条件・実物オプション切替倍率・慣性帯・不確実性拡大・決定論的極限 & 8 \\
-\texttt{Ch06\_MarketValuation} & 第6章 & 期待成長希薄化壁・再帰的崩壊価格・無機質吸収床と回収期間・SBC 控除・境界感度爆発・センチメント直交・実物オプション安全域・ケリー最適と過剰破産帯 & 10 \\
-\texttt{Part2\_Subspaces} & 第8--10章 & $\CCC^\dagger$・一人事業配分・無人期間 $1/\lambda$・粒度・同時性・受益者同定不能・無資産排除・前受資本要件 & 8 \\
-\texttt{Ch11\_AIBusiness} & 第11章 & 非ゼロ推論費用下の定額制重尾破綻・設備投資罠 $g^{\min}$・API 仕入型 $\CCC_{\mathrm{AI}}$・人手検証境界と自動オラクル・ジェボンズ動学と動的クレジット枠 & 10 \\
+\texttt{Ch02\_Framework} & 第\ref{sec:phi}章 & 費用分割、$\mathcal{G}$ 可測性（命題\ref{prop:implementable}） & 3 \\
+\texttt{Ch03\_CreditCash} & 第\ref{sec:kappa}章 & 反対称性・集計相殺・加法性・$\bar\kappa_i=r_i\tau_i$・現金恒等式・$\kappa_K$ 除外 & 8 \\
+\texttt{Ch04\_GrowthLimits} & 第\ref{sec:growth}章 & 経路制約・黒字倒産・$\CCC$ 構造・基本不等式・$r^{\max}$・尖頭・$\FCF$・$g^\star$・$\Tins$・限界代替率 & 14 \\
+\texttt{Ch05\_SurplusRisk} & 第\ref{sec:surplus}章 & 集約分散低減と極限・会員制容量・割引組替・三分解・減衰と半減期・現金中立性・累積上限 & 8 \\
+\texttt{Ch06\_Extensions} & 第\ref{ch:extensions}章 & 破産指数・バッファ・$r^{\min}$・一般化 $\FCF$・移行の谷・$\eta^\star$・二面均衡と $m$--$\CCC$・$C_{\mathrm{admin}}$・$\mathcal{G}$ 補完性・内生 $\rho(n)$・自己選択負荷弾力性・$\mathrm{Cap}_{\mathrm{eff}}$ & 22 \\
+\texttt{Ch06\_PhaseTransition} & 第\ref{ch:ext-macro-markets}章 & 臨界線相転移・沈没資産ヒステリシス再復活・ライフサイクル座礁・競争減衰連立座礁時間と減損再生・開放境界決定不能性 & 10 \\
+\texttt{Ch06\_Network} & 第\ref{ch:ext-macro-markets}章 & ネットワーク信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界・ハブ増幅・10-K 集中度閾値・共通買手増幅・Eisenberg--Noe 単調清算・上流営業レバレッジ & 16 \\
+\texttt{Ch06\_ScreeningOption} & 第\ref{ch:extensions}章 & 逆選択スクリーニング分離帯・単一交差・監視費用条件・実物オプション切替倍率・慣性帯・不確実性拡大・決定論的極限 & 8 \\
+\texttt{Ch06\_MarketValuation} & 第\ref{ch:ext-macro-markets}章 & 期待成長希薄化壁・再帰的崩壊価格・無機質吸収床と回収期間・SBC 控除・境界感度爆発・センチメント直交・実物オプション安全域・ケリー最適と過剰破産帯 & 10 \\
+\texttt{Part2\_Subspaces} & 第\ref{ch:solo}--\ref{ch:protocol}章 & $\CCC^\dagger$・一人事業配分・無人期間 $1/\lambda$・粒度・同時性・受益者同定不能・無資産排除・前受資本要件 & 8 \\
+\texttt{Ch11\_AIBusiness} & 第\ref{ch:ai}章 & 非ゼロ推論費用下の定額制重尾破綻・設備投資罠 $g^{\min}$・API 仕入型 $\CCC_{\mathrm{AI}}$・人手検証境界と自動オラクル・ジェボンズ動学と動的クレジット枠 & 10 \\
 \texttt{Ch12\_ModernCases} & 第\ref{ch:modern-cases}章 & BNPL デフォルト上限と証券化条件・データセンター拡張上限とレバレッジ/PPA 圧縮・クリエイター重尾反転とプラットフォーム非対称性 & 7 \\
-\texttt{MasterSystem} & 第\ref{ch:extensions}章 & 統一状態空間 \texttt{FirmState}・離散 FCF 橋渡しと投資二分解・離散軌道帰納破綻/希薄化/自社株買い・\texttt{Finset} 重尾損失と相関分散・ケリー厳密凹性 & 11 \\
-\texttt{EisenbergNoeTarski} & 第\ref{ch:ext-macro-markets}章 & Knaster--Tarski 最大不動点（\texttt{sSup}）による Eisenberg--Noe 清算均衡の存在・最大性・現金単調性・Picard 反復単調降下 & 8 \\
-\texttt{Ch07\_AdvancedPillars} & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章 & ジャンプ拡散破産・債務満期壁・インフレ罠・異質評価・参入競争堀条件・ガバナンス係数 $\psi$・厚尾ジャンプケリー・内生制度フィードバック & 14 \\
+\texttt{MasterSystem} & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章 & 統一状態空間 \texttt{FirmState} とハブ射影（$r^{\max}$・コベナンツ壁・ガバナンス床）・離散 FCF 橋渡しと投資二分解・離散軌道帰納破綻/希薄化/自社株買い・\texttt{Finset} 重尾損失と相関分散・ケリー厳密凹性 & 14 \\
+\texttt{EisenbergNoeTarski} & 第\ref{ch:ext-macro-markets}章 & \texttt{Ch06Network.enStep} に対する Knaster--Tarski 最大不動点（\texttt{sSup}）存在・最大性・現金単調性・Picard 反復単調降下 & 8 \\
+\texttt{Ch07\_AdvancedPillars} & 第\ref{ch:extensions}--\ref{ch:ext-macro-markets}章 & ジャンプ拡散破産・債務満期壁・インフレ罠・異質評価・参入競争堀条件・ガバナンス係数 $\psi_{\mathrm{gov}}$・厚尾ジャンプケリー・内生制度フィードバック & 14 \\
 \midrule
-合計 & 第\ref{part:theory}--\ref{part:catalog}部 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 157 \\
+合計 & 第\ref{part:theory}--\ref{part:catalog}部 & \texttt{lake build} ＋ \texttt{AxiomCheck.lean} 全通過（\texttt{sorry} 0 件） & 160 \\
 \bottomrule
 \end{tabularx}
 \captionof{table}{Lean 4 + Mathlib による形式検証の対象モジュールと検証済み定理数。}
@@ -471,7 +471,7 @@ $k_0,\ k_1,\ \theta_0$ & 売り手・買い手の実効資金コスト、売り�
 $c_{\mathrm{admin}},\ I_{\mathcal{G}}$ & 売上比の契約運営費用率、情報構造 $\mathcal{G}$ への検証投資 & 命題\ref{prop:cadmin-optimal-tau}・\ref{prop:G-investment} \\
 \end{longtable}
 
-\subsection*{拡張・応用・実証の記号（第6・11・12・20・21章）}
+\subsection*{拡張・応用・実証の記号（第\ref{ch:extensions}・\ref{ch:ext-macro-markets}・\ref{ch:ai}・\ref{ch:modern-cases}章および第\ref{part:results}部）}
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
 \caption{記号一覧：拡張・応用・実証で導入した記号。}\label{tab:notation-ext}\\
@@ -508,11 +508,19 @@ $t^\star_{\mathrm{strand}},\ \gamma,\ \theta^\star$ & 競争減衰連立座礁�
 $K_{ij},\ H_i,\ S_{ij},\ A_{ij},\ \Pi_{ij}$ & 企業間反対称信用行列、流動性余力、層間内部支出、損失伝播行列、比例クリアリング行列 & 定義\ref{def:cf-network}・命題\ref{prop:network-general-cascade}・\ref{prop:network-concentration-en} \\
 $F_{\mathrm{fix}},\ F_{\mathrm{cont}},\ c_{\mathrm{mon}},\ \Delta\phi^\star_{\mathrm{opt}}$ & 固定・成果連動報酬、監視費用、実物オプション最適切替臨界値 & 命題\ref{prop:adverse-selection-screening}・\ref{prop:real-option-switching} \\
 $P^\star_{\mathrm{ref}},\ P^\star_{\mathrm{floor}},\ \FCF_{\mathrm{own}},\ y_{\mathrm{own}},\ \mathrm{MoS}^\star,\ f^\star$ & 臨界再帰価格、無機質吸収床、株主帰属 FCF・利回り、実物オプション安全域、ケリー最適配分 & 命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly} \\
+$X_{i,t},\ R_J,\ \lambda_J,\ J$ & 統一状態空間ベクトル、ジャンプ拡散 Lundberg 指数、ジャンプ強度・負のジャンプ幅 & 定義\ref{def:master-state-space}、命題\ref{prop:jump-diffusion-ruin} \\
+$\alpha_m,\ I_{\mathrm{maint}},\ I_{\mathrm{growth}}$ & 維持投資係数、維持投資、成長投資（離散 FCF 橋渡し） & 命題\ref{prop:discrete-fcf-bridge} \\
+$T_{\mathrm{mat}},\ r_K^{\max},\ \underline{\kappa}$ & 債務平均残存満期、ロールオーバー上限金利、最低インタレスト・カバレッジ比 & 命題\ref{prop:debt-maturity-wall} \\
+$\pi_{\mathrm{inf}},\ \theta_{\mathrm{pass}}$ & 一般物価インフレ率、価格転嫁率（インフレ運転資本罠） & 命題\ref{prop:inflation-nwc-trap} \\
+$v(\delta;\theta),\ \theta_{\mathrm{sk}}$ & 買い手異質評価関数、高単価スキミング臨界類型 & 命題\ref{prop:heterogeneous-valuation} \\
+$\sigma_{\mathrm{sw}},\ \sigma_{\mathrm{sw}}^\star$ & 顧客切替費用（堀の厚さ）、永久非座礁のための臨界切替費用 & 命題\ref{prop:entry-competition-gamma} \\
+$\psi_{\mathrm{gov}},\ P^\star_{\mathrm{eff}}$ & ガバナンス株主還元実行係数、ガバナンス調整後吸収床 $\psi_{\mathrm{gov}} P^\star_{\mathrm{floor}}$ & 命題\ref{prop:governance-floor-discount} \\
+$f^\star_{\mathrm{jump}},\ \lambda_{\mathrm{reg}},\ x_{\mathrm{cap}}$ & 厚尾ジャンプ下ケリー最適レバレッジ、規制発動強度、上限規制値 & 命題\ref{prop:jump-kelly-ruin}・\ref{prop:endogenous-institution} \\
 \end{longtable}
 
 \subsection*{章限定で再利用される記号の適用範囲}
 
-本稿では文献慣行に従い、少数の文字を異なる章で局所的に再利用している。混同を避けるため適用範囲を表\ref{tab:notation-scoped}に明示する。
+本稿では文献慣行に従い、少数の文字を異なる章で局所的に再利用している。混同を避けるため適用範囲を表\ref{tab:notation-scoped}に明示する。なお第\ref{ch:ext-macro-markets}章内で重複しえたガバナンス係数は $\psi_{\mathrm{gov}}$ と明示的に区別し、無印 $\psi$ は命題\ref{prop:hysteresis-revival}の再利用可能沈没資産割合に限定している。
 
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}lX@{}}

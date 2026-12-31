@@ -22,30 +22,35 @@
 \label{sec:theory-roadmap}
 
 第\ref{part:theory}部は、四つの基礎章を論理的な依存順に積み上げ、
-さらに第\ref{ch:extensions}章で基礎仮定を解除した拡張を与える。
+さらに第\ref{ch:extensions}章（個社・二面動学拡張と統一状態空間）および第\ref{ch:ext-macro-markets}章（相転移・参入競争・多主体信用網・ガバナンス付き株式市場境界）へ拡張する。
 各章が前章から何を受け取り、何を導いて次章へ渡すかを表\ref{tab:theory-roadmap}に示す。
 
 \begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}llX@{}}
 \toprule
 章 & 役割 & 導入する対象と中心命題 \\
 \midrule
-第\ref{sec:phi}章 & 枠組みと実装可能性 & 基本集合、写像 $\Phi:\Delta\to\Pi$、六自由度、費用分割 $C_{\mathrm{prod}}+C_{\mathrm{admin}}$、検証可能情報 $\mathcal{G}$ による実装可能性（命題\ref{prop:implementable}） \\
-第\ref{sec:kappa}章 & 信用と現金恒等式 & 信用ポジション $\kappa_i=D_i-P_i$（反対称性・加法性・$\bar\kappa_i=r_i\tau_i$）、運転資本 $W$、現金恒等式 $M=E+K_{\mathrm{debt}}-W-A$（命題\ref{prop:cash}・\ref{prop:cash-net}）、拘束現金と $\kappa_K$ の境界 \\
-第\ref{sec:growth}章 & 経路制約と成長限界 & 経路制約 $M(t,\omega)\geq 0$（黒字倒産）、$\CCC=\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$、水準制約（基本不等式・$r^{\max}$・尖頭）、変化制約（$\FCF$・$g^\star$・枯渇時刻）、比較静学（限界代替率） \\
+第\ref{sec:phi}章 & 枠組みと実装可能性 & 基本集合（定義\ref{def:primitives}）、写像 $\Phi:\Delta\to\Pi$（定義\ref{def:bizmodel}）、キャッシュフロー（定義\ref{def:cashflow}）、六自由度、費用分割、検証可能情報 $\mathcal{G}$ による実装可能性（命題\ref{prop:implementable}） \\
+第\ref{sec:kappa}章 & 信用と現金恒等式 & 信用ポジション $\kappa_i=D_i-P_i$（定義\ref{def:kappa}；反対称性・加法性）、決済の遅れ $\tau_i$（定義\ref{def:lag}；$\bar\kappa_i=r_i\tau_i$）、運転資本 $W$、現金恒等式 $M=E+K_{\mathrm{debt}}-W-A$（命題\ref{prop:cash}・\ref{prop:cash-net}）、拘束現金と $\kappa_K$ の境界 \\
+第\ref{sec:growth}章 & 経路制約と成長限界 & 最適化問題と経路制約 $M(t,\omega)\geq 0$（定義\ref{def:opt-problem}；黒字倒産）、$\CCC$（定義\ref{def:ccc}；$\sum (r_i/r)\tau_i+\tau_{\mathrm{inv}}$）、水準制約（基本不等式・$r^{\max}$・尖頭）、変化制約（$\FCF$・$g^\star$・枯渇時刻）、比較静学（限界代替率） \\
 第\ref{sec:surplus}章 & 余剰・リスク・構造階層 & リスク操作三分類と集約（命題\ref{prop:pooling}）、権利と行使の乖離と容量制約（命題\ref{prop:capacity}）、割引因子異質性、余剰三分解 $\phi=\phi_{\mathrm{prod}}+\phi_{\mathrm{barg}}+\phi_{\mathrm{cog}}$、認知余剰の現金中立性、五層構造 \\
-第\ref{ch:extensions}章 & 基礎仮定の拡張 & 確率動学（破産確率・$r^{\min}$）、$\Phi$ 移行の現金の谷、債権流動化（臨界率 $\eta^\star=g^\star$）、二面均衡（$m$--$\CCC$ 共変）、$C_{\mathrm{admin}}$・$\mathcal{G}$ の内生化、内生相関 $\rho(n)$・メニュー自己選択・時間依存容量 $\mathrm{Cap}(t)$ \\
+第\ref{ch:extensions}章 & 個社・二面動学の拡張 & 統一状態空間（定義\ref{def:master-state-space}）、確率・ジャンプ拡散破産、移行の谷と離散 FCF 橋渡し、債権流動化、債務満期壁とインフレ罠、二面均衡、内生 $C_{\mathrm{admin}}$・$\mathcal{G}$・相関・時間容量、スクリーニング・実物オプション・異質評価 \\
+第\ref{ch:ext-macro-markets}章 & 競争・信用網・市場境界 & 相転移・ヒステリシス・連立座礁と参入競争による $\gamma$・堀内生化、多主体信用網と Eisenberg--Noe 不動点清算、希薄化壁・ガバナンス係数 $\psi_{\mathrm{gov}}$ 付き吸収床・厚尾ジャンプケリー・内生制度フィードバック \\
 \bottomrule
 \end{tabularx}
-\captionof{table}{第\ref{part:theory}部の導出鎖。各章は前章の結果のみを前提とする。}
+}
+\captionof{table}{第\ref{part:theory}部（第\ref{sec:phi}章〜第\ref{ch:ext-macro-markets}章）の導出鎖。各章は前章の結果のみを前提とする。}
 \label{tab:theory-roadmap}
 \end{center}
 
 第\ref{sec:phi}章と第\ref{sec:kappa}章が\textbf{定義と会計恒等式の土台}を与え、
 第\ref{sec:growth}章がそこに現金非負の経路制約を課して\textbf{存続と成長の限界}を導き、
 第\ref{sec:surplus}章が\textbf{余剰の源泉・耐久性・可変性}を統合し、
-第\ref{ch:extensions}章が六つの基礎仮定を解除して\textbf{確率・移行・流動化・均衡・内生費用・内生相関と容量}へ拡張する。
-第\ref{part:catalog}部以降の演繹と実証は、すべてこの基礎体系の上で展開される。
+第\ref{ch:extensions}章が統一状態空間の上で\textbf{個社・二面動学と債務・インフレ・不確実性}へ拡張し、
+第\ref{ch:ext-macro-markets}章が\textbf{相転移・競争参入・多主体信用網・株式市場と制度}まで閉じた体系として接続する。
+第\ref{part:catalog}部以降の演繹と実証は、すべてこの第\ref{part:theory}部の体系の上で展開される。
 
 \section{本稿の構成と読み方}
 
@@ -111,7 +116,7 @@
 その多くが棄却された。本稿の枠組みは記述の道具として機能するが、
 記述された量が何を予測するかについて、本稿は確立した結果を持たない。
 
-\textbf{それにもかかわらず本稿は28の含意を事前に固定している。} 理由は二つある。
+\textbf{それにもかかわらず本稿は32の含意（重複除き31件）を事前に固定している。} 理由は二つある。
 
 一つは、記述の枠組みが\textbf{観測されたどんな事実にも事後の説明を与えられる}ためである。
 説明できることは、枠組みが正しいことの証拠にならない。
@@ -148,6 +153,7 @@ $\CCC$、$\kappa$、$\Phi$ という記述が機能するかどうかと、
 \section{基本集合}
 
 \begin{definition}[基本集合]
+\label{def:primitives}
 以下の四つを基本集合として置く。
 \begin{align}
 N &= \{0,1,\dots,n\} && \text{主体の集合。}\ 0\ \text{は対象企業} \\
@@ -193,6 +199,7 @@ $\Delta$ を\emph{履行スケジュールの空間}、$\Pi$ を\emph{決済ス�
 \section{履行から決済への写像}
 
 \begin{definition}[ビジネスモデル]
+\label{def:bizmodel}
 式\eqref{eq:spaces}の $\Delta$ と $\Pi$ を用いて、
 ビジネスモデルを写像
 \begin{equation}
@@ -219,6 +226,7 @@ $\Phi$ の選択が $\phi$ の各項をどう動かすかは、
 式\eqref{eq:phi}の $\Phi$ が定まれば、主体ごとの決済が定まる。これをキャッシュフローと呼ぶ。
 
 \begin{definition}[キャッシュフロー]
+\label{def:cashflow}
 履行 $\delta\in\Delta$ を一つ定めると、$\Phi$ はその像として決済の組
 $\pi = \Phi(\delta) \in \Pi$ を返す。$\Pi$ の元は主体ごとの関数の組であるから、
 その第 $i$ 成分 $\pi_i$ は $T\times\Omega$ 上の関数である。これを
@@ -636,6 +644,7 @@ P_i(t) = \int_0^t \pi_i(s)\,ds
 $D_i$ は契約対価ベースで与えた価値、$P_i$ は受け取った対価である。
 
 \begin{definition}[信用ポジション]
+\label{def:kappa}
 主体 $i$ に対する信用ポジションを
 \begin{equation}
 \kappa_i(t) = D_i(t) - P_i(t)
@@ -898,6 +907,7 @@ $\kappa_i$ は累積の差であり、その内実は\textbf{履行と決済の�
 これを明示する。
 
 \begin{definition}[決済の遅れ]
+\label{def:lag}
 主体 $i\in N_{\mathrm{op}}$ について、履行から決済までの平均的な遅れ（決済時刻 $-$ 履行時刻）を
 $\tau_i$ と書く。決済が履行より遅い場合を $\tau_i>0$（後払い）、早い場合を $\tau_i<0$（前払い）とする。
 企業から $i$ への符号付き履行価値速度を $r_i$ と書く
@@ -1182,6 +1192,7 @@ $M(t) = M_{\mathrm{free}}(t) + M_{\mathrm{locked}}(t)$ と扱う必要がある�
 制約に現れる $M(t,\omega)$ は命題\ref{prop:cash}の現金残高である。
 
 \begin{definition}[最適化問題]
+\label{def:opt-problem}
 瞬間余剰流量を $\phi(t)$、連続時間割引率を $\rho_0>0$（離散時間モデルでは期間利益 $\phi_t$、割引因子 $\beta=e^{-\rho_0}\in(0,1)$）として、
 \begin{align}
 \max_{\Phi}\quad & \E\!\left[\int_0^{H} e^{-\rho_0 t}\,\phi(t)\,dt\right]
@@ -1249,6 +1260,7 @@ $\phi>0$ は式\eqref{eq:equity}を通じて $E$ を増やすが、
 $W$ は式\eqref{eq:kappa}の $\kappa_i$ の和であるから、$\CCC$ も $\Phi$ に依存する。
 
 \begin{definition}[キャッシュコンバージョンサイクル]
+\label{def:ccc}
 定常状態において
 \begin{equation}
 \CCC = \frac{W}{r}

@@ -7,8 +7,8 @@ import Mathlib.Tactic.Positivity
 import BizModelFormalism.Ch06_Extensions
 
 /-!
-# Chapter 6 (Section 6.7): Phase Transitions, Hysteresis Revival, Stranded Assets & Open Boundary
-(`src/ch_extensions.tex`, Section `sec:ext-phase-transition`)
+# Chapter 7 (Section 7.1): Phase Transitions, Hysteresis Revival, Stranded Assets & Open Boundary
+(`src/ch_ext_macro_markets.tex`, Section `sec:ext-phase-transition`)
 
 Machine-checked formal proofs for the four dynamical-boundary propositions introduced in v0.29.15:
 1. `prop_phase_transition_sign_flip`: Discontinuous survival regime flip across critical

@@ -1241,7 +1241,7 @@ exact discrete FCF bridge $g/(1+g)$ and maintenance/growth CapEx bifurcation
 (Proposition~\ref{prop:inflation-nwc-trap}), heterogeneous buyer valuation $v(\delta;\theta)$
 (Proposition~\ref{prop:heterogeneous-valuation}), entry-competition micro-foundation of $\gamma$
 and moat survival (Proposition~\ref{prop:entry-competition-gamma}), governance-augmented absorption
-floors with payout coefficient $\psi$ unifying US SBC leakage and Japan cash hoarding
+floors with payout coefficient $\psi_{\mathrm{gov}}$ unifying US SBC leakage and Japan cash hoarding
 (Proposition~\ref{prop:governance-floor-discount}), fat-tail discrete-jump Kelly ruin cliffs $1/J$
 (Proposition~\ref{prop:jump-kelly-ruin}), and endogenous institutional feedback
 (Proposition~\ref{prop:endogenous-institution}).
@@ -1253,6 +1253,36 @@ Knaster--Tarski \texttt{sSup} proof of Eisenberg--Noe greatest clearing fixed-po
 cash monotonicity, and monotone Picard iteration), and \texttt{Ch07\_AdvancedPillars.lean} (14
 theorems covering all nine new propositions), audited under standard axioms via
 \texttt{AxiomCheck.lean}.
+\end{enumerate}
+
+\section{Theory consolidation, symbol disambiguation, and Lean 4 unification at stage 52 (160 theorems)}
+
+Following a post-Stage-51 audit of the entire deductive core, Stage~52 (\texttt{v0.33.0}) executed a
+six-item structural consolidation pass:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Intra-chapter symbol disambiguation and Appendix~\ref{app:notation} sync.}
+Renamed the governance payout coefficient to $\psi_{\mathrm{gov}}$ across the manuscript, reserving
+unadorned $\psi$ exclusively for the reusable legacy asset share (Proposition~\ref{prop:hysteresis-revival}),
+registered all Stage-51 symbols in Table~\ref{tab:notation-ext}, and updated chapter references in
+Table~\ref{tab:lean-verification}.
+\item \textbf{Chapter~1 roadmap refresh and seven foundational definition labels.}
+Updated Table~\ref{tab:theory-roadmap} to cover all six chapters of Part~\ref{part:theory} (Chapters~2--7),
+updated the pre-registered implication count to 32 (31 distinct), and labelled the seven foundational
+definitions (Definitions~\ref{def:primitives}, \ref{def:bizmodel}, \ref{def:cashflow}, \ref{def:kappa},
+\ref{def:lag}, \ref{def:opt-problem}, and~\ref{def:ccc}).
+\item \textbf{Section split in Chapter~\ref{ch:extensions}, logical reorder in Chapter~\ref{ch:ext-macro-markets}, and cross-part specialization maps.}
+Split Section~\ref{sec:ext-transfer} into credit transfer (Section~\ref{sec:ext-transfer}) and debt
+maturity walls and inflation traps (Section~\ref{sec:ext-debt-inflation}); moved
+Proposition~\ref{prop:entry-competition-gamma} immediately after coupled stranding in
+Section~\ref{sec:ext-phase-transition}; added the general-versus-baseline limit table
+(Table~\ref{tab:theory-limit-hierarchy}) in Section~\ref{sec:ext-summary}; and added the
+Part~\ref{part:catalog}--Part~\ref{part:theory} specialization map
+(Table~\ref{tab:part1-part2-mapping}) in Chapter~\ref{ch:modern-cases}.
+\item \textbf{Lean~4 deduplication and \texttt{FirmState} hub projections (157 $\to$ 160 theorems, 0 \texttt{sorry}).}
+Unified \texttt{EisenbergNoeTarski.lean} directly onto \texttt{Ch06Network.enStep} (removing the duplicate
+\texttt{enOp} definition) and added three hub projection theorems on \texttt{FirmState} in
+\texttt{MasterSystem.lean} ($r^{\max}$, debt covenant wall, and governance absorption floor),
+bringing the verified suite to 160 theorems under standard axioms only.
 \end{enumerate}
 
 \section{Changes of structure}

@@ -7,7 +7,7 @@
 本章では同一の状態空間を\textbf{市場・産業・資本市場のマクロ構造}へ接続し、
 (1) パラメータ変化に伴う臨界相転移・座礁資産化および参入競争ゲームによるマージン減衰率 $\gamma$ の内生化（第\ref{sec:ext-phase-transition}節）、
 (2) 多主体間の信用保存則・連鎖破綻・10-K 集中度閾値と Eisenberg--Noe 単調清算（第\ref{sec:ext-network}節）、および
-(3) 希薄化壁・ガバナンス係数 $\psi$ 付き吸収床・厚尾ジャンプ下ケリー破産崖・内生制度フィードバックを含む株式市場境界（第\ref{sec:ext-market-valuation}節）を演繹する。
+(3) 希薄化壁・ガバナンス係数 $\psi_{\mathrm{gov}}$ 付き吸収床・厚尾ジャンプ下ケリー破産崖・内生制度フィードバックを含む株式市場境界（第\ref{sec:ext-market-valuation}節）を演繹する。
 
 %------------------------------------------------------------
 \section{相転移・ヒステリシス再復活・ライフサイクル高速化と開放境界}
@@ -168,7 +168,35 @@ $e^{-\gamma t^\star_{\mathrm{strand}}}=(s_{\mathrm{req}}-s_\infty)/(s_0-s_\infty
 
 \subsection{開放状態空間 \texorpdfstring{$\Omega\setminus\hat\Omega$}{Ω \textbackslash{} Ω̂} とモデル内決定不能性}
 
-以上の相転移・再復活・ライフサイクル高速化はいずれも、外部からの制御変数（新技術・文化的再評価・金利・制度ショック）によって駆動される。
+\subsection{参入競争ゲームによるマージン減衰率 \texorpdfstring{$\gamma$}{gamma} と堀（Moat）生存条件の内生化}
+
+命題\ref{prop:coupled-margin-compression}では競争による利益率減衰率 $\gamma$ と長期均衡マージン $s_\infty$ を外生パラメータとして置いた。
+しかし実市場では、資本参入障壁 $k_A$ と顧客切替費用（スイッチングコスト）$\sigma_{\mathrm{sw}}$ の大きさによって $\gamma$ と $s_\infty$ が内生的に決まり、
+第\ref{sec:ext-emp-h3u}節（H3）で較正する「専業 AI ネオクラウドの座礁 対 ソフト統合ハイパースケーラの非座礁」の分岐を生む（命題\ref{prop:entry-competition-gamma}）。
+
+\begin{proposition}[参入競争・切替費用による $\gamma$ 内生化と堀（Moat）の生存境界]
+\label{prop:entry-competition-gamma}
+基準参入速度 $\chi_0>0$、資本強度障壁係数 $\eta_k\geq 0$、切替費用障壁係数 $\eta_s>0$、完全競争下限マージン $s_{\mathrm{comp}}\geq 0$、および売上比切替費用（顧客ロックイン率）$\sigma_{\mathrm{sw}}\in[0,1)$ の下で、
+自由参入競争により定常均衡マージンが $s_\infty(\sigma_{\mathrm{sw}}) := s_{\mathrm{comp}} + \sigma_{\mathrm{sw}}$、
+実効減衰速度が $\gamma(k_A,\sigma_{\mathrm{sw}}) := \chi_0 / (1 + \eta_k k_A + \eta_s \sigma_{\mathrm{sw}})$ で与えられるとする。
+実効資本コスト率 $r_{\mathrm{eff}} = \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$（必要マージン $s_{\mathrm{req}} = k_A r_{\mathrm{eff}}$）に対し、次が成立する。
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{切替費用の二重保護効果}：ロックイン率の増加（$\sigma_{\mathrm{sw},1} < \sigma_{\mathrm{sw},2}$）は、長期マージン床 $s_\infty$ を狭義に引き上げると同時に、競争減衰速度 $\gamma$ を狭義に低下させる。
+\item \textbf{堀（Moat）の厳密生存条件}：長期均衡でも座礁せず存続する（$s_\infty(\sigma_{\mathrm{sw}}) > s_{\mathrm{req}}$、ゆえに $t^\star_{\mathrm{strand}}=\infty$）ための必要十分条件は、顧客切替費用が臨界堀閾値
+  \begin{equation}
+  \sigma_{\mathrm{sw}} \;>\; \sigma_{\mathrm{sw}}^\star \;:=\; k_A\,r_{\mathrm{eff}} - s_{\mathrm{comp}}
+  \label{eq:moat-survival-cond}
+  \end{equation}
+  を厳密に上回ることである。コモディティ提供者（$\sigma_{\mathrm{sw}}=0$ かつ $s_{\mathrm{comp}} < k_A r_{\mathrm{eff}}$）は必ず有限時間 $t^\star_{\mathrm{strand}}<\infty$ で座礁する。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $s_\infty(\sigma_{\mathrm{sw}}) = s_{\mathrm{comp}}+\sigma_{\mathrm{sw}}$ は $\sigma_{\mathrm{sw}}$ について狭義増加。また分母 $1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}}>0$ は $\eta_s>0$ より狭義増加するため $\gamma=\chi_0/(1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}})$ は狭義減少する。
+(2) $s_{\mathrm{comp}}+\sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} \iff \sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} - s_{\mathrm{comp}}$ であり、命題\ref{prop:coupled-margin-compression}の座礁条件 $s_\infty < s_{\mathrm{req}}$ の否定に一致する。
+\end{proof}
+
+以上の相転移・再復活・座礁資産・参入競争はいずれも、外部からの制御変数（新技術・文化的再評価・金利・制度ショック）によって駆動される。
 最後に、閉じたキャッシュフロー体系が原理的に越えられない認識論的境界をメタ命題として明記する。
 
 \begin{proposition}[開放状態空間におけるモデル内決定不能性]
@@ -196,7 +224,7 @@ $f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{
 命題\ref{prop:open-boundary-undecidability}が画定する線引きは明快である。
 厳密な算術形式体系のゲーデル不完全性定理の比喩ではなく、非閉鎖状態空間 $\Omega\setminus\hat\Omega$ 上の演繹制約として、
 \textbf{「外生要因の仮定なしに無条件の未来は決まらないが、外生制御パラメータの位置を条件づけた瞬間に相転移・淘汰・再復活の境界は一意に決まる」}
-という本理論の予測可能性の正確な射程が定まる（本節の三命題の数値例を例\ref{ex:phase-revival-stranded}に示す）。
+という本理論の予測可能性の正確な射程が定まる（本節の数値例を例\ref{ex:phase-revival-stranded}に示す）。
 
 \begin{example}[沈没インフラ上の再復活・技術加速による座礁資産化・開放境界の数値例]
 \label{ex:phase-revival-stranded}
@@ -228,34 +256,6 @@ $f(x)=\mathrm{true}$ は $V(x,\theta_{-})>0$ を含意し、仮定 $V(x,\theta_{
   $\theta < \theta^\star = 15/36 = 41.67\%$（簿価の $58.33\%$ 以上の減損切下げ）を要する。
 \end{enumerate}
 \end{example}
-
-\subsection{参入競争ゲームによるマージン減衰率 \texorpdfstring{$\gamma$}{gamma} と堀（Moat）生存条件の内生化}
-
-命題\ref{prop:coupled-margin-compression}では競争による利益率減衰率 $\gamma$ と長期均衡マージン $s_\infty$ を外生パラメータとして置いた。
-しかし実市場では、資本参入障壁 $k_A$ と顧客切替費用（スイッチングコスト）$\sigma_{\mathrm{sw}}$ の大きさによって $\gamma$ と $s_\infty$ が内生的に決まり、
-第\ref{sec:ext-emp-h3u}節（H3）で較正する「専業 AI ネオクラウドの座礁 対 ソフト統合ハイパースケーラの非座礁」の分岐を生む（命題\ref{prop:entry-competition-gamma}）。
-
-\begin{proposition}[参入競争・切替費用による $\gamma$ 内生化と堀（Moat）の生存境界]
-\label{prop:entry-competition-gamma}
-基準参入速度 $\chi_0>0$、資本強度障壁係数 $\eta_k\geq 0$、切替費用障壁係数 $\eta_s>0$、完全競争下限マージン $s_{\mathrm{comp}}\geq 0$、および売上比切替費用（顧客ロックイン率）$\sigma_{\mathrm{sw}}\in[0,1)$ の下で、
-自由参入競争により定常均衡マージンが $s_\infty(\sigma_{\mathrm{sw}}) := s_{\mathrm{comp}} + \sigma_{\mathrm{sw}}$、
-実効減衰速度が $\gamma(k_A,\sigma_{\mathrm{sw}}) := \chi_0 / (1 + \eta_k k_A + \eta_s \sigma_{\mathrm{sw}})$ で与えられるとする。
-実効資本コスト率 $r_{\mathrm{eff}} = \rho + (1-\zeta)\lambda_{\mathrm{trend}} > 0$（必要マージン $s_{\mathrm{req}} = k_A r_{\mathrm{eff}}$）に対し、次が成立する。
-\begin{enumerate}[label=(\arabic*)]
-\item \textbf{切替費用の二重保護効果}：ロックイン率の増加（$\sigma_{\mathrm{sw},1} < \sigma_{\mathrm{sw},2}$）は、長期マージン床 $s_\infty$ を狭義に引き上げると同時に、競争減衰速度 $\gamma$ を狭義に低下させる。
-\item \textbf{堀（Moat）の厳密生存条件}：長期均衡でも座礁せず存続する（$s_\infty(\sigma_{\mathrm{sw}}) > s_{\mathrm{req}}$、ゆえに $t^\star_{\mathrm{strand}}=\infty$）ための必要十分条件は、顧客切替費用が臨界堀閾値
-  \begin{equation}
-  \sigma_{\mathrm{sw}} \;>\; \sigma_{\mathrm{sw}}^\star \;:=\; k_A\,r_{\mathrm{eff}} - s_{\mathrm{comp}}
-  \label{eq:moat-survival-cond}
-  \end{equation}
-  を厳密に上回ることである。コモディティ提供者（$\sigma_{\mathrm{sw}}=0$ かつ $s_{\mathrm{comp}} < k_A r_{\mathrm{eff}}$）は必ず有限時間 $t^\star_{\mathrm{strand}}<\infty$ で座礁する。
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(1) $s_\infty(\sigma_{\mathrm{sw}}) = s_{\mathrm{comp}}+\sigma_{\mathrm{sw}}$ は $\sigma_{\mathrm{sw}}$ について狭義増加。また分母 $1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}}>0$ は $\eta_s>0$ より狭義増加するため $\gamma=\chi_0/(1+\eta_k k_A+\eta_s\sigma_{\mathrm{sw}})$ は狭義減少する。
-(2) $s_{\mathrm{comp}}+\sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} \iff \sigma_{\mathrm{sw}} > k_A r_{\mathrm{eff}} - s_{\mathrm{comp}}$ であり、命題\ref{prop:coupled-margin-compression}の座礁条件 $s_\infty < s_{\mathrm{req}}$ の否定に一致する。
-\end{proof}
 
 %------------------------------------------------------------
 \section{多主体キャッシュフロー・ネットワーク動学：保存則・連鎖破綻・産業循環}
@@ -598,37 +598,38 @@ $f>2f^\star \implies g_{\mathrm{geom}}(f)<r_f$ および $0<f<2f^\star \implies 
 \end{enumerate}
 \end{example}
 
-\subsection{ガバナンス係数 \texorpdfstring{$\psi$}{psi}・厚尾ジャンプケリー・内生制度フィードバック}
+\subsection{ガバナンス係数 \texorpdfstring{$\psi_{\mathrm{gov}}$}{psi\_gov}・厚尾ジャンプケリー・内生制度フィードバック}
 
 第\ref{sec:ext-emp-market}節（M7）および第\ref{sec:ext-emp-japan}節（J1--J3）で検証する三つの構造――
 (1) 米国型 SBC 漏出と日本型過剰現金死蔵（PBR $1$ 倍割れ）の双対性、
 (2) 離散厚尾ショック下でのケリー破産壁の手前移動（$f=6.0\times < 2f^\star=7.64\times$）、および
 (3) 2023 年東証改革や独禁法制に代表される制度層の内生的フィードバック（第\ref{ch:conclusion}章弱点 (B)(3)）――を
-三つの閉形式命題（命題\ref{prop:governance-floor-discount}--\ref{prop:endogenous-institution}）として統合する。
+三つの閉形式命題（命題\ref{prop:governance-floor-discount}--\ref{prop:endogenous-institution}）として統合する
+（なお沈没資産の再利用比率 $\psi$ と区別するため、ガバナンス還元率は $\psi_{\mathrm{gov}}$ と記す）。
 
-\begin{proposition}[ガバナンス係数 $\psi$ 付き吸収床・日米エージェンシー双対性と制度改革再評価]
+\begin{proposition}[ガバナンス係数 $\psi_{\mathrm{gov}}$ 付き吸収床・日米エージェンシー双対性と制度改革再評価]
 \label{prop:governance-floor-discount}
 株主帰属フリーキャッシュフロー $\FCF_{\mathrm{own}}=\FCF-\mathrm{SBC}>0$、成長率 $g<\rho$ を持つ企業において、
-経営者が $\FCF_{\mathrm{own}}$ のうち比率 $\psi\in(0,1]$ のみを自社株買い・配当として株主へ還元し、残余 $1-\psi$ を低収益保蔵・非効率投資へ滞留させるとする。
-実効無機質吸収床を $P^\star_{\mathrm{eff}}(\psi) := \frac{\psi\,\FCF_{\mathrm{own}}}{\rho-g} = \psi\,P^\star_{\mathrm{floor}}$ とおくと次が成立する。
+経営者が $\FCF_{\mathrm{own}}$ のうち比率 $\psi_{\mathrm{gov}}\in(0,1]$ のみを自社株買い・配当として株主へ還元し、残余 $1-\psi_{\mathrm{gov}}$ を低収益保蔵・非効率投資へ滞留させるとする。
+実効無機質吸収床を $P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}}) := \frac{\psi_{\mathrm{gov}}\,\FCF_{\mathrm{own}}}{\rho-g} = \psi_{\mathrm{gov}}\,P^\star_{\mathrm{floor}}$ とおくと次が成立する。
 \begin{enumerate}[label=(\arabic*)]
-\item \textbf{現金死蔵ディスカウント}：$\psi_1 < \psi_2$ ならば $P^\star_{\mathrm{eff}}(\psi_1) < P^\star_{\mathrm{eff}}(\psi_2)$ であり、
-  完全還元床に対する構造的割引率は $1 - P^\star_{\mathrm{eff}}(\psi)/P^\star_{\mathrm{floor}} = 1-\psi$ である（$\psi\ll 1$ の企業では潤沢な $\FCF$ があっても PBR $1$ 倍割れディスカウントが永続する）。
-\item \textbf{米国 SBC 漏出と日本現金死蔵の双対性}：$\mathrm{SBC}>0$ かつ $\psi<1$ のとき、株主実効還元フローは
+\item \textbf{現金死蔵ディスカウント}：$\psi_{\mathrm{gov},1} < \psi_{\mathrm{gov},2}$ ならば $P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},1}) < P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},2})$ であり、
+  完全還元床（$\psi_{\mathrm{gov}}=1$、命題\ref{prop:market-buyback-floor}）に対する構造的割引率は $1 - P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov}})/P^\star_{\mathrm{floor}} = 1-\psi_{\mathrm{gov}}$ である（$\psi_{\mathrm{gov}}\ll 1$ の企業では潤沢な $\FCF$ があっても PBR $1$ 倍割れディスカウントが永続する）。
+\item \textbf{米国 SBC 漏出と日本現金死蔵の双対性}：$\mathrm{SBC}>0$ かつ $\psi_{\mathrm{gov}}<1$ のとき、株主実効還元フローは
   \begin{equation}
-  \psi(\FCF - \mathrm{SBC}) \;<\; \FCF
+  \psi_{\mathrm{gov}}(\FCF - \mathrm{SBC}) \;<\; \FCF
   \label{eq:governance-eff-floor}
   \end{equation}
-  と厳密に目減りする（米国では $\mathrm{SBC}>0$ が分子を削り、日本では $\psi<1$ が分子を圧縮する双対歪みである）。
-\item \textbf{ガバナンス改革による吸収床の再評価}：外生的な制度・ガバナンス改革により還元率が $\psi_0\to\psi_1$（$\Delta\psi=\psi_1-\psi_0>0$）へ引き上げられると、
-  実効吸収床は比率 $\bigl(P^\star_{\mathrm{eff}}(\psi_1)-P^\star_{\mathrm{eff}}(\psi_0)\bigr)/P^\star_{\mathrm{eff}}(\psi_0) = \Delta\psi/\psi_0 > 0$ だけ厳密に上昇する。
+  と厳密に目減りする（米国では $\mathrm{SBC}>0$ が分子を削り、日本では $\psi_{\mathrm{gov}}<1$ が分子を圧縮する双対歪みである）。
+\item \textbf{ガバナンス改革による吸収床の再評価}：外生的な制度・ガバナンス改革により還元率が $\psi_{\mathrm{gov},0}\to\psi_{\mathrm{gov},1}$（$\Delta\psi_{\mathrm{gov}}=\psi_{\mathrm{gov},1}-\psi_{\mathrm{gov},0}>0$）へ引き上げられると、
+  実効吸収床は比率 $\bigl(P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},1})-P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},0})\bigr)/P^\star_{\mathrm{eff}}(\psi_{\mathrm{gov},0}) = \Delta\psi_{\mathrm{gov}}/\psi_{\mathrm{gov},0} > 0$ だけ厳密に上昇する。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) $\FCF_{\mathrm{own}}/(\rho-g)>0$ より $\psi_1<\psi_2 \implies \psi_1 P^\star_{\mathrm{floor}} < \psi_2 P^\star_{\mathrm{floor}}$、割引率は $1-\psi$。
-(2) $\FCF-\mathrm{SBC}<\FCF$ かつ $0<\psi<1$ より $\psi(\FCF-\mathrm{SBC}) < \FCF-\mathrm{SBC} < \FCF$。
-(3) $P^\star_{\mathrm{floor}}>0$ を約分すれば $(\psi_1-\psi_0)/\psi_0 = \Delta\psi/\psi_0 > 0$ を得る。
+(1) $\FCF_{\mathrm{own}}/(\rho-g)>0$ より $\psi_{\mathrm{gov},1}<\psi_{\mathrm{gov},2} \implies \psi_{\mathrm{gov},1} P^\star_{\mathrm{floor}} < \psi_{\mathrm{gov},2} P^\star_{\mathrm{floor}}$、割引率は $1-\psi_{\mathrm{gov}}$。
+(2) $\FCF-\mathrm{SBC}<\FCF$ かつ $0<\psi_{\mathrm{gov}}<1$ より $\psi_{\mathrm{gov}}(\FCF-\mathrm{SBC}) < \FCF-\mathrm{SBC} < \FCF$。
+(3) $P^\star_{\mathrm{floor}}>0$ を約分すれば $(\psi_{\mathrm{gov},1}-\psi_{\mathrm{gov},0})/\psi_{\mathrm{gov},0} = \Delta\psi_{\mathrm{gov}}/\psi_{\mathrm{gov},0} > 0$ を得る。
 \end{proof}
 
 \begin{proposition}[厚尾・離散ジャンプ下のケリー破産崖と最適レバレッジの左方移動]
@@ -669,10 +670,31 @@ $x_t - x_{\mathrm{cap}} > 0$ と $0<\lambda_{\mathrm{reg}}<1$ より $x_{t+1} - 
 $k$ に関する数学的帰納法より $x_k - x_{\mathrm{cap}} = (1-\lambda_{\mathrm{reg}})^k(x_0 - x_{\mathrm{cap}})$ を得る。
 \end{proof}
 
-\section{第\ref{part:theory}部の統合：統一状態空間から類型・方法・実証へ}
+\section{第\ref{part:theory}部の統合：統一状態空間・極限包含構造・類型および実証への接続}
 \label{sec:ext-summary}
 
 第\ref{ch:extensions}章と本章（第\ref{ch:ext-macro-markets}章）の二章構成により、第\ref{sec:phi}章〜第\ref{sec:surplus}章の基礎体系が残していたすべての主要簡略化境界――
-統一状態空間（定義\ref{def:master-state-space}）、確率・ジャンプ拡散破産、移行と離散 FCF 橋渡し・投資二分解、債権流動化・債務満期壁・インフレ運転資本罠、二面均衡、内生費用・情報構造、内生相関・自己選択・時間依存容量、逆選択・実物オプション・異質評価、相転移・参入競争ゲームによる $\gamma$ 内生化、多主体信用網と Eisenberg--Noe 不動点清算、およびガバナンス係数 $\psi$・厚尾ジャンプケリー・内生制度フィードバックを含む株式市場境界――が
+統一状態空間（定義\ref{def:master-state-space}）、確率・ジャンプ拡散破産、移行と離散 FCF 橋渡し・投資二分解、債権流動化、債務満期壁・インフレ運転資本罠、二面均衡、内生費用・情報構造、内生相関・自己選択・時間依存容量、逆選択・実物オプション・異質評価、相転移・参入競争ゲームによる $\gamma$ 内生化、多主体信用網と Eisenberg--Noe 不動点清算、およびガバナンス係数 $\psi_{\mathrm{gov}}$・厚尾ジャンプケリー・内生制度フィードバックを含む株式市場境界――が
 単一の保存則・経路制約体系の上で閉じた形に統合された（すべて Lean 4 + Mathlib で機械検証済み、付録\ref{app:proofs}）。
-これらの演繹的境界の現実妥当性は、第\ref{part:catalog}部の類型論・現代ユースケース演繹を経て、第\ref{part:results}部（とりわけ第\ref{ch:ext-emp}章の E1--E10・M1--M7・J1--J3・H3・U1--U3）で体系的に検証される。
+さらに各一般命題が基礎体系の基準命題を厳密な特殊極限として包含する階層関係を表\ref{tab:theory-limit-hierarchy}に整理する。
+
+\begin{center}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+領域 & 基準命題（特殊極限） & 一般化命題 & 極限条件（基準の一致） \\
+\midrule
+破産・安全バッファ & 命題\ref{prop:ruin-prob}・系\ref{cor:buffer-min} & 命題\ref{prop:jump-diffusion-ruin} & $\lambda_J\to 0$（ジャンプ消失）でガウス極限へ収束 \\
+FCF と投資弾力性 & 命題\ref{prop:fcf} & 命題\ref{prop:fcf-dynamic}・\ref{prop:discrete-fcf-bridge} & $\dot{\CCC}=0,\ g\to 0,\ \tau_{\mathrm{tax}}=\mathrm{SBC}=0$ で連続式へ一致 \\
+座礁資産と競争減衰 & 命題\ref{prop:stranded-lifecycle} & 命題\ref{prop:coupled-margin-compression}・\ref{prop:entry-competition-gamma} & $\gamma\to 0$ で静的座礁；$\sigma_{\mathrm{sw}}\to 0$ でコモディティ座礁 \\
+市場の無機質吸収床 & 命題\ref{prop:market-buyback-floor} & 命題\ref{prop:governance-floor-discount} & $\psi_{\mathrm{gov}}=1$（完全還元）で理想吸収床 $P^\star_{\mathrm{floor}}$ へ一致 \\
+ケリー資本配分上限 & 命題\ref{prop:market-timing-kelly} & 命題\ref{prop:jump-kelly-ruin} & $q\to 0$（クラッシュ消失）でガウス最適 $f^\star=\mu/\sigma^2$ へ一致 \\
+\bottomrule
+\end{tabularx}
+}
+\captionof{table}{第\ref{part:theory}部における一般命題と基礎極限（特殊ケース）の包含階層。}
+\label{tab:theory-limit-hierarchy}
+\end{center}
+
+これらの演繹的境界は、第\ref{part:catalog}部の類型論・現代ユースケース演繹（表\ref{tab:part1-part2-mapping}で状態空間との対応を明示）を経て、第\ref{part:results}部（とりわけ第\ref{ch:ext-emp}章の E1--E10・M1--M7・J1--J3・H3・U1--U3）で体系的に検証される。

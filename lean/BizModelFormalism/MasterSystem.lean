@@ -49,6 +49,50 @@ theorem master_balance_sheet_identity (s : FirmState) :
   · ring
   · constructor <;> intro h <;> linarith
 
+/-- **Hub Projection 1 (`master_firmstate_rmax`)**: Connecting `FirmState` directly to the
+Chapter 4 fundamental scale bound (`cor:rmax`): whenever `CCC > 0` and `s.W = CCC * s.r`,
+solvency (`0 ≤ s.M`) holds iff revenue velocity `s.r ≤ (s.equity + s.K_debt - s.A) / CCC`. -/
+theorem master_firmstate_rmax (s : FirmState) (CCC : ℝ)
+    (hCCC : 0 < CCC) (hW : s.W = CCC * s.r) :
+    0 ≤ s.M ↔ s.r ≤ (s.equity + s.K_debt - s.A) / CCC := by
+  calc 0 ≤ s.M ↔ s.W ≤ s.equity + s.K_debt - s.A := (master_balance_sheet_identity s).2
+    _ ↔ CCC * s.r ≤ s.equity + s.K_debt - s.A := by rw [hW]
+    _ ↔ s.r * CCC ≤ s.equity + s.K_debt - s.A := by rw [mul_comm]
+    _ ↔ s.r ≤ (s.equity + s.K_debt - s.A) / CCC := (le_div_iff₀ hCCC).symm
+
+/-- **Hub Projection 2 (`master_firmstate_debt_covenant`)**: Connecting `FirmState.K_debt` directly
+to the Chapter 6 debt-maturity covenant wall (`prop:debt-maturity-wall`): for `s.K_debt > 0`,
+`r_K' > 0`, and `κ_min > 0`, interest-coverage compliance `κ_min ≤ EBITDA / (r_K' * s.K_debt)`
+holds iff the rollover rate stays below `EBITDA / (κ_min * s.K_debt)`. -/
+theorem master_firmstate_debt_covenant (s : FirmState) (EBITDA rK' kappa_min : ℝ)
+    (hK : 0 < s.K_debt) (hrK : 0 < rK') (hkap : 0 < kappa_min) :
+    kappa_min ≤ EBITDA / (rK' * s.K_debt) ↔ rK' ≤ EBITDA / (kappa_min * s.K_debt) := by
+  have h1 : 0 < rK' * s.K_debt := mul_pos hrK hK
+  have h2 : 0 < kappa_min * s.K_debt := mul_pos hkap hK
+  calc kappa_min ≤ EBITDA / (rK' * s.K_debt)
+      ↔ kappa_min * (rK' * s.K_debt) ≤ EBITDA := le_div_iff₀ h1
+    _ ↔ rK' * (kappa_min * s.K_debt) ≤ EBITDA := by
+        rw [show kappa_min * (rK' * s.K_debt) = rK' * (kappa_min * s.K_debt) by ring]
+    _ ↔ rK' ≤ EBITDA / (kappa_min * s.K_debt) := (le_div_iff₀ h2).symm
+
+/-- **Hub Projection 3 (`master_firmstate_gov_floor`)**: Connecting `FirmState.N` directly to
+the Chapter 7 governance-augmented absorption floor (`prop:governance-floor-discount`):
+for `s.N > 0`, `p_share > 0`, and `g < ρ`, inorganic per-share compounding
+`g + ψ_gov * FCF_own / (s.N * p_share)` strictly exceeds required return `ρ` iff
+market capitalization `s.N * p_share` lies strictly below `ψ_gov * FCF_own / (ρ - g)`. -/
+theorem master_firmstate_gov_floor (s : FirmState) (p_share FCF_own g rho psi_gov : ℝ)
+    (hN : 0 < s.N) (hp : 0 < p_share) (hsp : g < rho) :
+    rho < g + psi_gov * FCF_own / (s.N * p_share) ↔
+      s.N * p_share < psi_gov * FCF_own / (rho - g) := by
+  have hP : 0 < s.N * p_share := mul_pos hN hp
+  have hrg : 0 < rho - g := by linarith
+  calc rho < g + psi_gov * FCF_own / (s.N * p_share)
+      ↔ rho - g < psi_gov * FCF_own / (s.N * p_share) := by
+        constructor <;> intro h <;> linarith
+    _ ↔ (rho - g) * (s.N * p_share) < psi_gov * FCF_own := lt_div_iff₀ hP
+    _ ↔ (s.N * p_share) * (rho - g) < psi_gov * FCF_own := by rw [mul_comm]
+    _ ↔ s.N * p_share < psi_gov * FCF_own / (rho - g) := (lt_div_iff₀ hrg).symm
+
 /-! ## 2. Exact Discrete-Time FCF Bridge & Investment Bifurcation (`prop:discrete-fcf-bridge`) -/
 
 /-- **Proposition `prop:discrete-fcf-bridge` (Parts 1 & 2: Exact discrete FCF bridge & overshoot)**:

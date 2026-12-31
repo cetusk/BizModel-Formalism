@@ -145,9 +145,9 @@ theorem prop_entry_competition_moat_survival (s_comp sigma_sw k_A r_eff : ℝ) :
 /-! ## 6. Governance-Augmented Absorption Floor & Agency Duality (`prop:governance-floor-discount`) -/
 
 /-- **Proposition `prop:governance-floor-discount` (Parts 1 & 3: Cash-hoarding discount & reform re-rating)**:
-For `FCF_own > 0`, `g < ρ`, and `0 < ψ₀ < ψ₁`:
-(1) Effective floor `P_eff(ψ) = ψ * FCF_own / (ρ - g)` is strictly increasing in `ψ`.
-(2) Reform fractional re-rating `(P_eff(ψ₁) - P_eff(ψ₀)) / P_eff(ψ₀)` equals `(ψ₁ - ψ₀) / ψ₀ > 0`. -/
+For `FCF_own > 0`, `g < ρ`, and `0 < ψ_gov,0 < ψ_gov,1`:
+(1) Effective floor `P_eff(ψ_gov) = ψ_gov * FCF_own / (ρ - g)` is strictly increasing in `ψ_gov`.
+(2) Reform fractional re-rating `(P_eff(ψ_gov,1) - P_eff(ψ_gov,0)) / P_eff(ψ_gov,0)` equals `(ψ_gov,1 - ψ_gov,0) / ψ_gov,0 > 0`. -/
 theorem prop_governance_floor_discount (FCF_own rho g psi0 psi1 : ℝ)
     (hF : 0 < FCF_own) (hsp : g < rho) (hp0 : 0 < psi0) (hp01 : psi0 < psi1) :
     let P_floor := FCF_own / (rho - g)
@@ -166,8 +166,8 @@ theorem prop_governance_floor_discount (FCF_own rho g psi0 psi1 : ℝ)
   ring
 
 /-- **Proposition `prop:governance-floor-discount` (Part 2: US–Japan agency duality)**:
-Both US SBC leakage (`SBC > 0`) and Japanese cash hoarding (`0 < ψ < 1`) strictly compress
-effective owner payout `ψ * (FCF - SBC) < FCF`. -/
+Both US SBC leakage (`SBC > 0`) and Japanese cash hoarding (`0 < ψ_gov < 1`) strictly compress
+effective owner payout `ψ_gov * (FCF - SBC) < FCF`. -/
 theorem prop_governance_duality_us_jp (FCF SBC psi : ℝ)
     (hFown : 0 < FCF - SBC) (hSBC : 0 < SBC) (_hpsi0 : 0 < psi) (hpsi1 : psi < 1) :
     psi * (FCF - SBC) < FCF := by

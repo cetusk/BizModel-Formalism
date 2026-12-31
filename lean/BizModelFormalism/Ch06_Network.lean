@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-!
-# Chapter 6 (Section 6.8): Multi-Agent Cash-Flow Network Dynamics (`src/ch_extensions.tex`)
+# Chapter 7 (Section 7.2): Multi-Agent Cash-Flow Network Dynamics (`src/ch_ext_macro_markets.tex`)
 
 Machine-checked formal proofs for the network conservation, contagion, and circular-ecosystem
 propositions introduced in Horizon 2 (v0.29.16):

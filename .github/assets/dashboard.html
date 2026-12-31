@@ -99,7 +99,7 @@ footer a{color:var(--primary);text-decoration:none}
 
   <div class="top-bar">
     <h1 class="top-title">BizModel-Formalism 実証・形式検証ダッシュボード</h1>
-    <div class="top-meta mono">v0.32.0 (Stage 51) &middot; 統一状態系＋9新命題＋2章構成 &middot; 米国423社＋東証124社＋JEPX &middot; Lean 4: 15モジュール・157定理</div>
+    <div class="top-meta mono">v0.33.0 (Stage 52) &middot; 統一状態系＋9新命題＋2章統合 &middot; 米国423社＋東証124社＋JEPX &middot; Lean 4: 15モジュール・160定理</div>
   </div>
 
   <div class="kpi-grid">
@@ -359,7 +359,7 @@ footer a{color:var(--primary);text-decoration:none}
   <!-- TAB 4: LEAN & BENCHMARKS -->
   <div class="pane" id="pane-lean">
     <div class="panel">
-      <div class="p-title">Lean 4 + Mathlib 形式検証一覧（15 モジュール・157 定理・sorry 0 件）</div>
+      <div class="p-title">Lean 4 + Mathlib 形式検証一覧（15 モジュール・160 定理・sorry 0 件）</div>
       <div class="p-sub">lean/BizModelFormalism/ &mdash; GitHub Actions にて AxiomCheck.lean（標準公理のみ）を毎プッシュ自動検証</div>
       <div class="tbl-wrap">
         <table>
@@ -370,17 +370,17 @@ footer a{color:var(--primary);text-decoration:none}
             <tr><td class="mono">Ch04_GrowthLimits</td><td>第4章</td><td>経路制約・黒字倒産・CCC構造・基本不等式・r<sup>max</sup>・尖頭・FCF・g*・T<sub>ins</sub>・MRS</td><td class="num mono">14</td></tr>
             <tr><td class="mono">Ch05_SurplusRisk</td><td>第5章</td><td>集約分散低減と極限・会員制容量・割引組替・余剰三分解・認知減衰と半減期</td><td class="num mono">8</td></tr>
             <tr><td class="mono">Ch06_Extensions</td><td>第6章</td><td>破産指数・バッファ・r<sup>min</sup>・移行の谷・&eta;*・二面均衡・C<sub>admin</sub>・<i style="font-family:serif">G</i>補完性・&rho;(n)・Cap<sub>eff</sub></td><td class="num mono">22</td></tr>
-            <tr><td class="mono">Ch06_PhaseTransition</td><td>第6.7節</td><td>臨界線相転移・沈没資産ヒステリシス・座礁資産・競争減衰連立座礁時間 t*<sub>strand</sub>・減損再生 &theta;*・開放境界</td><td class="num mono">10</td></tr>
-            <tr><td class="mono">Ch06_Network</td><td>第6.8節</td><td>信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界・ハブ増幅・10-K 集中度閾値・共通買手増幅・Eisenberg&ndash;Noe 単調清算・上流営業レバレッジ</td><td class="num mono">16</td></tr>
-            <tr><td class="mono">Ch06_ScreeningOption</td><td>第6.9節</td><td>逆選択分離帯 [bq<sub>L</sub>, bq<sub>H</sub>]・単一交差・監視費用条件・実物オプション倍率 &beta;/(&beta;&minus;1)・慣性帯・決定論的極限</td><td class="num mono">8</td></tr>
-            <tr><td class="mono">Ch06_MarketValuation</td><td>第6.10節</td><td>期待成長希薄化壁・臨界再帰価格 P*<sub>ref</sub>・無機質吸収床 P*<sub>floor</sub> と SBC 控除・境界感度フィルタ・実物オプション安全域 MoS*・ケリー最適と過剰破産帯</td><td class="num mono">10</td></tr>
-            <tr><td class="mono">Part2_Subspaces</td><td>第8&ndash;10章</td><td>CCC<sup>&dagger;</sup>・一人事業配分・無人期間 1/&lambda;・粒度・同時性・受益者同定不能・無資産排除</td><td class="num mono">8</td></tr>
-            <tr><td class="mono">Ch11_AIBusiness</td><td>第11章</td><td>非ゼロ推論費用下の定額重尾破綻・設備投資罠 g<sup>min</sup>・API仕入型 CCC<sub>AI</sub>・自動オラクル・ジェボンズ動学</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Ch06_PhaseTransition</td><td>第7.1節</td><td>臨界線相転移・沈没資産ヒステリシス・座礁資産・競争減衰連立座礁時間 t*<sub>strand</sub>・減損再生 &theta;*・開放境界</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Ch06_Network</td><td>第7.2節</td><td>信用保存則・連鎖破綻とサイト短縮・多層循環相殺・一般グラフ収縮上界・ハブ増幅・10-K 集中度閾値・共通買手増幅・Eisenberg&ndash;Noe 単調清算・上流営業レバレッジ</td><td class="num mono">16</td></tr>
+            <tr><td class="mono">Ch06_ScreeningOption</td><td>第6.8節</td><td>逆選択分離帯 [bq<sub>L</sub>, bq<sub>H</sub>]・単一交差・監視費用条件・実物オプション倍率 &beta;/(&beta;&minus;1)・慣性帯・決定論的極限</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Ch06_MarketValuation</td><td>第7.3節</td><td>期待成長希薄化壁・臨界再帰価格 P*<sub>ref</sub>・無機質吸収床 P*<sub>floor</sub> と SBC 控除・境界感度フィルタ・実物オプション安全域 MoS*・ケリー最適と過剰破産帯</td><td class="num mono">10</td></tr>
+            <tr><td class="mono">Part2_Subspaces</td><td>第9&ndash;11章</td><td>CCC<sup>&dagger;</sup>・一人事業配分・無人期間 1/&lambda;・粒度・同時性・受益者同定不能・無資産排除</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Ch11_AIBusiness</td><td>第12章</td><td>非ゼロ推論費用下の定額重尾破綻・設備投資罠 g<sup>min</sup>・API仕入型 CCC<sub>AI</sub>・自動オラクル・ジェボンズ動学</td><td class="num mono">10</td></tr>
             <tr><td class="mono">Ch12_ModernCases</td><td>第13章</td><td>BNPL デフォルト上限と証券化・データセンター拡張/レバレッジ/PPA圧縮・クリエイター重尾反転</td><td class="num mono">7</td></tr>
-            <tr><td class="mono">MasterSystem</td><td>第6章</td><td>統一型 FirmState・離散 FCF 橋渡しと投資二分解・Nat 帰納軌道（破綻/希薄化/自社株買い）・Finset 重尾＆相関分散・ケリー厳密凹性</td><td class="num mono">11</td></tr>
-            <tr><td class="mono">EisenbergNoeTarski</td><td>第7章</td><td>sSup による Knaster&ndash;Tarski 最大不動点存在・最大性・現金単調性・Picard 反復降下の第一原理証明</td><td class="num mono">8</td></tr>
-            <tr><td class="mono">Ch07_AdvancedPillars</td><td>第6&ndash;7章</td><td>ジャンプ拡散破産・債務満期壁・インフレ罠・異質評価・参入競争堀・ガバナンス&psi;吸収床・厚尾ジャンプケリー・内生制度フィードバック</td><td class="num mono">14</td></tr>
-            <tr><td><strong>合計</strong></td><td><strong>第I&ndash;II部</strong></td><td><strong>lake build ＋ AxiomCheck.lean 全通過（sorry 0 件）</strong></td><td class="num mono"><strong>157</strong></td></tr>
+            <tr><td class="mono">MasterSystem</td><td>第6&ndash;7章</td><td>統一型 FirmState とハブ射影（r<sup>max</sup>・コベナンツ壁・ガバナンス床）・離散 FCF 橋渡しと投資二分解・Nat 帰納軌道・Finset 重尾＆相関分散・ケリー厳密凹性</td><td class="num mono">14</td></tr>
+            <tr><td class="mono">EisenbergNoeTarski</td><td>第7.2節</td><td>Ch06Network.enStep に対する sSup Knaster&ndash;Tarski 最大不動点存在・最大性・現金単調性・Picard 反復降下の第一原理証明</td><td class="num mono">8</td></tr>
+            <tr><td class="mono">Ch07_AdvancedPillars</td><td>第6&ndash;7章</td><td>ジャンプ拡散破産・債務満期壁・インフレ罠・異質評価・参入競争堀・ガバナンス&psi;<sub>gov</sub>吸収床・厚尾ジャンプケリー・内生制度フィードバック</td><td class="num mono">14</td></tr>
+            <tr><td><strong>合計</strong></td><td><strong>第I&ndash;II部</strong></td><td><strong>lake build ＋ AxiomCheck.lean 全通過（sorry 0 件）</strong></td><td class="num mono"><strong>160</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -411,7 +411,7 @@ footer a{color:var(--primary);text-decoration:none}
   </div>
 
   <footer>
-    <div>v0.32.0（2026年12月31日）&middot; <a href="simulator.html">構造診断・実測網・株価物理壁シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
+    <div>v0.33.0（2026年12月31日）&middot; <a href="simulator.html">構造診断・実測網・株価物理壁シミュレータ</a> &middot; <a href="https://github.com/cetusk/BizModel-Formalism">cetusk/BizModel-Formalism</a></div>
     <div>本文 CC BY 4.0 ／ コード MIT</div>
   </footer>
 </div>

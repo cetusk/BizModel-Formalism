@@ -45,13 +45,14 @@ W_{i,t} = \sum_{j=1}^n K_{ij}(t) + K_{\mathrm{ext},i}(t) + \mathrm{Inv}_{i,t}
 第\ref{ch:extensions}章・\ref{sec:ext-master}節 & 局所個別式の統合 & 統一状態空間力学系（定義\ref{def:master-state-space}） \\
 第\ref{sec:ext-stochastic}節 & 決定論・ガウス連続 & 破産確率（命題\ref{prop:ruin-prob}）、バッファ（系\ref{cor:buffer-min}）、逆回転（命題\ref{prop:negative-ccc-run}）、ジャンプ拡散破産（命題\ref{prop:jump-diffusion-ruin}） \\
 第\ref{sec:ext-transition}節 & $\CCC$ 一定・連続近似 & 動的 FCF（命題\ref{prop:fcf-dynamic}）、移行の谷（命題\ref{prop:transition-valley}）、離散 FCF 橋渡しと投資二分解（命題\ref{prop:discrete-fcf-bridge}） \\
-第\ref{sec:ext-transfer}節 & 譲渡不可・無満期・零インフレ & 譲渡作用素（定義\ref{def:transfer-op}）、流動化臨界（命題\ref{prop:factoring-threshold}）、債務満期壁（命題\ref{prop:debt-maturity-wall}）、インフレ運転資本罠（命題\ref{prop:inflation-nwc-trap}） \\
+第\ref{sec:ext-transfer}節 & 請求権の譲渡不可 & 譲渡作用素（定義\ref{def:transfer-op}）、流動化臨界割引率（命題\ref{prop:factoring-threshold}） \\
+第\ref{sec:ext-debt-inflation}節 & 無満期負債・零インフレ & 債務満期壁とロールオーバー上限（命題\ref{prop:debt-maturity-wall}）、インフレ運転資本罠（命題\ref{prop:inflation-nwc-trap}） \\
 第\ref{sec:ext-bilateral}--\ref{sec:ext-indep-cap}節 & 片側・外生費用・独立容量 & 二面均衡（命題\ref{prop:bilateral-sign}）、運営費用・$\mathcal{G}$（命題\ref{prop:cadmin-optimal-tau}・\ref{prop:G-investment}）、内生相関・選択・時間容量（命題\ref{prop:pooling-endogenous}--\ref{prop:cap-time-varying}） \\
 第\ref{sec:ext-screening-option}節 & 対称情報・単一評価 $v$ & 逆選択選別（命題\ref{prop:adverse-selection-screening}）、実物オプション切替（命題\ref{prop:real-option-switching}）、異質評価価格差別（命題\ref{prop:heterogeneous-valuation}） \\
 \midrule
-第\ref{ch:ext-macro-markets}章・\ref{sec:ext-phase-transition}節 & 静的構造・外生減衰 $\gamma$ & 相転移・ヒステリシス・連立座礁（命題\ref{prop:phase-transition-jump}--\ref{prop:open-boundary-undecidability}）、参入競争ゲームと堀の生存条件（命題\ref{prop:entry-competition-gamma}） \\
+第\ref{ch:ext-macro-markets}章・\ref{sec:ext-phase-transition}節 & 静的構造・外生減衰 $\gamma$ & 相転移・ヒステリシス・連立座礁・参入競争堀（命題\ref{prop:phase-transition-jump}--\ref{prop:entry-competition-gamma}）、開放境界決定不能性（命題\ref{prop:open-boundary-undecidability}） \\
 第\ref{sec:ext-network}節 & 単一企業視点 & 信用保存則・連鎖破綻・循環相殺・10-K 集中度・Eisenberg--Noe 清算（命題\ref{prop:network-conservation}--\ref{prop:network-concentration-en}） \\
-第\ref{sec:ext-market-valuation}節 & 株価・ガバナンス・制度外生 & 希薄化壁・吸収床・ケリー（命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}）、ガバナンス係数 $\psi$（命題\ref{prop:governance-floor-discount}）、厚尾ジャンプケリー（命題\ref{prop:jump-kelly-ruin}）、内生制度（命題\ref{prop:endogenous-institution}） \\
+第\ref{sec:ext-market-valuation}節 & 株価・ガバナンス・制度外生 & 希薄化壁・吸収床・ケリー（命題\ref{prop:market-dilution-wall}--\ref{prop:market-timing-kelly}）、ガバナンス係数 $\psi_{\mathrm{gov}}$（命題\ref{prop:governance-floor-discount}）、厚尾ジャンプケリー（命題\ref{prop:jump-kelly-ruin}）、内生制度（命題\ref{prop:endogenous-institution}） \\
 \bottomrule
 \end{tabularx}
 }
@@ -375,7 +376,7 @@ $\CCC$ を大きくする方向への $\Phi$ の変更は不可逆的な経路�
 \end{proof}
 
 %------------------------------------------------------------
-\section{請求権の譲渡・流動化、債務満期壁、およびインフレ運転資本罠}
+\section{請求権の譲渡・流動化：ファクタリングと証券化}
 \label{sec:ext-transfer}
 %------------------------------------------------------------
 
@@ -469,6 +470,11 @@ $s(1)=0\%$ まで削られ、$g^\star(1)=0.0\%/\text{年}$ へと急落する（
 \caption{流動化比率 $\alpha$ と自己金融可能成長率（例\ref{ex:factoring-threshold}）。割引率 $\eta$ が臨界値（譲渡前の成長限界 16\%）を下回れば単調増加、上回れば単調減少となる。}
 \label{fig:factoring-threshold}
 \end{figure}
+
+%------------------------------------------------------------
+\section{債務満期壁・リファイナンス崖とインフレ運転資本罠}
+\label{sec:ext-debt-inflation}
+%------------------------------------------------------------
 
 \subsection{債務満期壁・リファイナンス崖とコベナンツ不連続破綻}
 

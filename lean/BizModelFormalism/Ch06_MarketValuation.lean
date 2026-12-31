@@ -5,7 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
 /-!
-# Chapter 6 (Section 6.10): Cash-Flow-Anchored Market Valuation, Signal Filtering & Capital Allocation
+# Chapter 7 (Section 7.3): Cash-Flow-Anchored Market Valuation, Signal Filtering & Capital Allocation (`src/ch_ext_macro_markets.tex`)
 
 Machine-checked formal proofs for the four-pillar market-boundary theory (v0.30.0):
 1. `prop_market_dilution_wall`: Growing above self-financeable growth `g > g*` forces strictly
